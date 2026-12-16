@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage datadog resources using SQL
+description: "Query, deploy and manage the dora_failures resource in the datadog software_delivery service using SQL"
 custom_edit_url: null
 image: /img/stackql-datadog-provider-featured-image.png
 ---

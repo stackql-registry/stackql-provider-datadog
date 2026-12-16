@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage datadog resources using SQL
+description: "Query, deploy and manage the topic_discovery_configs resource in the datadog llm_observability service using SQL"
 custom_edit_url: null
 image: /img/stackql-datadog-provider-featured-image.png
 ---
