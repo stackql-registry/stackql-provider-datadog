@@ -44,7 +44,11 @@
 //    operation-level servers as x-stackql-servers (the normalize step strips
 //    non-root servers); here they are reinstated as path-level servers with
 //    the `site` variable carrying x-stackQL-envVar: DD_SITE like the
-//    document-level server, and the markers are removed.
+//    document-level server, and the markers are removed. stackql v1
+//    (omnisdk) applies no OpenAPI default to a variable that declares an
+//    environment source, so `site` also carries an x-stackQL-envVarSelector
+//    whose default key is the fallback when DD_SITE is unset (the
+//    document-level server gets the same from config/servers.json).
 //
 // 5. Marker cleanup: x-stackql-api-version, x-stackql-superseded-by-v2 and
 //    x-stackql-servers are build-time metadata and are stripped from the
@@ -171,7 +175,12 @@ for (const f of fs.readdirSync(servicesDir).filter((x) => x.endsWith('.yaml')).s
             }
             url = url.replace('{site}', '{site:.+}');
             out.variables.site = { default: v.default, description: v.description };
-            if (Array.isArray(v.enum) && v.enum.includes('datadoghq.com')) out.variables.site['x-stackQL-envVar'] = SITE_ENV_VAR;
+            if (Array.isArray(v.enum) && v.enum.includes('datadoghq.com')) {
+              out.variables.site['x-stackQL-envVar'] = SITE_ENV_VAR;
+              // stackql v1 applies no OpenAPI default to an env-bound variable;
+              // the selector default key is the fallback when DD_SITE is unset
+              out.variables.site['x-stackQL-envVarSelector'] = { default: v.default, values: { [v.default]: v.default } };
+            }
           }
           out.url = url;
           if (Object.keys(out.variables).length === 0) delete out.variables;
