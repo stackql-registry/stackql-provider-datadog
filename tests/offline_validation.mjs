@@ -91,6 +91,12 @@ check('monitoring.monitors verbs (list/get -> SELECT, create -> INSERT, update -
   byName.list_monitors?.SQLVerb === 'SELECT' && byName.get_monitor?.SQLVerb === 'SELECT' && byName.create_monitor?.SQLVerb === 'INSERT' && byName.update_monitor?.SQLVerb === 'REPLACE' && byName.delete_monitor?.SQLVerb === 'DELETE' && byName.validate_monitor?.SQLVerb === 'EXEC',
   JSON.stringify(Object.fromEntries(Object.entries(byName).map(([k, v]) => [k, v.SQLVerb]))));
 check('monitoring.monitors.get_monitor requires monitor_id', String(byName.get_monitor?.RequiredParams || '').includes('monitor_id'), JSON.stringify(byName.get_monitor));
+
+// site falls back to datadoghq.com with DD_SITE unset (selector default); the
+// engine reports site as required exactly when every query would fail
+r = await runSql('SHOW METHODS IN datadog.monitoring.monitors', { DD_SITE: undefined });
+const unsetSite = r.rows.find((m) => m.MethodName === 'list_monitors');
+check('monitoring.monitors.list_monitors: site is not required with DD_SITE unset', !!unsetSite && !/\bsite\b/.test(String(unsetSite.RequiredParams || '')), JSON.stringify(unsetSite));
 r = await runSql('DESCRIBE EXTENDED datadog.monitoring.monitors');
 const monCols = r.rows.map((c) => c.name);
 check('DESCRIBE monitoring.monitors has the v1 monitor columns (id, name, query, type, overall_state, tags)', ['id', 'name', 'query', 'type', 'overall_state', 'tags', 'options'].every((c) => monCols.includes(c)), JSON.stringify(monCols));
@@ -125,7 +131,9 @@ check('provider.yaml lists the 18 services', Object.keys(provider.providerServic
 for (const f of fs.readdirSync(servicesDir).filter((x) => x.endsWith('.yaml'))) {
   const doc = yaml.load(fs.readFileSync(path.join(servicesDir, f), 'utf8'));
   const site = doc.servers?.[0]?.variables?.site;
-  check(`${f}: document server is https://api.{site:.+} with x-stackQL-envVar DD_SITE and default datadoghq.com`, doc.servers?.[0]?.url === 'https://api.{site:.+}' && site?.['x-stackQL-envVar'] === 'DD_SITE' && site?.default === 'datadoghq.com', JSON.stringify(doc.servers));
+  // stackql v1 applies no OpenAPI default to an env-bound server variable: the
+  // selector default key is what lets queries run with DD_SITE unset
+  check(`${f}: document server is https://api.{site:.+} with x-stackQL-envVar DD_SITE and selector default datadoghq.com`, doc.servers?.[0]?.url === 'https://api.{site:.+}' && site?.['x-stackQL-envVar'] === 'DD_SITE' && site?.default === 'datadoghq.com' && site?.['x-stackQL-envVarSelector']?.default === 'datadoghq.com' && site?.['x-stackQL-envVarSelector']?.values?.['datadoghq.com'] === 'datadoghq.com', JSON.stringify(doc.servers));
   for (const res of Object.values(doc.components?.['x-stackQL-resources'] || {})) {
     for (const m of Object.values(res.methods || {})) {
       methods++;

@@ -57,7 +57,9 @@ const SITE_SQL = /^(\s*)(WHERE|AND)\s+site\s*=\s*'\{\{ site \}\}'\s*--\s*require
 // predicate per line, `site = '{{ site }}' --required` or `AND site = ... --required;`
 const SITE_PREDICATE = /^\s*(AND\s+)?site\s*=\s*'\{\{ site \}\}'\s*--required(;?)\s*$/;
 const SITE_EXEC = /^\s*@site='\{\{ site \}\}'\s*--required,?\s*$/;
-const SITE_DESC = /\(default: datadoghq\.com, x-stackQL-envVar: DD_SITE\)/;
+// the optional selector is the one-entry x-stackQL-envVarSelector that carries
+// the datadoghq.com fallback (raw or brace-escaped JSON)
+const SITE_DESC = /\(default: datadoghq\.com, x-stackQL-envVar: DD_SITE(?:, x-stackQL-envVarSelector: (?:\{|&#123;)[^)]*?(?:\}|&#125;)(?:\}|&#125;))?\)/;
 // INSERT examples: `site` / `site,` in the column list, `'{{ site }}'` / `'{{ site }}',` in the value list
 const SITE_INSERT_COL = /^site(,?)$/;
 const SITE_INSERT_VAL = /^'\{\{ site \}\}'(,?)$/;
