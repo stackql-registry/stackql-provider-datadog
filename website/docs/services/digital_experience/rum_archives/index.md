@@ -129,18 +129,18 @@ The following methods are available for this resource:
     <td>Get the list of archive configurations for your organization.</td>
 </tr>
 <tr>
+    <td><a href="#update_rumarchive_config"><CopyableCode code="update_rumarchive_config" /></a></td>
+    <td><CopyableCode code="replace" /></td>
+    <td><a href="#parameter-app_id"><code>app_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
+    <td></td>
+    <td>Create or update the archive configuration for a RUM application. The application ID in the path must match `data.id`. Disabling archiving does not delete archived sessions.</td>
+</tr>
+<tr>
     <td><a href="#delete_rumarchive_config"><CopyableCode code="delete_rumarchive_config" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-app_id"><code>app_id</code></a></td>
     <td></td>
     <td>Delete the archive configuration for a RUM application. Archived and recovered session data is not deleted.</td>
-</tr>
-<tr>
-    <td><a href="#update_rumarchive_config"><CopyableCode code="update_rumarchive_config" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-app_id"><code>app_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
-    <td></td>
-    <td>Create or update the archive configuration for a RUM application. The application ID in the path must match `data.id`. Disabling archiving does not delete archived sessions.</td>
 </tr>
 </tbody>
 </table>
@@ -161,7 +161,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-app_id">
     <td><CopyableCode code="app_id" /></td>
     <td><code>string (uuid)</code></td>
-    <td>RUM application ID. Must match data.id for PUT.</td>
+    <td>RUM application ID.</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -222,6 +222,32 @@ AND page[size] = '{{ page[size] }}'
 </Tabs>
 
 
+## `REPLACE` examples
+
+<Tabs
+    defaultValue="update_rumarchive_config"
+    values={[
+        { label: 'update_rumarchive_config', value: 'update_rumarchive_config' }
+    ]}
+>
+<TabItem value="update_rumarchive_config">
+
+Create or update the archive configuration for a RUM application. The application ID in the path must match `data.id`. Disabling archiving does not delete archived sessions.
+
+```sql
+REPLACE datadog.digital_experience.rum_archives
+SET 
+data = '{{ data }}'
+WHERE 
+app_id = '{{ app_id }}' --required
+AND data = '{{ data }}' --required
+RETURNING
+data;
+```
+</TabItem>
+</Tabs>
+
+
 ## `DELETE` examples
 
 <Tabs
@@ -237,33 +263,6 @@ Delete the archive configuration for a RUM application. Archived and recovered s
 ```sql
 DELETE FROM datadog.digital_experience.rum_archives
 WHERE app_id = '{{ app_id }}' --required
-;
-```
-</TabItem>
-</Tabs>
-
-
-## Lifecycle Methods
-
-EXEC variables use wire (API) names.
-
-<Tabs
-    defaultValue="update_rumarchive_config"
-    values={[
-        { label: 'update_rumarchive_config', value: 'update_rumarchive_config' }
-    ]}
->
-<TabItem value="update_rumarchive_config">
-
-Create or update the archive configuration for a RUM application. The application ID in the path must match `data.id`. Disabling archiving does not delete archived sessions.
-
-```sql
-EXEC datadog.digital_experience.rum_archives.update_rumarchive_config 
-@app_id='{{ app_id }}' --required, 
-@@json=
-'{
-"data": "{{ data }}"
-}'
 ;
 ```
 </TabItem>

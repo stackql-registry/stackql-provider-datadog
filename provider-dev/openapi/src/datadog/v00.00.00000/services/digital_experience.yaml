@@ -23007,7 +23007,8 @@ components:
         update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/rum_archives/methods/delete_rumarchive_config'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/rum_archives/methods/update_rumarchive_config'
     rum_metrics:
       id: datadog.digital_experience.rum_metrics
       name: rum_metrics

@@ -105,27 +105,6 @@ The following methods are available for this resource:
     <td></td>
     <td>Clear a custom provider model's pricing override. A canonical ID that contains `/` can't be sent in the path; use the `/api/v2/providers/&#123;provider_id&#125;/model-pricing` endpoint with the `canonical` query parameter instead. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.</td>
 </tr>
-<tr>
-    <td><a href="#delete_aigateway_model_pricing_by_canonical"><CopyableCode code="delete_aigateway_model_pricing_by_canonical" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-provider_id"><code>provider_id</code></a>, <a href="#parameter-canonical"><code>canonical</code></a></td>
-    <td></td>
-    <td>Clear a provider model's pricing override, naming the model in the `canonical` query parameter. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.</td>
-</tr>
-<tr>
-    <td><a href="#get_aigateway_model_pricing_by_canonical"><CopyableCode code="get_aigateway_model_pricing_by_canonical" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-provider_id"><code>provider_id</code></a>, <a href="#parameter-canonical"><code>canonical</code></a></td>
-    <td></td>
-    <td>Get a provider model's pricing override and effective pricing source, naming the model in the `canonical` query parameter. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_read` and provider View. Catalog and pricing metadata inherit provider access. Direct reads of hidden resources return 404.</td>
-</tr>
-<tr>
-    <td><a href="#update_aigateway_model_pricing_by_canonical"><CopyableCode code="update_aigateway_model_pricing_by_canonical" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-provider_id"><code>provider_id</code></a>, <a href="#parameter-canonical"><code>canonical</code></a>, <a href="#parameter-data"><code>data</code></a></td>
-    <td></td>
-    <td>Set a provider model's pricing override, naming the model in the `canonical` query parameter. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.</td>
-</tr>
 </tbody>
 </table>
 
@@ -145,7 +124,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-canonical">
     <td><CopyableCode code="canonical" /></td>
     <td><code>string</code></td>
-    <td>Canonical model identifier. It can contain `/`, such as `openai/gpt-4o`. (example: openai/gpt-4o)</td>
+    <td>Canonical model identifier. (example: gpt-5.2-codex)</td>
 </tr>
 <tr id="parameter-provider_id">
     <td><CopyableCode code="provider_id" /></td>
@@ -229,58 +208,6 @@ Clear a custom provider model's pricing override. A canonical ID that contains `
 DELETE FROM datadog.llm_observability.ai_gateway_provider_model_pricings
 WHERE provider_id = '{{ provider_id }}' --required
 AND canonical = '{{ canonical }}' --required
-;
-```
-</TabItem>
-</Tabs>
-
-
-## Lifecycle Methods
-
-EXEC variables use wire (API) names.
-
-<Tabs
-    defaultValue="delete_aigateway_model_pricing_by_canonical"
-    values={[
-        { label: 'delete_aigateway_model_pricing_by_canonical', value: 'delete_aigateway_model_pricing_by_canonical' },
-        { label: 'get_aigateway_model_pricing_by_canonical', value: 'get_aigateway_model_pricing_by_canonical' },
-        { label: 'update_aigateway_model_pricing_by_canonical', value: 'update_aigateway_model_pricing_by_canonical' }
-    ]}
->
-<TabItem value="delete_aigateway_model_pricing_by_canonical">
-
-Clear a provider model's pricing override, naming the model in the `canonical` query parameter. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.
-
-```sql
-EXEC datadog.llm_observability.ai_gateway_provider_model_pricings.delete_aigateway_model_pricing_by_canonical 
-@provider_id='{{ provider_id }}' --required, 
-@canonical='{{ canonical }}' --required 
-;
-```
-</TabItem>
-<TabItem value="get_aigateway_model_pricing_by_canonical">
-
-Get a provider model's pricing override and effective pricing source, naming the model in the `canonical` query parameter. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_read` and provider View. Catalog and pricing metadata inherit provider access. Direct reads of hidden resources return 404.
-
-```sql
-EXEC datadog.llm_observability.ai_gateway_provider_model_pricings.get_aigateway_model_pricing_by_canonical 
-@provider_id='{{ provider_id }}' --required, 
-@canonical='{{ canonical }}' --required 
-;
-```
-</TabItem>
-<TabItem value="update_aigateway_model_pricing_by_canonical">
-
-Set a provider model's pricing override, naming the model in the `canonical` query parameter. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.
-
-```sql
-EXEC datadog.llm_observability.ai_gateway_provider_model_pricings.update_aigateway_model_pricing_by_canonical 
-@provider_id='{{ provider_id }}' --required, 
-@canonical='{{ canonical }}' --required, 
-@@json=
-'{
-"data": "{{ data }}"
-}'
 ;
 ```
 </TabItem>

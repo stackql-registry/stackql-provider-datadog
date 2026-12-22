@@ -52594,6 +52594,22 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
+      sqlVerbs:
+        select:
+          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/get_security_ia_ccustom_rule'
+          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/list_security_ia_ccustom_rules'
+        insert:
+          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/create_security_ia_ccustom_rule'
+        update:
+          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/update_security_ia_ccustom_rule'
+        delete:
+          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/delete_security_ia_ccustom_rule'
+        replace: []
+    code_security_iac_custom_rule_publications:
+      id: datadog.security.code_security_iac_custom_rule_publications
+      name: code_security_iac_custom_rule_publications
+      title: Code Security Iac Custom Rule Publications
+      methods:
         publish_security_ia_ccustom_rule:
           config:
             requestBodyTranslate:
@@ -52606,15 +52622,11 @@ components:
           request:
             nativeCasing: camel
       sqlVerbs:
-        select:
-          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/get_security_ia_ccustom_rule'
-          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/list_security_ia_ccustom_rules'
-        insert:
-          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/create_security_ia_ccustom_rule'
+        select: []
+        insert: []
         update:
-          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/update_security_ia_ccustom_rule'
-        delete:
-          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/delete_security_ia_ccustom_rule'
+          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rule_publications/methods/publish_security_ia_ccustom_rule'
+        delete: []
         replace: []
     code_security_iac_custom_rule_revisions:
       id: datadog.security.code_security_iac_custom_rule_revisions

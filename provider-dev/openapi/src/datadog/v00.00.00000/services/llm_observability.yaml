@@ -26945,25 +26945,6 @@ components:
             objectKey: $.data
           request:
             nativeCasing: camel
-        delete_aigateway_model_by_canonical:
-          operation:
-            $ref: '#/paths/~1api~1v2~1providers~1{provider_id}~1model/delete'
-          response:
-            mediaType: application/json
-            openAPIDocKey: '204'
-          request:
-            nativeCasing: camel
-        update_aigateway_model_by_canonical:
-          config:
-            requestBodyTranslate:
-              algorithm: naive
-          operation:
-            $ref: '#/paths/~1api~1v2~1providers~1{provider_id}~1model/patch'
-          response:
-            mediaType: application/json
-            openAPIDocKey: '200'
-          request:
-            nativeCasing: camel
         list_ai_gateway_models:
           operation:
             $ref: '#/paths/~1api~1v2~1providers~1{provider_id}~1models/get'
@@ -27089,10 +27070,42 @@ components:
         delete:
           - $ref: '#/components/x-stackQL-resources/ai_gateway_providers/methods/delete_ai_gateway_provider'
         replace: []
-    ai_gateway_provider_model_pricings:
-      id: datadog.llm_observability.ai_gateway_provider_model_pricings
-      name: ai_gateway_provider_model_pricings
-      title: Ai Gateway Provider Model Pricings
+    ai_gateway_provider_models_by_canonical:
+      id: datadog.llm_observability.ai_gateway_provider_models_by_canonical
+      name: ai_gateway_provider_models_by_canonical
+      title: Ai Gateway Provider Models By Canonical
+      methods:
+        delete_aigateway_model_by_canonical:
+          operation:
+            $ref: '#/paths/~1api~1v2~1providers~1{provider_id}~1model/delete'
+          response:
+            mediaType: application/json
+            openAPIDocKey: '204'
+          request:
+            nativeCasing: camel
+        update_aigateway_model_by_canonical:
+          config:
+            requestBodyTranslate:
+              algorithm: naive
+          operation:
+            $ref: '#/paths/~1api~1v2~1providers~1{provider_id}~1model/patch'
+          response:
+            mediaType: application/json
+            openAPIDocKey: '200'
+          request:
+            nativeCasing: camel
+      sqlVerbs:
+        select: []
+        insert: []
+        update:
+          - $ref: '#/components/x-stackQL-resources/ai_gateway_provider_models_by_canonical/methods/update_aigateway_model_by_canonical'
+        delete:
+          - $ref: '#/components/x-stackQL-resources/ai_gateway_provider_models_by_canonical/methods/delete_aigateway_model_by_canonical'
+        replace: []
+    ai_gateway_provider_model_pricings_by_canonical:
+      id: datadog.llm_observability.ai_gateway_provider_model_pricings_by_canonical
+      name: ai_gateway_provider_model_pricings_by_canonical
+      title: Ai Gateway Provider Model Pricings By Canonical
       methods:
         delete_aigateway_model_pricing_by_canonical:
           operation:
@@ -27122,6 +27135,20 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
+      sqlVerbs:
+        select:
+          - $ref: '#/components/x-stackQL-resources/ai_gateway_provider_model_pricings_by_canonical/methods/get_aigateway_model_pricing_by_canonical'
+        insert: []
+        update: []
+        delete:
+          - $ref: '#/components/x-stackQL-resources/ai_gateway_provider_model_pricings_by_canonical/methods/delete_aigateway_model_pricing_by_canonical'
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ai_gateway_provider_model_pricings_by_canonical/methods/update_aigateway_model_pricing_by_canonical'
+    ai_gateway_provider_model_pricings:
+      id: datadog.llm_observability.ai_gateway_provider_model_pricings
+      name: ai_gateway_provider_model_pricings
+      title: Ai Gateway Provider Model Pricings
+      methods:
         delete_ai_gateway_model_pricing:
           operation:
             $ref: '#/paths/~1api~1v2~1providers~1{provider_id}~1models~1{canonical}~1pricing/delete'

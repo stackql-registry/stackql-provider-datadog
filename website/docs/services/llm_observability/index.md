@@ -18,7 +18,7 @@ llm_observability service documentation.
 
 :::info[Service Summary]
 
-total resources: __59__  
+total resources: __61__  
 
 :::
 
@@ -37,7 +37,9 @@ total resources: __59__
 <a href="/services/llm_observability/ai_gateway_models/">ai_gateway_models</a><br />
 <a href="/services/llm_observability/ai_gateway_policies/">ai_gateway_policies</a><br />
 <a href="/services/llm_observability/ai_gateway_provider_model_pricings/">ai_gateway_provider_model_pricings</a><br />
+<a href="/services/llm_observability/ai_gateway_provider_model_pricings_by_canonical/">ai_gateway_provider_model_pricings_by_canonical</a><br />
 <a href="/services/llm_observability/ai_gateway_provider_models/">ai_gateway_provider_models</a><br />
+<a href="/services/llm_observability/ai_gateway_provider_models_by_canonical/">ai_gateway_provider_models_by_canonical</a><br />
 <a href="/services/llm_observability/ai_gateway_providers/">ai_gateway_providers</a><br />
 <a href="/services/llm_observability/ai_gateway_rate_limit_instance_summaries/">ai_gateway_rate_limit_instance_summaries</a><br />
 <a href="/services/llm_observability/ai_gateway_rate_limit_instances/">ai_gateway_rate_limit_instances</a><br />
@@ -53,10 +55,10 @@ total resources: __59__
 <a href="/services/llm_observability/annotation_queues/">annotation_queues</a><br />
 <a href="/services/llm_observability/dataset_draft_states/">dataset_draft_states</a><br />
 <a href="/services/llm_observability/dataset_records/">dataset_records</a><br />
-<a href="/services/llm_observability/dataset_versions/">dataset_versions</a><br />
-<a href="/services/llm_observability/datasets/">datasets</a>
+<a href="/services/llm_observability/dataset_versions/">dataset_versions</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/llm_observability/datasets/">datasets</a><br />
 <a href="/services/llm_observability/evaluator_customs/">evaluator_customs</a><br />
 <a href="/services/llm_observability/experiment_events/">experiment_events</a><br />
 <a href="/services/llm_observability/experiment_events_v3/">experiment_events_v3</a><br />

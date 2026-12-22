@@ -150,20 +150,6 @@ The following methods are available for this resource:
     <td>Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.&lt;br /&gt;Delete a manually managed model catalog entry by its canonical model ID. Discovered entries are read-only.&lt;br /&gt;A canonical ID that contains `/` can't be sent in the path; use the `/api/v2/providers/&#123;provider_id&#125;/model` endpoint with the `canonical` query parameter instead.</td>
 </tr>
 <tr>
-    <td><a href="#delete_aigateway_model_by_canonical"><CopyableCode code="delete_aigateway_model_by_canonical" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-provider_id"><code>provider_id</code></a>, <a href="#parameter-canonical"><code>canonical</code></a></td>
-    <td></td>
-    <td>Delete a manually managed model catalog entry, naming the model in the `canonical` query parameter. Discovered entries are read-only. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.</td>
-</tr>
-<tr>
-    <td><a href="#update_aigateway_model_by_canonical"><CopyableCode code="update_aigateway_model_by_canonical" /></a></td>
-    <td><CopyableCode code="exec" /></td>
-    <td><a href="#parameter-provider_id"><code>provider_id</code></a>, <a href="#parameter-canonical"><code>canonical</code></a>, <a href="#parameter-data"><code>data</code></a></td>
-    <td></td>
-    <td>Update a manually managed model catalog entry, naming the model in the `canonical` query parameter. Discovered entries are read-only. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.</td>
-</tr>
-<tr>
     <td><a href="#bulk_create_ai_gateway_models"><CopyableCode code="bulk_create_ai_gateway_models" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-provider_id"><code>provider_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
@@ -189,7 +175,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-canonical">
     <td><CopyableCode code="canonical" /></td>
     <td><code>string</code></td>
-    <td>Canonical model identifier. It can contain `/`, such as `openai/gpt-4o`. (example: openai/gpt-4o)</td>
+    <td>Canonical model identifier. (example: gpt-5.2-codex)</td>
 </tr>
 <tr id="parameter-integration_account_id">
     <td><CopyableCode code="integration_account_id" /></td>
@@ -383,39 +369,11 @@ AND canonical = '{{ canonical }}' --required
 EXEC variables use wire (API) names.
 
 <Tabs
-    defaultValue="delete_aigateway_model_by_canonical"
+    defaultValue="bulk_create_ai_gateway_models"
     values={[
-        { label: 'delete_aigateway_model_by_canonical', value: 'delete_aigateway_model_by_canonical' },
-        { label: 'update_aigateway_model_by_canonical', value: 'update_aigateway_model_by_canonical' },
         { label: 'bulk_create_ai_gateway_models', value: 'bulk_create_ai_gateway_models' }
     ]}
 >
-<TabItem value="delete_aigateway_model_by_canonical">
-
-Delete a manually managed model catalog entry, naming the model in the `canonical` query parameter. Discovered entries are read-only. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.
-
-```sql
-EXEC datadog.llm_observability.ai_gateway_provider_models.delete_aigateway_model_by_canonical 
-@provider_id='{{ provider_id }}' --required, 
-@canonical='{{ canonical }}' --required 
-;
-```
-</TabItem>
-<TabItem value="update_aigateway_model_by_canonical">
-
-Update a manually managed model catalog entry, naming the model in the `canonical` query parameter. Discovered entries are read-only. Unlike the endpoint that takes the canonical ID in the path, this one accepts canonical IDs that contain `/`. Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.
-
-```sql
-EXEC datadog.llm_observability.ai_gateway_provider_models.update_aigateway_model_by_canonical 
-@provider_id='{{ provider_id }}' --required, 
-@canonical='{{ canonical }}' --required, 
-@@json=
-'{
-"data": "{{ data }}"
-}'
-;
-```
-</TabItem>
 <TabItem value="bulk_create_ai_gateway_models">
 
 Requires `ai_gateway_config_write` and provider Edit. Models and pricing inherit provider access.&lt;br /&gt;Add multiple manually managed model catalog entries to a provider in a single request. Manually managed&lt;br /&gt;entries are not modified by automatic catalog synchronization.

@@ -18,7 +18,7 @@ security service documentation.
 
 :::info[Service Summary]
 
-total resources: __120__  
+total resources: __121__  
 
 :::
 
@@ -31,6 +31,7 @@ total resources: __120__
 <a href="/services/security/application_security_services/">application_security_services</a><br />
 <a href="/services/security/aws_on_demand_tasks/">aws_on_demand_tasks</a><br />
 <a href="/services/security/aws_scan_options/">aws_scan_options</a><br />
+<a href="/services/security/code_security_iac_custom_rule_publications/">code_security_iac_custom_rule_publications</a><br />
 <a href="/services/security/code_security_iac_custom_rule_revisions/">code_security_iac_custom_rule_revisions</a><br />
 <a href="/services/security/code_security_iac_custom_rules/">code_security_iac_custom_rules</a><br />
 <a href="/services/security/csm_agents/">csm_agents</a><br />
