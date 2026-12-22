@@ -157,6 +157,13 @@ The following methods are available for this resource:
     <td>Cancel an experiment, ending it without a winning variant. The experiment moves to CANCELLED status, the&lt;br /&gt;supplied reason is recorded in its conclusion as the decision reason, and the experiment is unlinked from the&lt;br /&gt;feature flag allocations that exposed it, which stops its exposure. An experiment that has already completed&lt;br /&gt;its rollout, had its code removed, or been canceled cannot be canceled again. Canceling is not reversible: an&lt;br /&gt;experiment cannot be returned to a running state afterward. It is also not idempotent: canceling an&lt;br /&gt;already-canceled experiment returns 409, so a retry after a timeout cannot be distinguished from a&lt;br /&gt;cancellation made by someone else.</td>
 </tr>
 <tr>
+    <td><a href="#conclude_experiment"><CopyableCode code="conclude_experiment" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-experiment_id"><code>experiment_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
+    <td></td>
+    <td>Conclude an experiment on a winning variant. The experiment moves to DECISION_MADE status, the outcome is recorded in its conclusion, and for a flag-backed experiment the winning variant is rolled out to 100% of the linked feature flag allocation. `decision_variant_key` must match a variant in the experiment. Only an experiment that is currently running or ready for a decision can be concluded. Concluding is not reversible and is not idempotent: concluding an already-concluded experiment returns 409.</td>
+</tr>
+<tr>
     <td><a href="#start_experiment"><CopyableCode code="start_experiment" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-experiment_id"><code>experiment_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
@@ -456,6 +463,7 @@ EXEC variables use wire (API) names.
     defaultValue="cancel_experiment"
     values={[
         { label: 'cancel_experiment', value: 'cancel_experiment' },
+        { label: 'conclude_experiment', value: 'conclude_experiment' },
         { label: 'start_experiment', value: 'start_experiment' }
     ]}
 >
@@ -465,6 +473,20 @@ Cancel an experiment, ending it without a winning variant. The experiment moves 
 
 ```sql
 EXEC datadog.software_delivery.experiments.cancel_experiment 
+@experiment_id='{{ experiment_id }}' --required, 
+@@json=
+'{
+"data": "{{ data }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="conclude_experiment">
+
+Conclude an experiment on a winning variant. The experiment moves to DECISION_MADE status, the outcome is recorded in its conclusion, and for a flag-backed experiment the winning variant is rolled out to 100% of the linked feature flag allocation. `decision_variant_key` must match a variant in the experiment. Only an experiment that is currently running or ready for a decision can be concluded. Concluding is not reversible and is not idempotent: concluding an already-concluded experiment returns 409.
+
+```sql
+EXEC datadog.software_delivery.experiments.conclude_experiment 
 @experiment_id='{{ experiment_id }}' --required, 
 @@json=
 '{

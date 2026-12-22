@@ -98,6 +98,13 @@ The following methods are available for this resource:
     <td></td>
     <td>Set the organization's outreach mode: `off` (no user outreach), `manual` (outreach is only sent when an&lt;br /&gt;analyst triggers it), or `automated` (rules with outreach enabled auto-send automated interviews to users&lt;br /&gt;whose email domain is allowed).</td>
 </tr>
+<tr>
+    <td><a href="#update_security_agent_outreach_policy_rules"><CopyableCode code="update_security_agent_outreach_policy_rules" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-data"><code>data</code></a></td>
+    <td></td>
+    <td>Upsert the outreach automation state of detection rules. Each rule in the request gets the given state;&lt;br /&gt;rules not in the request keep their state. A rule with `is_enabled: true` auto-sends automated interviews&lt;br /&gt;in `automated` mode.</td>
+</tr>
 </tbody>
 </table>
 
@@ -166,6 +173,32 @@ WHERE
 data = '{{ data }}' --required
 RETURNING
 data;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="update_security_agent_outreach_policy_rules"
+    values={[
+        { label: 'update_security_agent_outreach_policy_rules', value: 'update_security_agent_outreach_policy_rules' }
+    ]}
+>
+<TabItem value="update_security_agent_outreach_policy_rules">
+
+Upsert the outreach automation state of detection rules. Each rule in the request gets the given state;&lt;br /&gt;rules not in the request keep their state. A rule with `is_enabled: true` auto-sends automated interviews&lt;br /&gt;in `automated` mode.
+
+```sql
+EXEC datadog.security.monitoring_security_agent_outreach_policies.update_security_agent_outreach_policy_rules 
+@@json=
+'{
+"data": "{{ data }}"
+}'
+;
 ```
 </TabItem>
 </Tabs>

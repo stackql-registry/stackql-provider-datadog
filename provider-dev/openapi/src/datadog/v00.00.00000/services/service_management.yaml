@@ -54336,6 +54336,17 @@ components:
             objectKey: $.data
           request:
             nativeCasing: camel
+        reroute_on_call_page:
+          config:
+            requestBodyTranslate:
+              algorithm: naive
+          operation:
+            $ref: '#/paths/~1api~1v2~1on-call~1pages~1{page_id}~1reroute/post'
+          response:
+            mediaType: application/json
+            openAPIDocKey: '204'
+          request:
+            nativeCasing: camel
       sqlVerbs:
         select:
           - $ref: '#/components/x-stackQL-resources/on_call_pages/methods/get_on_call_page'
@@ -54411,29 +54422,6 @@ components:
         select: []
         insert:
           - $ref: '#/components/x-stackQL-resources/on_call_page_comments/methods/create_on_call_page_comment'
-        update: []
-        delete: []
-        replace: []
-    on_call_page_reroutes:
-      id: datadog.service_management.on_call_page_reroutes
-      name: on_call_page_reroutes
-      title: On Call Page Reroutes
-      methods:
-        reroute_on_call_page:
-          config:
-            requestBodyTranslate:
-              algorithm: naive
-          operation:
-            $ref: '#/paths/~1api~1v2~1on-call~1pages~1{page_id}~1reroute/post'
-          response:
-            mediaType: application/json
-            openAPIDocKey: '204'
-          request:
-            nativeCasing: camel
-      sqlVerbs:
-        select: []
-        insert:
-          - $ref: '#/components/x-stackQL-resources/on_call_page_reroutes/methods/reroute_on_call_page'
         update: []
         delete: []
         replace: []

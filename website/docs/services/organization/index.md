@@ -18,7 +18,7 @@ organization service documentation.
 
 :::info[Service Summary]
 
-total resources: __97__  
+total resources: __96__  
 
 :::
 
@@ -72,10 +72,10 @@ total resources: __97__
 <a href="/services/organization/org_group_policy_configs/">org_group_policy_configs</a><br />
 <a href="/services/organization/org_group_policy_overrides/">org_group_policy_overrides</a><br />
 <a href="/services/organization/org_group_policy_suggestions/">org_group_policy_suggestions</a><br />
-<a href="/services/organization/org_groups/">org_groups</a><br />
-<a href="/services/organization/org_saml_configurations/">org_saml_configurations</a>
+<a href="/services/organization/org_groups/">org_groups</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/organization/org_saml_configurations/">org_saml_configurations</a><br />
 <a href="/services/organization/orgs/">orgs</a><br />
 <a href="/services/organization/permissions/">permissions</a><br />
 <a href="/services/organization/personal_access_tokens/">personal_access_tokens</a><br />
@@ -100,7 +100,6 @@ total resources: __97__
 <a href="/services/organization/team_permission_settings/">team_permission_settings</a><br />
 <a href="/services/organization/team_syncs/">team_syncs</a><br />
 <a href="/services/organization/teams/">teams</a><br />
-<a href="/services/organization/usage_admin_temporary_grant_request_decisions/">usage_admin_temporary_grant_request_decisions</a><br />
 <a href="/services/organization/usage_admin_temporary_grant_request_grants/">usage_admin_temporary_grant_request_grants</a><br />
 <a href="/services/organization/usage_admin_temporary_grant_requests/">usage_admin_temporary_grant_requests</a><br />
 <a href="/services/organization/usage_billable_summary/">usage_billable_summary</a><br />

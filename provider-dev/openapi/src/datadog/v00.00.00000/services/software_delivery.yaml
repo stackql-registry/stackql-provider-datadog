@@ -38253,8 +38253,7 @@ components:
             nativeCasing: camel
       sqlVerbs:
         select: []
-        insert:
-          - $ref: '#/components/x-stackQL-resources/code_coverage_files/methods/get_code_coverage_files'
+        insert: []
         update: []
         delete: []
         replace: []
@@ -38697,6 +38696,17 @@ components:
               algorithm: naive
           operation:
             $ref: '#/paths/~1api~1v2~1experiments~1{experiment_id}~1cancel/post'
+          response:
+            mediaType: application/json
+            openAPIDocKey: '204'
+          request:
+            nativeCasing: camel
+        conclude_experiment:
+          config:
+            requestBodyTranslate:
+              algorithm: naive
+          operation:
+            $ref: '#/paths/~1api~1v2~1experiments~1{experiment_id}~1conclude/post'
           response:
             mediaType: application/json
             openAPIDocKey: '204'
@@ -39599,6 +39609,14 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
+        set_default_subject_type:
+          operation:
+            $ref: '#/paths/~1api~1v2~1experiments~1subject-types~1{subject_type_id}~1default/post'
+          response:
+            mediaType: application/json
+            openAPIDocKey: '204'
+          request:
+            nativeCasing: camel
       sqlVerbs:
         select:
           - $ref: '#/components/x-stackQL-resources/experiment_subject_types/methods/get_subject_type'
@@ -39609,26 +39627,6 @@ components:
           - $ref: '#/components/x-stackQL-resources/experiment_subject_types/methods/patch_subject_type'
         delete:
           - $ref: '#/components/x-stackQL-resources/experiment_subject_types/methods/delete_subject_type'
-        replace: []
-    experiment_subject_type_defaults:
-      id: datadog.software_delivery.experiment_subject_type_defaults
-      name: experiment_subject_type_defaults
-      title: Experiment Subject Type Defaults
-      methods:
-        set_default_subject_type:
-          operation:
-            $ref: '#/paths/~1api~1v2~1experiments~1subject-types~1{subject_type_id}~1default/post'
-          response:
-            mediaType: application/json
-            openAPIDocKey: '204'
-          request:
-            nativeCasing: camel
-      sqlVerbs:
-        select: []
-        insert:
-          - $ref: '#/components/x-stackQL-resources/experiment_subject_type_defaults/methods/set_default_subject_type'
-        update: []
-        delete: []
         replace: []
     experiment_analysis_plans:
       id: datadog.software_delivery.experiment_analysis_plans
@@ -39661,29 +39659,6 @@ components:
         insert: []
         update:
           - $ref: '#/components/x-stackQL-resources/experiment_analysis_plans/methods/update_experiment_analysis_plan_attributes'
-        delete: []
-        replace: []
-    experiment_concludes:
-      id: datadog.software_delivery.experiment_concludes
-      name: experiment_concludes
-      title: Experiment Concludes
-      methods:
-        conclude_experiment:
-          config:
-            requestBodyTranslate:
-              algorithm: naive
-          operation:
-            $ref: '#/paths/~1api~1v2~1experiments~1{experiment_id}~1conclude/post'
-          response:
-            mediaType: application/json
-            openAPIDocKey: '204'
-          request:
-            nativeCasing: camel
-      sqlVerbs:
-        select: []
-        insert:
-          - $ref: '#/components/x-stackQL-resources/experiment_concludes/methods/conclude_experiment'
-        update: []
         delete: []
         replace: []
     experiment_diagnostics:
@@ -39857,6 +39832,17 @@ components:
         archive_feature_flag:
           operation:
             $ref: '#/paths/~1api~1v2~1feature-flags~1{feature_flag_id}~1archive/post'
+          response:
+            mediaType: application/json
+            openAPIDocKey: '200'
+          request:
+            nativeCasing: camel
+        update_feature_flag_approvals:
+          config:
+            requestBodyTranslate:
+              algorithm: naive
+          operation:
+            $ref: '#/paths/~1api~1v2~1feature-flags~1{feature_flag_id}~1require-approval/post'
           response:
             mediaType: application/json
             openAPIDocKey: '200'
@@ -40208,29 +40194,6 @@ components:
         delete: []
         replace:
           - $ref: '#/components/x-stackQL-resources/feature_flag_environment_allocations/methods/update_allocations_for_feature_flag_in_environment'
-    feature_flag_require_approvals:
-      id: datadog.software_delivery.feature_flag_require_approvals
-      name: feature_flag_require_approvals
-      title: Feature Flag Require Approvals
-      methods:
-        update_feature_flag_approvals:
-          config:
-            requestBodyTranslate:
-              algorithm: naive
-          operation:
-            $ref: '#/paths/~1api~1v2~1feature-flags~1{feature_flag_id}~1require-approval/post'
-          response:
-            mediaType: application/json
-            openAPIDocKey: '200'
-          request:
-            nativeCasing: camel
-      sqlVerbs:
-        select: []
-        insert:
-          - $ref: '#/components/x-stackQL-resources/feature_flag_require_approvals/methods/update_feature_flag_approvals'
-        update: []
-        delete: []
-        replace: []
     feature_flag_variants:
       id: datadog.software_delivery.feature_flag_variants
       name: feature_flag_variants

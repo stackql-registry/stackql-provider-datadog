@@ -52,7 +52,7 @@ The following methods are available for this resource:
 <tbody>
 <tr>
     <td><a href="#create_timeseries_anomaly_investigation"><CopyableCode code="create_timeseries_anomaly_investigation" /></a></td>
-    <td><CopyableCode code="insert" /></td>
+    <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
     <td>Investigates a metrics timeseries request for its most significant anomalies and returns&lt;br /&gt;deterministic findings. Metrics queries with or without grouping are supported. This&lt;br /&gt;API version accepts exactly one request and returns at most three anomalies.</td>
@@ -81,13 +81,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tbody>
 </table>
 
-## `INSERT` examples
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="create_timeseries_anomaly_investigation"
     values={[
-        { label: 'create_timeseries_anomaly_investigation', value: 'create_timeseries_anomaly_investigation' },
-        { label: 'Manifest', value: 'manifest' }
+        { label: 'create_timeseries_anomaly_investigation', value: 'create_timeseries_anomaly_investigation' }
     ]}
 >
 <TabItem value="create_timeseries_anomaly_investigation">
@@ -95,35 +96,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 Investigates a metrics timeseries request for its most significant anomalies and returns&lt;br /&gt;deterministic findings. Metrics queries with or without grouping are supported. This&lt;br /&gt;API version accepts exactly one request and returns at most three anomalies.
 
 ```sql
-INSERT INTO datadog.monitoring.timeseries_anomaly_investigations (
-data
-)
-SELECT 
-'{{ data }}' /* required */
-RETURNING
-data,
-meta
+EXEC datadog.monitoring.timeseries_anomaly_investigations.create_timeseries_anomaly_investigation 
+@@json=
+'{
+"data": "{{ data }}"
+}'
 ;
 ```
-</TabItem>
-<TabItem value="manifest">
-
-<CodeBlock language="yaml">{`# Description fields are for documentation purposes
-- name: timeseries_anomaly_investigations
-  props:
-    - name: data
-      description: |
-        JSON:API resource containing an anomaly investigation request.
-      value:
-        attributes:
-          requests:
-            - formulas: "{{ formulas }}"
-              from: {{ from }}
-              interval: {{ interval }}
-              queries: "{{ queries }}"
-              to: {{ to }}
-        type: "{{ type }}"
-`}</CodeBlock>
-
 </TabItem>
 </Tabs>

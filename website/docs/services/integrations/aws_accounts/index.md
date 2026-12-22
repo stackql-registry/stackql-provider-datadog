@@ -174,6 +174,13 @@ The following methods are available for this resource:
     <td></td>
     <td>Validate a Cloud Cost Management config for an AWS account using Cost and Usage Report&lt;br /&gt;(CUR) 2.0 against Datadog's ingest requirements without persisting it.</td>
 </tr>
+<tr>
+    <td><a href="#validate_awsmanaged_policy"><CopyableCode code="validate_awsmanaged_policy" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-data"><code>data</code></a></td>
+    <td></td>
+    <td>Check whether an AWS managed IAM policy, such as `SecurityAudit`, is attached to the IAM role&lt;br /&gt;or IAM user that Datadog uses for an AWS account integration. The check runs live against AWS&lt;br /&gt;and does not change the integration.&lt;br /&gt;&lt;br /&gt;A `status` of `VALIDATION_STATUS_CREDENTIAL_ERROR` or `VALIDATION_STATUS_PERMISSION_ERROR` means&lt;br /&gt;Datadog could not complete the check, not that the policy is missing.</td>
+</tr>
 </tbody>
 </table>
 
@@ -397,7 +404,8 @@ EXEC variables use wire (API) names.
     values={[
         { label: 'preview_awsmetric_name_filter', value: 'preview_awsmetric_name_filter' },
         { label: 'create_new_awsexternal_id', value: 'create_new_awsexternal_id' },
-        { label: 'validate_awsccmconfig', value: 'validate_awsccmconfig' }
+        { label: 'validate_awsccmconfig', value: 'validate_awsccmconfig' },
+        { label: 'validate_awsmanaged_policy', value: 'validate_awsmanaged_policy' }
     ]}
 >
 <TabItem value="preview_awsmetric_name_filter">
@@ -429,6 +437,19 @@ Validate a Cloud Cost Management config for an AWS account using Cost and Usage 
 
 ```sql
 EXEC datadog.integrations.aws_accounts.validate_awsccmconfig 
+@@json=
+'{
+"data": "{{ data }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="validate_awsmanaged_policy">
+
+Check whether an AWS managed IAM policy, such as `SecurityAudit`, is attached to the IAM role&lt;br /&gt;or IAM user that Datadog uses for an AWS account integration. The check runs live against AWS&lt;br /&gt;and does not change the integration.&lt;br /&gt;&lt;br /&gt;A `status` of `VALIDATION_STATUS_CREDENTIAL_ERROR` or `VALIDATION_STATUS_PERMISSION_ERROR` means&lt;br /&gt;Datadog could not complete the check, not that the policy is missing.
+
+```sql
+EXEC datadog.integrations.aws_accounts.validate_awsmanaged_policy 
 @@json=
 '{
 "data": "{{ data }}"

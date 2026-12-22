@@ -18,7 +18,7 @@ integrations service documentation.
 
 :::info[Service Summary]
 
-total resources: __81__  
+total resources: __80__  
 
 :::
 
@@ -36,7 +36,6 @@ total resources: __81__
 <a href="/services/integrations/aws_logs_services/">aws_logs_services</a><br />
 <a href="/services/integrations/aws_namespaces/">aws_namespaces</a><br />
 <a href="/services/integrations/aws_persona_mappings/">aws_persona_mappings</a><br />
-<a href="/services/integrations/aws_validate_managed_policies/">aws_validate_managed_policies</a><br />
 <a href="/services/integrations/azure_accounts/">azure_accounts</a><br />
 <a href="/services/integrations/azure_host_filters/">azure_host_filters</a><br />
 <a href="/services/integrations/azure_openai_accounts/">azure_openai_accounts</a><br />

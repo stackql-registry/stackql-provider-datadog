@@ -21,15 +21,16 @@
 //              where prefix replaces the root path segment per
 //              service_names.json rootPrefixes (empty when the root restates
 //              the service); trailing action segments (search, validate,
-//              clone, cancel, ...) of a POST name EXEC methods on the parent
-//              resource
+//              clone, cancel, publish, conclude, ...) name EXEC methods on
+//              the parent resource
 //   method     the snake_case operationId (formatted_op_id column) - the
 //              convention of the previously published mapping
 //   verb       GET -> select, POST -> insert (or exec on an action segment),
-//              PUT -> replace, PATCH -> update (an action segment stays
-//              in the resource name; never exec for rows mapped from
-//              2026-12-22, earlier rows keep their verb),
-//              DELETE -> delete
+//              PUT -> replace (or exec), PATCH -> update (or exec),
+//              DELETE -> delete. A PUT / PATCH that modifies properties of a
+//              resource is REPLACE / UPDATE; EXEC is reserved for lifecycle
+//              and action operations (start, stop, publish, conclude, ...)
+//              and POST reads, whatever the HTTP method
 //   objectKey  x-pagination.resultsPath when the vendor declares one,
 //              otherwise $.data for the JSON:API envelope, $.<key> for a
 //              single-array v1 envelope, empty for bare arrays and objects
@@ -85,7 +86,8 @@ const ACTION_SEGMENTS = new Set([
   'state', 'assignee', 'mitigate', 'revert', 'upsert_and_publish', 'add_to_incident', 'send_notification_preview',
   'simple_search', 'configure', 'toggle', 'analyze', 'get_asts', 'register', 'resolve_vulnerable_symbols',
   'title', 'description', 'due_date', 'resolved_reason', 'priority', 'status', 'batch_update', 'bulk_states',
-  'validate_query', 'validate_ccm_config', 'metric_name_filter_preview'
+  'validate_query', 'validate_ccm_config', 'metric_name_filter_preview', 'conclude', 'reroute', 'ignore',
+  'test_connection'
 ]);
 // On a GET a trailing `list` / `search` / `latest` segment is a read of the parent collection
 const GET_TRAILING = new Set(['list', 'search', 'latest']);
@@ -327,9 +329,19 @@ const OVERRIDES = [
   // a .well-known segment; a trailing /get; archive read as an action)
   { verb: 'put', re: /^\/api\/v2\/rum\/config\/archive\/\{\}$/, resource: 'rum_archives', sqlVerb: 'replace' },
   { re: /^\/api\/v2\/rum\/config\/archive\/\{\}$/, resource: 'rum_archives' },
-  // PATCH is UPDATE, never EXEC: publish has the update's [rule_id]
-  // signature, so it is a resource of its own
-  { verb: 'patch', re: /^\/api\/v2\/security\/code_security\/iac_custom_rules\/\{\}\/publish$/, resource: 'code_security_iac_custom_rule_publications', sqlVerb: 'update' },
+  // lifecycle and action operations are EXEC on their parent resource;
+  // POST reads are EXEC (never INSERT)
+  { re: /^\/api\/v2\/integration\/aws\/validate_managed_policy$/, resource: 'aws_accounts', sqlVerb: 'exec' },
+  { re: /^\/api\/v2\/usage\/admin\/temporary-grant-requests\/\{\}\/decision$/, resource: 'usage_admin_temporary_grant_requests', sqlVerb: 'exec' },
+  { re: /^\/api\/v2\/feature-flags\/\{\}\/require-approval$/, resource: 'feature_flags', sqlVerb: 'exec' },
+  { re: /^\/api\/v2\/experiments\/subject-types\/\{\}\/default$/, resource: 'experiment_subject_types', sqlVerb: 'exec' },
+  { re: /^\/api\/v2\/budgets\/\{\}\/instances\/capacity$/, resource: 'ai_gateway_budget_instances', sqlVerb: 'exec' },
+  { verb: 'post', re: /^\/api\/v2\/security_monitoring\/security_agent\/outreach_policy\/rules$/, resource: 'monitoring_security_agent_outreach_policies', sqlVerb: 'exec' },
+  // the PATCH only cancels the request (status: cancelled)
+  { verb: 'patch', re: /^\/api\/v2\/rum\/recover\/requests\/\{\}$/, resource: 'rum_recover_requests', sqlVerb: 'exec' },
+  { verb: 'post', re: /^\/api\/v2\/rum\/recover\/sessions$/, resource: 'rum_recover_sessions', sqlVerb: 'exec' },
+  { re: /^\/api\/v2\/code-coverage\/files$/, resource: 'code_coverage_files', sqlVerb: 'exec' },
+  { re: /^\/api\/v2\/timeseries-anomaly-investigations$/, resource: 'timeseries_anomaly_investigations', sqlVerb: 'exec' },
   { re: /^\/api\/v2\/rum\/recover\/count$/, resource: 'rum_recover_sessions', sqlVerb: 'exec' },
   { re: /^\/api\/v2\/routing-rules\/get$/, resource: 'ai_gateway_routing_rules' },
   { re: /^\/api\/v2\/product-catalog\/skus$/, resource: 'product_catalog_skus' },
@@ -492,14 +504,11 @@ function derive(service, pathKey, verb) {
   let sqlVerb = { get: 'select', delete: 'delete', post: 'insert', put: 'replace', patch: 'update' }[verb];
   if (verb === 'get') {
     while (statics.length && GET_TRAILING.has(statics[statics.length - 1])) statics.pop();
-  } else if (verb === 'post' || verb === 'delete') {
+  } else {
     let stripped = false;
     while (statics.length && ACTION_SEGMENTS.has(statics[statics.length - 1])) { statics.pop(); stripped = true; }
     if (stripped && verb !== 'delete') sqlVerb = 'exec';
   }
-  // PUT is REPLACE and PATCH is UPDATE, never EXEC (from 2026-12-22): a
-  // trailing action segment stays in the resource name instead of moving the
-  // method onto the parent as EXEC. Rows mapped before keep their verb.
   let resource;
   if (statics.length === 0) resource = pluralize(prefix || snake(root));
   else resource = [prefix, ...statics.slice(0, -1).map((s) => pluralize.singular(s)), pluralize(statics[statics.length - 1])].filter(Boolean).join('_');

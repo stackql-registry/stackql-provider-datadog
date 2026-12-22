@@ -150,6 +150,13 @@ The following methods are available for this resource:
     <td>Archives a feature flag. Archived flags are hidden from the main list but remain accessible&lt;br /&gt;and can be unarchived.&lt;br /&gt;&lt;br /&gt;When backend approvals are enabled and this change requires approval, callers without&lt;br /&gt;the Feature Flag Approvals Override permission receive `201 Created` with a persisted&lt;br /&gt;suggestion. The change is not applied until the suggestion is approved and applied.&lt;br /&gt;Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`,&lt;br /&gt;`RejectFlagSuggestion`, or `DeleteFlagSuggestion`.&lt;br /&gt;&lt;br /&gt;While backend approvals are enabled, a conflicting suggestion that is pending, or approved but&lt;br /&gt;not yet applied, returns `409 Conflict` without applying the change, including for callers with&lt;br /&gt;override permission or when approval is no longer required.&lt;br /&gt;&lt;br /&gt;If backend approvals are enabled and the flag requires approval, a Terraform-attributed archive&lt;br /&gt;returns 403 instead of creating a suggestion, unless the caller has the Feature Flag Approvals&lt;br /&gt;Override permission.</td>
 </tr>
 <tr>
+    <td><a href="#update_feature_flag_approvals"><CopyableCode code="update_feature_flag_approvals" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-feature_flag_id"><code>feature_flag_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
+    <td></td>
+    <td>Enables or disables the approval requirement for a feature flag. Requires the Feature&lt;br /&gt;Flag Write permission and contributor or editor access to the flag. Disabling approvals&lt;br /&gt;also requires the Feature Flag Approvals Override permission, even if approvals are already disabled.&lt;br /&gt;This operation updates the setting directly and does not create a suggestion. Changing the setting&lt;br /&gt;returns `409 Conflict` when a pending experiment request or a running approved experiment uses the flag.</td>
+</tr>
+<tr>
     <td><a href="#unarchive_feature_flag"><CopyableCode code="unarchive_feature_flag" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-feature_flag_id"><code>feature_flag_id</code></a></td>
@@ -428,6 +435,7 @@ EXEC variables use wire (API) names.
     defaultValue="archive_feature_flag"
     values={[
         { label: 'archive_feature_flag', value: 'archive_feature_flag' },
+        { label: 'update_feature_flag_approvals', value: 'update_feature_flag_approvals' },
         { label: 'unarchive_feature_flag', value: 'unarchive_feature_flag' }
     ]}
 >
@@ -439,6 +447,20 @@ Archives a feature flag. Archived flags are hidden from the main list but remain
 EXEC datadog.software_delivery.feature_flags.archive_feature_flag 
 @feature_flag_id='{{ feature_flag_id }}' --required, 
 @creation_source='{{ creation_source }}'
+;
+```
+</TabItem>
+<TabItem value="update_feature_flag_approvals">
+
+Enables or disables the approval requirement for a feature flag. Requires the Feature&lt;br /&gt;Flag Write permission and contributor or editor access to the flag. Disabling approvals&lt;br /&gt;also requires the Feature Flag Approvals Override permission, even if approvals are already disabled.&lt;br /&gt;This operation updates the setting directly and does not create a suggestion. Changing the setting&lt;br /&gt;returns `409 Conflict` when a pending experiment request or a running approved experiment uses the flag.
+
+```sql
+EXEC datadog.software_delivery.feature_flags.update_feature_flag_approvals 
+@feature_flag_id='{{ feature_flag_id }}' --required, 
+@@json=
+'{
+"data": "{{ data }}"
+}'
 ;
 ```
 </TabItem>

@@ -18,7 +18,7 @@ llm_observability service documentation.
 
 :::info[Service Summary]
 
-total resources: __61__  
+total resources: __60__  
 
 :::
 
@@ -26,7 +26,6 @@ total resources: __61__
 <div class="row">
 <div class="providerDocColumn">
 <a href="/services/llm_observability/ai_gateway_budget_current_periods/">ai_gateway_budget_current_periods</a><br />
-<a href="/services/llm_observability/ai_gateway_budget_instance_capacities/">ai_gateway_budget_instance_capacities</a><br />
 <a href="/services/llm_observability/ai_gateway_budget_instance_dimensions/">ai_gateway_budget_instance_dimensions</a><br />
 <a href="/services/llm_observability/ai_gateway_budget_instance_summaries/">ai_gateway_budget_instance_summaries</a><br />
 <a href="/services/llm_observability/ai_gateway_budget_instances/">ai_gateway_budget_instances</a><br />

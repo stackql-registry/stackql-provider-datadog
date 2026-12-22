@@ -137,7 +137,7 @@ The following methods are available for this resource:
 </tr>
 <tr>
     <td><a href="#update_rumrecovery_batch_request"><CopyableCode code="update_rumrecovery_batch_request" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
     <td>Cancel pending work for a batch recovery request. Work already in progress can finish, and recovered data is not removed. Requests in a terminal state return `409`.</td>
@@ -295,7 +295,9 @@ data
 </Tabs>
 
 
-## `UPDATE` examples
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="update_rumrecovery_batch_request"
@@ -308,14 +310,13 @@ data
 Cancel pending work for a batch recovery request. Work already in progress can finish, and recovered data is not removed. Requests in a terminal state return `409`.
 
 ```sql
-UPDATE datadog.digital_experience.rum_recover_requests
-SET 
-data = '{{ data }}'
-WHERE 
-request_id = '{{ request_id }}' --required
-AND data = '{{ data }}' --required
-RETURNING
-data;
+EXEC datadog.digital_experience.rum_recover_requests.update_rumrecovery_batch_request 
+@request_id='{{ request_id }}' --required, 
+@@json=
+'{
+"data": "{{ data }}"
+}'
+;
 ```
 </TabItem>
 </Tabs>

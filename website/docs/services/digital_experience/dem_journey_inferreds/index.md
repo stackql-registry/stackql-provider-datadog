@@ -91,6 +91,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-status"><code>status</code></a>, <a href="#parameter-q"><code>q</code></a>, <a href="#parameter-app_id"><code>app_id</code></a></td>
     <td>Search inferred DEM journeys by status, with optional fuzzy name and application filtering. `status=candidate` (default) returns proposed journeys, and `status=ignored` returns suggestions that the current user dismissed. Candidates can include RUM predicates and variants, but they aren't saved journeys. A dismissal applies only to the current user, not to the whole team. The rank of a result doesn't reflect business impact or a display threshold.</td>
 </tr>
+<tr>
+    <td><a href="#ignore_inferred_journey"><CopyableCode code="ignore_inferred_journey" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-journey_id"><code>journey_id</code></a></td>
+    <td></td>
+    <td>Mark an inferred DEM journey as ignored so it no longer appears in the candidate list.</td>
+</tr>
 </tbody>
 </table>
 
@@ -107,6 +114,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
+<tr id="parameter-journey_id">
+    <td><CopyableCode code="journey_id" /></td>
+    <td><code>string</code></td>
+    <td>The unique identifier of the inferred journey to ignore. (example: inferred-abc123)</td>
+</tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
     <td><code>string</code></td>
@@ -151,6 +163,29 @@ FROM datadog.digital_experience.dem_journey_inferreds
 WHERE status = '{{ status }}'
 AND q = '{{ q }}'
 AND app_id = '{{ app_id }}'
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="ignore_inferred_journey"
+    values={[
+        { label: 'ignore_inferred_journey', value: 'ignore_inferred_journey' }
+    ]}
+>
+<TabItem value="ignore_inferred_journey">
+
+Mark an inferred DEM journey as ignored so it no longer appears in the candidate list.
+
+```sql
+EXEC datadog.digital_experience.dem_journey_inferreds.ignore_inferred_journey 
+@journey_id='{{ journey_id }}' --required 
 ;
 ```
 </TabItem>

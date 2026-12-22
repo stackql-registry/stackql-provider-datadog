@@ -156,6 +156,13 @@ The following methods are available for this resource:
     <td></td>
     <td>Compile a Rego rule for an IaC (Infrastructure as Code) platform.&lt;br /&gt;When the request has a `sample_file`, the operation also runs the rule on that file and returns what it detects.&lt;br /&gt;This operation doesn't store anything, so use it to check a rule before you create or update it.&lt;br /&gt;`is_valid` is `true` when the rule compiles and runs without errors.&lt;br /&gt;An empty `findings` list with a `sample_file` means that the rule matches nothing in that file.&lt;br /&gt;When the scanner doesn't finish within 30 seconds, the operation returns `200` with `is_valid` set to `false`&lt;br /&gt;and an entry in `errors` whose `code` is `scanner_timeout`.</td>
 </tr>
+<tr>
+    <td><a href="#publish_security_ia_ccustom_rule"><CopyableCode code="publish_security_ia_ccustom_rule" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
+    <td></td>
+    <td>Publish a custom IaC (Infrastructure as Code) rule so that scans run it, or unpublish it so that scans skip it.&lt;br /&gt;Set `is_published` to `true` to publish, and to `false` to unpublish.&lt;br /&gt;Before it publishes the rule, the API compiles its Rego.&lt;br /&gt;If compilation fails, the request returns `400` with the errors in `detail` and stores nothing.&lt;br /&gt;A rule whose `platform` doesn't support custom rules can't be published.&lt;br /&gt;First, set a supported `platform` with `PATCH /api/v2/security/code_security/iac_custom_rules/&#123;rule_id&#125;`.&lt;br /&gt;The operation stores a new revision only when the publication state changes.&lt;br /&gt;A request that doesn't change the state returns the rule unchanged.&lt;br /&gt;The request returns `409` when the body `id` doesn't match the `rule_id` path parameter,&lt;br /&gt;or when another request changes the rule at the same time. In that case, get the rule again and retry.</td>
+</tr>
 </tbody>
 </table>
 
@@ -365,7 +372,8 @@ EXEC variables use wire (API) names.
 <Tabs
     defaultValue="validate_security_ia_ccustom_rule"
     values={[
-        { label: 'validate_security_ia_ccustom_rule', value: 'validate_security_ia_ccustom_rule' }
+        { label: 'validate_security_ia_ccustom_rule', value: 'validate_security_ia_ccustom_rule' },
+        { label: 'publish_security_ia_ccustom_rule', value: 'publish_security_ia_ccustom_rule' }
     ]}
 >
 <TabItem value="validate_security_ia_ccustom_rule">
@@ -374,6 +382,20 @@ Compile a Rego rule for an IaC (Infrastructure as Code) platform.&lt;br /&gt;Whe
 
 ```sql
 EXEC datadog.security.code_security_iac_custom_rules.validate_security_ia_ccustom_rule 
+@@json=
+'{
+"data": "{{ data }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="publish_security_ia_ccustom_rule">
+
+Publish a custom IaC (Infrastructure as Code) rule so that scans run it, or unpublish it so that scans skip it.&lt;br /&gt;Set `is_published` to `true` to publish, and to `false` to unpublish.&lt;br /&gt;Before it publishes the rule, the API compiles its Rego.&lt;br /&gt;If compilation fails, the request returns `400` with the errors in `detail` and stores nothing.&lt;br /&gt;A rule whose `platform` doesn't support custom rules can't be published.&lt;br /&gt;First, set a supported `platform` with `PATCH /api/v2/security/code_security/iac_custom_rules/&#123;rule_id&#125;`.&lt;br /&gt;The operation stores a new revision only when the publication state changes.&lt;br /&gt;A request that doesn't change the state returns the rule unchanged.&lt;br /&gt;The request returns `409` when the body `id` doesn't match the `rule_id` path parameter,&lt;br /&gt;or when another request changes the rule at the same time. In that case, get the rule again and retry.
+
+```sql
+EXEC datadog.security.code_security_iac_custom_rules.publish_security_ia_ccustom_rule 
+@rule_id='{{ rule_id }}' --required, 
 @@json=
 '{
 "data": "{{ data }}"

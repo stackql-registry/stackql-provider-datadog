@@ -25233,6 +25233,17 @@ components:
                 maxValue: 500
               skip:
                 paramName: offset
+        override_ai_gateway_budget_instance_capacity:
+          config:
+            requestBodyTranslate:
+              algorithm: naive
+          operation:
+            $ref: '#/paths/~1api~1v2~1budgets~1{id}~1instances~1capacity/post'
+          response:
+            mediaType: application/json
+            openAPIDocKey: '200'
+          request:
+            nativeCasing: camel
         reset_ai_gateway_budget_instance_spend:
           config:
             requestBodyTranslate:
@@ -25248,29 +25259,6 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/ai_gateway_budget_instances/methods/list_ai_gateway_budget_instances'
         insert: []
-        update: []
-        delete: []
-        replace: []
-    ai_gateway_budget_instance_capacities:
-      id: datadog.llm_observability.ai_gateway_budget_instance_capacities
-      name: ai_gateway_budget_instance_capacities
-      title: Ai Gateway Budget Instance Capacities
-      methods:
-        override_ai_gateway_budget_instance_capacity:
-          config:
-            requestBodyTranslate:
-              algorithm: naive
-          operation:
-            $ref: '#/paths/~1api~1v2~1budgets~1{id}~1instances~1capacity/post'
-          response:
-            mediaType: application/json
-            openAPIDocKey: '200'
-          request:
-            nativeCasing: camel
-      sqlVerbs:
-        select: []
-        insert:
-          - $ref: '#/components/x-stackQL-resources/ai_gateway_budget_instance_capacities/methods/override_ai_gateway_budget_instance_capacity'
         update: []
         delete: []
         replace: []

@@ -18,7 +18,7 @@ software_delivery service documentation.
 
 :::info[Service Summary]
 
-total resources: __53__  
+total resources: __50__  
 
 :::
 
@@ -47,13 +47,12 @@ total resources: __53__
 <a href="/services/software_delivery/experiment_bandit_results/">experiment_bandit_results</a><br />
 <a href="/services/software_delivery/experiment_bandit_traffic_summaries/">experiment_bandit_traffic_summaries</a><br />
 <a href="/services/software_delivery/experiment_bandits/">experiment_bandits</a><br />
-<a href="/services/software_delivery/experiment_concludes/">experiment_concludes</a><br />
 <a href="/services/software_delivery/experiment_diagnostics/">experiment_diagnostics</a><br />
 <a href="/services/software_delivery/experiment_exposure_sql_models/">experiment_exposure_sql_models</a><br />
-<a href="/services/software_delivery/experiment_holdout_analysis_plans/">experiment_holdout_analysis_plans</a><br />
-<a href="/services/software_delivery/experiment_holdout_experiments/">experiment_holdout_experiments</a>
+<a href="/services/software_delivery/experiment_holdout_analysis_plans/">experiment_holdout_analysis_plans</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/software_delivery/experiment_holdout_experiments/">experiment_holdout_experiments</a><br />
 <a href="/services/software_delivery/experiment_holdout_results/">experiment_holdout_results</a><br />
 <a href="/services/software_delivery/experiment_holdout_runs/">experiment_holdout_runs</a><br />
 <a href="/services/software_delivery/experiment_holdouts/">experiment_holdouts</a><br />
@@ -64,7 +63,6 @@ total resources: __53__
 <a href="/services/software_delivery/experiment_metrics/">experiment_metrics</a><br />
 <a href="/services/software_delivery/experiment_protocols/">experiment_protocols</a><br />
 <a href="/services/software_delivery/experiment_results/">experiment_results</a><br />
-<a href="/services/software_delivery/experiment_subject_type_defaults/">experiment_subject_type_defaults</a><br />
 <a href="/services/software_delivery/experiment_subject_types/">experiment_subject_types</a><br />
 <a href="/services/software_delivery/experiment_traffic_summaries/">experiment_traffic_summaries</a><br />
 <a href="/services/software_delivery/experiments/">experiments</a><br />
@@ -72,7 +70,6 @@ total resources: __53__
 <a href="/services/software_delivery/feature_flag_environments/">feature_flag_environments</a><br />
 <a href="/services/software_delivery/feature_flag_exposure_schedules/">feature_flag_exposure_schedules</a><br />
 <a href="/services/software_delivery/feature_flag_histories/">feature_flag_histories</a><br />
-<a href="/services/software_delivery/feature_flag_require_approvals/">feature_flag_require_approvals</a><br />
 <a href="/services/software_delivery/feature_flag_saved_filters/">feature_flag_saved_filters</a><br />
 <a href="/services/software_delivery/feature_flag_suggestions/">feature_flag_suggestions</a><br />
 <a href="/services/software_delivery/feature_flag_variants/">feature_flag_variants</a><br />

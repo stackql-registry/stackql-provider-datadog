@@ -32616,6 +32616,17 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
+        validate_awsmanaged_policy:
+          config:
+            requestBodyTranslate:
+              algorithm: naive
+          operation:
+            $ref: '#/paths/~1api~1v2~1integration~1aws~1validate_managed_policy/post'
+          response:
+            mediaType: application/json
+            openAPIDocKey: '200'
+          request:
+            nativeCasing: camel
       sqlVerbs:
         select:
           - $ref: '#/components/x-stackQL-resources/aws_accounts/methods/get_awsaccount'
@@ -32846,29 +32857,6 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/aws_logs_services/methods/list_awslogs_services'
         insert: []
-        update: []
-        delete: []
-        replace: []
-    aws_validate_managed_policies:
-      id: datadog.integrations.aws_validate_managed_policies
-      name: aws_validate_managed_policies
-      title: Aws Validate Managed Policies
-      methods:
-        validate_awsmanaged_policy:
-          config:
-            requestBodyTranslate:
-              algorithm: naive
-          operation:
-            $ref: '#/paths/~1api~1v2~1integration~1aws~1validate_managed_policy/post'
-          response:
-            mediaType: application/json
-            openAPIDocKey: '200'
-          request:
-            nativeCasing: camel
-      sqlVerbs:
-        select: []
-        insert:
-          - $ref: '#/components/x-stackQL-resources/aws_validate_managed_policies/methods/validate_awsmanaged_policy'
         update: []
         delete: []
         replace: []

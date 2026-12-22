@@ -52594,22 +52594,6 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
-      sqlVerbs:
-        select:
-          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/get_security_ia_ccustom_rule'
-          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/list_security_ia_ccustom_rules'
-        insert:
-          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/create_security_ia_ccustom_rule'
-        update:
-          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/update_security_ia_ccustom_rule'
-        delete:
-          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/delete_security_ia_ccustom_rule'
-        replace: []
-    code_security_iac_custom_rule_publications:
-      id: datadog.security.code_security_iac_custom_rule_publications
-      name: code_security_iac_custom_rule_publications
-      title: Code Security Iac Custom Rule Publications
-      methods:
         publish_security_ia_ccustom_rule:
           config:
             requestBodyTranslate:
@@ -52622,11 +52606,15 @@ components:
           request:
             nativeCasing: camel
       sqlVerbs:
-        select: []
-        insert: []
+        select:
+          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/get_security_ia_ccustom_rule'
+          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/list_security_ia_ccustom_rules'
+        insert:
+          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/create_security_ia_ccustom_rule'
         update:
-          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rule_publications/methods/publish_security_ia_ccustom_rule'
-        delete: []
+          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/update_security_ia_ccustom_rule'
+        delete:
+          - $ref: '#/components/x-stackQL-resources/code_security_iac_custom_rules/methods/delete_security_ia_ccustom_rule'
         replace: []
     code_security_iac_custom_rule_revisions:
       id: datadog.security.code_security_iac_custom_rule_revisions
@@ -55292,6 +55280,17 @@ components:
             openAPIDocKey: '200'
           request:
             nativeCasing: camel
+        update_security_agent_outreach_policy_rules:
+          config:
+            requestBodyTranslate:
+              algorithm: naive
+          operation:
+            $ref: '#/paths/~1api~1v2~1security_monitoring~1security_agent~1outreach_policy~1rules/post'
+          response:
+            mediaType: application/json
+            openAPIDocKey: '200'
+          request:
+            nativeCasing: camel
       sqlVerbs:
         select:
           - $ref: '#/components/x-stackQL-resources/monitoring_security_agent_outreach_policies/methods/get_security_agent_outreach_policy'
@@ -55331,29 +55330,6 @@ components:
         update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/monitoring_security_agent_outreach_policy_allowed_domains/methods/remove_security_agent_outreach_policy_domain'
-        replace: []
-    monitoring_security_agent_outreach_policy_rules:
-      id: datadog.security.monitoring_security_agent_outreach_policy_rules
-      name: monitoring_security_agent_outreach_policy_rules
-      title: Monitoring Security Agent Outreach Policy Rules
-      methods:
-        update_security_agent_outreach_policy_rules:
-          config:
-            requestBodyTranslate:
-              algorithm: naive
-          operation:
-            $ref: '#/paths/~1api~1v2~1security_monitoring~1security_agent~1outreach_policy~1rules/post'
-          response:
-            mediaType: application/json
-            openAPIDocKey: '200'
-          request:
-            nativeCasing: camel
-      sqlVerbs:
-        select: []
-        insert:
-          - $ref: '#/components/x-stackQL-resources/monitoring_security_agent_outreach_policy_rules/methods/update_security_agent_outreach_policy_rules'
-        update: []
-        delete: []
         replace: []
     monitoring_security_agent_situational_knowledges:
       id: datadog.security.monitoring_security_agent_situational_knowledges

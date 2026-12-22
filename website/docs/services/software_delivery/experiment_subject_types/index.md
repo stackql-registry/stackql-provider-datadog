@@ -149,6 +149,13 @@ The following methods are available for this resource:
     <td></td>
     <td>Delete a subject type. The record is soft-deleted and stops appearing in reads. The call is idempotent: deleting the same subject type again also returns 204. The organization's default subject type cannot be deleted; make another one the default first. A subject type that experiments, exposure SQL models, metric SQL models or protocols still reference cannot be deleted either; the refusal names the blockers.</td>
 </tr>
+<tr>
+    <td><a href="#set_default_subject_type"><CopyableCode code="set_default_subject_type" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-subject_type_id"><code>subject_type_id</code></a></td>
+    <td></td>
+    <td>Make this subject type the organization's default. Experiment creation uses the default when the request names no subject type. Promoting one subject type demotes the previous default in the same transaction, so the organization always has exactly one. The call is idempotent: promoting the current default succeeds and changes nothing. There is no matching demote, because an organization cannot have no default; promote a different subject type instead.</td>
+</tr>
 </tbody>
 </table>
 
@@ -336,6 +343,29 @@ Delete a subject type. The record is soft-deleted and stops appearing in reads. 
 ```sql
 DELETE FROM datadog.software_delivery.experiment_subject_types
 WHERE subject_type_id = '{{ subject_type_id }}' --required
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="set_default_subject_type"
+    values={[
+        { label: 'set_default_subject_type', value: 'set_default_subject_type' }
+    ]}
+>
+<TabItem value="set_default_subject_type">
+
+Make this subject type the organization's default. Experiment creation uses the default when the request names no subject type. Promoting one subject type demotes the previous default in the same transaction, so the organization always has exactly one. The call is idempotent: promoting the current default succeeds and changes nothing. There is no matching demote, because an organization cannot have no default; promote a different subject type instead.
+
+```sql
+EXEC datadog.software_delivery.experiment_subject_types.set_default_subject_type 
+@subject_type_id='{{ subject_type_id }}' --required 
 ;
 ```
 </TabItem>

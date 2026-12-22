@@ -149,6 +149,13 @@ The following methods are available for this resource:
     <td></td>
     <td>Delete a GPU inference benchmark and its runs. A benchmark with a run in progress cannot be deleted.</td>
 </tr>
+<tr>
+    <td><a href="#test_gpubenchmark_connection"><CopyableCode code="test_gpubenchmark_connection" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-data"><code>data</code></a></td>
+    <td></td>
+    <td>Send one short chat completion to an endpoint, as a benchmark would define it, and report what came back: status, latency, output tokens and whether `/v1/models` lists the model. A failed request is a 200 with `ok` false. The test is sent from Datadog, whatever the location.</td>
+</tr>
 </tbody>
 </table>
 
@@ -412,6 +419,32 @@ Delete a GPU inference benchmark and its runs. A benchmark with a run in progres
 ```sql
 DELETE FROM datadog.infrastructure.gpu_benchmarks
 WHERE benchmark_id = '{{ benchmark_id }}' --required
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="test_gpubenchmark_connection"
+    values={[
+        { label: 'test_gpubenchmark_connection', value: 'test_gpubenchmark_connection' }
+    ]}
+>
+<TabItem value="test_gpubenchmark_connection">
+
+Send one short chat completion to an endpoint, as a benchmark would define it, and report what came back: status, latency, output tokens and whether `/v1/models` lists the model. A failed request is a 200 with `ok` false. The test is sent from Datadog, whatever the location.
+
+```sql
+EXEC datadog.infrastructure.gpu_benchmarks.test_gpubenchmark_connection 
+@@json=
+'{
+"data": "{{ data }}"
+}'
 ;
 ```
 </TabItem>

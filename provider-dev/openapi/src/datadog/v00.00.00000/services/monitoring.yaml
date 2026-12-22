@@ -21707,8 +21707,7 @@ components:
             nativeCasing: camel
       sqlVerbs:
         select: []
-        insert:
-          - $ref: '#/components/x-stackQL-resources/timeseries_anomaly_investigations/methods/create_timeseries_anomaly_investigation'
+        insert: []
         update: []
         delete: []
         replace: []

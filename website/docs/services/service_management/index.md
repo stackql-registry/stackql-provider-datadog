@@ -18,7 +18,7 @@ service_management service documentation.
 
 :::info[Service Summary]
 
-total resources: __93__  
+total resources: __92__  
 
 :::
 
@@ -70,10 +70,10 @@ total resources: __93__
 <a href="/services/service_management/incident_impact_fields/">incident_impact_fields</a><br />
 <a href="/services/service_management/incident_impacts/">incident_impacts</a><br />
 <a href="/services/service_management/incident_integrations/">incident_integrations</a><br />
-<a href="/services/service_management/incident_notification_rules/">incident_notification_rules</a><br />
-<a href="/services/service_management/incident_notification_templates/">incident_notification_templates</a>
+<a href="/services/service_management/incident_notification_rules/">incident_notification_rules</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/service_management/incident_notification_templates/">incident_notification_templates</a><br />
 <a href="/services/service_management/incident_pages/">incident_pages</a><br />
 <a href="/services/service_management/incident_postmortem_templates/">incident_postmortem_templates</a><br />
 <a href="/services/service_management/incident_responders/">incident_responders</a><br />
@@ -91,7 +91,6 @@ total resources: __93__
 <a href="/services/service_management/on_call_escalation_policies/">on_call_escalation_policies</a><br />
 <a href="/services/service_management/on_call_page/">on_call_page</a><br />
 <a href="/services/service_management/on_call_page_comments/">on_call_page_comments</a><br />
-<a href="/services/service_management/on_call_page_reroutes/">on_call_page_reroutes</a><br />
 <a href="/services/service_management/on_call_pages/">on_call_pages</a><br />
 <a href="/services/service_management/on_call_schedule/">on_call_schedule</a><br />
 <a href="/services/service_management/on_call_schedule_overrides/">on_call_schedule_overrides</a><br />

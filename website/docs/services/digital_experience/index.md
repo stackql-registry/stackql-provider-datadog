@@ -18,7 +18,7 @@ digital_experience service documentation.
 
 :::info[Service Summary]
 
-total resources: __52__  
+total resources: __51__  
 
 :::
 
@@ -26,7 +26,6 @@ total resources: __52__
 <div class="row">
 <div class="providerDocColumn">
 <a href="/services/digital_experience/dem_journey_inferred_ignoreds/">dem_journey_inferred_ignoreds</a><br />
-<a href="/services/digital_experience/dem_journey_inferred_ignores/">dem_journey_inferred_ignores</a><br />
 <a href="/services/digital_experience/dem_journey_inferreds/">dem_journey_inferreds</a><br />
 <a href="/services/digital_experience/dem_journey_suites/">dem_journey_suites</a><br />
 <a href="/services/digital_experience/dem_journey_variants/">dem_journey_variants</a><br />
@@ -50,10 +49,10 @@ total resources: __52__
 <a href="/services/digital_experience/rum_application_retention_filter_permanents/">rum_application_retention_filter_permanents</a><br />
 <a href="/services/digital_experience/rum_application_retention_filter_suggestions/">rum_application_retention_filter_suggestions</a><br />
 <a href="/services/digital_experience/rum_applications/">rum_applications</a><br />
-<a href="/services/digital_experience/rum_archives/">rum_archives</a>
+<a href="/services/digital_experience/rum_archives/">rum_archives</a><br />
+<a href="/services/digital_experience/rum_configs/">rum_configs</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/digital_experience/rum_configs/">rum_configs</a><br />
 <a href="/services/digital_experience/rum_events/">rum_events</a><br />
 <a href="/services/digital_experience/rum_metrics/">rum_metrics</a><br />
 <a href="/services/digital_experience/rum_operation_by_names/">rum_operation_by_names</a><br />

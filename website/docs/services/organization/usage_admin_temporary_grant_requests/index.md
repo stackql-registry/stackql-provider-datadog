@@ -128,6 +128,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-filter[status]"><code>filter[status]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a>, <a href="#parameter-filter[requested_by_user_id]"><code>filter[requested_by_user_id]</code></a></td>
     <td>List all request statuses within the authenticated organization. Filter by pending status for the review queue. Requires Billing Edit, including for reads. Requires an authenticated human user. Service-account credentials are unsupported. Request status remains approved after expiry, revocation, or replacement.</td>
 </tr>
+<tr>
+    <td><a href="#update_temporary_grant_request"><CopyableCode code="update_temporary_grant_request" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-request_id"><code>request_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
+    <td></td>
+    <td>Approve or deny the submitted terms, which are immutable. Approval atomically writes the grant, audit record, and request decision. An expired request can't be approved. Requires the Billing Edit permission. Requires an authenticated human user. Service-account credentials aren't supported. Request status remains approved after the grant's expiry, revocation, or replacement.</td>
+</tr>
 </tbody>
 </table>
 
@@ -214,6 +221,33 @@ WHERE filter[status] = '{{ filter[status] }}'
 AND page[limit] = '{{ page[limit] }}'
 AND page[cursor] = '{{ page[cursor] }}'
 AND filter[requested_by_user_id] = '{{ filter[requested_by_user_id] }}'
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="update_temporary_grant_request"
+    values={[
+        { label: 'update_temporary_grant_request', value: 'update_temporary_grant_request' }
+    ]}
+>
+<TabItem value="update_temporary_grant_request">
+
+Approve or deny the submitted terms, which are immutable. Approval atomically writes the grant, audit record, and request decision. An expired request can't be approved. Requires the Billing Edit permission. Requires an authenticated human user. Service-account credentials aren't supported. Request status remains approved after the grant's expiry, revocation, or replacement.
+
+```sql
+EXEC datadog.organization.usage_admin_temporary_grant_requests.update_temporary_grant_request 
+@request_id='{{ request_id }}' --required, 
+@@json=
+'{
+"data": "{{ data }}"
+}'
 ;
 ```
 </TabItem>

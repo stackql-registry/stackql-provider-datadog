@@ -18,7 +18,7 @@ infrastructure service documentation.
 
 :::info[Service Summary]
 
-total resources: __35__  
+total resources: __34__  
 
 :::
 
@@ -41,10 +41,10 @@ total resources: __35__
 <a href="/services/infrastructure/app_builder_tags/">app_builder_tags</a><br />
 <a href="/services/infrastructure/apps/">apps</a><br />
 <a href="/services/infrastructure/container_images/">container_images</a><br />
-<a href="/services/infrastructure/containers/">containers</a><br />
-<a href="/services/infrastructure/device_interfaces/">device_interfaces</a>
+<a href="/services/infrastructure/containers/">containers</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/infrastructure/device_interfaces/">device_interfaces</a><br />
 <a href="/services/infrastructure/device_user_tags/">device_user_tags</a><br />
 <a href="/services/infrastructure/devices/">devices</a><br />
 <a href="/services/infrastructure/gpu_benchmark_datasets/">gpu_benchmark_datasets</a><br />
@@ -53,7 +53,6 @@ total resources: __35__
 <a href="/services/infrastructure/gpu_benchmark_runs/">gpu_benchmark_runs</a><br />
 <a href="/services/infrastructure/gpu_benchmark_sweep_compares/">gpu_benchmark_sweep_compares</a><br />
 <a href="/services/infrastructure/gpu_benchmark_sweeps/">gpu_benchmark_sweeps</a><br />
-<a href="/services/infrastructure/gpu_benchmark_test_connections/">gpu_benchmark_test_connections</a><br />
 <a href="/services/infrastructure/gpu_benchmarks/">gpu_benchmarks</a><br />
 <a href="/services/infrastructure/host_tags/">host_tags</a><br />
 <a href="/services/infrastructure/host_totals/">host_totals</a><br />

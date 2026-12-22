@@ -12391,6 +12391,17 @@ components:
             openAPIDocKey: '201'
           request:
             nativeCasing: camel
+        test_gpubenchmark_connection:
+          config:
+            requestBodyTranslate:
+              algorithm: naive
+          operation:
+            $ref: '#/paths/~1api~1v2~1gpu~1benchmarks~1test-connection/post'
+          response:
+            mediaType: application/json
+            openAPIDocKey: '200'
+          request:
+            nativeCasing: camel
         delete_gpubenchmark:
           operation:
             $ref: '#/paths/~1api~1v2~1gpu~1benchmarks~1{benchmark_id}/delete'
@@ -12675,29 +12686,6 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/gpu_benchmark_sweep_compares/methods/compare_gpubenchmark_sweep'
         insert: []
-        update: []
-        delete: []
-        replace: []
-    gpu_benchmark_test_connections:
-      id: datadog.infrastructure.gpu_benchmark_test_connections
-      name: gpu_benchmark_test_connections
-      title: Gpu Benchmark Test Connections
-      methods:
-        test_gpubenchmark_connection:
-          config:
-            requestBodyTranslate:
-              algorithm: naive
-          operation:
-            $ref: '#/paths/~1api~1v2~1gpu~1benchmarks~1test-connection/post'
-          response:
-            mediaType: application/json
-            openAPIDocKey: '200'
-          request:
-            nativeCasing: camel
-      sqlVerbs:
-        select: []
-        insert:
-          - $ref: '#/components/x-stackQL-resources/gpu_benchmark_test_connections/methods/test_gpubenchmark_connection'
         update: []
         delete: []
         replace: []

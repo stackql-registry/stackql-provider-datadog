@@ -18,7 +18,7 @@ security service documentation.
 
 :::info[Service Summary]
 
-total resources: __121__  
+total resources: __119__  
 
 :::
 
@@ -31,7 +31,6 @@ total resources: __121__
 <a href="/services/security/application_security_services/">application_security_services</a><br />
 <a href="/services/security/aws_on_demand_tasks/">aws_on_demand_tasks</a><br />
 <a href="/services/security/aws_scan_options/">aws_scan_options</a><br />
-<a href="/services/security/code_security_iac_custom_rule_publications/">code_security_iac_custom_rule_publications</a><br />
 <a href="/services/security/code_security_iac_custom_rule_revisions/">code_security_iac_custom_rule_revisions</a><br />
 <a href="/services/security/code_security_iac_custom_rules/">code_security_iac_custom_rules</a><br />
 <a href="/services/security/csm_agents/">csm_agents</a><br />
@@ -98,7 +97,6 @@ total resources: __121__
 <a href="/services/security/monitoring_security_agent_investigations/">monitoring_security_agent_investigations</a><br />
 <a href="/services/security/monitoring_security_agent_outreach_policies/">monitoring_security_agent_outreach_policies</a><br />
 <a href="/services/security/monitoring_security_agent_outreach_policy_allowed_domains/">monitoring_security_agent_outreach_policy_allowed_domains</a><br />
-<a href="/services/security/monitoring_security_agent_outreach_policy_rules/">monitoring_security_agent_outreach_policy_rules</a><br />
 <a href="/services/security/monitoring_security_agent_situational_knowledges/">monitoring_security_agent_situational_knowledges</a><br />
 <a href="/services/security/monitoring_security_agent_skills/">monitoring_security_agent_skills</a><br />
 <a href="/services/security/monitoring_security_filter_versions/">monitoring_security_filter_versions</a><br />

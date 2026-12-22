@@ -52,7 +52,7 @@ The following methods are available for this resource:
 <tbody>
 <tr>
     <td><a href="#get_code_coverage_files"><CopyableCode code="get_code_coverage_files" /></a></td>
-    <td><CopyableCode code="insert" /></td>
+    <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
     <td>Retrieve per-file code coverage data for a specific commit, branch, or pull request.&lt;br /&gt;Exactly one of `commit_sha`, `branch`, or `pr_number` must be provided.&lt;br /&gt;Optionally filter by `service`, `codeowner`, or `flag` (at most one).</td>
@@ -81,13 +81,14 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tbody>
 </table>
 
-## `INSERT` examples
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
 
 <Tabs
     defaultValue="get_code_coverage_files"
     values={[
-        { label: 'get_code_coverage_files', value: 'get_code_coverage_files' },
-        { label: 'Manifest', value: 'manifest' }
+        { label: 'get_code_coverage_files', value: 'get_code_coverage_files' }
     ]}
 >
 <TabItem value="get_code_coverage_files">
@@ -95,37 +96,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 Retrieve per-file code coverage data for a specific commit, branch, or pull request.&lt;br /&gt;Exactly one of `commit_sha`, `branch`, or `pr_number` must be provided.&lt;br /&gt;Optionally filter by `service`, `codeowner`, or `flag` (at most one).
 
 ```sql
-INSERT INTO datadog.software_delivery.code_coverage_files (
-data
-)
-SELECT 
-'{{ data }}' /* required */
-RETURNING
-data
+EXEC datadog.software_delivery.code_coverage_files.get_code_coverage_files 
+@@json=
+'{
+"data": "{{ data }}"
+}'
 ;
 ```
-</TabItem>
-<TabItem value="manifest">
-
-<CodeBlock language="yaml">{`# Description fields are for documentation purposes
-- name: code_coverage_files
-  props:
-    - name: data
-      description: |
-        Data object for files coverage request.
-      value:
-        attributes:
-          branch: "{{ branch }}"
-          changed_only: {{ changed_only }}
-          codeowner: "{{ codeowner }}"
-          commit_sha: "{{ commit_sha }}"
-          flag: "{{ flag }}"
-          pr_number: {{ pr_number }}
-          repository_id: "{{ repository_id }}"
-          repository_url: "{{ repository_url }}"
-          service: "{{ service }}"
-        type: "{{ type }}"
-`}</CodeBlock>
-
 </TabItem>
 </Tabs>

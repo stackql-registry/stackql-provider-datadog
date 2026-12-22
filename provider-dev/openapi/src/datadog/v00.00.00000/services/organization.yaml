@@ -39881,19 +39881,6 @@ components:
             objectKey: $.data
           request:
             nativeCasing: camel
-      sqlVerbs:
-        select:
-          - $ref: '#/components/x-stackQL-resources/usage_admin_temporary_grant_requests/methods/get_temporary_grant_request'
-          - $ref: '#/components/x-stackQL-resources/usage_admin_temporary_grant_requests/methods/list_temporary_grant_requests'
-        insert: []
-        update: []
-        delete: []
-        replace: []
-    usage_admin_temporary_grant_request_decisions:
-      id: datadog.organization.usage_admin_temporary_grant_request_decisions
-      name: usage_admin_temporary_grant_request_decisions
-      title: Usage Admin Temporary Grant Request Decisions
-      methods:
         update_temporary_grant_request:
           config:
             requestBodyTranslate:
@@ -39906,9 +39893,10 @@ components:
           request:
             nativeCasing: camel
       sqlVerbs:
-        select: []
-        insert:
-          - $ref: '#/components/x-stackQL-resources/usage_admin_temporary_grant_request_decisions/methods/update_temporary_grant_request'
+        select:
+          - $ref: '#/components/x-stackQL-resources/usage_admin_temporary_grant_requests/methods/get_temporary_grant_request'
+          - $ref: '#/components/x-stackQL-resources/usage_admin_temporary_grant_requests/methods/list_temporary_grant_requests'
+        insert: []
         update: []
         delete: []
         replace: []

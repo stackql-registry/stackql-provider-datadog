@@ -21958,18 +21958,6 @@ components:
             objectKey: $.data
           request:
             nativeCasing: camel
-      sqlVerbs:
-        select:
-          - $ref: '#/components/x-stackQL-resources/dem_journey_inferreds/methods/search_inferred_journeys'
-        insert: []
-        update: []
-        delete: []
-        replace: []
-    dem_journey_inferred_ignores:
-      id: datadog.digital_experience.dem_journey_inferred_ignores
-      name: dem_journey_inferred_ignores
-      title: Dem Journey Inferred Ignores
-      methods:
         ignore_inferred_journey:
           operation:
             $ref: '#/paths/~1api~1v2~1dem~1journeys~1inferred~1{journey_id}~1ignore/post'
@@ -21979,9 +21967,9 @@ components:
           request:
             nativeCasing: camel
       sqlVerbs:
-        select: []
-        insert:
-          - $ref: '#/components/x-stackQL-resources/dem_journey_inferred_ignores/methods/ignore_inferred_journey'
+        select:
+          - $ref: '#/components/x-stackQL-resources/dem_journey_inferreds/methods/search_inferred_journeys'
+        insert: []
         update: []
         delete: []
         replace: []
@@ -23481,8 +23469,7 @@ components:
             nativeCasing: camel
       sqlVerbs:
         select: []
-        insert:
-          - $ref: '#/components/x-stackQL-resources/rum_recover_sessions/methods/search_rumarchive_sessions'
+        insert: []
         update: []
         delete: []
         replace: []
@@ -23542,8 +23529,7 @@ components:
           - $ref: '#/components/x-stackQL-resources/rum_recover_requests/methods/list_rumrecovery_batch_requests'
         insert:
           - $ref: '#/components/x-stackQL-resources/rum_recover_requests/methods/create_rumrecovery_request'
-        update:
-          - $ref: '#/components/x-stackQL-resources/rum_recover_requests/methods/update_rumrecovery_batch_request'
+        update: []
         delete: []
         replace: []
     rum_replay_playlists:

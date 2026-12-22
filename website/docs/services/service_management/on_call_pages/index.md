@@ -138,6 +138,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-sort"><code>sort</code></a></td>
     <td>Retrieve a paginated list of On-Call Pages, optionally filtered by a search query and sorted by a field.</td>
 </tr>
+<tr>
+    <td><a href="#reroute_on_call_page"><CopyableCode code="reroute_on_call_page" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-page_id"><code>page_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
+    <td></td>
+    <td>Reroutes an On-Call Page.</td>
+</tr>
 </tbody>
 </table>
 
@@ -156,8 +163,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tbody>
 <tr id="parameter-page_id">
     <td><CopyableCode code="page_id" /></td>
-    <td><code>string</code></td>
-    <td>The ID of the Page, or its key.</td>
+    <td><code>string (uuid)</code></td>
+    <td>The page ID.</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -226,6 +233,33 @@ WHERE page[size] = '{{ page[size] }}'
 AND page[number] = '{{ page[number] }}'
 AND filter[query] = '{{ filter[query] }}'
 AND sort = '{{ sort }}'
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="reroute_on_call_page"
+    values={[
+        { label: 'reroute_on_call_page', value: 'reroute_on_call_page' }
+    ]}
+>
+<TabItem value="reroute_on_call_page">
+
+Reroutes an On-Call Page.
+
+```sql
+EXEC datadog.service_management.on_call_pages.reroute_on_call_page 
+@page_id='{{ page_id }}' --required, 
+@@json=
+'{
+"data": "{{ data }}"
+}'
 ;
 ```
 </TabItem>
