@@ -157,7 +157,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-downtime_id"><code>downtime_id</code></a></td>
     <td></td>
-    <td>Cancel a downtime.&lt;br /&gt;&lt;br /&gt;**Note**: Downtimes canceled through the API are no longer active, but are retained for approximately two days before being permanently removed. The downtime may still appear in search results until it is permanently removed.</td>
+    <td>Cancel a downtime.<br /><br />**Note**: Downtimes canceled through the API are no longer active, but are retained for approximately two days before being permanently removed. The downtime may still appear in search results until it is permanently removed.</td>
 </tr>
 </tbody>
 </table>
@@ -361,7 +361,7 @@ included;
 >
 <TabItem value="cancel_downtime">
 
-Cancel a downtime.&lt;br /&gt;&lt;br /&gt;**Note**: Downtimes canceled through the API are no longer active, but are retained for approximately two days before being permanently removed. The downtime may still appear in search results until it is permanently removed.
+Cancel a downtime.<br /><br />**Note**: Downtimes canceled through the API are no longer active, but are retained for approximately two days before being permanently removed. The downtime may still appear in search results until it is permanently removed.
 
 ```sql
 DELETE FROM datadog.service_management.downtimes

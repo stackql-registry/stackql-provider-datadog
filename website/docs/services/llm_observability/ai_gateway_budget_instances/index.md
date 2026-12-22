@@ -89,21 +89,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-window"><code>window</code></a>, <a href="#parameter-split_dim"><code>split_dim</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a></td>
-    <td>List instance counters for an accounting window. Legacy fixed-scope budgets return one pooled row with an empty instance_key. Omit window to use the current window. Use split_dim to keep only counters that match every given dimension value.&lt;br /&gt;Requires parent-budget View in addition to the existing coarse permission.&lt;br /&gt;Child counters and historical windows inherit access from the immutable parent budget UUID.&lt;br /&gt;Hidden and absent budgets return 404.</td>
+    <td>List instance counters for an accounting window. Legacy fixed-scope budgets return one pooled row with an empty instance_key. Omit window to use the current window. Use split_dim to keep only counters that match every given dimension value.<br />Requires parent-budget View in addition to the existing coarse permission.<br />Child counters and historical windows inherit access from the immutable parent budget UUID.<br />Hidden and absent budgets return 404.</td>
 </tr>
 <tr>
     <td><a href="#override_ai_gateway_budget_instance_capacity"><CopyableCode code="override_ai_gateway_budget_instance_capacity" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Override active-period capacity for one instance of a template budget, identified by its instance_key. Other instances and the budget's default capacity are unchanged. The override is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.&lt;br /&gt;Requires parent-budget View and Edit in addition to the existing coarse permission.&lt;br /&gt;Child counters and historical windows inherit access from the immutable parent budget UUID.&lt;br /&gt;Hidden and absent budgets return 404. Visible budgets without Edit return 403.</td>
+    <td>Override active-period capacity for one instance of a template budget, identified by its instance_key. Other instances and the budget's default capacity are unchanged. The override is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.<br />Requires parent-budget View and Edit in addition to the existing coarse permission.<br />Child counters and historical windows inherit access from the immutable parent budget UUID.<br />Hidden and absent budgets return 404. Visible budgets without Edit return 403.</td>
 </tr>
 <tr>
     <td><a href="#reset_ai_gateway_budget_instance_spend"><CopyableCode code="reset_ai_gateway_budget_instance_spend" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Reset active-period spend for one instance of a template budget, identified by its instance_key. The reset is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.&lt;br /&gt;Requires parent-budget View and Edit in addition to the existing coarse permission.&lt;br /&gt;Child counters and historical windows inherit access from the immutable parent budget UUID.&lt;br /&gt;Hidden and absent budgets return 404. Visible budgets without Edit return 403.</td>
+    <td>Reset active-period spend for one instance of a template budget, identified by its instance_key. The reset is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.<br />Requires parent-budget View and Edit in addition to the existing coarse permission.<br />Child counters and historical windows inherit access from the immutable parent budget UUID.<br />Hidden and absent budgets return 404. Visible budgets without Edit return 403.</td>
 </tr>
 </tbody>
 </table>
@@ -169,7 +169,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_ai_gateway_budget_instances">
 
-List instance counters for an accounting window. Legacy fixed-scope budgets return one pooled row with an empty instance_key. Omit window to use the current window. Use split_dim to keep only counters that match every given dimension value.&lt;br /&gt;Requires parent-budget View in addition to the existing coarse permission.&lt;br /&gt;Child counters and historical windows inherit access from the immutable parent budget UUID.&lt;br /&gt;Hidden and absent budgets return 404.
+List instance counters for an accounting window. Legacy fixed-scope budgets return one pooled row with an empty instance_key. Omit window to use the current window. Use split_dim to keep only counters that match every given dimension value.<br />Requires parent-budget View in addition to the existing coarse permission.<br />Child counters and historical windows inherit access from the immutable parent budget UUID.<br />Hidden and absent budgets return 404.
 
 ```sql
 SELECT
@@ -202,7 +202,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="override_ai_gateway_budget_instance_capacity">
 
-Override active-period capacity for one instance of a template budget, identified by its instance_key. Other instances and the budget's default capacity are unchanged. The override is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.&lt;br /&gt;Requires parent-budget View and Edit in addition to the existing coarse permission.&lt;br /&gt;Child counters and historical windows inherit access from the immutable parent budget UUID.&lt;br /&gt;Hidden and absent budgets return 404. Visible budgets without Edit return 403.
+Override active-period capacity for one instance of a template budget, identified by its instance_key. Other instances and the budget's default capacity are unchanged. The override is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.<br />Requires parent-budget View and Edit in addition to the existing coarse permission.<br />Child counters and historical windows inherit access from the immutable parent budget UUID.<br />Hidden and absent budgets return 404. Visible budgets without Edit return 403.
 
 ```sql
 EXEC datadog.llm_observability.ai_gateway_budget_instances.override_ai_gateway_budget_instance_capacity 
@@ -216,7 +216,7 @@ EXEC datadog.llm_observability.ai_gateway_budget_instances.override_ai_gateway_b
 </TabItem>
 <TabItem value="reset_ai_gateway_budget_instance_spend">
 
-Reset active-period spend for one instance of a template budget, identified by its instance_key. The reset is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.&lt;br /&gt;Requires parent-budget View and Edit in addition to the existing coarse permission.&lt;br /&gt;Child counters and historical windows inherit access from the immutable parent budget UUID.&lt;br /&gt;Hidden and absent budgets return 404. Visible budgets without Edit return 403.
+Reset active-period spend for one instance of a template budget, identified by its instance_key. The reset is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.<br />Requires parent-budget View and Edit in addition to the existing coarse permission.<br />Child counters and historical windows inherit access from the immutable parent budget UUID.<br />Hidden and absent budgets return 404. Visible budgets without Edit return 403.
 
 ```sql
 EXEC datadog.llm_observability.ai_gateway_budget_instances.reset_ai_gateway_budget_instance_spend 

@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-trace_id"><code>trace_id</code></a></td>
     <td><a href="#parameter-expand_span_id"><code>expand_span_id</code></a>, <a href="#parameter-time_hint"><code>time_hint</code></a>, <a href="#parameter-force_source"><code>force_source</code></a>, <a href="#parameter-include_path"><code>include_path</code></a>, <a href="#parameter-tag_include"><code>tag_include</code></a>, <a href="#parameter-tag_exclude"><code>tag_exclude</code></a>, <a href="#parameter-only_service_entry_spans"><code>only_service_entry_spans</code></a></td>
-    <td>Retrieve a pruned, hierarchical view of an APM trace by its trace ID.&lt;br /&gt;The trace is summarized as a tree of spans rooted at the trace root and reduced in size&lt;br /&gt;to keep rendering large traces in the UI practical.&lt;br /&gt;A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means&lt;br /&gt;no trace with this ID is available, such as when the trace is outside the retention period.&lt;br /&gt;This endpoint is rate limited to `200` requests per minute per organization.</td>
+    <td>Retrieve a pruned, hierarchical view of an APM trace by its trace ID.<br />The trace is summarized as a tree of spans rooted at the trace root and reduced in size<br />to keep rendering large traces in the UI practical.<br />A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means<br />no trace with this ID is available, such as when the trace is outside the retention period.<br />This endpoint is rate limited to `200` requests per minute per organization.</td>
 </tr>
 </tbody>
 </table>
@@ -165,7 +165,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_pruned_trace_by_id">
 
-Retrieve a pruned, hierarchical view of an APM trace by its trace ID.&lt;br /&gt;The trace is summarized as a tree of spans rooted at the trace root and reduced in size&lt;br /&gt;to keep rendering large traces in the UI practical.&lt;br /&gt;A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means&lt;br /&gt;no trace with this ID is available, such as when the trace is outside the retention period.&lt;br /&gt;This endpoint is rate limited to `200` requests per minute per organization.
+Retrieve a pruned, hierarchical view of an APM trace by its trace ID.<br />The trace is summarized as a tree of spans rooted at the trace root and reduced in size<br />to keep rendering large traces in the UI practical.<br />A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means<br />no trace with this ID is available, such as when the trace is outside the retention period.<br />This endpoint is rate limited to `200` requests per minute per organization.
 
 ```sql
 SELECT

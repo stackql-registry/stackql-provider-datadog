@@ -89,14 +89,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a></td>
-    <td>List endpoint returns CI Visibility pipeline events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).&lt;br /&gt;&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest pipeline events.</td>
+    <td>List endpoint returns CI Visibility pipeline events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).<br />&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).<br /><br />Use this endpoint to see your latest pipeline events.</td>
 </tr>
 <tr>
     <td><a href="#create_ciapp_pipeline_event"><CopyableCode code="create_ciapp_pipeline_event" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td></td>
     <td></td>
-    <td>Send your pipeline event to your Datadog platform over HTTP. For details about how pipeline executions are modeled and what execution types we support, see &#91;Pipeline Data Model And Execution Types&#93;(https:​//docs.datadoghq.com/continuous_integration/guides/pipeline_data_model/).&lt;br /&gt;&lt;br /&gt;Multiple events can be sent in an array (up to 1000).&lt;br /&gt;&lt;br /&gt;Pipeline events can be submitted with a timestamp that is up to 18 hours in the past.&lt;br /&gt;The duration between the event start and end times cannot exceed 1 year.</td>
+    <td>Send your pipeline event to your Datadog platform over HTTP. For details about how pipeline executions are modeled and what execution types we support, see &#91;Pipeline Data Model And Execution Types&#93;(https:​//docs.datadoghq.com/continuous_integration/guides/pipeline_data_model/).<br /><br />Multiple events can be sent in an array (up to 1000).<br /><br />Pipeline events can be submitted with a timestamp that is up to 18 hours in the past.<br />The duration between the event start and end times cannot exceed 1 year.</td>
 </tr>
 <tr>
     <td><a href="#aggregate_ciapp_pipeline_events"><CopyableCode code="aggregate_ciapp_pipeline_events" /></a></td>
@@ -110,7 +110,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>List endpoint returns CI Visibility pipeline events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).&lt;br /&gt;&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex events filtering and search.</td>
+    <td>List endpoint returns CI Visibility pipeline events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).<br />&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).<br /><br />Use this endpoint to build complex events filtering and search.</td>
 </tr>
 </tbody>
 </table>
@@ -176,7 +176,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_ciapp_pipeline_events">
 
-List endpoint returns CI Visibility pipeline events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).&lt;br /&gt;&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest pipeline events.
+List endpoint returns CI Visibility pipeline events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).<br />&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).<br /><br />Use this endpoint to see your latest pipeline events.
 
 ```sql
 SELECT
@@ -207,7 +207,7 @@ AND page[limit] = '{{ page[limit] }}'
 >
 <TabItem value="create_ciapp_pipeline_event">
 
-Send your pipeline event to your Datadog platform over HTTP. For details about how pipeline executions are modeled and what execution types we support, see &#91;Pipeline Data Model And Execution Types&#93;(https:​//docs.datadoghq.com/continuous_integration/guides/pipeline_data_model/).&lt;br /&gt;&lt;br /&gt;Multiple events can be sent in an array (up to 1000).&lt;br /&gt;&lt;br /&gt;Pipeline events can be submitted with a timestamp that is up to 18 hours in the past.&lt;br /&gt;The duration between the event start and end times cannot exceed 1 year.
+Send your pipeline event to your Datadog platform over HTTP. For details about how pipeline executions are modeled and what execution types we support, see &#91;Pipeline Data Model And Execution Types&#93;(https:​//docs.datadoghq.com/continuous_integration/guides/pipeline_data_model/).<br /><br />Multiple events can be sent in an array (up to 1000).<br /><br />Pipeline events can be submitted with a timestamp that is up to 18 hours in the past.<br />The duration between the event start and end times cannot exceed 1 year.
 
 ```sql
 INSERT INTO datadog.software_delivery.ci_app_pipeline_events (
@@ -324,7 +324,7 @@ EXEC datadog.software_delivery.ci_app_pipeline_events.aggregate_ciapp_pipeline_e
 </TabItem>
 <TabItem value="search_ciapp_pipeline_events">
 
-List endpoint returns CI Visibility pipeline events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).&lt;br /&gt;&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex events filtering and search.
+List endpoint returns CI Visibility pipeline events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).<br />&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).<br /><br />Use this endpoint to build complex events filtering and search.
 
 ```sql
 EXEC datadog.software_delivery.ci_app_pipeline_events.search_ciapp_pipeline_events 

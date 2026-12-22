@@ -118,21 +118,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-host_name"><code>host_name</code></a></td>
     <td><a href="#parameter-source"><code>source</code></a></td>
-    <td>This endpoint allows you to add new tags to a host,&lt;br /&gt;optionally specifying what source these tags come from. If tags already exist, appends new tags to the tag list. If no source is specified, defaults to "user".</td>
+    <td>This endpoint allows you to add new tags to a host,<br />optionally specifying what source these tags come from. If tags already exist, appends new tags to the tag list. If no source is specified, defaults to "user".</td>
 </tr>
 <tr>
     <td><a href="#update_host_tags"><CopyableCode code="update_host_tags" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-host_name"><code>host_name</code></a></td>
     <td><a href="#parameter-source"><code>source</code></a></td>
-    <td>This endpoint allows you to update/replace all tags in&lt;br /&gt;an integration source with those supplied in the request.</td>
+    <td>This endpoint allows you to update/replace all tags in<br />an integration source with those supplied in the request.</td>
 </tr>
 <tr>
     <td><a href="#delete_host_tags"><CopyableCode code="delete_host_tags" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-host_name"><code>host_name</code></a></td>
     <td><a href="#parameter-source"><code>source</code></a></td>
-    <td>This endpoint allows you to remove all tags&lt;br /&gt;for a single host. If no source is specified, only deletes from the source "User".</td>
+    <td>This endpoint allows you to remove all tags<br />for a single host. If no source is specified, only deletes from the source "User".</td>
 </tr>
 </tbody>
 </table>
@@ -217,7 +217,7 @@ WHERE source = '{{ source }}'
 >
 <TabItem value="create_host_tags">
 
-This endpoint allows you to add new tags to a host,&lt;br /&gt;optionally specifying what source these tags come from. If tags already exist, appends new tags to the tag list. If no source is specified, defaults to "user".
+This endpoint allows you to add new tags to a host,<br />optionally specifying what source these tags come from. If tags already exist, appends new tags to the tag list. If no source is specified, defaults to "user".
 
 ```sql
 INSERT INTO datadog.infrastructure.host_tags (
@@ -274,7 +274,7 @@ tags
 >
 <TabItem value="update_host_tags">
 
-This endpoint allows you to update/replace all tags in&lt;br /&gt;an integration source with those supplied in the request.
+This endpoint allows you to update/replace all tags in<br />an integration source with those supplied in the request.
 
 ```sql
 REPLACE datadog.infrastructure.host_tags
@@ -302,7 +302,7 @@ tags;
 >
 <TabItem value="delete_host_tags">
 
-This endpoint allows you to remove all tags&lt;br /&gt;for a single host. If no source is specified, only deletes from the source "User".
+This endpoint allows you to remove all tags<br />for a single host. If no source is specified, only deletes from the source "User".
 
 ```sql
 DELETE FROM datadog.infrastructure.host_tags

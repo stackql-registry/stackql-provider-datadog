@@ -126,7 +126,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-query"><code>query</code></a>, <a href="#parameter-page[offset]"><code>page[offset]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-creator"><code>creator</code></a>, <a href="#parameter-team"><code>team</code></a>, <a href="#parameter-feature_id"><code>feature_id</code></a>, <a href="#parameter-application_id"><code>application_id</code></a></td>
-    <td>Search RUM operations for your organization. Supports filtering by query, creator, team,&lt;br /&gt;journey, and application.</td>
+    <td>Search RUM operations for your organization. Supports filtering by query, creator, team,<br />journey, and application.</td>
 </tr>
 <tr>
     <td><a href="#create_rumoperation"><CopyableCode code="create_rumoperation" /></a></td>
@@ -140,7 +140,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-rum_operation_id"><code>rum_operation_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update an existing RUM operation. The `name`, `tags`, and `journey_rum` fields are required, and&lt;br /&gt;`journey_rum` is fully replaced on every update. When omitted, `display_name`, `category`,&lt;br /&gt;`application_id`, and `feature_ids` keep their existing value, and `description` is cleared.</td>
+    <td>Update an existing RUM operation. The `name`, `tags`, and `journey_rum` fields are required, and<br />`journey_rum` is fully replaced on every update. When omitted, `display_name`, `category`,<br />`application_id`, and `feature_ids` keep their existing value, and `description` is cleared.</td>
 </tr>
 <tr>
     <td><a href="#delete_rumoperation"><CopyableCode code="delete_rumoperation" /></a></td>
@@ -238,7 +238,7 @@ WHERE rum_operation_id = '{{ rum_operation_id }}' -- required
 </TabItem>
 <TabItem value="list_rumoperations">
 
-Search RUM operations for your organization. Supports filtering by query, creator, team,&lt;br /&gt;journey, and application.
+Search RUM operations for your organization. Supports filtering by query, creator, team,<br />journey, and application.
 
 ```sql
 SELECT
@@ -330,7 +330,7 @@ data
 >
 <TabItem value="update_rumoperation">
 
-Update an existing RUM operation. The `name`, `tags`, and `journey_rum` fields are required, and&lt;br /&gt;`journey_rum` is fully replaced on every update. When omitted, `display_name`, `category`,&lt;br /&gt;`application_id`, and `feature_ids` keep their existing value, and `description` is cleared.
+Update an existing RUM operation. The `name`, `tags`, and `journey_rum` fields are required, and<br />`journey_rum` is fully replaced on every update. When omitted, `display_name`, `category`,<br />`application_id`, and `feature_ids` keep their existing value, and `description` is cleared.
 
 ```sql
 REPLACE datadog.digital_experience.rum_operations

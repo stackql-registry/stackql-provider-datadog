@@ -158,7 +158,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-aws_account_config_id"><code>aws_account_config_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Preview which collected CloudWatch metrics would be filtered by the supplied metric name filters.&lt;br /&gt;The filters are not persisted.</td>
+    <td>Preview which collected CloudWatch metrics would be filtered by the supplied metric name filters.<br />The filters are not persisted.</td>
 </tr>
 <tr>
     <td><a href="#create_new_awsexternal_id"><CopyableCode code="create_new_awsexternal_id" /></a></td>
@@ -172,14 +172,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Validate a Cloud Cost Management config for an AWS account using Cost and Usage Report&lt;br /&gt;(CUR) 2.0 against Datadog's ingest requirements without persisting it.</td>
+    <td>Validate a Cloud Cost Management config for an AWS account using Cost and Usage Report<br />(CUR) 2.0 against Datadog's ingest requirements without persisting it.</td>
 </tr>
 <tr>
     <td><a href="#validate_awsmanaged_policy"><CopyableCode code="validate_awsmanaged_policy" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Check whether an AWS managed IAM policy, such as `SecurityAudit`, is attached to the IAM role&lt;br /&gt;or IAM user that Datadog uses for an AWS account integration. The check runs live against AWS&lt;br /&gt;and does not change the integration.&lt;br /&gt;&lt;br /&gt;A `status` of `VALIDATION_STATUS_CREDENTIAL_ERROR` or `VALIDATION_STATUS_PERMISSION_ERROR` means&lt;br /&gt;Datadog could not complete the check, not that the policy is missing.</td>
+    <td>Check whether an AWS managed IAM policy, such as `SecurityAudit`, is attached to the IAM role<br />or IAM user that Datadog uses for an AWS account integration. The check runs live against AWS<br />and does not change the integration.<br /><br />A `status` of `VALIDATION_STATUS_CREDENTIAL_ERROR` or `VALIDATION_STATUS_PERMISSION_ERROR` means<br />Datadog could not complete the check, not that the policy is missing.</td>
 </tr>
 </tbody>
 </table>
@@ -410,7 +410,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="preview_awsmetric_name_filter">
 
-Preview which collected CloudWatch metrics would be filtered by the supplied metric name filters.&lt;br /&gt;The filters are not persisted.
+Preview which collected CloudWatch metrics would be filtered by the supplied metric name filters.<br />The filters are not persisted.
 
 ```sql
 EXEC datadog.integrations.aws_accounts.preview_awsmetric_name_filter 
@@ -433,7 +433,7 @@ EXEC datadog.integrations.aws_accounts.create_new_awsexternal_id
 </TabItem>
 <TabItem value="validate_awsccmconfig">
 
-Validate a Cloud Cost Management config for an AWS account using Cost and Usage Report&lt;br /&gt;(CUR) 2.0 against Datadog's ingest requirements without persisting it.
+Validate a Cloud Cost Management config for an AWS account using Cost and Usage Report<br />(CUR) 2.0 against Datadog's ingest requirements without persisting it.
 
 ```sql
 EXEC datadog.integrations.aws_accounts.validate_awsccmconfig 
@@ -446,7 +446,7 @@ EXEC datadog.integrations.aws_accounts.validate_awsccmconfig
 </TabItem>
 <TabItem value="validate_awsmanaged_policy">
 
-Check whether an AWS managed IAM policy, such as `SecurityAudit`, is attached to the IAM role&lt;br /&gt;or IAM user that Datadog uses for an AWS account integration. The check runs live against AWS&lt;br /&gt;and does not change the integration.&lt;br /&gt;&lt;br /&gt;A `status` of `VALIDATION_STATUS_CREDENTIAL_ERROR` or `VALIDATION_STATUS_PERMISSION_ERROR` means&lt;br /&gt;Datadog could not complete the check, not that the policy is missing.
+Check whether an AWS managed IAM policy, such as `SecurityAudit`, is attached to the IAM role<br />or IAM user that Datadog uses for an AWS account integration. The check runs live against AWS<br />and does not change the integration.<br /><br />A `status` of `VALIDATION_STATUS_CREDENTIAL_ERROR` or `VALIDATION_STATUS_PERMISSION_ERROR` means<br />Datadog could not complete the check, not that the policy is missing.
 
 ```sql
 EXEC datadog.integrations.aws_accounts.validate_awsmanaged_policy 

@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[month]"><code>filter[month]</code></a>, <a href="#parameter-filter[view]"><code>filter[view]</code></a></td>
-    <td>Get a mapping of billing dimensions to the corresponding keys for the supported usage metering public API endpoints.&lt;br /&gt;Mapping data is updated on a monthly cadence.&lt;br /&gt;&lt;br /&gt;This endpoint is only accessible to &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).</td>
+    <td>Get a mapping of billing dimensions to the corresponding keys for the supported usage metering public API endpoints.<br />Mapping data is updated on a monthly cadence.<br /><br />This endpoint is only accessible to &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).</td>
 </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_billing_dimension_mapping">
 
-Get a mapping of billing dimensions to the corresponding keys for the supported usage metering public API endpoints.&lt;br /&gt;Mapping data is updated on a monthly cadence.&lt;br /&gt;&lt;br /&gt;This endpoint is only accessible to &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).
+Get a mapping of billing dimensions to the corresponding keys for the supported usage metering public API endpoints.<br />Mapping data is updated on a monthly cadence.<br /><br />This endpoint is only accessible to &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).
 
 ```sql
 SELECT

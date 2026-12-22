@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the maximum session duration for the current organization.&lt;br /&gt;The duration is specified in seconds.</td>
+    <td>Update the maximum session duration for the current organization.<br />The duration is specified in seconds.</td>
 </tr>
 </tbody>
 </table>
@@ -91,7 +91,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="update_login_org_configs_max_session_duration">
 
-Update the maximum session duration for the current organization.&lt;br /&gt;The duration is specified in seconds.
+Update the maximum session duration for the current organization.<br />The duration is specified in seconds.
 
 ```sql
 REPLACE datadog.organization.login_configs

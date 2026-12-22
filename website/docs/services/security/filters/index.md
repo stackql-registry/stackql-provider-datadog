@@ -119,7 +119,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-security_filter_id"><code>security_filter_id</code></a></td>
     <td></td>
-    <td>Get the details of a specific security filter.&lt;br /&gt;&lt;br /&gt;See the &#91;security filter guide&#93;(https:​//docs.datadoghq.com/security_platform/guide/how-to-setup-security-filters-using-security-monitoring-api/)&lt;br /&gt;for more examples.</td>
+    <td>Get the details of a specific security filter.<br /><br />See the &#91;security filter guide&#93;(https:​//docs.datadoghq.com/security_platform/guide/how-to-setup-security-filters-using-security-monitoring-api/)<br />for more examples.</td>
 </tr>
 <tr>
     <td><a href="#list_security_filters"><CopyableCode code="list_security_filters" /></a></td>
@@ -133,14 +133,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a security filter.&lt;br /&gt;&lt;br /&gt;See the &#91;security filter guide&#93;(https:​//docs.datadoghq.com/security_platform/guide/how-to-setup-security-filters-using-security-monitoring-api/)&lt;br /&gt;for more examples.</td>
+    <td>Create a security filter.<br /><br />See the &#91;security filter guide&#93;(https:​//docs.datadoghq.com/security_platform/guide/how-to-setup-security-filters-using-security-monitoring-api/)<br />for more examples.</td>
 </tr>
 <tr>
     <td><a href="#update_security_filter"><CopyableCode code="update_security_filter" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-security_filter_id"><code>security_filter_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a specific security filter.&lt;br /&gt;Returns the security filter object when the request is successful.</td>
+    <td>Update a specific security filter.<br />Returns the security filter object when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#delete_security_filter"><CopyableCode code="delete_security_filter" /></a></td>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_security_filter">
 
-Get the details of a specific security filter.&lt;br /&gt;&lt;br /&gt;See the &#91;security filter guide&#93;(https:​//docs.datadoghq.com/security_platform/guide/how-to-setup-security-filters-using-security-monitoring-api/)&lt;br /&gt;for more examples.
+Get the details of a specific security filter.<br /><br />See the &#91;security filter guide&#93;(https:​//docs.datadoghq.com/security_platform/guide/how-to-setup-security-filters-using-security-monitoring-api/)<br />for more examples.
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ FROM datadog.security.filters
 >
 <TabItem value="create_security_filter">
 
-Create a security filter.&lt;br /&gt;&lt;br /&gt;See the &#91;security filter guide&#93;(https:​//docs.datadoghq.com/security_platform/guide/how-to-setup-security-filters-using-security-monitoring-api/)&lt;br /&gt;for more examples.
+Create a security filter.<br /><br />See the &#91;security filter guide&#93;(https:​//docs.datadoghq.com/security_platform/guide/how-to-setup-security-filters-using-security-monitoring-api/)<br />for more examples.
 
 ```sql
 INSERT INTO datadog.security.filters (
@@ -276,7 +276,7 @@ meta
 >
 <TabItem value="update_security_filter">
 
-Update a specific security filter.&lt;br /&gt;Returns the security filter object when the request is successful.
+Update a specific security filter.<br />Returns the security filter object when the request is successful.
 
 ```sql
 UPDATE datadog.security.filters

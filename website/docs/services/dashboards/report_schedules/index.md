@@ -164,49 +164,49 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-resource_type"><code>resource_type</code></a>, <a href="#parameter-resource_id"><code>resource_id</code></a></td>
     <td></td>
-    <td>Get all report schedules that target a dashboard or integration dashboard resource.&lt;br /&gt;Requires a reporting read permission appropriate to the targeted resource type.</td>
+    <td>Get all report schedules that target a dashboard or integration dashboard resource.<br />Requires a reporting read permission appropriate to the targeted resource type.</td>
 </tr>
 <tr>
     <td><a href="#get_report_schedule"><CopyableCode code="get_report_schedule" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-schedule_uuid"><code>schedule_uuid</code></a></td>
     <td></td>
-    <td>Get a report schedule by its unique identifier.&lt;br /&gt;Requires a reporting read permission appropriate to the targeted resource type.</td>
+    <td>Get a report schedule by its unique identifier.<br />Requires a reporting read permission appropriate to the targeted resource type.</td>
 </tr>
 <tr>
     <td><a href="#list_report_schedules"><CopyableCode code="list_report_schedules" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-page[offset]"><code>page[offset]</code></a>, <a href="#parameter-filter[title]"><code>filter[title]</code></a>, <a href="#parameter-filter[author_uuid]"><code>filter[author_uuid]</code></a>, <a href="#parameter-filter[recipients]"><code>filter[recipients]</code></a></td>
-    <td>List dashboard and integration dashboard report schedules for the organization.&lt;br /&gt;The response is paginated and can be filtered by title, author UUID, or recipients.&lt;br /&gt;Requires the `generate_dashboard_reports` permission.</td>
+    <td>List dashboard and integration dashboard report schedules for the organization.<br />The response is paginated and can be filtered by title, author UUID, or recipients.<br />Requires the `generate_dashboard_reports` permission.</td>
 </tr>
 <tr>
     <td><a href="#create_report_schedule"><CopyableCode code="create_report_schedule" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new scheduled report. A schedule renders a dashboard or integration dashboard&lt;br /&gt;on a recurring cadence and delivers it to the configured recipients over email, Slack,&lt;br /&gt;or Microsoft Teams.&lt;br /&gt;Requires the `generate_dashboard_reports` permission.</td>
+    <td>Create a new scheduled report. A schedule renders a dashboard or integration dashboard<br />on a recurring cadence and delivers it to the configured recipients over email, Slack,<br />or Microsoft Teams.<br />Requires the `generate_dashboard_reports` permission.</td>
 </tr>
 <tr>
     <td><a href="#patch_report_schedule"><CopyableCode code="patch_report_schedule" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-schedule_uuid"><code>schedule_uuid</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update an existing scheduled report by its identifier. The editable attributes&lt;br /&gt;are replaced with the supplied values; the targeted resource (`resource_id` and&lt;br /&gt;`resource_type`) cannot be changed after creation.&lt;br /&gt;Requires the `generate_dashboard_reports` permission and schedule ownership.</td>
+    <td>Update an existing scheduled report by its identifier. The editable attributes<br />are replaced with the supplied values; the targeted resource (`resource_id` and<br />`resource_type`) cannot be changed after creation.<br />Requires the `generate_dashboard_reports` permission and schedule ownership.</td>
 </tr>
 <tr>
     <td><a href="#delete_report_schedule"><CopyableCode code="delete_report_schedule" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-schedule_uuid"><code>schedule_uuid</code></a></td>
     <td></td>
-    <td>Delete a report schedule by its unique identifier. The response returns the deleted schedule.&lt;br /&gt;Requires a reporting write permission appropriate to the targeted resource type and schedule ownership.</td>
+    <td>Delete a report schedule by its unique identifier. The response returns the deleted schedule.<br />Requires a reporting write permission appropriate to the targeted resource type and schedule ownership.</td>
 </tr>
 <tr>
     <td><a href="#toggle_report_schedule"><CopyableCode code="toggle_report_schedule" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-schedule_uuid"><code>schedule_uuid</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Activate or pause a report schedule by setting its status to `active` or `inactive`.&lt;br /&gt;Requires a reporting write permission appropriate to the targeted resource type and schedule ownership.</td>
+    <td>Activate or pause a report schedule by setting its status to `active` or `inactive`.<br />Requires a reporting write permission appropriate to the targeted resource type and schedule ownership.</td>
 </tr>
 </tbody>
 </table>
@@ -284,7 +284,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_report_schedules_for_resource">
 
-Get all report schedules that target a dashboard or integration dashboard resource.&lt;br /&gt;Requires a reporting read permission appropriate to the targeted resource type.
+Get all report schedules that target a dashboard or integration dashboard resource.<br />Requires a reporting read permission appropriate to the targeted resource type.
 
 ```sql
 SELECT
@@ -300,7 +300,7 @@ AND resource_id = '{{ resource_id }}' -- required
 </TabItem>
 <TabItem value="get_report_schedule">
 
-Get a report schedule by its unique identifier.&lt;br /&gt;Requires a reporting read permission appropriate to the targeted resource type.
+Get a report schedule by its unique identifier.<br />Requires a reporting read permission appropriate to the targeted resource type.
 
 ```sql
 SELECT
@@ -315,7 +315,7 @@ WHERE schedule_uuid = '{{ schedule_uuid }}' -- required
 </TabItem>
 <TabItem value="list_report_schedules">
 
-List dashboard and integration dashboard report schedules for the organization.&lt;br /&gt;The response is paginated and can be filtered by title, author UUID, or recipients.&lt;br /&gt;Requires the `generate_dashboard_reports` permission.
+List dashboard and integration dashboard report schedules for the organization.<br />The response is paginated and can be filtered by title, author UUID, or recipients.<br />Requires the `generate_dashboard_reports` permission.
 
 ```sql
 SELECT
@@ -346,7 +346,7 @@ AND filter[recipients] = '{{ filter[recipients] }}'
 >
 <TabItem value="create_report_schedule">
 
-Create a new scheduled report. A schedule renders a dashboard or integration dashboard&lt;br /&gt;on a recurring cadence and delivers it to the configured recipients over email, Slack,&lt;br /&gt;or Microsoft Teams.&lt;br /&gt;Requires the `generate_dashboard_reports` permission.
+Create a new scheduled report. A schedule renders a dashboard or integration dashboard<br />on a recurring cadence and delivers it to the configured recipients over email, Slack,<br />or Microsoft Teams.<br />Requires the `generate_dashboard_reports` permission.
 
 ```sql
 INSERT INTO datadog.dashboards.report_schedules (
@@ -401,7 +401,7 @@ included
 >
 <TabItem value="patch_report_schedule">
 
-Update an existing scheduled report by its identifier. The editable attributes&lt;br /&gt;are replaced with the supplied values; the targeted resource (`resource_id` and&lt;br /&gt;`resource_type`) cannot be changed after creation.&lt;br /&gt;Requires the `generate_dashboard_reports` permission and schedule ownership.
+Update an existing scheduled report by its identifier. The editable attributes<br />are replaced with the supplied values; the targeted resource (`resource_id` and<br />`resource_type`) cannot be changed after creation.<br />Requires the `generate_dashboard_reports` permission and schedule ownership.
 
 ```sql
 UPDATE datadog.dashboards.report_schedules
@@ -428,7 +428,7 @@ included;
 >
 <TabItem value="delete_report_schedule">
 
-Delete a report schedule by its unique identifier. The response returns the deleted schedule.&lt;br /&gt;Requires a reporting write permission appropriate to the targeted resource type and schedule ownership.
+Delete a report schedule by its unique identifier. The response returns the deleted schedule.<br />Requires a reporting write permission appropriate to the targeted resource type and schedule ownership.
 
 ```sql
 DELETE FROM datadog.dashboards.report_schedules
@@ -451,7 +451,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="toggle_report_schedule">
 
-Activate or pause a report schedule by setting its status to `active` or `inactive`.&lt;br /&gt;Requires a reporting write permission appropriate to the targeted resource type and schedule ownership.
+Activate or pause a report schedule by setting its status to `active` or `inactive`.<br />Requires a reporting write permission appropriate to the targeted resource type and schedule ownership.
 
 ```sql
 EXEC datadog.dashboards.report_schedules.toggle_report_schedule 

@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-app_id"><code>app_id</code></a></td>
     <td></td>
-    <td>List retention filter suggestions for a RUM application. The response includes static suggestions and,&lt;br /&gt;when available, suggestions based on the application's RUM data. If no app-specific suggestions are&lt;br /&gt;available, including for an unknown application ID, the response contains generic suggestions.&lt;br /&gt;When coverage information is available, the response identifies existing filters that cover the suggestions.&lt;br /&gt;The response can also suggest lowering the retention rate of an existing filter.</td>
+    <td>List retention filter suggestions for a RUM application. The response includes static suggestions and,<br />when available, suggestions based on the application's RUM data. If no app-specific suggestions are<br />available, including for an unknown application ID, the response contains generic suggestions.<br />When coverage information is available, the response identifies existing filters that cover the suggestions.<br />The response can also suggest lowering the retention rate of an existing filter.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_rumretention_filter_suggestions">
 
-List retention filter suggestions for a RUM application. The response includes static suggestions and,&lt;br /&gt;when available, suggestions based on the application's RUM data. If no app-specific suggestions are&lt;br /&gt;available, including for an unknown application ID, the response contains generic suggestions.&lt;br /&gt;When coverage information is available, the response identifies existing filters that cover the suggestions.&lt;br /&gt;The response can also suggest lowering the retention rate of an existing filter.
+List retention filter suggestions for a RUM application. The response includes static suggestions and,<br />when available, suggestions based on the application's RUM data. If no app-specific suggestions are<br />available, including for an unknown application ID, the response contains generic suggestions.<br />When coverage information is available, the response identifies existing filters that cover the suggestions.<br />The response can also suggest lowering the retention rate of an existing filter.
 
 ```sql
 SELECT

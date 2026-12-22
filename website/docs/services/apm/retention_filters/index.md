@@ -133,21 +133,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a retention filter to index spans in your organization.&lt;br /&gt;Returns the retention filter definition when the request is successful.&lt;br /&gt;&lt;br /&gt;Default filters with types spans-errors-sampling-processor and spans-appsec-sampling-processor cannot be created.</td>
+    <td>Create a retention filter to index spans in your organization.<br />Returns the retention filter definition when the request is successful.<br /><br />Default filters with types spans-errors-sampling-processor and spans-appsec-sampling-processor cannot be created.</td>
 </tr>
 <tr>
     <td><a href="#update_apm_retention_filter"><CopyableCode code="update_apm_retention_filter" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-filter_id"><code>filter_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a retention filter from your organization.&lt;br /&gt;&lt;br /&gt;Default filters (filters with types spans-errors-sampling-processor and spans-appsec-sampling-processor) cannot be renamed or removed.</td>
+    <td>Update a retention filter from your organization.<br /><br />Default filters (filters with types spans-errors-sampling-processor and spans-appsec-sampling-processor) cannot be renamed or removed.</td>
 </tr>
 <tr>
     <td><a href="#delete_apm_retention_filter"><CopyableCode code="delete_apm_retention_filter" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-filter_id"><code>filter_id</code></a></td>
     <td></td>
-    <td>Delete a specific retention filter from your organization.&lt;br /&gt;&lt;br /&gt;Default filters with types spans-errors-sampling-processor and spans-appsec-sampling-processor cannot be deleted.</td>
+    <td>Delete a specific retention filter from your organization.<br /><br />Default filters with types spans-errors-sampling-processor and spans-appsec-sampling-processor cannot be deleted.</td>
 </tr>
 <tr>
     <td><a href="#reorder_apm_retention_filters"><CopyableCode code="reorder_apm_retention_filters" /></a></td>
@@ -235,7 +235,7 @@ FROM datadog.apm.retention_filters
 >
 <TabItem value="create_apm_retention_filter">
 
-Create a retention filter to index spans in your organization.&lt;br /&gt;Returns the retention filter definition when the request is successful.&lt;br /&gt;&lt;br /&gt;Default filters with types spans-errors-sampling-processor and spans-appsec-sampling-processor cannot be created.
+Create a retention filter to index spans in your organization.<br />Returns the retention filter definition when the request is successful.<br /><br />Default filters with types spans-errors-sampling-processor and spans-appsec-sampling-processor cannot be created.
 
 ```sql
 INSERT INTO datadog.apm.retention_filters (
@@ -282,7 +282,7 @@ data
 >
 <TabItem value="update_apm_retention_filter">
 
-Update a retention filter from your organization.&lt;br /&gt;&lt;br /&gt;Default filters (filters with types spans-errors-sampling-processor and spans-appsec-sampling-processor) cannot be renamed or removed.
+Update a retention filter from your organization.<br /><br />Default filters (filters with types spans-errors-sampling-processor and spans-appsec-sampling-processor) cannot be renamed or removed.
 
 ```sql
 REPLACE datadog.apm.retention_filters
@@ -308,7 +308,7 @@ data;
 >
 <TabItem value="delete_apm_retention_filter">
 
-Delete a specific retention filter from your organization.&lt;br /&gt;&lt;br /&gt;Default filters with types spans-errors-sampling-processor and spans-appsec-sampling-processor cannot be deleted.
+Delete a specific retention filter from your organization.<br /><br />Default filters with types spans-errors-sampling-processor and spans-appsec-sampling-processor cannot be deleted.
 
 ```sql
 DELETE FROM datadog.apm.retention_filters

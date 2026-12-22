@@ -101,14 +101,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td></td>
     <td></td>
-    <td>Create a scanning group.&lt;br /&gt;The request MAY include a configuration relationship.&lt;br /&gt;A rules relationship can be omitted entirely, but if it is included it MUST be&lt;br /&gt;null or an empty array (rules cannot be created at the same time).&lt;br /&gt;The new group will be ordered last within the configuration.</td>
+    <td>Create a scanning group.<br />The request MAY include a configuration relationship.<br />A rules relationship can be omitted entirely, but if it is included it MUST be<br />null or an empty array (rules cannot be created at the same time).<br />The new group will be ordered last within the configuration.</td>
 </tr>
 <tr>
     <td><a href="#update_scanning_group"><CopyableCode code="update_scanning_group" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-group_id"><code>group_id</code></a>, <a href="#parameter-data"><code>data</code></a>, <a href="#parameter-meta"><code>meta</code></a></td>
     <td></td>
-    <td>Update a group, including the order of the rules.&lt;br /&gt;Rules within the group are reordered by including a rules relationship. If the rules&lt;br /&gt;relationship is present, its data section MUST contain linkages for all of the rules&lt;br /&gt;currently in the group, and MUST NOT contain any others.</td>
+    <td>Update a group, including the order of the rules.<br />Rules within the group are reordered by including a rules relationship. If the rules<br />relationship is present, its data section MUST contain linkages for all of the rules<br />currently in the group, and MUST NOT contain any others.</td>
 </tr>
 <tr>
     <td><a href="#delete_scanning_group"><CopyableCode code="delete_scanning_group" /></a></td>
@@ -189,7 +189,7 @@ FROM datadog.security.scanning_groups
 >
 <TabItem value="create_scanning_group">
 
-Create a scanning group.&lt;br /&gt;The request MAY include a configuration relationship.&lt;br /&gt;A rules relationship can be omitted entirely, but if it is included it MUST be&lt;br /&gt;null or an empty array (rules cannot be created at the same time).&lt;br /&gt;The new group will be ordered last within the configuration.
+Create a scanning group.<br />The request MAY include a configuration relationship.<br />A rules relationship can be omitted entirely, but if it is included it MUST be<br />null or an empty array (rules cannot be created at the same time).<br />The new group will be ordered last within the configuration.
 
 ```sql
 INSERT INTO datadog.security.scanning_groups (
@@ -256,7 +256,7 @@ meta
 >
 <TabItem value="update_scanning_group">
 
-Update a group, including the order of the rules.&lt;br /&gt;Rules within the group are reordered by including a rules relationship. If the rules&lt;br /&gt;relationship is present, its data section MUST contain linkages for all of the rules&lt;br /&gt;currently in the group, and MUST NOT contain any others.
+Update a group, including the order of the rules.<br />Rules within the group are reordered by including a rules relationship. If the rules<br />relationship is present, its data section MUST contain linkages for all of the rules<br />currently in the group, and MUST NOT contain any others.
 
 ```sql
 UPDATE datadog.security.scanning_groups

@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>Submit a list of Service Checks.&lt;br /&gt;&lt;br /&gt;**Notes**:&lt;br /&gt;- A valid API key is required.&lt;br /&gt;- Service checks can be submitted up to 10 minutes in the past.</td>
+    <td>Submit a list of Service Checks.<br /><br />**Notes**:<br />- A valid API key is required.<br />- Service checks can be submitted up to 10 minutes in the past.</td>
 </tr>
 </tbody>
 </table>
@@ -93,7 +93,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="submit_service_check">
 
-Submit a list of Service Checks.&lt;br /&gt;&lt;br /&gt;**Notes**:&lt;br /&gt;- A valid API key is required.&lt;br /&gt;- Service checks can be submitted up to 10 minutes in the past.
+Submit a list of Service Checks.<br /><br />**Notes**:<br />- A valid API key is required.<br />- Service checks can be submitted up to 10 minutes in the past.
 
 ```sql
 EXEC datadog.monitoring.service_checks.submit_service_check 

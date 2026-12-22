@@ -89,21 +89,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the organization's user outreach policy for Bits Security Analyst: the outreach mode, the per-rule&lt;br /&gt;automation state, the allowed email domains that user outreach can be sent to, and, for the caller, domains&lt;br /&gt;that could be allowed next.</td>
+    <td>Get the organization's user outreach policy for Bits Security Analyst: the outreach mode, the per-rule<br />automation state, the allowed email domains that user outreach can be sent to, and, for the caller, domains<br />that could be allowed next.</td>
 </tr>
 <tr>
     <td><a href="#update_security_agent_outreach_mode"><CopyableCode code="update_security_agent_outreach_mode" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Set the organization's outreach mode: `off` (no user outreach), `manual` (outreach is only sent when an&lt;br /&gt;analyst triggers it), or `automated` (rules with outreach enabled auto-send automated interviews to users&lt;br /&gt;whose email domain is allowed).</td>
+    <td>Set the organization's outreach mode: `off` (no user outreach), `manual` (outreach is only sent when an<br />analyst triggers it), or `automated` (rules with outreach enabled auto-send automated interviews to users<br />whose email domain is allowed).</td>
 </tr>
 <tr>
     <td><a href="#update_security_agent_outreach_policy_rules"><CopyableCode code="update_security_agent_outreach_policy_rules" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Upsert the outreach automation state of detection rules. Each rule in the request gets the given state;&lt;br /&gt;rules not in the request keep their state. A rule with `is_enabled: true` auto-sends automated interviews&lt;br /&gt;in `automated` mode.</td>
+    <td>Upsert the outreach automation state of detection rules. Each rule in the request gets the given state;<br />rules not in the request keep their state. A rule with `is_enabled: true` auto-sends automated interviews<br />in `automated` mode.</td>
 </tr>
 </tbody>
 </table>
@@ -139,7 +139,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_security_agent_outreach_policy">
 
-Get the organization's user outreach policy for Bits Security Analyst: the outreach mode, the per-rule&lt;br /&gt;automation state, the allowed email domains that user outreach can be sent to, and, for the caller, domains&lt;br /&gt;that could be allowed next.
+Get the organization's user outreach policy for Bits Security Analyst: the outreach mode, the per-rule<br />automation state, the allowed email domains that user outreach can be sent to, and, for the caller, domains<br />that could be allowed next.
 
 ```sql
 SELECT
@@ -163,7 +163,7 @@ FROM datadog.security.monitoring_security_agent_outreach_policies
 >
 <TabItem value="update_security_agent_outreach_mode">
 
-Set the organization's outreach mode: `off` (no user outreach), `manual` (outreach is only sent when an&lt;br /&gt;analyst triggers it), or `automated` (rules with outreach enabled auto-send automated interviews to users&lt;br /&gt;whose email domain is allowed).
+Set the organization's outreach mode: `off` (no user outreach), `manual` (outreach is only sent when an<br />analyst triggers it), or `automated` (rules with outreach enabled auto-send automated interviews to users<br />whose email domain is allowed).
 
 ```sql
 REPLACE datadog.security.monitoring_security_agent_outreach_policies
@@ -190,7 +190,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="update_security_agent_outreach_policy_rules">
 
-Upsert the outreach automation state of detection rules. Each rule in the request gets the given state;&lt;br /&gt;rules not in the request keep their state. A rule with `is_enabled: true` auto-sends automated interviews&lt;br /&gt;in `automated` mode.
+Upsert the outreach automation state of detection rules. Each rule in the request gets the given state;<br />rules not in the request keep their state. A rule with `is_enabled: true` auto-sends automated interviews<br />in `automated` mode.
 
 ```sql
 EXEC datadog.security.monitoring_security_agent_outreach_policies.update_security_agent_outreach_policy_rules 

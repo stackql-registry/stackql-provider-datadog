@@ -129,35 +129,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td><a href="#parameter-include"><code>include</code></a>, <a href="#parameter-ts_start"><code>ts_start</code></a>, <a href="#parameter-ts_end"><code>ts_end</code></a></td>
-    <td>Retrieve a single tag rule by ID. Optionally include the rule's current compliance&lt;br /&gt;score via the `include=score` query parameter. Rules belonging to other organizations&lt;br /&gt;cannot be retrieved.</td>
+    <td>Retrieve a single tag rule by ID. Optionally include the rule's current compliance<br />score via the `include=score` query parameter. Rules belonging to other organizations<br />cannot be retrieved.</td>
 </tr>
 <tr>
     <td><a href="#list_tag_rules"><CopyableCode code="list_tag_rules" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-include_disabled"><code>include_disabled</code></a>, <a href="#parameter-include_deleted"><code>include_deleted</code></a>, <a href="#parameter-include"><code>include</code></a>, <a href="#parameter-filter[source]"><code>filter[source]</code></a>, <a href="#parameter-ts_start"><code>ts_start</code></a>, <a href="#parameter-ts_end"><code>ts_end</code></a></td>
-    <td>Retrieve all tag rules for the organization. Optionally include disabled or deleted&lt;br /&gt;rules, filter by telemetry source, and include each rule's current compliance score&lt;br /&gt;via the `include=score` query parameter.</td>
+    <td>Retrieve all tag rules for the organization. Optionally include disabled or deleted<br />rules, filter by telemetry source, and include each rule's current compliance score<br />via the `include=score` query parameter.</td>
 </tr>
 <tr>
     <td><a href="#create_tag_rule"><CopyableCode code="create_tag_rule" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new tag rule for the organization. The caller's organization is derived from&lt;br /&gt;the authenticated user; cross-organization creation is not supported. Fields such as&lt;br /&gt;`rule_id`, `version`, and the timestamp/audit fields are assigned by the server.</td>
+    <td>Create a new tag rule for the organization. The caller's organization is derived from<br />the authenticated user; cross-organization creation is not supported. Fields such as<br />`rule_id`, `version`, and the timestamp/audit fields are assigned by the server.</td>
 </tr>
 <tr>
     <td><a href="#update_tag_rule"><CopyableCode code="update_tag_rule" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update one or more attributes of an existing tag rule. Only the fields supplied in the&lt;br /&gt;request body are modified; omitted fields retain their current values. The rule's&lt;br /&gt;`source` cannot be changed after creation.&lt;br /&gt;Promoting a rule from `surfacing` to `blocking` additionally requires the&lt;br /&gt;`telemetry_rules_activate` permission, and your organization must have access to&lt;br /&gt;blocking rules. You can't promote RUM rules to `blocking`.</td>
+    <td>Update one or more attributes of an existing tag rule. Only the fields supplied in the<br />request body are modified; omitted fields retain their current values. The rule's<br />`source` cannot be changed after creation.<br />Promoting a rule from `surfacing` to `blocking` additionally requires the<br />`telemetry_rules_activate` permission, and your organization must have access to<br />blocking rules. You can't promote RUM rules to `blocking`.</td>
 </tr>
 <tr>
     <td><a href="#delete_tag_rule"><CopyableCode code="delete_tag_rule" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td><a href="#parameter-hard_delete"><code>hard_delete</code></a></td>
-    <td>Delete a tag rule. By default the rule is soft-deleted so it can be recovered later&lt;br /&gt;and so that historical score data remains queryable. Pass `hard_delete=true` to remove&lt;br /&gt;the rule permanently. Deleting a `blocking` rule additionally requires the&lt;br /&gt;`telemetry_rules_activate` permission.</td>
+    <td>Delete a tag rule. By default the rule is soft-deleted so it can be recovered later<br />and so that historical score data remains queryable. Pass `hard_delete=true` to remove<br />the rule permanently. Deleting a `blocking` rule additionally requires the<br />`telemetry_rules_activate` permission.</td>
 </tr>
 </tbody>
 </table>
@@ -234,7 +234,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_tag_rule">
 
-Retrieve a single tag rule by ID. Optionally include the rule's current compliance&lt;br /&gt;score via the `include=score` query parameter. Rules belonging to other organizations&lt;br /&gt;cannot be retrieved.
+Retrieve a single tag rule by ID. Optionally include the rule's current compliance<br />score via the `include=score` query parameter. Rules belonging to other organizations<br />cannot be retrieved.
 
 ```sql
 SELECT
@@ -252,7 +252,7 @@ AND ts_end = '{{ ts_end }}'
 </TabItem>
 <TabItem value="list_tag_rules">
 
-Retrieve all tag rules for the organization. Optionally include disabled or deleted&lt;br /&gt;rules, filter by telemetry source, and include each rule's current compliance score&lt;br /&gt;via the `include=score` query parameter.
+Retrieve all tag rules for the organization. Optionally include disabled or deleted<br />rules, filter by telemetry source, and include each rule's current compliance score<br />via the `include=score` query parameter.
 
 ```sql
 SELECT
@@ -284,7 +284,7 @@ AND ts_end = '{{ ts_end }}'
 >
 <TabItem value="create_tag_rule">
 
-Create a new tag rule for the organization. The caller's organization is derived from&lt;br /&gt;the authenticated user; cross-organization creation is not supported. Fields such as&lt;br /&gt;`rule_id`, `version`, and the timestamp/audit fields are assigned by the server.
+Create a new tag rule for the organization. The caller's organization is derived from<br />the authenticated user; cross-organization creation is not supported. Fields such as<br />`rule_id`, `version`, and the timestamp/audit fields are assigned by the server.
 
 ```sql
 INSERT INTO datadog.organization.governance_tag_rules (
@@ -335,7 +335,7 @@ included
 >
 <TabItem value="update_tag_rule">
 
-Update one or more attributes of an existing tag rule. Only the fields supplied in the&lt;br /&gt;request body are modified; omitted fields retain their current values. The rule's&lt;br /&gt;`source` cannot be changed after creation.&lt;br /&gt;Promoting a rule from `surfacing` to `blocking` additionally requires the&lt;br /&gt;`telemetry_rules_activate` permission, and your organization must have access to&lt;br /&gt;blocking rules. You can't promote RUM rules to `blocking`.
+Update one or more attributes of an existing tag rule. Only the fields supplied in the<br />request body are modified; omitted fields retain their current values. The rule's<br />`source` cannot be changed after creation.<br />Promoting a rule from `surfacing` to `blocking` additionally requires the<br />`telemetry_rules_activate` permission, and your organization must have access to<br />blocking rules. You can't promote RUM rules to `blocking`.
 
 ```sql
 UPDATE datadog.organization.governance_tag_rules
@@ -362,7 +362,7 @@ included;
 >
 <TabItem value="delete_tag_rule">
 
-Delete a tag rule. By default the rule is soft-deleted so it can be recovered later&lt;br /&gt;and so that historical score data remains queryable. Pass `hard_delete=true` to remove&lt;br /&gt;the rule permanently. Deleting a `blocking` rule additionally requires the&lt;br /&gt;`telemetry_rules_activate` permission.
+Delete a tag rule. By default the rule is soft-deleted so it can be recovered later<br />and so that historical score data remains queryable. Pass `hard_delete=true` to remove<br />the rule permanently. Deleting a `blocking` rule additionally requires the<br />`telemetry_rules_activate` permission.
 
 ```sql
 DELETE FROM datadog.organization.governance_tag_rules

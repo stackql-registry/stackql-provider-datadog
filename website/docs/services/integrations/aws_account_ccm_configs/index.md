@@ -91,28 +91,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-aws_account_config_id"><code>aws_account_config_id</code></a></td>
     <td></td>
-    <td>Get the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report&lt;br /&gt;(CUR) 2.0 by config ID.</td>
+    <td>Get the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report<br />(CUR) 2.0 by config ID.</td>
 </tr>
 <tr>
     <td><a href="#create_awsaccount_ccmconfig"><CopyableCode code="create_awsaccount_ccmconfig" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-aws_account_config_id"><code>aws_account_config_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report&lt;br /&gt;(CUR) 2.0 by config ID.</td>
+    <td>Create the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report<br />(CUR) 2.0 by config ID.</td>
 </tr>
 <tr>
     <td><a href="#update_awsaccount_ccmconfig"><CopyableCode code="update_awsaccount_ccmconfig" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-aws_account_config_id"><code>aws_account_config_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report&lt;br /&gt;(CUR) 2.0 by config ID.</td>
+    <td>Update the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report<br />(CUR) 2.0 by config ID.</td>
 </tr>
 <tr>
     <td><a href="#delete_awsaccount_ccmconfig"><CopyableCode code="delete_awsaccount_ccmconfig" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-aws_account_config_id"><code>aws_account_config_id</code></a></td>
     <td></td>
-    <td>Delete the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report&lt;br /&gt;(CUR) 2.0 by config ID.</td>
+    <td>Delete the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report<br />(CUR) 2.0 by config ID.</td>
 </tr>
 </tbody>
 </table>
@@ -153,7 +153,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_awsaccount_ccmconfig">
 
-Get the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report&lt;br /&gt;(CUR) 2.0 by config ID.
+Get the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report<br />(CUR) 2.0 by config ID.
 
 ```sql
 SELECT
@@ -179,7 +179,7 @@ WHERE aws_account_config_id = '{{ aws_account_config_id }}' -- required
 >
 <TabItem value="create_awsaccount_ccmconfig">
 
-Create the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report&lt;br /&gt;(CUR) 2.0 by config ID.
+Create the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report<br />(CUR) 2.0 by config ID.
 
 ```sql
 INSERT INTO datadog.integrations.aws_account_ccm_configs (
@@ -231,7 +231,7 @@ data
 >
 <TabItem value="update_awsaccount_ccmconfig">
 
-Update the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report&lt;br /&gt;(CUR) 2.0 by config ID.
+Update the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report<br />(CUR) 2.0 by config ID.
 
 ```sql
 UPDATE datadog.integrations.aws_account_ccm_configs
@@ -257,7 +257,7 @@ data;
 >
 <TabItem value="delete_awsaccount_ccmconfig">
 
-Delete the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report&lt;br /&gt;(CUR) 2.0 by config ID.
+Delete the Cloud Cost Management config for an AWS Account Integration Config using Cost and Usage Report<br />(CUR) 2.0 by config ID.
 
 ```sql
 DELETE FROM datadog.integrations.aws_account_ccm_configs

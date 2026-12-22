@@ -55,21 +55,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-feature_flag_id"><code>feature_flag_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td><a href="#parameter-creation_source"><code>creation_source</code></a></td>
-    <td>Adds a single new variant to an existing feature flag. This endpoint is&lt;br /&gt;additive-only: it never modifies existing variants. A request whose `key`&lt;br /&gt;already exists on the flag is rejected with `409 Conflict`; a `value`&lt;br /&gt;whose type does not match the flag's `value_type` is rejected with `400`.&lt;br /&gt;The server generates the variant UUID and returns it in the response body;&lt;br /&gt;callers (for example, the flag-migration tool) need this UUID to reference&lt;br /&gt;the new variant in subsequent allocation syncs.</td>
+    <td>Adds a single new variant to an existing feature flag. This endpoint is<br />additive-only: it never modifies existing variants. A request whose `key`<br />already exists on the flag is rejected with `409 Conflict`; a `value`<br />whose type does not match the flag's `value_type` is rejected with `400`.<br />The server generates the variant UUID and returns it in the response body;<br />callers (for example, the flag-migration tool) need this UUID to reference<br />the new variant in subsequent allocation syncs.</td>
 </tr>
 <tr>
     <td><a href="#update_variant_for_feature_flag"><CopyableCode code="update_variant_for_feature_flag" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-feature_flag_id"><code>feature_flag_id</code></a>, <a href="#parameter-variant_id"><code>variant_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td><a href="#parameter-creation_source"><code>creation_source</code></a></td>
-    <td>Updates the name and value of an existing variant on a feature flag.&lt;br /&gt;When backend approvals are enabled and this change requires approval, callers without the Feature Flag Approvals Override permission receive `201 Created` with a persisted suggestion, in the same format as the `GetFlagSuggestion` response. The change is not applied until the suggestion is approved and applied. Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`, `RejectFlagSuggestion`, or `DeleteFlagSuggestion`.&lt;br /&gt;While backend approvals are enabled, a conflicting suggestion that is pending, or approved but not yet applied, returns `409 Conflict` without applying the change, including for callers with override permission or when approval is no longer required.</td>
+    <td>Updates the name and value of an existing variant on a feature flag.<br />When backend approvals are enabled and this change requires approval, callers without the Feature Flag Approvals Override permission receive `201 Created` with a persisted suggestion, in the same format as the `GetFlagSuggestion` response. The change is not applied until the suggestion is approved and applied. Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`, `RejectFlagSuggestion`, or `DeleteFlagSuggestion`.<br />While backend approvals are enabled, a conflicting suggestion that is pending, or approved but not yet applied, returns `409 Conflict` without applying the change, including for callers with override permission or when approval is no longer required.</td>
 </tr>
 <tr>
     <td><a href="#delete_variant_from_feature_flag"><CopyableCode code="delete_variant_from_feature_flag" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-feature_flag_id"><code>feature_flag_id</code></a>, <a href="#parameter-variant_id"><code>variant_id</code></a></td>
     <td><a href="#parameter-creation_source"><code>creation_source</code></a></td>
-    <td>Deletes a variant from a feature flag.&lt;br /&gt;When backend approvals are enabled and this change requires approval, callers without the Feature Flag Approvals Override permission receive `201 Created` with a persisted suggestion, in the same format as the `GetFlagSuggestion` response. The change is not applied until the suggestion is approved and applied. Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`, `RejectFlagSuggestion`, or `DeleteFlagSuggestion`.&lt;br /&gt;While backend approvals are enabled, a conflicting suggestion that is pending, or approved but not yet applied, returns `409 Conflict` without applying the change, including for callers with override permission or when approval is no longer required.</td>
+    <td>Deletes a variant from a feature flag.<br />When backend approvals are enabled and this change requires approval, callers without the Feature Flag Approvals Override permission receive `201 Created` with a persisted suggestion, in the same format as the `GetFlagSuggestion` response. The change is not applied until the suggestion is approved and applied. Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`, `RejectFlagSuggestion`, or `DeleteFlagSuggestion`.<br />While backend approvals are enabled, a conflicting suggestion that is pending, or approved but not yet applied, returns `409 Conflict` without applying the change, including for callers with override permission or when approval is no longer required.</td>
 </tr>
 </tbody>
 </table>
@@ -121,7 +121,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create_variant_for_feature_flag">
 
-Adds a single new variant to an existing feature flag. This endpoint is&lt;br /&gt;additive-only: it never modifies existing variants. A request whose `key`&lt;br /&gt;already exists on the flag is rejected with `409 Conflict`; a `value`&lt;br /&gt;whose type does not match the flag's `value_type` is rejected with `400`.&lt;br /&gt;The server generates the variant UUID and returns it in the response body;&lt;br /&gt;callers (for example, the flag-migration tool) need this UUID to reference&lt;br /&gt;the new variant in subsequent allocation syncs.
+Adds a single new variant to an existing feature flag. This endpoint is<br />additive-only: it never modifies existing variants. A request whose `key`<br />already exists on the flag is rejected with `409 Conflict`; a `value`<br />whose type does not match the flag's `value_type` is rejected with `400`.<br />The server generates the variant UUID and returns it in the response body;<br />callers (for example, the flag-migration tool) need this UUID to reference<br />the new variant in subsequent allocation syncs.
 
 ```sql
 INSERT INTO datadog.software_delivery.feature_flag_variants (
@@ -175,7 +175,7 @@ data
 >
 <TabItem value="update_variant_for_feature_flag">
 
-Updates the name and value of an existing variant on a feature flag.&lt;br /&gt;When backend approvals are enabled and this change requires approval, callers without the Feature Flag Approvals Override permission receive `201 Created` with a persisted suggestion, in the same format as the `GetFlagSuggestion` response. The change is not applied until the suggestion is approved and applied. Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`, `RejectFlagSuggestion`, or `DeleteFlagSuggestion`.&lt;br /&gt;While backend approvals are enabled, a conflicting suggestion that is pending, or approved but not yet applied, returns `409 Conflict` without applying the change, including for callers with override permission or when approval is no longer required.
+Updates the name and value of an existing variant on a feature flag.<br />When backend approvals are enabled and this change requires approval, callers without the Feature Flag Approvals Override permission receive `201 Created` with a persisted suggestion, in the same format as the `GetFlagSuggestion` response. The change is not applied until the suggestion is approved and applied. Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`, `RejectFlagSuggestion`, or `DeleteFlagSuggestion`.<br />While backend approvals are enabled, a conflicting suggestion that is pending, or approved but not yet applied, returns `409 Conflict` without applying the change, including for callers with override permission or when approval is no longer required.
 
 ```sql
 REPLACE datadog.software_delivery.feature_flag_variants
@@ -201,7 +201,7 @@ AND creation_source = '{{ creation_source}}';
 >
 <TabItem value="delete_variant_from_feature_flag">
 
-Deletes a variant from a feature flag.&lt;br /&gt;When backend approvals are enabled and this change requires approval, callers without the Feature Flag Approvals Override permission receive `201 Created` with a persisted suggestion, in the same format as the `GetFlagSuggestion` response. The change is not applied until the suggestion is approved and applied. Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`, `RejectFlagSuggestion`, or `DeleteFlagSuggestion`.&lt;br /&gt;While backend approvals are enabled, a conflicting suggestion that is pending, or approved but not yet applied, returns `409 Conflict` without applying the change, including for callers with override permission or when approval is no longer required.
+Deletes a variant from a feature flag.<br />When backend approvals are enabled and this change requires approval, callers without the Feature Flag Approvals Override permission receive `201 Created` with a persisted suggestion, in the same format as the `GetFlagSuggestion` response. The change is not applied until the suggestion is approved and applied. Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`, `RejectFlagSuggestion`, or `DeleteFlagSuggestion`.<br />While backend approvals are enabled, a conflicting suggestion that is pending, or approved but not yet applied, returns `409 Conflict` without applying the change, including for callers with override permission or when approval is no longer required.
 
 ```sql
 DELETE FROM datadog.software_delivery.feature_flag_variants

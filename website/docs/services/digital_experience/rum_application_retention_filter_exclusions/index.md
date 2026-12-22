@@ -136,28 +136,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-app_id"><code>app_id</code></a></td>
     <td></td>
-    <td>Get the list of exclusion filters for a RUM application.&lt;br /&gt;The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) is always returned first.</td>
+    <td>Get the list of exclusion filters for a RUM application.<br />The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) is always returned first.</td>
 </tr>
 <tr>
     <td><a href="#create_exclusion_filter"><CopyableCode code="create_exclusion_filter" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-app_id"><code>app_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create an exclusion filter for a RUM application.&lt;br /&gt;Returns the created exclusion filter when the request is successful.</td>
+    <td>Create an exclusion filter for a RUM application.<br />Returns the created exclusion filter when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#update_exclusion_filter"><CopyableCode code="update_exclusion_filter" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-app_id"><code>app_id</code></a>, <a href="#parameter-ef_id"><code>ef_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update an exclusion filter for a RUM application.&lt;br /&gt;For the built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`), only `enabled` can be&lt;br /&gt;updated; `name`, `event_type`, and `query` must be omitted.&lt;br /&gt;Returns the updated exclusion filter when the request is successful.</td>
+    <td>Update an exclusion filter for a RUM application.<br />For the built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`), only `enabled` can be<br />updated; `name`, `event_type`, and `query` must be omitted.<br />Returns the updated exclusion filter when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#delete_exclusion_filter"><CopyableCode code="delete_exclusion_filter" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-app_id"><code>app_id</code></a>, <a href="#parameter-ef_id"><code>ef_id</code></a></td>
     <td></td>
-    <td>Delete an exclusion filter for a RUM application.&lt;br /&gt;The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) cannot be deleted;&lt;br /&gt;attempting to do so returns a `405 Method Not Allowed` response.</td>
+    <td>Delete an exclusion filter for a RUM application.<br />The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) cannot be deleted;<br />attempting to do so returns a `405 Method Not Allowed` response.</td>
 </tr>
 </tbody>
 </table>
@@ -220,7 +220,7 @@ AND ef_id = '{{ ef_id }}' -- required
 </TabItem>
 <TabItem value="list_exclusion_filters">
 
-Get the list of exclusion filters for a RUM application.&lt;br /&gt;The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) is always returned first.
+Get the list of exclusion filters for a RUM application.<br />The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) is always returned first.
 
 ```sql
 SELECT
@@ -247,7 +247,7 @@ WHERE app_id = '{{ app_id }}' -- required
 >
 <TabItem value="create_exclusion_filter">
 
-Create an exclusion filter for a RUM application.&lt;br /&gt;Returns the created exclusion filter when the request is successful.
+Create an exclusion filter for a RUM application.<br />Returns the created exclusion filter when the request is successful.
 
 ```sql
 INSERT INTO datadog.digital_experience.rum_application_retention_filter_exclusions (
@@ -296,7 +296,7 @@ data
 >
 <TabItem value="update_exclusion_filter">
 
-Update an exclusion filter for a RUM application.&lt;br /&gt;For the built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`), only `enabled` can be&lt;br /&gt;updated; `name`, `event_type`, and `query` must be omitted.&lt;br /&gt;Returns the updated exclusion filter when the request is successful.
+Update an exclusion filter for a RUM application.<br />For the built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`), only `enabled` can be<br />updated; `name`, `event_type`, and `query` must be omitted.<br />Returns the updated exclusion filter when the request is successful.
 
 ```sql
 UPDATE datadog.digital_experience.rum_application_retention_filter_exclusions
@@ -323,7 +323,7 @@ data;
 >
 <TabItem value="delete_exclusion_filter">
 
-Delete an exclusion filter for a RUM application.&lt;br /&gt;The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) cannot be deleted;&lt;br /&gt;attempting to do so returns a `405 Method Not Allowed` response.
+Delete an exclusion filter for a RUM application.<br />The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) cannot be deleted;<br />attempting to do so returns a `405 Method Not Allowed` response.
 
 ```sql
 DELETE FROM datadog.digital_experience.rum_application_retention_filter_exclusions

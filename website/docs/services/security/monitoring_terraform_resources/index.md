@@ -89,14 +89,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-resource_type"><code>resource_type</code></a>, <a href="#parameter-resource_id"><code>resource_id</code></a></td>
     <td></td>
-    <td>Export a security monitoring resource to a Terraform configuration.&lt;br /&gt;The `resource_type` path parameter specifies the type of resource to export&lt;br /&gt;and must be one of `suppressions`, `critical_assets`, `security_filters`, or `rules`.&lt;br /&gt;For `rules`, partner rules cannot be exported and return a 400 error.</td>
+    <td>Export a security monitoring resource to a Terraform configuration.<br />The `resource_type` path parameter specifies the type of resource to export<br />and must be one of `suppressions`, `critical_assets`, `security_filters`, or `rules`.<br />For `rules`, partner rules cannot be exported and return a 400 error.</td>
 </tr>
 <tr>
     <td><a href="#convert_security_monitoring_terraform_resource"><CopyableCode code="convert_security_monitoring_terraform_resource" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-resource_type"><code>resource_type</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Convert a security monitoring resource that doesn't (yet) exist from JSON to Terraform.&lt;br /&gt;The `resource_type` path parameter specifies the type of resource to convert&lt;br /&gt;and must be one of `suppressions`, `critical_assets`, `security_filters`, or `rules`.</td>
+    <td>Convert a security monitoring resource that doesn't (yet) exist from JSON to Terraform.<br />The `resource_type` path parameter specifies the type of resource to convert<br />and must be one of `suppressions`, `critical_assets`, `security_filters`, or `rules`.</td>
 </tr>
 </tbody>
 </table>
@@ -142,7 +142,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="export_security_monitoring_terraform_resource">
 
-Export a security monitoring resource to a Terraform configuration.&lt;br /&gt;The `resource_type` path parameter specifies the type of resource to export&lt;br /&gt;and must be one of `suppressions`, `critical_assets`, `security_filters`, or `rules`.&lt;br /&gt;For `rules`, partner rules cannot be exported and return a 400 error.
+Export a security monitoring resource to a Terraform configuration.<br />The `resource_type` path parameter specifies the type of resource to export<br />and must be one of `suppressions`, `critical_assets`, `security_filters`, or `rules`.<br />For `rules`, partner rules cannot be exported and return a 400 error.
 
 ```sql
 SELECT
@@ -170,7 +170,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="convert_security_monitoring_terraform_resource">
 
-Convert a security monitoring resource that doesn't (yet) exist from JSON to Terraform.&lt;br /&gt;The `resource_type` path parameter specifies the type of resource to convert&lt;br /&gt;and must be one of `suppressions`, `critical_assets`, `security_filters`, or `rules`.
+Convert a security monitoring resource that doesn't (yet) exist from JSON to Terraform.<br />The `resource_type` path parameter specifies the type of resource to convert<br />and must be one of `suppressions`, `critical_assets`, `security_filters`, or `rules`.
 
 ```sql
 EXEC datadog.security.monitoring_terraform_resources.convert_security_monitoring_terraform_resource 

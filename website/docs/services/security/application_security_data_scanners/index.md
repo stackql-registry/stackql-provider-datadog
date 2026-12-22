@@ -119,35 +119,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-scanner_id"><code>scanner_id</code></a></td>
     <td></td>
-    <td>Get one API data scanner, default or custom, by its identifier.&lt;br /&gt;An unknown identifier returns `404`.</td>
+    <td>Get one API data scanner, default or custom, by its identifier.<br />An unknown identifier returns `404`.</td>
 </tr>
 <tr>
     <td><a href="#list_application_security_data_scanners"><CopyableCode code="list_application_security_data_scanners" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>List every sensitive data scanner applied to the API endpoints of the organization: the Datadog default&lt;br /&gt;scanners, with the organization's changes, then the organization's custom scanners.&lt;br /&gt;&lt;br /&gt;The list is complete. It is not paginated and accepts no pagination parameters: one response always holds&lt;br /&gt;every scanner of the organization.</td>
+    <td>List every sensitive data scanner applied to the API endpoints of the organization: the Datadog default<br />scanners, with the organization's changes, then the organization's custom scanners.<br /><br />The list is complete. It is not paginated and accepts no pagination parameters: one response always holds<br />every scanner of the organization.</td>
 </tr>
 <tr>
     <td><a href="#create_application_security_data_scanner"><CopyableCode code="create_application_security_data_scanner" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a custom sensitive data scanner for the API endpoints of the organization.&lt;br /&gt;The server generates the scanner ID. New scanners start enabled.&lt;br /&gt;The scanner needs a `name`, `tags` with `category` and `type`, and at least one of `key` or `value`.</td>
+    <td>Create a custom sensitive data scanner for the API endpoints of the organization.<br />The server generates the scanner ID. New scanners start enabled.<br />The scanner needs a `name`, `tags` with `category` and `type`, and at least one of `key` or `value`.</td>
 </tr>
 <tr>
     <td><a href="#update_application_security_data_scanner"><CopyableCode code="update_application_security_data_scanner" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-scanner_id"><code>scanner_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Replace an API data scanner by its identifier.&lt;br /&gt;&lt;br /&gt;For a custom scanner, every attribute is replaced, so send the full scanner: `name`, `tags` with `category`&lt;br /&gt;and `type`, at least one of `key` or `value`, and `is_enabled`.&lt;br /&gt;For a Datadog default scanner, only `is_enabled` is applied: use it to turn the scanner on or off.&lt;br /&gt;The other attributes are ignored.&lt;br /&gt;&lt;br /&gt;`is_enabled` is always required, so a missing field never turns a scanner off.&lt;br /&gt;An unknown identifier returns `404`.</td>
+    <td>Replace an API data scanner by its identifier.<br /><br />For a custom scanner, every attribute is replaced, so send the full scanner: `name`, `tags` with `category`<br />and `type`, at least one of `key` or `value`, and `is_enabled`.<br />For a Datadog default scanner, only `is_enabled` is applied: use it to turn the scanner on or off.<br />The other attributes are ignored.<br /><br />`is_enabled` is always required, so a missing field never turns a scanner off.<br />An unknown identifier returns `404`.</td>
 </tr>
 <tr>
     <td><a href="#delete_application_security_data_scanner"><CopyableCode code="delete_application_security_data_scanner" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-scanner_id"><code>scanner_id</code></a></td>
     <td></td>
-    <td>Delete a custom API data scanner by its identifier.&lt;br /&gt;Datadog default scanners can't be deleted: the request returns `400`. Turn a default scanner off with&lt;br /&gt;`UpdateApplicationSecurityDataScanner` and `is_enabled` set to `false` instead.&lt;br /&gt;An unknown identifier returns `404`.</td>
+    <td>Delete a custom API data scanner by its identifier.<br />Datadog default scanners can't be deleted: the request returns `400`. Turn a default scanner off with<br />`UpdateApplicationSecurityDataScanner` and `is_enabled` set to `false` instead.<br />An unknown identifier returns `404`.</td>
 </tr>
 </tbody>
 </table>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_application_security_data_scanner">
 
-Get one API data scanner, default or custom, by its identifier.&lt;br /&gt;An unknown identifier returns `404`.
+Get one API data scanner, default or custom, by its identifier.<br />An unknown identifier returns `404`.
 
 ```sql
 SELECT
@@ -203,7 +203,7 @@ WHERE scanner_id = '{{ scanner_id }}' -- required
 </TabItem>
 <TabItem value="list_application_security_data_scanners">
 
-List every sensitive data scanner applied to the API endpoints of the organization: the Datadog default&lt;br /&gt;scanners, with the organization's changes, then the organization's custom scanners.&lt;br /&gt;&lt;br /&gt;The list is complete. It is not paginated and accepts no pagination parameters: one response always holds&lt;br /&gt;every scanner of the organization.
+List every sensitive data scanner applied to the API endpoints of the organization: the Datadog default<br />scanners, with the organization's changes, then the organization's custom scanners.<br /><br />The list is complete. It is not paginated and accepts no pagination parameters: one response always holds<br />every scanner of the organization.
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ FROM datadog.security.application_security_data_scanners
 >
 <TabItem value="create_application_security_data_scanner">
 
-Create a custom sensitive data scanner for the API endpoints of the organization.&lt;br /&gt;The server generates the scanner ID. New scanners start enabled.&lt;br /&gt;The scanner needs a `name`, `tags` with `category` and `type`, and at least one of `key` or `value`.
+Create a custom sensitive data scanner for the API endpoints of the organization.<br />The server generates the scanner ID. New scanners start enabled.<br />The scanner needs a `name`, `tags` with `category` and `type`, and at least one of `key` or `value`.
 
 ```sql
 INSERT INTO datadog.security.application_security_data_scanners (
@@ -291,7 +291,7 @@ data
 >
 <TabItem value="update_application_security_data_scanner">
 
-Replace an API data scanner by its identifier.&lt;br /&gt;&lt;br /&gt;For a custom scanner, every attribute is replaced, so send the full scanner: `name`, `tags` with `category`&lt;br /&gt;and `type`, at least one of `key` or `value`, and `is_enabled`.&lt;br /&gt;For a Datadog default scanner, only `is_enabled` is applied: use it to turn the scanner on or off.&lt;br /&gt;The other attributes are ignored.&lt;br /&gt;&lt;br /&gt;`is_enabled` is always required, so a missing field never turns a scanner off.&lt;br /&gt;An unknown identifier returns `404`.
+Replace an API data scanner by its identifier.<br /><br />For a custom scanner, every attribute is replaced, so send the full scanner: `name`, `tags` with `category`<br />and `type`, at least one of `key` or `value`, and `is_enabled`.<br />For a Datadog default scanner, only `is_enabled` is applied: use it to turn the scanner on or off.<br />The other attributes are ignored.<br /><br />`is_enabled` is always required, so a missing field never turns a scanner off.<br />An unknown identifier returns `404`.
 
 ```sql
 REPLACE datadog.security.application_security_data_scanners
@@ -317,7 +317,7 @@ data;
 >
 <TabItem value="delete_application_security_data_scanner">
 
-Delete a custom API data scanner by its identifier.&lt;br /&gt;Datadog default scanners can't be deleted: the request returns `400`. Turn a default scanner off with&lt;br /&gt;`UpdateApplicationSecurityDataScanner` and `is_enabled` set to `false` instead.&lt;br /&gt;An unknown identifier returns `404`.
+Delete a custom API data scanner by its identifier.<br />Datadog default scanners can't be deleted: the request returns `400`. Turn a default scanner off with<br />`UpdateApplicationSecurityDataScanner` and `is_enabled` set to `false` instead.<br />An unknown identifier returns `404`.
 
 ```sql
 DELETE FROM datadog.security.application_security_data_scanners

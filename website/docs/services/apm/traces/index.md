@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-trace_id"><code>trace_id</code></a></td>
     <td><a href="#parameter-include_fields"><code>include_fields</code></a></td>
-    <td>Retrieve a full APM trace by its trace ID, including every span in the trace.&lt;br /&gt;Traces are returned from live storage when available and fall back to longer-term storage.&lt;br /&gt;A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means&lt;br /&gt;no trace with this ID is available, such as when the trace is outside the retention period.&lt;br /&gt;This endpoint is rate limited to `200` requests per minute per organization.&lt;br /&gt;For very large traces, use Get a pruned trace by ID, or set `include_fields` to keep only the tags you need.</td>
+    <td>Retrieve a full APM trace by its trace ID, including every span in the trace.<br />Traces are returned from live storage when available and fall back to longer-term storage.<br />A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means<br />no trace with this ID is available, such as when the trace is outside the retention period.<br />This endpoint is rate limited to `200` requests per minute per organization.<br />For very large traces, use Get a pruned trace by ID, or set `include_fields` to keep only the tags you need.</td>
 </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_trace_by_id">
 
-Retrieve a full APM trace by its trace ID, including every span in the trace.&lt;br /&gt;Traces are returned from live storage when available and fall back to longer-term storage.&lt;br /&gt;A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means&lt;br /&gt;no trace with this ID is available, such as when the trace is outside the retention period.&lt;br /&gt;This endpoint is rate limited to `200` requests per minute per organization.&lt;br /&gt;For very large traces, use Get a pruned trace by ID, or set `include_fields` to keep only the tags you need.
+Retrieve a full APM trace by its trace ID, including every span in the trace.<br />Traces are returned from live storage when available and fall back to longer-term storage.<br />A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means<br />no trace with this ID is available, such as when the trace is outside the retention period.<br />This endpoint is rate limited to `200` requests per minute per organization.<br />For very large traces, use Get a pruned trace by ID, or set `include_fields` to keep only the tags you need.
 
 ```sql
 SELECT

@@ -55,14 +55,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-issue_id"><code>issue_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Add a team as an owner of an issue by `issue_id`, with the `manual` reason. Adding a team that already owns the&lt;br /&gt;issue keeps its current reason. The response includes the issue's team owners.</td>
+    <td>Add a team as an owner of an issue by `issue_id`, with the `manual` reason. Adding a team that already owns the<br />issue keeps its current reason. The response includes the issue's team owners.</td>
 </tr>
 <tr>
     <td><a href="#remove_error_tracking_issue_team_owner"><CopyableCode code="remove_error_tracking_issue_team_owner" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-issue_id"><code>issue_id</code></a>, <a href="#parameter-team_id"><code>team_id</code></a></td>
     <td></td>
-    <td>Remove a team from the owners of an issue by `issue_id` and `team_id`, whatever its ownership reason. Automatic&lt;br /&gt;ownership does not add the team back. Removing a team that does not own the issue succeeds.</td>
+    <td>Remove a team from the owners of an issue by `issue_id` and `team_id`, whatever its ownership reason. Automatic<br />ownership does not add the team back. Removing a team that does not own the issue succeeds.</td>
 </tr>
 </tbody>
 </table>
@@ -109,7 +109,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="add_error_tracking_issue_team_owner">
 
-Add a team as an owner of an issue by `issue_id`, with the `manual` reason. Adding a team that already owns the&lt;br /&gt;issue keeps its current reason. The response includes the issue's team owners.
+Add a team as an owner of an issue by `issue_id`, with the `manual` reason. Adding a team that already owns the<br />issue keeps its current reason. The response includes the issue's team owners.
 
 ```sql
 INSERT INTO datadog.service_management.error_tracking_issue_team_owners (
@@ -155,7 +155,7 @@ included
 >
 <TabItem value="remove_error_tracking_issue_team_owner">
 
-Remove a team from the owners of an issue by `issue_id` and `team_id`, whatever its ownership reason. Automatic&lt;br /&gt;ownership does not add the team back. Removing a team that does not own the issue succeeds.
+Remove a team from the owners of an issue by `issue_id` and `team_id`, whatever its ownership reason. Automatic<br />ownership does not add the team back. Removing a team that does not own the issue succeeds.
 
 ```sql
 DELETE FROM datadog.service_management.error_tracking_issue_team_owners

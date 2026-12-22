@@ -196,7 +196,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td><a href="#parameter-include"><code>include</code></a></td>
-    <td>Import an incident from an external system. This endpoint allows you to create incidents with&lt;br /&gt;historical data such as custom timestamps for detection, declaration, and resolution.&lt;br /&gt;Imported incidents do not execute integrations or notification rules.</td>
+    <td>Import an incident from an external system. This endpoint allows you to create incidents with<br />historical data such as custom timestamps for detection, declaration, and resolution.<br />Imported incidents do not execute integrations or notification rules.</td>
 </tr>
 </tbody>
 </table>
@@ -437,7 +437,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="import_incident">
 
-Import an incident from an external system. This endpoint allows you to create incidents with&lt;br /&gt;historical data such as custom timestamps for detection, declaration, and resolution.&lt;br /&gt;Imported incidents do not execute integrations or notification rules.
+Import an incident from an external system. This endpoint allows you to create incidents with<br />historical data such as custom timestamps for detection, declaration, and resolution.<br />Imported incidents do not execute integrations or notification rules.
 
 ```sql
 EXEC datadog.service_management.incidents.import_incident 

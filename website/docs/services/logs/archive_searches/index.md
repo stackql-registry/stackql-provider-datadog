@@ -126,28 +126,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>List the organization's Archive Searches that haven't expired, up to 5,000. When more&lt;br /&gt;exist, `meta.truncated` is `true`.</td>
+    <td>List the organization's Archive Searches that haven't expired, up to 5,000. When more<br />exist, `meta.truncated` is `true`.</td>
 </tr>
 <tr>
     <td><a href="#create_archive_search"><CopyableCode code="create_archive_search" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Start a search over the logs stored in an archive.&lt;br /&gt;&lt;br /&gt;Without a `rehydration` object, the search only scans the archive and reports how much data&lt;br /&gt;matched. With one, the matched logs are also indexed into a retained historical view, which&lt;br /&gt;requires the `logs_write_historical_view` permission.&lt;br /&gt;&lt;br /&gt;The public API does not provide a scan-size estimate before creating an Archive Search.&lt;br /&gt;After the search completes, use the &#91;Get an Archive Search&#93;&#91;1&#93;&lt;br /&gt;endpoint to retrieve the final `bytes_scanned` and `events_scanned` totals, which report the actual data scanned.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/</td>
+    <td>Start a search over the logs stored in an archive.<br /><br />Without a `rehydration` object, the search only scans the archive and reports how much data<br />matched. With one, the matched logs are also indexed into a retained historical view, which<br />requires the `logs_write_historical_view` permission.<br /><br />The public API does not provide a scan-size estimate before creating an Archive Search.<br />After the search completes, use the &#91;Get an Archive Search&#93;&#91;1&#93;<br />endpoint to retrieve the final `bytes_scanned` and `events_scanned` totals, which report the actual data scanned.<br /><br />&#91;1&#93;: https:​//docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/</td>
 </tr>
 <tr>
     <td><a href="#rehydrate_archive_search"><CopyableCode code="rehydrate_archive_search" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-archive_search_id"><code>archive_search_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Turn a plain Archive Search into a Search & Rehydration by indexing the matched logs into a&lt;br /&gt;retained historical view. Rehydration is the only thing this endpoint can change, and it only&lt;br /&gt;applies to a search that has already finished scanning.</td>
+    <td>Turn a plain Archive Search into a Search & Rehydration by indexing the matched logs into a<br />retained historical view. Rehydration is the only thing this endpoint can change, and it only<br />applies to a search that has already finished scanning.</td>
 </tr>
 <tr>
     <td><a href="#cancel_archive_search"><CopyableCode code="cancel_archive_search" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-archive_search_id"><code>archive_search_id</code></a></td>
     <td></td>
-    <td>Cancel a running Archive Search. Cancelling an Archive Search that has already finished is a&lt;br /&gt;no-op: it returns the resource unchanged instead of returning an error.</td>
+    <td>Cancel a running Archive Search. Cancelling an Archive Search that has already finished is a<br />no-op: it returns the resource unchanged instead of returning an error.</td>
 </tr>
 </tbody>
 </table>
@@ -203,7 +203,7 @@ WHERE archive_search_id = '{{ archive_search_id }}' -- required
 </TabItem>
 <TabItem value="list_archive_searches">
 
-List the organization's Archive Searches that haven't expired, up to 5,000. When more&lt;br /&gt;exist, `meta.truncated` is `true`.
+List the organization's Archive Searches that haven't expired, up to 5,000. When more<br />exist, `meta.truncated` is `true`.
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ FROM datadog.logs.archive_searches
 >
 <TabItem value="create_archive_search">
 
-Start a search over the logs stored in an archive.&lt;br /&gt;&lt;br /&gt;Without a `rehydration` object, the search only scans the archive and reports how much data&lt;br /&gt;matched. With one, the matched logs are also indexed into a retained historical view, which&lt;br /&gt;requires the `logs_write_historical_view` permission.&lt;br /&gt;&lt;br /&gt;The public API does not provide a scan-size estimate before creating an Archive Search.&lt;br /&gt;After the search completes, use the &#91;Get an Archive Search&#93;&#91;1&#93;&lt;br /&gt;endpoint to retrieve the final `bytes_scanned` and `events_scanned` totals, which report the actual data scanned.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/
+Start a search over the logs stored in an archive.<br /><br />Without a `rehydration` object, the search only scans the archive and reports how much data<br />matched. With one, the matched logs are also indexed into a retained historical view, which<br />requires the `logs_write_historical_view` permission.<br /><br />The public API does not provide a scan-size estimate before creating an Archive Search.<br />After the search completes, use the &#91;Get an Archive Search&#93;&#91;1&#93;<br />endpoint to retrieve the final `bytes_scanned` and `events_scanned` totals, which report the actual data scanned.<br /><br />&#91;1&#93;: https:​//docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/
 
 ```sql
 INSERT INTO datadog.logs.archive_searches (
@@ -278,7 +278,7 @@ data
 >
 <TabItem value="rehydrate_archive_search">
 
-Turn a plain Archive Search into a Search & Rehydration by indexing the matched logs into a&lt;br /&gt;retained historical view. Rehydration is the only thing this endpoint can change, and it only&lt;br /&gt;applies to a search that has already finished scanning.
+Turn a plain Archive Search into a Search & Rehydration by indexing the matched logs into a<br />retained historical view. Rehydration is the only thing this endpoint can change, and it only<br />applies to a search that has already finished scanning.
 
 ```sql
 UPDATE datadog.logs.archive_searches
@@ -306,7 +306,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="cancel_archive_search">
 
-Cancel a running Archive Search. Cancelling an Archive Search that has already finished is a&lt;br /&gt;no-op: it returns the resource unchanged instead of returning an error.
+Cancel a running Archive Search. Cancelling an Archive Search that has already finished is a<br />no-op: it returns the resource unchanged instead of returning an error.
 
 ```sql
 EXEC datadog.logs.archive_searches.cancel_archive_search 

@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[product]"><code>filter[product]</code></a></td>
-    <td>Retrieve the list of governance insights available to the organization. Each insight&lt;br /&gt;reports the query used to compute it, so that the value can be computed client-side.&lt;br /&gt;Insights can be filtered by product.</td>
+    <td>Retrieve the list of governance insights available to the organization. Each insight<br />reports the query used to compute it, so that the value can be computed client-side.<br />Insights can be filtered by product.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_governance_insights">
 
-Retrieve the list of governance insights available to the organization. Each insight&lt;br /&gt;reports the query used to compute it, so that the value can be computed client-side.&lt;br /&gt;Insights can be filtered by product.
+Retrieve the list of governance insights available to the organization. Each insight<br />reports the query used to compute it, so that the value can be computed client-side.<br />Insights can be filtered by product.
 
 ```sql
 SELECT

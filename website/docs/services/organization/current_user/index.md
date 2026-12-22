@@ -94,14 +94,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the user associated with the current authentication context.&lt;br /&gt;The response includes the user's profile attributes (name, email, handle,&lt;br /&gt;status, MFA state), along with related resources: the user's organization,&lt;br /&gt;assigned roles with their granted permissions, and team-scoped roles.&lt;br /&gt;No additional permissions are required beyond valid authentication.</td>
+    <td>Get the user associated with the current authentication context.<br />The response includes the user's profile attributes (name, email, handle,<br />status, MFA state), along with related resources: the user's organization,<br />assigned roles with their granted permissions, and team-scoped roles.<br />No additional permissions are required beyond valid authentication.</td>
 </tr>
 <tr>
     <td><a href="#update_current_user"><CopyableCode code="update_current_user" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Edit the profile of the currently authenticated user. Updatable fields&lt;br /&gt;include `name`, `title`, `email`, and `disabled` status. The `id` field&lt;br /&gt;in the request body must match the authenticated user's UUID; a mismatch&lt;br /&gt;returns a 422 error. Email address changes are recorded in the audit trail.&lt;br /&gt;Requires the `user_self_profile_write` permission.</td>
+    <td>Edit the profile of the currently authenticated user. Updatable fields<br />include `name`, `title`, `email`, and `disabled` status. The `id` field<br />in the request body must match the authenticated user's UUID; a mismatch<br />returns a 422 error. Email address changes are recorded in the audit trail.<br />Requires the `user_self_profile_write` permission.</td>
 </tr>
 </tbody>
 </table>
@@ -137,7 +137,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_current_user">
 
-Get the user associated with the current authentication context.&lt;br /&gt;The response includes the user's profile attributes (name, email, handle,&lt;br /&gt;status, MFA state), along with related resources: the user's organization,&lt;br /&gt;assigned roles with their granted permissions, and team-scoped roles.&lt;br /&gt;No additional permissions are required beyond valid authentication.
+Get the user associated with the current authentication context.<br />The response includes the user's profile attributes (name, email, handle,<br />status, MFA state), along with related resources: the user's organization,<br />assigned roles with their granted permissions, and team-scoped roles.<br />No additional permissions are required beyond valid authentication.
 
 ```sql
 SELECT
@@ -162,7 +162,7 @@ FROM datadog.organization.current_user
 >
 <TabItem value="update_current_user">
 
-Edit the profile of the currently authenticated user. Updatable fields&lt;br /&gt;include `name`, `title`, `email`, and `disabled` status. The `id` field&lt;br /&gt;in the request body must match the authenticated user's UUID; a mismatch&lt;br /&gt;returns a 422 error. Email address changes are recorded in the audit trail.&lt;br /&gt;Requires the `user_self_profile_write` permission.
+Edit the profile of the currently authenticated user. Updatable fields<br />include `name`, `title`, `email`, and `disabled` status. The `id` field<br />in the request body must match the authenticated user's UUID; a mismatch<br />returns a 422 error. Email address changes are recorded in the audit trail.<br />Requires the `user_self_profile_write` permission.
 
 ```sql
 UPDATE datadog.organization.current_user

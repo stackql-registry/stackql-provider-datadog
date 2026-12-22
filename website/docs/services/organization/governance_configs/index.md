@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Retrieve the Governance Console configuration for the organization, including whether the&lt;br /&gt;Console is enabled, whether assignment notifications are enabled, and whether usage&lt;br /&gt;attribution is configured.</td>
+    <td>Retrieve the Governance Console configuration for the organization, including whether the<br />Console is enabled, whether assignment notifications are enabled, and whether usage<br />attribution is configured.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_governance_config">
 
-Retrieve the Governance Console configuration for the organization, including whether the&lt;br /&gt;Console is enabled, whether assignment notifications are enabled, and whether usage&lt;br /&gt;attribution is configured.
+Retrieve the Governance Console configuration for the organization, including whether the<br />Console is enabled, whether assignment notifications are enabled, and whether usage<br />attribution is configured.
 
 ```sql
 SELECT

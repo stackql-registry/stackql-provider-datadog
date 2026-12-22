@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_filter"><code>service_filter</code></a></td>
     <td></td>
-    <td>Retrieve Application Security details for services matching the given name.&lt;br /&gt;Returns Application Security activation, compatibility, and product enablement&lt;br /&gt;information for each matching `(service, environment)` pair, along with a count&lt;br /&gt;of services that have Application Security Management (Threats) enabled.</td>
+    <td>Retrieve Application Security details for services matching the given name.<br />Returns Application Security activation, compatibility, and product enablement<br />information for each matching `(service, environment)` pair, along with a count<br />of services that have Application Security Management (Threats) enabled.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_asm_service_by_name">
 
-Retrieve Application Security details for services matching the given name.&lt;br /&gt;Returns Application Security activation, compatibility, and product enablement&lt;br /&gt;information for each matching `(service, environment)` pair, along with a count&lt;br /&gt;of services that have Application Security Management (Threats) enabled.
+Retrieve Application Security details for services matching the given name.<br />Returns Application Security activation, compatibility, and product enablement<br />information for each matching `(service, environment)` pair, along with a count<br />of services that have Application Security Management (Threats) enabled.
 
 ```sql
 SELECT

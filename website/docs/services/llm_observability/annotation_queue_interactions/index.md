@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Add one or more interactions to an annotation queue. At least one&lt;br /&gt;interaction must be provided. Each interaction has a `type`:&lt;br /&gt;&lt;br /&gt;- `trace`, `experiment_trace`, `session`: `content_id` references the&lt;br /&gt;  upstream entity; the server fetches the actual content.&lt;br /&gt;- `display_block`: omit `content_id` and provide the rendered content&lt;br /&gt;  in `display_block`. The server generates `content_id` as a&lt;br /&gt;  deterministic hash of the block list.&lt;br /&gt;&lt;br /&gt;Items of different types can be mixed in a single request.</td>
+    <td>Add one or more interactions to an annotation queue. At least one<br />interaction must be provided. Each interaction has a `type`:<br /><br />- `trace`, `experiment_trace`, `session`: `content_id` references the<br />  upstream entity; the server fetches the actual content.<br />- `display_block`: omit `content_id` and provide the rendered content<br />  in `display_block`. The server generates `content_id` as a<br />  deterministic hash of the block list.<br /><br />Items of different types can be mixed in a single request.</td>
 </tr>
 <tr>
     <td><a href="#delete_llmobs_annotation_queue_interactions"><CopyableCode code="delete_llmobs_annotation_queue_interactions" /></a></td>
@@ -104,7 +104,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create_llmobs_annotation_queue_interactions">
 
-Add one or more interactions to an annotation queue. At least one&lt;br /&gt;interaction must be provided. Each interaction has a `type`:&lt;br /&gt;&lt;br /&gt;- `trace`, `experiment_trace`, `session`: `content_id` references the&lt;br /&gt;  upstream entity; the server fetches the actual content.&lt;br /&gt;- `display_block`: omit `content_id` and provide the rendered content&lt;br /&gt;  in `display_block`. The server generates `content_id` as a&lt;br /&gt;  deterministic hash of the block list.&lt;br /&gt;&lt;br /&gt;Items of different types can be mixed in a single request.
+Add one or more interactions to an annotation queue. At least one<br />interaction must be provided. Each interaction has a `type`:<br /><br />- `trace`, `experiment_trace`, `session`: `content_id` references the<br />  upstream entity; the server fetches the actual content.<br />- `display_block`: omit `content_id` and provide the rendered content<br />  in `display_block`. The server generates `content_id` as a<br />  deterministic hash of the block list.<br /><br />Items of different types can be mixed in a single request.
 
 ```sql
 INSERT INTO datadog.llm_observability.annotation_queue_interactions (

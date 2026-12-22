@@ -89,14 +89,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-proposal_id"><code>proposal_id</code></a></td>
     <td></td>
-    <td>Get the status of a rule proposal started with the start-a-rule-proposal endpoint.&lt;br /&gt;While the status is `pending` or `in_progress`, the proposed rule is still being&lt;br /&gt;generated. Poll this endpoint again later. If the status is `completed`, the response's `rule` field contains&lt;br /&gt;the proposed Cloud SIEM detection rule. If the status is `failed`, the response's `error` field contains&lt;br /&gt;the reason a rule could not be generated.&lt;br /&gt;&lt;br /&gt;This endpoint does not create or modify any detection rules in Cloud SIEM. To create the&lt;br /&gt;proposed rule, use the create-a-detection-rule endpoint.</td>
+    <td>Get the status of a rule proposal started with the start-a-rule-proposal endpoint.<br />While the status is `pending` or `in_progress`, the proposed rule is still being<br />generated. Poll this endpoint again later. If the status is `completed`, the response's `rule` field contains<br />the proposed Cloud SIEM detection rule. If the status is `failed`, the response's `error` field contains<br />the reason a rule could not be generated.<br /><br />This endpoint does not create or modify any detection rules in Cloud SIEM. To create the<br />proposed rule, use the create-a-detection-rule endpoint.</td>
 </tr>
 <tr>
     <td><a href="#start_security_monitoring_rule_proposal"><CopyableCode code="start_security_monitoring_rule_proposal" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Start generating a proposed Cloud SIEM detection rule from a natural-language&lt;br /&gt;description, or from an SPL or KQL rule. The proposal is based on your organization's&lt;br /&gt;log sources, log fields, and existing detection rules. When logs from the matching&lt;br /&gt;source are available, the proposed query is tested against your recent logs.&lt;br /&gt;&lt;br /&gt;The proposed rule is generated asynchronously. This endpoint returns a proposal `id`&lt;br /&gt;with the status `pending`. To get the proposed rule, pass this `id` to the get-a-rule-proposal&lt;br /&gt;endpoint and poll the endpoint until the status is `completed` or `failed`. A proposal&lt;br /&gt;usually takes a few minutes, and up to 10 minutes.&lt;br /&gt;&lt;br /&gt;This endpoint does not create or modify any detection rules in Cloud SIEM. To translate&lt;br /&gt;many rules at once, use batch migrations instead.</td>
+    <td>Start generating a proposed Cloud SIEM detection rule from a natural-language<br />description, or from an SPL or KQL rule. The proposal is based on your organization's<br />log sources, log fields, and existing detection rules. When logs from the matching<br />source are available, the proposed query is tested against your recent logs.<br /><br />The proposed rule is generated asynchronously. This endpoint returns a proposal `id`<br />with the status `pending`. To get the proposed rule, pass this `id` to the get-a-rule-proposal<br />endpoint and poll the endpoint until the status is `completed` or `failed`. A proposal<br />usually takes a few minutes, and up to 10 minutes.<br /><br />This endpoint does not create or modify any detection rules in Cloud SIEM. To translate<br />many rules at once, use batch migrations instead.</td>
 </tr>
 </tbody>
 </table>
@@ -137,7 +137,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_security_monitoring_rule_proposal">
 
-Get the status of a rule proposal started with the start-a-rule-proposal endpoint.&lt;br /&gt;While the status is `pending` or `in_progress`, the proposed rule is still being&lt;br /&gt;generated. Poll this endpoint again later. If the status is `completed`, the response's `rule` field contains&lt;br /&gt;the proposed Cloud SIEM detection rule. If the status is `failed`, the response's `error` field contains&lt;br /&gt;the reason a rule could not be generated.&lt;br /&gt;&lt;br /&gt;This endpoint does not create or modify any detection rules in Cloud SIEM. To create the&lt;br /&gt;proposed rule, use the create-a-detection-rule endpoint.
+Get the status of a rule proposal started with the start-a-rule-proposal endpoint.<br />While the status is `pending` or `in_progress`, the proposed rule is still being<br />generated. Poll this endpoint again later. If the status is `completed`, the response's `rule` field contains<br />the proposed Cloud SIEM detection rule. If the status is `failed`, the response's `error` field contains<br />the reason a rule could not be generated.<br /><br />This endpoint does not create or modify any detection rules in Cloud SIEM. To create the<br />proposed rule, use the create-a-detection-rule endpoint.
 
 ```sql
 SELECT
@@ -163,7 +163,7 @@ WHERE proposal_id = '{{ proposal_id }}' -- required
 >
 <TabItem value="start_security_monitoring_rule_proposal">
 
-Start generating a proposed Cloud SIEM detection rule from a natural-language&lt;br /&gt;description, or from an SPL or KQL rule. The proposal is based on your organization's&lt;br /&gt;log sources, log fields, and existing detection rules. When logs from the matching&lt;br /&gt;source are available, the proposed query is tested against your recent logs.&lt;br /&gt;&lt;br /&gt;The proposed rule is generated asynchronously. This endpoint returns a proposal `id`&lt;br /&gt;with the status `pending`. To get the proposed rule, pass this `id` to the get-a-rule-proposal&lt;br /&gt;endpoint and poll the endpoint until the status is `completed` or `failed`. A proposal&lt;br /&gt;usually takes a few minutes, and up to 10 minutes.&lt;br /&gt;&lt;br /&gt;This endpoint does not create or modify any detection rules in Cloud SIEM. To translate&lt;br /&gt;many rules at once, use batch migrations instead.
+Start generating a proposed Cloud SIEM detection rule from a natural-language<br />description, or from an SPL or KQL rule. The proposal is based on your organization's<br />log sources, log fields, and existing detection rules. When logs from the matching<br />source are available, the proposed query is tested against your recent logs.<br /><br />The proposed rule is generated asynchronously. This endpoint returns a proposal `id`<br />with the status `pending`. To get the proposed rule, pass this `id` to the get-a-rule-proposal<br />endpoint and poll the endpoint until the status is `completed` or `failed`. A proposal<br />usually takes a few minutes, and up to 10 minutes.<br /><br />This endpoint does not create or modify any detection rules in Cloud SIEM. To translate<br />many rules at once, use batch migrations instead.
 
 ```sql
 INSERT INTO datadog.security.monitoring_rule_proposals (

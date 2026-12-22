@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-from_ts"><code>from_ts</code></a>, <a href="#parameter-to_ts"><code>to_ts</code></a>, <a href="#parameter-public_ids"><code>public_ids</code></a></td>
     <td></td>
-    <td>Return uptime for one or more Synthetic test public IDs. The start must&lt;br /&gt;be within the last 460 days and earlier than the end. The end cannot&lt;br /&gt;fall on a future UTC date. Each request can span up to 365 days.</td>
+    <td>Return uptime for one or more Synthetic test public IDs. The start must<br />be within the last 460 days and earlier than the end. The end cannot<br />fall on a future UTC date. Each request can span up to 365 days.</td>
 </tr>
 </tbody>
 </table>
@@ -93,7 +93,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="fetch_uptimes">
 
-Return uptime for one or more Synthetic test public IDs. The start must&lt;br /&gt;be within the last 460 days and earlier than the end. The end cannot&lt;br /&gt;fall on a future UTC date. Each request can span up to 365 days.
+Return uptime for one or more Synthetic test public IDs. The start must<br />be within the last 460 days and earlier than the end. The end cannot<br />fall on a future UTC date. Each request can span up to 365 days.
 
 ```sql
 EXEC datadog.monitoring.synthetics_test_uptimes.fetch_uptimes 

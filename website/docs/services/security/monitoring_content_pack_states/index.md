@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the activation state, integration status, and log collection status&lt;br /&gt;for all Cloud SIEM content packs.</td>
+    <td>Get the activation state, integration status, and log collection status<br />for all Cloud SIEM content packs.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_content_packs_states">
 
-Get the activation state, integration status, and log collection status&lt;br /&gt;for all Cloud SIEM content packs.
+Get the activation state, integration status, and log collection status<br />for all Cloud SIEM content packs.
 
 ```sql
 SELECT

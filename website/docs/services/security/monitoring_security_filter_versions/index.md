@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the configured security filters at each historical version of the configuration.&lt;br /&gt;Each entry in the response represents the set of all security filters at a given version,&lt;br /&gt;ordered from the most recent version to the oldest.</td>
+    <td>Get the configured security filters at each historical version of the configuration.<br />Each entry in the response represents the set of all security filters at a given version,<br />ordered from the most recent version to the oldest.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_security_filter_versions">
 
-Get the configured security filters at each historical version of the configuration.&lt;br /&gt;Each entry in the response represents the set of all security filters at a given version,&lt;br /&gt;ordered from the most recent version to the oldest.
+Get the configured security filters at each historical version of the configuration.<br />Each entry in the response represents the set of all security filters at a given version,<br />ordered from the most recent version to the oldest.
 
 ```sql
 SELECT

@@ -123,7 +123,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Use this API endpoint to provide deployment data.&lt;br /&gt;&lt;br /&gt;This is necessary for:&lt;br /&gt;- Deployment Frequency&lt;br /&gt;- Change Lead Time&lt;br /&gt;- Change Failure Rate&lt;br /&gt;- Failed Deployment Recovery Time</td>
+    <td>Use this API endpoint to provide deployment data.<br /><br />This is necessary for:<br />- Deployment Frequency<br />- Change Lead Time<br />- Change Failure Rate<br />- Failed Deployment Recovery Time</td>
 </tr>
 <tr>
     <td><a href="#patch_doradeployment"><CopyableCode code="patch_doradeployment" /></a></td>
@@ -223,7 +223,7 @@ FROM datadog.software_delivery.dora_deployments
 >
 <TabItem value="create_doradeployment">
 
-Use this API endpoint to provide deployment data.&lt;br /&gt;&lt;br /&gt;This is necessary for:&lt;br /&gt;- Deployment Frequency&lt;br /&gt;- Change Lead Time&lt;br /&gt;- Change Failure Rate&lt;br /&gt;- Failed Deployment Recovery Time
+Use this API endpoint to provide deployment data.<br /><br />This is necessary for:<br />- Deployment Frequency<br />- Change Lead Time<br />- Change Failure Rate<br />- Failed Deployment Recovery Time
 
 ```sql
 INSERT INTO datadog.software_delivery.dora_deployments (

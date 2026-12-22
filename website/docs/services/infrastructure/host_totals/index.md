@@ -84,7 +84,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-from"><code>from</code></a></td>
-    <td>This endpoint returns the total number of active and up hosts in your Datadog account.&lt;br /&gt;Active means the host has reported in the past hour, and up means it has reported in the past two hours.</td>
+    <td>This endpoint returns the total number of active and up hosts in your Datadog account.<br />Active means the host has reported in the past hour, and up means it has reported in the past two hours.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_host_totals">
 
-This endpoint returns the total number of active and up hosts in your Datadog account.&lt;br /&gt;Active means the host has reported in the past hour, and up means it has reported in the past two hours.
+This endpoint returns the total number of active and up hosts in your Datadog account.<br />Active means the host has reported in the past hour, and up means it has reported in the past two hours.
 
 ```sql
 SELECT

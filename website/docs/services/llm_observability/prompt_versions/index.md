@@ -133,7 +133,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-prompt_id"><code>prompt_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new version of an existing Agent Observability prompt.&lt;br /&gt;&lt;br /&gt;&gt; **Preview**: Prompt composition is available in Preview. To request access, contact &#91;Datadog Support&#93;(https:​//docs.datadoghq.com/help/) or your Customer Success Manager.</td>
+    <td>Create a new version of an existing Agent Observability prompt.<br /><br />&gt; **Preview**: Prompt composition is available in Preview. To request access, contact &#91;Datadog Support&#93;(https:​//docs.datadoghq.com/help/) or your Customer Success Manager.</td>
 </tr>
 <tr>
     <td><a href="#update_llmobs_prompt_version"><CopyableCode code="update_llmobs_prompt_version" /></a></td>
@@ -228,7 +228,7 @@ WHERE prompt_id = '{{ prompt_id }}' -- required
 >
 <TabItem value="create_llmobs_prompt_version">
 
-Create a new version of an existing Agent Observability prompt.&lt;br /&gt;&lt;br /&gt;&gt; **Preview**: Prompt composition is available in Preview. To request access, contact &#91;Datadog Support&#93;(https:​//docs.datadoghq.com/help/) or your Customer Success Manager.
+Create a new version of an existing Agent Observability prompt.<br /><br />&gt; **Preview**: Prompt composition is available in Preview. To request access, contact &#91;Datadog Support&#93;(https:​//docs.datadoghq.com/help/) or your Customer Success Manager.
 
 ```sql
 INSERT INTO datadog.llm_observability.prompt_versions (

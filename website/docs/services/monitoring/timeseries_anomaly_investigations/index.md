@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Investigates a metrics timeseries request for its most significant anomalies and returns&lt;br /&gt;deterministic findings. Metrics queries with or without grouping are supported. This&lt;br /&gt;API version accepts exactly one request and returns at most three anomalies.</td>
+    <td>Investigates a metrics timeseries request for its most significant anomalies and returns<br />deterministic findings. Metrics queries with or without grouping are supported. This<br />API version accepts exactly one request and returns at most three anomalies.</td>
 </tr>
 </tbody>
 </table>
@@ -93,7 +93,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="create_timeseries_anomaly_investigation">
 
-Investigates a metrics timeseries request for its most significant anomalies and returns&lt;br /&gt;deterministic findings. Metrics queries with or without grouping are supported. This&lt;br /&gt;API version accepts exactly one request and returns at most three anomalies.
+Investigates a metrics timeseries request for its most significant anomalies and returns<br />deterministic findings. Metrics queries with or without grouping are supported. This<br />API version accepts exactly one request and returns at most three anomalies.
 
 ```sql
 EXEC datadog.monitoring.timeseries_anomaly_investigations.create_timeseries_anomaly_investigation 

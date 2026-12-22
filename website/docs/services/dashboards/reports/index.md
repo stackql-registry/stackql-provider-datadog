@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Initiate a one-off, print-only report for a dashboard or integration dashboard.&lt;br /&gt;The report is rendered as a PDF and made available for download through the URL returned in the response.&lt;br /&gt;Requires a reporting permission appropriate to the targeted resource type.</td>
+    <td>Initiate a one-off, print-only report for a dashboard or integration dashboard.<br />The report is rendered as a PDF and made available for download through the URL returned in the response.<br />Requires a reporting permission appropriate to the targeted resource type.</td>
 </tr>
 </tbody>
 </table>
@@ -93,7 +93,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="print_report">
 
-Initiate a one-off, print-only report for a dashboard or integration dashboard.&lt;br /&gt;The report is rendered as a PDF and made available for download through the URL returned in the response.&lt;br /&gt;Requires a reporting permission appropriate to the targeted resource type.
+Initiate a one-off, print-only report for a dashboard or integration dashboard.<br />The report is rendered as a PDF and made available for download through the URL returned in the response.<br />Requires a reporting permission appropriate to the targeted resource type.
 
 ```sql
 EXEC datadog.dashboards.reports.print_report 

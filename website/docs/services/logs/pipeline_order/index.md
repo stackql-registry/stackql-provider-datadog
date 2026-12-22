@@ -79,14 +79,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the current order of your pipelines.&lt;br /&gt;This endpoint takes no JSON arguments.</td>
+    <td>Get the current order of your pipelines.<br />This endpoint takes no JSON arguments.</td>
 </tr>
 <tr>
     <td><a href="#update_logs_pipeline_order"><CopyableCode code="update_logs_pipeline_order" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-pipeline_ids"><code>pipeline_ids</code></a></td>
     <td></td>
-    <td>Update the order of your pipelines. Since logs are processed sequentially, reordering a pipeline may change&lt;br /&gt;the structure and content of the data processed by other pipelines and their processors.&lt;br /&gt;&lt;br /&gt;**Note**: Using the `PUT` method updates your pipeline order by replacing your current order&lt;br /&gt;with the new one sent to your Datadog organization.</td>
+    <td>Update the order of your pipelines. Since logs are processed sequentially, reordering a pipeline may change<br />the structure and content of the data processed by other pipelines and their processors.<br /><br />**Note**: Using the `PUT` method updates your pipeline order by replacing your current order<br />with the new one sent to your Datadog organization.</td>
 </tr>
 </tbody>
 </table>
@@ -122,7 +122,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_logs_pipeline_order">
 
-Get the current order of your pipelines.&lt;br /&gt;This endpoint takes no JSON arguments.
+Get the current order of your pipelines.<br />This endpoint takes no JSON arguments.
 
 ```sql
 SELECT
@@ -144,7 +144,7 @@ FROM datadog.logs.pipeline_order
 >
 <TabItem value="update_logs_pipeline_order">
 
-Update the order of your pipelines. Since logs are processed sequentially, reordering a pipeline may change&lt;br /&gt;the structure and content of the data processed by other pipelines and their processors.&lt;br /&gt;&lt;br /&gt;**Note**: Using the `PUT` method updates your pipeline order by replacing your current order&lt;br /&gt;with the new one sent to your Datadog organization.
+Update the order of your pipelines. Since logs are processed sequentially, reordering a pipeline may change<br />the structure and content of the data processed by other pipelines and their processors.<br /><br />**Note**: Using the `PUT` method updates your pipeline order by replacing your current order<br />with the new one sent to your Datadog organization.
 
 ```sql
 REPLACE datadog.logs.pipeline_order

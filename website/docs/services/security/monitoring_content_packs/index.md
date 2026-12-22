@@ -55,14 +55,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-content_pack_id"><code>content_pack_id</code></a></td>
     <td></td>
-    <td>Activate a Cloud SIEM content pack. This operation configures the necessary&lt;br /&gt;log filters or security filters depending on the pricing model and updates the content&lt;br /&gt;pack activation state.</td>
+    <td>Activate a Cloud SIEM content pack. This operation configures the necessary<br />log filters or security filters depending on the pricing model and updates the content<br />pack activation state.</td>
 </tr>
 <tr>
     <td><a href="#deactivate_content_pack"><CopyableCode code="deactivate_content_pack" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-content_pack_id"><code>content_pack_id</code></a></td>
     <td></td>
-    <td>Deactivate a Cloud SIEM content pack. This operation removes the content pack's&lt;br /&gt;configuration from log filters or security filters and updates the content pack activation state.</td>
+    <td>Deactivate a Cloud SIEM content pack. This operation removes the content pack's<br />configuration from log filters or security filters and updates the content pack activation state.</td>
 </tr>
 </tbody>
 </table>
@@ -106,7 +106,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="activate_content_pack">
 
-Activate a Cloud SIEM content pack. This operation configures the necessary&lt;br /&gt;log filters or security filters depending on the pricing model and updates the content&lt;br /&gt;pack activation state.
+Activate a Cloud SIEM content pack. This operation configures the necessary<br />log filters or security filters depending on the pricing model and updates the content<br />pack activation state.
 
 ```sql
 EXEC datadog.security.monitoring_content_packs.activate_content_pack 
@@ -116,7 +116,7 @@ EXEC datadog.security.monitoring_content_packs.activate_content_pack
 </TabItem>
 <TabItem value="deactivate_content_pack">
 
-Deactivate a Cloud SIEM content pack. This operation removes the content pack's&lt;br /&gt;configuration from log filters or security filters and updates the content pack activation state.
+Deactivate a Cloud SIEM content pack. This operation removes the content pack's<br />configuration from log filters or security filters and updates the content pack activation state.
 
 ```sql
 EXEC datadog.security.monitoring_content_packs.deactivate_content_pack 

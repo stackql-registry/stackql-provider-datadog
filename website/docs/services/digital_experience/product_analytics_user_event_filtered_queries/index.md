@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td></td>
     <td></td>
-    <td>Query users filtered by both user properties and event platform data.&lt;br /&gt;`event_query.query` selects users who have matching events in `event_query.time_frame`, which is in&lt;br /&gt;milliseconds.&lt;br /&gt;`query` and `select_columns` use user profile attribute names, not event facets.</td>
+    <td>Query users filtered by both user properties and event platform data.<br />`event_query.query` selects users who have matching events in `event_query.time_frame`, which is in<br />milliseconds.<br />`query` and `select_columns` use user profile attribute names, not event facets.</td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="query_event_filtered_users">
 
-Query users filtered by both user properties and event platform data.&lt;br /&gt;`event_query.query` selects users who have matching events in `event_query.time_frame`, which is in&lt;br /&gt;milliseconds.&lt;br /&gt;`query` and `select_columns` use user profile attribute names, not event facets.
+Query users filtered by both user properties and event platform data.<br />`event_query.query` selects users who have matching events in `event_query.time_frame`, which is in<br />milliseconds.<br />`query` and `select_columns` use user profile attribute names, not event facets.
 
 ```sql
 INSERT INTO datadog.digital_experience.product_analytics_user_event_filtered_queries (

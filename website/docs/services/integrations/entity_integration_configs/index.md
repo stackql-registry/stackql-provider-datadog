@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-integration_id"><code>integration_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create or replace the configuration for a given integration in the caller's organization. The shape of `data.attributes.config` depends on the integration:&lt;br /&gt;&lt;br /&gt;- For `github`: `config` must contain an `enabled_repos` array of objects with `hostname`, `github_org_name`, and `repo_name`.&lt;br /&gt;- For `jira`: `config` must contain an `enabled_projects` array of objects with `hostname`, `account_id`, and `project_key`.&lt;br /&gt;- For `pagerduty`: `config` must contain an `accounts` array of objects with a required `enabled` boolean and an optional `subdomain` string.</td>
+    <td>Create or replace the configuration for a given integration in the caller's organization. The shape of `data.attributes.config` depends on the integration:<br /><br />- For `github`: `config` must contain an `enabled_repos` array of objects with `hostname`, `github_org_name`, and `repo_name`.<br />- For `jira`: `config` must contain an `enabled_projects` array of objects with `hostname`, `account_id`, and `project_key`.<br />- For `pagerduty`: `config` must contain an `accounts` array of objects with a required `enabled` boolean and an optional `subdomain` string.</td>
 </tr>
 <tr>
     <td><a href="#delete_entity_integration_config"><CopyableCode code="delete_entity_integration_config" /></a></td>
@@ -169,7 +169,7 @@ WHERE integration_id = '{{ integration_id }}' -- required
 >
 <TabItem value="update_entity_integration_config">
 
-Create or replace the configuration for a given integration in the caller's organization. The shape of `data.attributes.config` depends on the integration:&lt;br /&gt;&lt;br /&gt;- For `github`: `config` must contain an `enabled_repos` array of objects with `hostname`, `github_org_name`, and `repo_name`.&lt;br /&gt;- For `jira`: `config` must contain an `enabled_projects` array of objects with `hostname`, `account_id`, and `project_key`.&lt;br /&gt;- For `pagerduty`: `config` must contain an `accounts` array of objects with a required `enabled` boolean and an optional `subdomain` string.
+Create or replace the configuration for a given integration in the caller's organization. The shape of `data.attributes.config` depends on the integration:<br /><br />- For `github`: `config` must contain an `enabled_repos` array of objects with `hostname`, `github_org_name`, and `repo_name`.<br />- For `jira`: `config` must contain an `enabled_projects` array of objects with `hostname`, `account_id`, and `project_key`.<br />- For `pagerduty`: `config` must contain an `accounts` array of objects with a required `enabled` boolean and an optional `subdomain` string.
 
 ```sql
 REPLACE datadog.integrations.entity_integration_configs

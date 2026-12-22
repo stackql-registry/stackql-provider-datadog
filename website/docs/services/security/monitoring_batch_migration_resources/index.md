@@ -89,28 +89,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-batch_id"><code>batch_id</code></a></td>
     <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-filter[query]"><code>filter[query]</code></a></td>
-    <td>List the resources of a batch migration, including the input of each source rule and,&lt;br /&gt;once translated, the proposed Cloud SIEM detection rule in `output`.</td>
+    <td>List the resources of a batch migration, including the input of each source rule and,<br />once translated, the proposed Cloud SIEM detection rule in `output`.</td>
 </tr>
 <tr>
     <td><a href="#create_security_monitoring_batch_migration_resources"><CopyableCode code="create_security_monitoring_batch_migration_resources" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-batch_id"><code>batch_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Add 1 to 1000 resources to a `draft` batch migration. Returns `409 Conflict` if the&lt;br /&gt;batch migration is not `draft`, and `400 Bad Request` if the batch migration would&lt;br /&gt;contain more than 1000 resources.</td>
+    <td>Add 1 to 1000 resources to a `draft` batch migration. Returns `409 Conflict` if the<br />batch migration is not `draft`, and `400 Bad Request` if the batch migration would<br />contain more than 1000 resources.</td>
 </tr>
 <tr>
     <td><a href="#update_security_monitoring_batch_migration_resource"><CopyableCode code="update_security_monitoring_batch_migration_resource" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-batch_id"><code>batch_id</code></a>, <a href="#parameter-resource_id"><code>resource_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a resource of a batch migration. At least one of `name`, `description`,&lt;br /&gt;`inputType`, or `input` must be provided. `name` and `description` can be updated at&lt;br /&gt;any time. `inputType` and `input` can only be updated while the resource is `pending`;&lt;br /&gt;otherwise, the request returns `409 Conflict`. The translated `output` cannot be edited.</td>
+    <td>Update a resource of a batch migration. At least one of `name`, `description`,<br />`inputType`, or `input` must be provided. `name` and `description` can be updated at<br />any time. `inputType` and `input` can only be updated while the resource is `pending`;<br />otherwise, the request returns `409 Conflict`. The translated `output` cannot be edited.</td>
 </tr>
 <tr>
     <td><a href="#delete_security_monitoring_batch_migration_resources"><CopyableCode code="delete_security_monitoring_batch_migration_resources" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-batch_id"><code>batch_id</code></a></td>
     <td></td>
-    <td>Delete resources from a batch migration. The request is all-or-nothing: it returns&lt;br /&gt;`404 Not Found` if any resource does not exist, and `409 Conflict` if any resource is&lt;br /&gt;`in_progress` or `publishing`. In both cases nothing is deleted. Duplicate resource IDs&lt;br /&gt;are ignored. Detection rules already published from the deleted resources are not deleted.</td>
+    <td>Delete resources from a batch migration. The request is all-or-nothing: it returns<br />`404 Not Found` if any resource does not exist, and `409 Conflict` if any resource is<br />`in_progress` or `publishing`. In both cases nothing is deleted. Duplicate resource IDs<br />are ignored. Detection rules already published from the deleted resources are not deleted.</td>
 </tr>
 </tbody>
 </table>
@@ -171,7 +171,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_security_monitoring_batch_migration_resources">
 
-List the resources of a batch migration, including the input of each source rule and,&lt;br /&gt;once translated, the proposed Cloud SIEM detection rule in `output`.
+List the resources of a batch migration, including the input of each source rule and,<br />once translated, the proposed Cloud SIEM detection rule in `output`.
 
 ```sql
 SELECT
@@ -200,7 +200,7 @@ AND filter[query] = '{{ filter[query] }}'
 >
 <TabItem value="create_security_monitoring_batch_migration_resources">
 
-Add 1 to 1000 resources to a `draft` batch migration. Returns `409 Conflict` if the&lt;br /&gt;batch migration is not `draft`, and `400 Bad Request` if the batch migration would&lt;br /&gt;contain more than 1000 resources.
+Add 1 to 1000 resources to a `draft` batch migration. Returns `409 Conflict` if the<br />batch migration is not `draft`, and `400 Bad Request` if the batch migration would<br />contain more than 1000 resources.
 
 ```sql
 INSERT INTO datadog.security.monitoring_batch_migration_resources (
@@ -250,7 +250,7 @@ data
 >
 <TabItem value="update_security_monitoring_batch_migration_resource">
 
-Update a resource of a batch migration. At least one of `name`, `description`,&lt;br /&gt;`inputType`, or `input` must be provided. `name` and `description` can be updated at&lt;br /&gt;any time. `inputType` and `input` can only be updated while the resource is `pending`;&lt;br /&gt;otherwise, the request returns `409 Conflict`. The translated `output` cannot be edited.
+Update a resource of a batch migration. At least one of `name`, `description`,<br />`inputType`, or `input` must be provided. `name` and `description` can be updated at<br />any time. `inputType` and `input` can only be updated while the resource is `pending`;<br />otherwise, the request returns `409 Conflict`. The translated `output` cannot be edited.
 
 ```sql
 UPDATE datadog.security.monitoring_batch_migration_resources
@@ -277,7 +277,7 @@ data;
 >
 <TabItem value="delete_security_monitoring_batch_migration_resources">
 
-Delete resources from a batch migration. The request is all-or-nothing: it returns&lt;br /&gt;`404 Not Found` if any resource does not exist, and `409 Conflict` if any resource is&lt;br /&gt;`in_progress` or `publishing`. In both cases nothing is deleted. Duplicate resource IDs&lt;br /&gt;are ignored. Detection rules already published from the deleted resources are not deleted.
+Delete resources from a batch migration. The request is all-or-nothing: it returns<br />`404 Not Found` if any resource does not exist, and `409 Conflict` if any resource is<br />`in_progress` or `publishing`. In both cases nothing is deleted. Duplicate resource IDs<br />are ignored. Detection rules already published from the deleted resources are not deleted.
 
 ```sql
 DELETE FROM datadog.security.monitoring_batch_migration_resources

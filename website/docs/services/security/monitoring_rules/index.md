@@ -440,7 +440,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Update an existing rule. When updating `cases`, `queries` or `options`, the whole field&lt;br /&gt;must be included. For example, when modifying a query all queries must be included.&lt;br /&gt;Default rules can only be updated to be enabled, to change notifications, or to update&lt;br /&gt;the tags (default tags cannot be removed).</td>
+    <td>Update an existing rule. When updating `cases`, `queries` or `options`, the whole field<br />must be included. For example, when modifying a query all queries must be included.<br />Default rules can only be updated to be enabled, to change notifications, or to update<br />the tags (default tags cannot be removed).</td>
 </tr>
 <tr>
     <td><a href="#delete_security_monitoring_rule"><CopyableCode code="delete_security_monitoring_rule" /></a></td>
@@ -461,7 +461,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-isEnabled"><code>isEnabled</code></a>, <a href="#parameter-queries"><code>queries</code></a>, <a href="#parameter-options"><code>options</code></a>, <a href="#parameter-cases"><code>cases</code></a>, <a href="#parameter-message"><code>message</code></a></td>
     <td></td>
-    <td>Convert a rule that doesn't (yet) exist from JSON to Terraform for Datadog provider&lt;br /&gt;resource `datadog_security_monitoring_rule`. You can do so for the following rule types:&lt;br /&gt;- App and API Protection&lt;br /&gt;- Cloud SIEM (log detection and signal correlation)&lt;br /&gt;- Workload Protection&lt;br /&gt;&lt;br /&gt;You can convert Cloud Security configuration rules using Terraform's &#91;Datadog Cloud Configuration Rule resource&#93;(https:​//registry.terraform.io/providers/DataDog/datadog/latest/docs/resources/cloud_configuration_rule).</td>
+    <td>Convert a rule that doesn't (yet) exist from JSON to Terraform for Datadog provider<br />resource `datadog_security_monitoring_rule`. You can do so for the following rule types:<br />- App and API Protection<br />- Cloud SIEM (log detection and signal correlation)<br />- Workload Protection<br /><br />You can convert Cloud Security configuration rules using Terraform's &#91;Datadog Cloud Configuration Rule resource&#93;(https:​//registry.terraform.io/providers/DataDog/datadog/latest/docs/resources/cloud_configuration_rule).</td>
 </tr>
 <tr>
     <td><a href="#test_security_monitoring_rule"><CopyableCode code="test_security_monitoring_rule" /></a></td>
@@ -482,14 +482,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Convert an existing rule from JSON to Terraform for Datadog provider&lt;br /&gt;resource `datadog_security_monitoring_rule`. You can do so for the following rule types:&lt;br /&gt;- App and API Protection&lt;br /&gt;- Cloud SIEM (log detection and signal correlation)&lt;br /&gt;- Workload Protection&lt;br /&gt;&lt;br /&gt;You can convert Cloud Security configuration rules using Terraform's &#91;Datadog Cloud Configuration Rule resource&#93;(https:​//registry.terraform.io/providers/DataDog/datadog/latest/docs/resources/cloud_configuration_rule).</td>
+    <td>Convert an existing rule from JSON to Terraform for Datadog provider<br />resource `datadog_security_monitoring_rule`. You can do so for the following rule types:<br />- App and API Protection<br />- Cloud SIEM (log detection and signal correlation)<br />- Workload Protection<br /><br />You can convert Cloud Security configuration rules using Terraform's &#91;Datadog Cloud Configuration Rule resource&#93;(https:​//registry.terraform.io/providers/DataDog/datadog/latest/docs/resources/cloud_configuration_rule).</td>
 </tr>
 <tr>
     <td><a href="#restore_security_monitoring_rule"><CopyableCode code="restore_security_monitoring_rule" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-version"><code>version</code></a></td>
     <td></td>
-    <td>Restores a custom detection rule to a previously saved historical version.&lt;br /&gt;Only custom rules can be restored. Default and partner rules return 400.&lt;br /&gt;The restore creates a new version entry; it does not overwrite history.</td>
+    <td>Restores a custom detection rule to a previously saved historical version.<br />Only custom rules can be restored. Default and partner rules return 400.<br />The restore creates a new version entry; it does not overwrite history.</td>
 </tr>
 <tr>
     <td><a href="#test_existing_security_monitoring_rule"><CopyableCode code="test_existing_security_monitoring_rule" /></a></td>
@@ -929,7 +929,7 @@ version
 >
 <TabItem value="update_security_monitoring_rule">
 
-Update an existing rule. When updating `cases`, `queries` or `options`, the whole field&lt;br /&gt;must be included. For example, when modifying a query all queries must be included.&lt;br /&gt;Default rules can only be updated to be enabled, to change notifications, or to update&lt;br /&gt;the tags (default tags cannot be removed).
+Update an existing rule. When updating `cases`, `queries` or `options`, the whole field<br />must be included. For example, when modifying a query all queries must be included.<br />Default rules can only be updated to be enabled, to change notifications, or to update<br />the tags (default tags cannot be removed).
 
 ```sql
 REPLACE datadog.security.monitoring_rules
@@ -1041,7 +1041,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="convert_security_monitoring_rule_from_jsonto_terraform">
 
-Convert a rule that doesn't (yet) exist from JSON to Terraform for Datadog provider&lt;br /&gt;resource `datadog_security_monitoring_rule`. You can do so for the following rule types:&lt;br /&gt;- App and API Protection&lt;br /&gt;- Cloud SIEM (log detection and signal correlation)&lt;br /&gt;- Workload Protection&lt;br /&gt;&lt;br /&gt;You can convert Cloud Security configuration rules using Terraform's &#91;Datadog Cloud Configuration Rule resource&#93;(https:​//registry.terraform.io/providers/DataDog/datadog/latest/docs/resources/cloud_configuration_rule).
+Convert a rule that doesn't (yet) exist from JSON to Terraform for Datadog provider<br />resource `datadog_security_monitoring_rule`. You can do so for the following rule types:<br />- App and API Protection<br />- Cloud SIEM (log detection and signal correlation)<br />- Workload Protection<br /><br />You can convert Cloud Security configuration rules using Terraform's &#91;Datadog Cloud Configuration Rule resource&#93;(https:​//registry.terraform.io/providers/DataDog/datadog/latest/docs/resources/cloud_configuration_rule).
 
 ```sql
 EXEC datadog.security.monitoring_rules.convert_security_monitoring_rule_from_jsonto_terraform 
@@ -1114,7 +1114,7 @@ EXEC datadog.security.monitoring_rules.validate_security_monitoring_rule
 </TabItem>
 <TabItem value="convert_existing_security_monitoring_rule">
 
-Convert an existing rule from JSON to Terraform for Datadog provider&lt;br /&gt;resource `datadog_security_monitoring_rule`. You can do so for the following rule types:&lt;br /&gt;- App and API Protection&lt;br /&gt;- Cloud SIEM (log detection and signal correlation)&lt;br /&gt;- Workload Protection&lt;br /&gt;&lt;br /&gt;You can convert Cloud Security configuration rules using Terraform's &#91;Datadog Cloud Configuration Rule resource&#93;(https:​//registry.terraform.io/providers/DataDog/datadog/latest/docs/resources/cloud_configuration_rule).
+Convert an existing rule from JSON to Terraform for Datadog provider<br />resource `datadog_security_monitoring_rule`. You can do so for the following rule types:<br />- App and API Protection<br />- Cloud SIEM (log detection and signal correlation)<br />- Workload Protection<br /><br />You can convert Cloud Security configuration rules using Terraform's &#91;Datadog Cloud Configuration Rule resource&#93;(https:​//registry.terraform.io/providers/DataDog/datadog/latest/docs/resources/cloud_configuration_rule).
 
 ```sql
 EXEC datadog.security.monitoring_rules.convert_existing_security_monitoring_rule 
@@ -1124,7 +1124,7 @@ EXEC datadog.security.monitoring_rules.convert_existing_security_monitoring_rule
 </TabItem>
 <TabItem value="restore_security_monitoring_rule">
 
-Restores a custom detection rule to a previously saved historical version.&lt;br /&gt;Only custom rules can be restored. Default and partner rules return 400.&lt;br /&gt;The restore creates a new version entry; it does not overwrite history.
+Restores a custom detection rule to a previously saved historical version.<br />Only custom rules can be restored. Default and partner rules return 400.<br />The restore creates a new version entry; it does not overwrite history.
 
 ```sql
 EXEC datadog.security.monitoring_rules.restore_security_monitoring_rule 

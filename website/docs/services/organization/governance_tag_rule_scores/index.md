@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td><a href="#parameter-ts_start"><code>ts_start</code></a>, <a href="#parameter-ts_end"><code>ts_end</code></a></td>
-    <td>Retrieve the compliance score for a single tag rule. The score is computed over the&lt;br /&gt;requested time window (or a source-appropriate default) and represents the percentage of&lt;br /&gt;telemetry within that window that conforms to the rule. A `null` score indicates that&lt;br /&gt;no relevant telemetry was found.</td>
+    <td>Retrieve the compliance score for a single tag rule. The score is computed over the<br />requested time window (or a source-appropriate default) and represents the percentage of<br />telemetry within that window that conforms to the rule. A `null` score indicates that<br />no relevant telemetry was found.</td>
 </tr>
 </tbody>
 </table>
@@ -140,7 +140,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_tag_rule_score">
 
-Retrieve the compliance score for a single tag rule. The score is computed over the&lt;br /&gt;requested time window (or a source-appropriate default) and represents the percentage of&lt;br /&gt;telemetry within that window that conforms to the rule. A `null` score indicates that&lt;br /&gt;no relevant telemetry was found.
+Retrieve the compliance score for a single tag rule. The score is computed over the<br />requested time window (or a source-appropriate default) and represents the percentage of<br />telemetry within that window that conforms to the rule. A `null` score indicates that<br />no relevant telemetry was found.
 
 ```sql
 SELECT

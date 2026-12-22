@@ -84,7 +84,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-filter[provider]"><code>filter[provider]</code></a></td>
     <td></td>
-    <td>List months that have Cloud Cost Management tag metadata for a given provider,&lt;br /&gt;ordered most-recent first. The response is capped at 36 months.</td>
+    <td>List months that have Cloud Cost Management tag metadata for a given provider,<br />ordered most-recent first. The response is capped at 36 months.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_cost_tag_metadata_months">
 
-List months that have Cloud Cost Management tag metadata for a given provider,&lt;br /&gt;ordered most-recent first. The response is capped at 36 months.
+List months that have Cloud Cost Management tag metadata for a given provider,<br />ordered most-recent first. The response is capped at 36 months.
 
 ```sql
 SELECT

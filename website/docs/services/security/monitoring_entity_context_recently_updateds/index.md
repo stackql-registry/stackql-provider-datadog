@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-query"><code>query</code></a>, <a href="#parameter-entity_type"><code>entity_type</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-to"><code>to</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-revisions"><code>revisions</code></a></td>
-    <td>Get the entities with the most recent updates in the Cloud SIEM entity context store. Entities are ranked&lt;br /&gt;by the time of their most recent revision in the requested time range, and the top `limit` entities are&lt;br /&gt;returned in that order. This endpoint is not paginated.</td>
+    <td>Get the entities with the most recent updates in the Cloud SIEM entity context store. Entities are ranked<br />by the time of their most recent revision in the requested time range, and the top `limit` entities are<br />returned in that order. This endpoint is not paginated.</td>
 </tr>
 </tbody>
 </table>
@@ -155,7 +155,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_entity_context_recently_updated">
 
-Get the entities with the most recent updates in the Cloud SIEM entity context store. Entities are ranked&lt;br /&gt;by the time of their most recent revision in the requested time range, and the top `limit` entities are&lt;br /&gt;returned in that order. This endpoint is not paginated.
+Get the entities with the most recent updates in the Cloud SIEM entity context store. Entities are ranked<br />by the time of their most recent revision in the requested time range, and the top `limit` entities are<br />returned in that order. This endpoint is not paginated.
 
 ```sql
 SELECT

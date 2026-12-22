@@ -101,7 +101,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-config_id"><code>config_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update an existing RUM SDK configuration by its identifier.&lt;br /&gt;Returns the updated configuration when successful.</td>
+    <td>Update an existing RUM SDK configuration by its identifier.<br />Returns the updated configuration when successful.</td>
 </tr>
 </tbody>
 </table>
@@ -168,7 +168,7 @@ WHERE config_id = '{{ config_id }}' -- required
 >
 <TabItem value="update_rum_sdk_config">
 
-Update an existing RUM SDK configuration by its identifier.&lt;br /&gt;Returns the updated configuration when successful.
+Update an existing RUM SDK configuration by its identifier.<br />Returns the updated configuration when successful.
 
 ```sql
 REPLACE datadog.remote_config.rum_configs

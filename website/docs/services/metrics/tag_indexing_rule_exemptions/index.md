@@ -119,35 +119,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a></td>
     <td></td>
-    <td>Returns why a metric is excluded from tag indexing rules.&lt;br /&gt;Returns 200 with `kind=exemption` when an explicit exemption exists, 200 with&lt;br /&gt;`kind=legacy_tag_configuration` when the metric has a legacy tag configuration acting as an&lt;br /&gt;implicit exclusion, or 404 when neither applies.</td>
+    <td>Returns why a metric is excluded from tag indexing rules.<br />Returns 200 with `kind=exemption` when an explicit exemption exists, 200 with<br />`kind=legacy_tag_configuration` when the metric has a legacy tag configuration acting as an<br />implicit exclusion, or 404 when neither applies.</td>
 </tr>
 <tr>
     <td><a href="#list_tag_indexing_rule_exemptions"><CopyableCode code="list_tag_indexing_rule_exemptions" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[metric_prefix]"><code>filter[metric_prefix]</code></a>, <a href="#parameter-filter[safe]"><code>filter[safe]</code></a>, <a href="#parameter-filter[tag_indexing_rule_id]"><code>filter[tag_indexing_rule_id]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a></td>
-    <td>Returns explicit exemptions and legacy tag configurations that exclude metrics from tag indexing rules.&lt;br /&gt;You can filter results by metric name prefix, whether an exemption is safe to remove, or the UUID of a matching&lt;br /&gt;tag indexing rule. You can sort results by metric name or by estimated change in indexed volume.</td>
+    <td>Returns explicit exemptions and legacy tag configurations that exclude metrics from tag indexing rules.<br />You can filter results by metric name prefix, whether an exemption is safe to remove, or the UUID of a matching<br />tag indexing rule. You can sort results by metric name or by estimated change in indexed volume.</td>
 </tr>
 <tr>
     <td><a href="#create_tag_indexing_rule_exemption"><CopyableCode code="create_tag_indexing_rule_exemption" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Exempt a metric from all tag indexing rules. The response includes the created&lt;br /&gt;exemption resource. Requires the `Manage Tags for Metrics` permission.</td>
+    <td>Exempt a metric from all tag indexing rules. The response includes the created<br />exemption resource. Requires the `Manage Tags for Metrics` permission.</td>
 </tr>
 <tr>
     <td><a href="#update_tag_indexing_rule_exemption"><CopyableCode code="update_tag_indexing_rule_exemption" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the reason for an explicit tag indexing rule exemption. The exemption's `created_at` and&lt;br /&gt;`created_by_handle` values remain unchanged. Returns 404 when the metric has no explicit exemption or has&lt;br /&gt;only a legacy tag configuration. Requires the `Manage Tags for Metrics` permission.</td>
+    <td>Update the reason for an explicit tag indexing rule exemption. The exemption's `created_at` and<br />`created_by_handle` values remain unchanged. Returns 404 when the metric has no explicit exemption or has<br />only a legacy tag configuration. Requires the `Manage Tags for Metrics` permission.</td>
 </tr>
 <tr>
     <td><a href="#delete_tag_indexing_rule_exemption"><CopyableCode code="delete_tag_indexing_rule_exemption" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a></td>
     <td></td>
-    <td>Remove a metric's exemption from tag indexing rules. Idempotent: returns 204 whether or not&lt;br /&gt;an exemption existed. Any associated legacy tag configuration record is also removed.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.</td>
+    <td>Remove a metric's exemption from tag indexing rules. Idempotent: returns 204 whether or not<br />an exemption existed. Any associated legacy tag configuration record is also removed.<br />Requires the `Manage Tags for Metrics` permission.</td>
 </tr>
 </tbody>
 </table>
@@ -219,7 +219,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_tag_indexing_rule_exemption">
 
-Returns why a metric is excluded from tag indexing rules.&lt;br /&gt;Returns 200 with `kind=exemption` when an explicit exemption exists, 200 with&lt;br /&gt;`kind=legacy_tag_configuration` when the metric has a legacy tag configuration acting as an&lt;br /&gt;implicit exclusion, or 404 when neither applies.
+Returns why a metric is excluded from tag indexing rules.<br />Returns 200 with `kind=exemption` when an explicit exemption exists, 200 with<br />`kind=legacy_tag_configuration` when the metric has a legacy tag configuration acting as an<br />implicit exclusion, or 404 when neither applies.
 
 ```sql
 SELECT
@@ -233,7 +233,7 @@ WHERE metric_name = '{{ metric_name }}' -- required
 </TabItem>
 <TabItem value="list_tag_indexing_rule_exemptions">
 
-Returns explicit exemptions and legacy tag configurations that exclude metrics from tag indexing rules.&lt;br /&gt;You can filter results by metric name prefix, whether an exemption is safe to remove, or the UUID of a matching&lt;br /&gt;tag indexing rule. You can sort results by metric name or by estimated change in indexed volume.
+Returns explicit exemptions and legacy tag configurations that exclude metrics from tag indexing rules.<br />You can filter results by metric name prefix, whether an exemption is safe to remove, or the UUID of a matching<br />tag indexing rule. You can sort results by metric name or by estimated change in indexed volume.
 
 ```sql
 SELECT
@@ -264,7 +264,7 @@ AND page[cursor] = '{{ page[cursor] }}'
 >
 <TabItem value="create_tag_indexing_rule_exemption">
 
-Exempt a metric from all tag indexing rules. The response includes the created&lt;br /&gt;exemption resource. Requires the `Manage Tags for Metrics` permission.
+Exempt a metric from all tag indexing rules. The response includes the created<br />exemption resource. Requires the `Manage Tags for Metrics` permission.
 
 ```sql
 INSERT INTO datadog.metrics.tag_indexing_rule_exemptions (
@@ -310,7 +310,7 @@ data
 >
 <TabItem value="update_tag_indexing_rule_exemption">
 
-Update the reason for an explicit tag indexing rule exemption. The exemption's `created_at` and&lt;br /&gt;`created_by_handle` values remain unchanged. Returns 404 when the metric has no explicit exemption or has&lt;br /&gt;only a legacy tag configuration. Requires the `Manage Tags for Metrics` permission.
+Update the reason for an explicit tag indexing rule exemption. The exemption's `created_at` and<br />`created_by_handle` values remain unchanged. Returns 404 when the metric has no explicit exemption or has<br />only a legacy tag configuration. Requires the `Manage Tags for Metrics` permission.
 
 ```sql
 REPLACE datadog.metrics.tag_indexing_rule_exemptions
@@ -336,7 +336,7 @@ data;
 >
 <TabItem value="delete_tag_indexing_rule_exemption">
 
-Remove a metric's exemption from tag indexing rules. Idempotent: returns 204 whether or not&lt;br /&gt;an exemption existed. Any associated legacy tag configuration record is also removed.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.
+Remove a metric's exemption from tag indexing rules. Idempotent: returns 204 whether or not<br />an exemption existed. Any associated legacy tag configuration record is also removed.<br />Requires the `Manage Tags for Metrics` permission.
 
 ```sql
 DELETE FROM datadog.metrics.tag_indexing_rule_exemptions

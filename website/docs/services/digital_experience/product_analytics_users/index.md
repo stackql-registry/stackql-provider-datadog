@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-user_id"><code>user_id</code></a></td>
     <td></td>
-    <td>Delete a Product Analytics user profile.&lt;br /&gt;Deletion is asynchronous: Datadog accepts the request and removes the profile shortly after, usually within a&lt;br /&gt;few minutes.&lt;br /&gt;This only deletes the user profile. To delete the RUM events of the user, use the RUM data deletion API.</td>
+    <td>Delete a Product Analytics user profile.<br />Deletion is asynchronous: Datadog accepts the request and removes the profile shortly after, usually within a<br />few minutes.<br />This only deletes the user profile. To delete the RUM events of the user, use the RUM data deletion API.</td>
 </tr>
 <tr>
     <td><a href="#get_user_facet_info"><CopyableCode code="get_user_facet_info" /></a></td>
@@ -110,7 +110,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="delete_user_profile">
 
-Delete a Product Analytics user profile.&lt;br /&gt;Deletion is asynchronous: Datadog accepts the request and removes the profile shortly after, usually within a&lt;br /&gt;few minutes.&lt;br /&gt;This only deletes the user profile. To delete the RUM events of the user, use the RUM data deletion API.
+Delete a Product Analytics user profile.<br />Deletion is asynchronous: Datadog accepts the request and removes the profile shortly after, usually within a<br />few minutes.<br />This only deletes the user profile. To delete the RUM events of the user, use the RUM data deletion API.
 
 ```sql
 DELETE FROM datadog.digital_experience.product_analytics_users

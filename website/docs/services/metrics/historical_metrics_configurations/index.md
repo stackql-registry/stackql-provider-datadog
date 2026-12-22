@@ -89,21 +89,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a></td>
     <td></td>
-    <td>Get the historical metrics ingestion configuration for a metric. Existence of the&lt;br /&gt;resource means historical metrics ingestion is enabled; returns 404 when it is not&lt;br /&gt;enabled for the metric.</td>
+    <td>Get the historical metrics ingestion configuration for a metric. Existence of the<br />resource means historical metrics ingestion is enabled; returns 404 when it is not<br />enabled for the metric.</td>
 </tr>
 <tr>
     <td><a href="#create_historical_metrics_configuration"><CopyableCode code="create_historical_metrics_configuration" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Enable historical metrics ingestion for a metric. Idempotent:&lt;br /&gt;enabling an already-enabled metric returns 200 instead of 201. Not supported for&lt;br /&gt;distribution metrics, metrics with an existing tag configuration, or most standard&lt;br /&gt;(non-custom) metrics.</td>
+    <td>Enable historical metrics ingestion for a metric. Idempotent:<br />enabling an already-enabled metric returns 200 instead of 201. Not supported for<br />distribution metrics, metrics with an existing tag configuration, or most standard<br />(non-custom) metrics.</td>
 </tr>
 <tr>
     <td><a href="#delete_historical_metrics_configuration"><CopyableCode code="delete_historical_metrics_configuration" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a></td>
     <td></td>
-    <td>Disable historical metrics ingestion for a metric. Idempotent: always returns 204,&lt;br /&gt;whether or not the configuration existed or the metric itself still exists, so that&lt;br /&gt;Terraform destroy succeeds for a metric removed out-of-band.</td>
+    <td>Disable historical metrics ingestion for a metric. Idempotent: always returns 204,<br />whether or not the configuration existed or the metric itself still exists, so that<br />Terraform destroy succeeds for a metric removed out-of-band.</td>
 </tr>
 </tbody>
 </table>
@@ -144,7 +144,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_historical_metrics_configuration">
 
-Get the historical metrics ingestion configuration for a metric. Existence of the&lt;br /&gt;resource means historical metrics ingestion is enabled; returns 404 when it is not&lt;br /&gt;enabled for the metric.
+Get the historical metrics ingestion configuration for a metric. Existence of the<br />resource means historical metrics ingestion is enabled; returns 404 when it is not<br />enabled for the metric.
 
 ```sql
 SELECT
@@ -170,7 +170,7 @@ WHERE metric_name = '{{ metric_name }}' -- required
 >
 <TabItem value="create_historical_metrics_configuration">
 
-Enable historical metrics ingestion for a metric. Idempotent:&lt;br /&gt;enabling an already-enabled metric returns 200 instead of 201. Not supported for&lt;br /&gt;distribution metrics, metrics with an existing tag configuration, or most standard&lt;br /&gt;(non-custom) metrics.
+Enable historical metrics ingestion for a metric. Idempotent:<br />enabling an already-enabled metric returns 200 instead of 201. Not supported for<br />distribution metrics, metrics with an existing tag configuration, or most standard<br />(non-custom) metrics.
 
 ```sql
 INSERT INTO datadog.metrics.historical_metrics_configurations (
@@ -210,7 +210,7 @@ data
 >
 <TabItem value="delete_historical_metrics_configuration">
 
-Disable historical metrics ingestion for a metric. Idempotent: always returns 204,&lt;br /&gt;whether or not the configuration existed or the metric itself still exists, so that&lt;br /&gt;Terraform destroy succeeds for a metric removed out-of-band.
+Disable historical metrics ingestion for a metric. Idempotent: always returns 204,<br />whether or not the configuration existed or the metric itself still exists, so that<br />Terraform destroy succeeds for a metric removed out-of-band.
 
 ```sql
 DELETE FROM datadog.metrics.historical_metrics_configurations

@@ -143,14 +143,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-app_id"><code>app_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a RUM retention filter for a RUM application.&lt;br /&gt;Returns RUM retention filter objects from the request body when the request is successful.</td>
+    <td>Create a RUM retention filter for a RUM application.<br />Returns RUM retention filter objects from the request body when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#update_retention_filter"><CopyableCode code="update_retention_filter" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-app_id"><code>app_id</code></a>, <a href="#parameter-rf_id"><code>rf_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a RUM retention filter for a RUM application.&lt;br /&gt;Returns RUM retention filter objects from the request body when the request is successful.</td>
+    <td>Update a RUM retention filter for a RUM application.<br />Returns RUM retention filter objects from the request body when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#delete_retention_filter"><CopyableCode code="delete_retention_filter" /></a></td>
@@ -164,7 +164,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-app_id"><code>app_id</code></a></td>
     <td></td>
-    <td>Order RUM retention filters for a RUM application.&lt;br /&gt;Returns RUM retention filter objects without attributes from the request body when the request is successful.</td>
+    <td>Order RUM retention filters for a RUM application.<br />Returns RUM retention filter objects without attributes from the request body when the request is successful.</td>
 </tr>
 </tbody>
 </table>
@@ -254,7 +254,7 @@ WHERE app_id = '{{ app_id }}' -- required
 >
 <TabItem value="create_retention_filter">
 
-Create a RUM retention filter for a RUM application.&lt;br /&gt;Returns RUM retention filter objects from the request body when the request is successful.
+Create a RUM retention filter for a RUM application.<br />Returns RUM retention filter objects from the request body when the request is successful.
 
 ```sql
 INSERT INTO datadog.digital_experience.rum_retention_filters (
@@ -307,7 +307,7 @@ data
 >
 <TabItem value="update_retention_filter">
 
-Update a RUM retention filter for a RUM application.&lt;br /&gt;Returns RUM retention filter objects from the request body when the request is successful.
+Update a RUM retention filter for a RUM application.<br />Returns RUM retention filter objects from the request body when the request is successful.
 
 ```sql
 UPDATE datadog.digital_experience.rum_retention_filters
@@ -358,7 +358,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="order_retention_filters">
 
-Order RUM retention filters for a RUM application.&lt;br /&gt;Returns RUM retention filter objects without attributes from the request body when the request is successful.
+Order RUM retention filters for a RUM application.<br />Returns RUM retention filter objects without attributes from the request body when the request is successful.
 
 ```sql
 EXEC datadog.digital_experience.rum_retention_filters.order_retention_filters 

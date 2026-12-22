@@ -133,14 +133,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a metric based on your ingested spans in your organization.&lt;br /&gt;Returns the span-based metric object from the request body when the request is successful.</td>
+    <td>Create a metric based on your ingested spans in your organization.<br />Returns the span-based metric object from the request body when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#update_spans_metric"><CopyableCode code="update_spans_metric" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-metric_id"><code>metric_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a specific span-based metric from your organization.&lt;br /&gt;Returns the span-based metric object from the request body when the request is successful.</td>
+    <td>Update a specific span-based metric from your organization.<br />Returns the span-based metric object from the request body when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#delete_spans_metric"><CopyableCode code="delete_spans_metric" /></a></td>
@@ -228,7 +228,7 @@ FROM datadog.apm.spans_metrics
 >
 <TabItem value="create_spans_metric">
 
-Create a metric based on your ingested spans in your organization.&lt;br /&gt;Returns the span-based metric object from the request body when the request is successful.
+Create a metric based on your ingested spans in your organization.<br />Returns the span-based metric object from the request body when the request is successful.
 
 ```sql
 INSERT INTO datadog.apm.spans_metrics (
@@ -278,7 +278,7 @@ data
 >
 <TabItem value="update_spans_metric">
 
-Update a specific span-based metric from your organization.&lt;br /&gt;Returns the span-based metric object from the request body when the request is successful.
+Update a specific span-based metric from your organization.<br />Returns the span-based metric object from the request body when the request is successful.
 
 ```sql
 UPDATE datadog.apm.spans_metrics

@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-start_month"><code>start_month</code></a></td>
     <td><a href="#parameter-view"><code>view</code></a>, <a href="#parameter-end_month"><code>end_month</code></a>, <a href="#parameter-include_connected_accounts"><code>include_connected_accounts</code></a></td>
-    <td>Get historical cost across multi-org and single root-org accounts.&lt;br /&gt;Cost data for a given month becomes available no later than the 16th of the following month.&lt;br /&gt;&lt;br /&gt;This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).</td>
+    <td>Get historical cost across multi-org and single root-org accounts.<br />Cost data for a given month becomes available no later than the 16th of the following month.<br /><br />This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).</td>
 </tr>
 </tbody>
 </table>
@@ -145,7 +145,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_historical_cost_by_org">
 
-Get historical cost across multi-org and single root-org accounts.&lt;br /&gt;Cost data for a given month becomes available no later than the 16th of the following month.&lt;br /&gt;&lt;br /&gt;This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).
+Get historical cost across multi-org and single root-org accounts.<br />Cost data for a given month becomes available no later than the 16th of the following month.<br /><br />This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).
 
 ```sql
 SELECT

@@ -79,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Check that the API key and application key used for the request are both valid.&lt;br /&gt;Returns `&#123;"status": "ok"&#125;` on success, `401` or `403` otherwise. Useful as a&lt;br /&gt;lightweight authentication probe before issuing other API calls that require&lt;br /&gt;full credentials.</td>
+    <td>Check that the API key and application key used for the request are both valid.<br />Returns `&#123;"status": "ok"&#125;` on success, `401` or `403` otherwise. Useful as a<br />lightweight authentication probe before issuing other API calls that require<br />full credentials.</td>
 </tr>
 </tbody>
 </table>
@@ -115,7 +115,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="validate_apikey">
 
-Check that the API key and application key used for the request are both valid.&lt;br /&gt;Returns `&#123;"status": "ok"&#125;` on success, `401` or `403` otherwise. Useful as a&lt;br /&gt;lightweight authentication probe before issuing other API calls that require&lt;br /&gt;full credentials.
+Check that the API key and application key used for the request are both valid.<br />Returns `&#123;"status": "ok"&#125;` on success, `401` or `403` otherwise. Useful as a<br />lightweight authentication probe before issuing other API calls that require<br />full credentials.
 
 ```sql
 SELECT

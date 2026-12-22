@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-session_id"><code>session_id</code></a>, <a href="#parameter-application_id"><code>application_id</code></a>, <a href="#parameter-timeseries_name"><code>timeseries_name</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-to"><code>to</code></a>, <a href="#parameter-aggregations"><code>aggregations</code></a></td>
     <td></td>
-    <td>Compute min, max, avg, and sum over samples for the requested RUM Performance Timeseries signal from one&lt;br /&gt;RUM application and session within an inclusive time window.&lt;br /&gt;&lt;br /&gt;The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored&lt;br /&gt;events and batches with incompatible value columns are skipped. If no valid events match, the result is&lt;br /&gt;empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors`&lt;br /&gt;array.</td>
+    <td>Compute min, max, avg, and sum over samples for the requested RUM Performance Timeseries signal from one<br />RUM application and session within an inclusive time window.<br /><br />The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored<br />events and batches with incompatible value columns are skipped. If no valid events match, the result is<br />empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors`<br />array.</td>
 </tr>
 </tbody>
 </table>
@@ -155,7 +155,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="aggregate_rumtimeseries">
 
-Compute min, max, avg, and sum over samples for the requested RUM Performance Timeseries signal from one&lt;br /&gt;RUM application and session within an inclusive time window.&lt;br /&gt;&lt;br /&gt;The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored&lt;br /&gt;events and batches with incompatible value columns are skipped. If no valid events match, the result is&lt;br /&gt;empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors`&lt;br /&gt;array.
+Compute min, max, avg, and sum over samples for the requested RUM Performance Timeseries signal from one<br />RUM application and session within an inclusive time window.<br /><br />The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored<br />events and batches with incompatible value columns are skipped. If no valid events match, the result is<br />empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors`<br />array.
 
 ```sql
 SELECT

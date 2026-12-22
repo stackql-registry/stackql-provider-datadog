@@ -110,21 +110,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Execute an analytics aggregation over Agent Observability experimentation data.&lt;br /&gt;Use this endpoint to compute metrics (for example average eval scores) grouped by fields such as `span_id` or `experiment_id`.&lt;br /&gt;&lt;br /&gt;At least one `compute` definition and one `index` must be provided.</td>
+    <td>Execute an analytics aggregation over Agent Observability experimentation data.<br />Use this endpoint to compute metrics (for example average eval scores) grouped by fields such as `span_id` or `experiment_id`.<br /><br />At least one `compute` definition and one `index` must be provided.</td>
 </tr>
 <tr>
     <td><a href="#search_llmobs_experimentation"><CopyableCode code="search_llmobs_experimentation" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Search across Agent Observability experimentation entities — projects, datasets, dataset records, experiments, and experiment runs — using cursor-based pagination.&lt;br /&gt;&lt;br /&gt;The `filter.scope` field controls which entity types are returned. At least one valid scope must be provided.&lt;br /&gt;&lt;br /&gt;Returns `200 OK` when all results fit in a single page. Returns `206 Partial Content` with a cursor in `meta.after` when additional pages are available.</td>
+    <td>Search across Agent Observability experimentation entities — projects, datasets, dataset records, experiments, and experiment runs — using cursor-based pagination.<br /><br />The `filter.scope` field controls which entity types are returned. At least one valid scope must be provided.<br /><br />Returns `200 OK` when all results fit in a single page. Returns `206 Partial Content` with a cursor in `meta.after` when additional pages are available.</td>
 </tr>
 <tr>
     <td><a href="#simple_search_llmobs_experimentation"><CopyableCode code="simple_search_llmobs_experimentation" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Search across Agent Observability experimentation entities using offset-based (page-number) pagination.&lt;br /&gt;Use this endpoint when you need total page count or want to navigate to a specific page number.&lt;br /&gt;&lt;br /&gt;The `filter.scope` field controls which entity types are returned. At least one valid scope must be provided.</td>
+    <td>Search across Agent Observability experimentation entities using offset-based (page-number) pagination.<br />Use this endpoint when you need total page count or want to navigate to a specific page number.<br /><br />The `filter.scope` field controls which entity types are returned. At least one valid scope must be provided.</td>
 </tr>
 <tr>
     <td><a href="#delete_llmobs_experiments"><CopyableCode code="delete_llmobs_experiments" /></a></td>
@@ -350,7 +350,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="aggregate_llmobs_experimentation">
 
-Execute an analytics aggregation over Agent Observability experimentation data.&lt;br /&gt;Use this endpoint to compute metrics (for example average eval scores) grouped by fields such as `span_id` or `experiment_id`.&lt;br /&gt;&lt;br /&gt;At least one `compute` definition and one `index` must be provided.
+Execute an analytics aggregation over Agent Observability experimentation data.<br />Use this endpoint to compute metrics (for example average eval scores) grouped by fields such as `span_id` or `experiment_id`.<br /><br />At least one `compute` definition and one `index` must be provided.
 
 ```sql
 EXEC datadog.llm_observability.experiments.aggregate_llmobs_experimentation 
@@ -363,7 +363,7 @@ EXEC datadog.llm_observability.experiments.aggregate_llmobs_experimentation
 </TabItem>
 <TabItem value="search_llmobs_experimentation">
 
-Search across Agent Observability experimentation entities — projects, datasets, dataset records, experiments, and experiment runs — using cursor-based pagination.&lt;br /&gt;&lt;br /&gt;The `filter.scope` field controls which entity types are returned. At least one valid scope must be provided.&lt;br /&gt;&lt;br /&gt;Returns `200 OK` when all results fit in a single page. Returns `206 Partial Content` with a cursor in `meta.after` when additional pages are available.
+Search across Agent Observability experimentation entities — projects, datasets, dataset records, experiments, and experiment runs — using cursor-based pagination.<br /><br />The `filter.scope` field controls which entity types are returned. At least one valid scope must be provided.<br /><br />Returns `200 OK` when all results fit in a single page. Returns `206 Partial Content` with a cursor in `meta.after` when additional pages are available.
 
 ```sql
 EXEC datadog.llm_observability.experiments.search_llmobs_experimentation 
@@ -376,7 +376,7 @@ EXEC datadog.llm_observability.experiments.search_llmobs_experimentation
 </TabItem>
 <TabItem value="simple_search_llmobs_experimentation">
 
-Search across Agent Observability experimentation entities using offset-based (page-number) pagination.&lt;br /&gt;Use this endpoint when you need total page count or want to navigate to a specific page number.&lt;br /&gt;&lt;br /&gt;The `filter.scope` field controls which entity types are returned. At least one valid scope must be provided.
+Search across Agent Observability experimentation entities using offset-based (page-number) pagination.<br />Use this endpoint when you need total page count or want to navigate to a specific page number.<br /><br />The `filter.scope` field controls which entity types are returned. At least one valid scope must be provided.
 
 ```sql
 EXEC datadog.llm_observability.experiments.simple_search_llmobs_experimentation 

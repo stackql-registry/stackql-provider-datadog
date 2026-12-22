@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-detection_type"><code>detection_type</code></a></td>
     <td><a href="#parameter-filter[state]"><code>filter[state]</code></a>, <a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a></td>
-    <td>Retrieve the detections produced by the governance control with the given detection type.&lt;br /&gt;Results can be filtered by state and free-text query, sorted, and paginated.</td>
+    <td>Retrieve the detections produced by the governance control with the given detection type.<br />Results can be filtered by state and free-text query, sorted, and paginated.</td>
 </tr>
 </tbody>
 </table>
@@ -155,7 +155,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_governance_control_detections">
 
-Retrieve the detections produced by the governance control with the given detection type.&lt;br /&gt;Results can be filtered by state and free-text query, sorted, and paginated.
+Retrieve the detections produced by the governance control with the given detection type.<br />Results can be filtered by state and free-text query, sorted, and paginated.
 
 ```sql
 SELECT

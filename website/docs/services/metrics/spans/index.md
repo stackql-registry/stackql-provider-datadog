@@ -89,21 +89,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a></td>
-    <td>List endpoint returns spans that match a span search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest spans.&lt;br /&gt;Omit `page&#91;cursor&#93;` for the first page. For subsequent pages, pass the response&lt;br /&gt;`meta.page.after` as `page&#91;cursor&#93;` with the same filters and sort, until no cursor is returned.&lt;br /&gt;This endpoint is rate limited to `300` requests per minute per organization.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api</td>
+    <td>List endpoint returns spans that match a span search query.<br />&#91;Results are paginated&#93;&#91;1&#93;.<br /><br />Use this endpoint to see your latest spans.<br />Omit `page&#91;cursor&#93;` for the first page. For subsequent pages, pass the response<br />`meta.page.after` as `page&#91;cursor&#93;` with the same filters and sort, until no cursor is returned.<br />This endpoint is rate limited to `300` requests per minute per organization.<br /><br />&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api</td>
 </tr>
 <tr>
     <td><a href="#list_spans"><CopyableCode code="list_spans" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td></td>
     <td></td>
-    <td>List endpoint returns spans that match a span search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex spans filtering and search.&lt;br /&gt;Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).&lt;br /&gt;Omit `page.cursor` for the first page. For subsequent pages, pass the response&lt;br /&gt;`meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.&lt;br /&gt;This endpoint is rate limited to `300` requests per minute per organization.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api</td>
+    <td>List endpoint returns spans that match a span search query.<br />&#91;Results are paginated&#93;&#91;1&#93;.<br /><br />Use this endpoint to build complex spans filtering and search.<br />Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).<br />Omit `page.cursor` for the first page. For subsequent pages, pass the response<br />`meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.<br />This endpoint is rate limited to `300` requests per minute per organization.<br /><br />&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api</td>
 </tr>
 <tr>
     <td><a href="#aggregate_spans"><CopyableCode code="aggregate_spans" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>The API endpoint to aggregate spans into buckets and compute metrics and timeseries.&lt;br /&gt;This endpoint is rate limited to `300` requests per minute per organization.&lt;br /&gt;&lt;br /&gt;A request can generate at most 10,000 groups across all `group_by` entries, or 400,000 groups&lt;br /&gt;including time buckets when a `timeseries` compute is used. Set `limit` on each `group_by` entry&lt;br /&gt;to stay within these bounds. Requests over long time ranges or with many groups are more resource-intensive&lt;br /&gt;and can fail. To reduce load, narrow the time range or lower the `limit` on each `group_by` entry.</td>
+    <td>The API endpoint to aggregate spans into buckets and compute metrics and timeseries.<br />This endpoint is rate limited to `300` requests per minute per organization.<br /><br />A request can generate at most 10,000 groups across all `group_by` entries, or 400,000 groups<br />including time buckets when a `timeseries` compute is used. Set `limit` on each `group_by` entry<br />to stay within these bounds. Requests over long time ranges or with many groups are more resource-intensive<br />and can fail. To reduce load, narrow the time range or lower the `limit` on each `group_by` entry.</td>
 </tr>
 </tbody>
 </table>
@@ -169,7 +169,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_spans_get">
 
-List endpoint returns spans that match a span search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest spans.&lt;br /&gt;Omit `page&#91;cursor&#93;` for the first page. For subsequent pages, pass the response&lt;br /&gt;`meta.page.after` as `page&#91;cursor&#93;` with the same filters and sort, until no cursor is returned.&lt;br /&gt;This endpoint is rate limited to `300` requests per minute per organization.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
+List endpoint returns spans that match a span search query.<br />&#91;Results are paginated&#93;&#91;1&#93;.<br /><br />Use this endpoint to see your latest spans.<br />Omit `page&#91;cursor&#93;` for the first page. For subsequent pages, pass the response<br />`meta.page.after` as `page&#91;cursor&#93;` with the same filters and sort, until no cursor is returned.<br />This endpoint is rate limited to `300` requests per minute per organization.<br /><br />&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
 
 ```sql
 SELECT
@@ -200,7 +200,7 @@ AND page[limit] = '{{ page[limit] }}'
 >
 <TabItem value="list_spans">
 
-List endpoint returns spans that match a span search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex spans filtering and search.&lt;br /&gt;Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).&lt;br /&gt;Omit `page.cursor` for the first page. For subsequent pages, pass the response&lt;br /&gt;`meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.&lt;br /&gt;This endpoint is rate limited to `300` requests per minute per organization.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
+List endpoint returns spans that match a span search query.<br />&#91;Results are paginated&#93;&#91;1&#93;.<br /><br />Use this endpoint to build complex spans filtering and search.<br />Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).<br />Omit `page.cursor` for the first page. For subsequent pages, pass the response<br />`meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.<br />This endpoint is rate limited to `300` requests per minute per organization.<br /><br />&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
 
 ```sql
 INSERT INTO datadog.metrics.spans (
@@ -255,7 +255,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="aggregate_spans">
 
-The API endpoint to aggregate spans into buckets and compute metrics and timeseries.&lt;br /&gt;This endpoint is rate limited to `300` requests per minute per organization.&lt;br /&gt;&lt;br /&gt;A request can generate at most 10,000 groups across all `group_by` entries, or 400,000 groups&lt;br /&gt;including time buckets when a `timeseries` compute is used. Set `limit` on each `group_by` entry&lt;br /&gt;to stay within these bounds. Requests over long time ranges or with many groups are more resource-intensive&lt;br /&gt;and can fail. To reduce load, narrow the time range or lower the `limit` on each `group_by` entry.
+The API endpoint to aggregate spans into buckets and compute metrics and timeseries.<br />This endpoint is rate limited to `300` requests per minute per organization.<br /><br />A request can generate at most 10,000 groups across all `group_by` entries, or 400,000 groups<br />including time buckets when a `timeseries` compute is used. Set `limit` on each `group_by` entry<br />to stay within these bounds. Requests over long time ranges or with many groups are more resource-intensive<br />and can fail. To reduce load, narrow the time range or lower the `limit` on each `group_by` entry.
 
 ```sql
 EXEC datadog.metrics.spans.aggregate_spans 

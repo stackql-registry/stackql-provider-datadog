@@ -133,7 +133,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a Custom OIDC intake mapping. An intake mapping lets tokens from a registered Custom OIDC&lt;br /&gt;provider submit telemetry when their claims match the mapping. Custom OIDC authentication&lt;br /&gt;must be enabled for the organization.</td>
+    <td>Create a Custom OIDC intake mapping. An intake mapping lets tokens from a registered Custom OIDC<br />provider submit telemetry when their claims match the mapping. Custom OIDC authentication<br />must be enabled for the organization.</td>
 </tr>
 <tr>
     <td><a href="#delete_oidccloud_auth_intake_mapping"><CopyableCode code="delete_oidccloud_auth_intake_mapping" /></a></td>
@@ -221,7 +221,7 @@ FROM datadog.integrations.wif_oidc_intake_mappings
 >
 <TabItem value="create_oidccloud_auth_intake_mapping">
 
-Create a Custom OIDC intake mapping. An intake mapping lets tokens from a registered Custom OIDC&lt;br /&gt;provider submit telemetry when their claims match the mapping. Custom OIDC authentication&lt;br /&gt;must be enabled for the organization.
+Create a Custom OIDC intake mapping. An intake mapping lets tokens from a registered Custom OIDC<br />provider submit telemetry when their claims match the mapping. Custom OIDC authentication<br />must be enabled for the organization.
 
 ```sql
 INSERT INTO datadog.integrations.wif_oidc_intake_mappings (

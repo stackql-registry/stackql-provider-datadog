@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-session_id"><code>session_id</code></a>, <a href="#parameter-application_id"><code>application_id</code></a>, <a href="#parameter-timeseries_name"><code>timeseries_name</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-to"><code>to</code></a></td>
     <td></td>
-    <td>Return samples for the requested RUM Performance Timeseries signal from one RUM application and session&lt;br /&gt;within an inclusive time window.&lt;br /&gt;&lt;br /&gt;The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve&lt;br /&gt;browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid&lt;br /&gt;events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy&lt;br /&gt;string errors in the `errors` array.</td>
+    <td>Return samples for the requested RUM Performance Timeseries signal from one RUM application and session<br />within an inclusive time window.<br /><br />The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve<br />browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid<br />events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy<br />string errors in the `errors` array.</td>
 </tr>
 </tbody>
 </table>
@@ -150,7 +150,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="query_rumtimeseries">
 
-Return samples for the requested RUM Performance Timeseries signal from one RUM application and session&lt;br /&gt;within an inclusive time window.&lt;br /&gt;&lt;br /&gt;The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve&lt;br /&gt;browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid&lt;br /&gt;events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy&lt;br /&gt;string errors in the `errors` array.
+Return samples for the requested RUM Performance Timeseries signal from one RUM application and session<br />within an inclusive time window.<br /><br />The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve<br />browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid<br />events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy<br />string errors in the `errors` array.
 
 ```sql
 SELECT

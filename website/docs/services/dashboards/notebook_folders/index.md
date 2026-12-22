@@ -124,14 +124,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-folder_id"><code>folder_id</code></a></td>
     <td><a href="#parameter-include"><code>include</code></a></td>
-    <td>Get notebook folder metadata and direct-content relationship linkage. Set `include=items` to include the&lt;br /&gt;visible direct contents as JSON:API included resources. Expanded folder trees are not supported.</td>
+    <td>Get notebook folder metadata and direct-content relationship linkage. Set `include=items` to include the<br />visible direct contents as JSON:API included resources. Expanded folder trees are not supported.</td>
 </tr>
 <tr>
     <td><a href="#list_folders"><CopyableCode code="list_folders" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[favorited]"><code>filter[favorited]</code></a>, <a href="#parameter-filter[q]"><code>filter[q]</code></a>, <a href="#parameter-filter[author_id]"><code>filter[author_id]</code></a>, <a href="#parameter-filter[team_id]"><code>filter[team_id]</code></a>, <a href="#parameter-filter[root_only]"><code>filter[root_only]</code></a>, <a href="#parameter-filter[resource_id]"><code>filter[resource_id]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-sort"><code>sort</code></a></td>
-    <td>List notebook folders visible in the current organization, with filtering, sorting, and pagination.&lt;br /&gt;Favorite metadata and filtering are read-only; this API does not include favorite mutations.</td>
+    <td>List notebook folders visible in the current organization, with filtering, sorting, and pagination.<br />Favorite metadata and filtering are read-only; this API does not include favorite mutations.</td>
 </tr>
 <tr>
     <td><a href="#create_folder"><CopyableCode code="create_folder" /></a></td>
@@ -145,7 +145,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-folder_id"><code>folder_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Rename a notebook folder or update its description. Omit a property to leave it unchanged, or set&lt;br /&gt;`description` to null to clear the description.</td>
+    <td>Rename a notebook folder or update its description. Omit a property to leave it unchanged, or set<br />`description` to null to clear the description.</td>
 </tr>
 <tr>
     <td><a href="#delete_folder"><CopyableCode code="delete_folder" /></a></td>
@@ -244,7 +244,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_folder">
 
-Get notebook folder metadata and direct-content relationship linkage. Set `include=items` to include the&lt;br /&gt;visible direct contents as JSON:API included resources. Expanded folder trees are not supported.
+Get notebook folder metadata and direct-content relationship linkage. Set `include=items` to include the<br />visible direct contents as JSON:API included resources. Expanded folder trees are not supported.
 
 ```sql
 SELECT
@@ -260,7 +260,7 @@ AND include = '{{ include }}'
 </TabItem>
 <TabItem value="list_folders">
 
-List notebook folders visible in the current organization, with filtering, sorting, and pagination.&lt;br /&gt;Favorite metadata and filtering are read-only; this API does not include favorite mutations.
+List notebook folders visible in the current organization, with filtering, sorting, and pagination.<br />Favorite metadata and filtering are read-only; this API does not include favorite mutations.
 
 ```sql
 SELECT
@@ -341,7 +341,7 @@ data
 >
 <TabItem value="update_folder">
 
-Rename a notebook folder or update its description. Omit a property to leave it unchanged, or set&lt;br /&gt;`description` to null to clear the description.
+Rename a notebook folder or update its description. Omit a property to leave it unchanged, or set<br />`description` to null to clear the description.
 
 ```sql
 UPDATE datadog.dashboards.notebook_folders

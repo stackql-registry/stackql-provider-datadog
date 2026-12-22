@@ -119,35 +119,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Retrieve a single configuration policy and its latest reconciliation summary in the&lt;br /&gt;authenticated organization. Missing IDs and IDs belonging to another organization return&lt;br /&gt;`404`. Secret values are returned as `SEC&#91;uuid&#93;` references, never plain text.</td>
+    <td>Retrieve a single configuration policy and its latest reconciliation summary in the<br />authenticated organization. Missing IDs and IDs belonging to another organization return<br />`404`. Secret values are returned as `SEC&#91;uuid&#93;` references, never plain text.</td>
 </tr>
 <tr>
     <td><a href="#list_fleet_config_policies_v2"><CopyableCode code="list_fleet_config_policies_v2" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Retrieve all configuration policies in the authenticated organization, ordered by most&lt;br /&gt;recent update. This endpoint does not support pagination or filtering. Secret values are&lt;br /&gt;always returned as `SEC&#91;uuid&#93;` references, never plain text.</td>
+    <td>Retrieve all configuration policies in the authenticated organization, ordered by most<br />recent update. This endpoint does not support pagination or filtering. Secret values are<br />always returned as `SEC&#91;uuid&#93;` references, never plain text.</td>
 </tr>
 <tr>
     <td><a href="#create_fleet_config_policy_v2"><CopyableCode code="create_fleet_config_policy_v2" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a reusable host query and set of configuration operations in the authenticated&lt;br /&gt;organization. The server assigns the policy ID and version `1`; supplying a non-empty&lt;br /&gt;`data.id` returns `400` and server-owned fields are ignored. Omitted optional fields use&lt;br /&gt;defaults (`active` status, empty description and query, empty packages and tags). Creating a&lt;br /&gt;policy does not deploy configuration to hosts.</td>
+    <td>Create a reusable host query and set of configuration operations in the authenticated<br />organization. The server assigns the policy ID and version `1`; supplying a non-empty<br />`data.id` returns `400` and server-owned fields are ignored. Omitted optional fields use<br />defaults (`active` status, empty description and query, empty packages and tags). Creating a<br />policy does not deploy configuration to hosts.</td>
 </tr>
 <tr>
     <td><a href="#update_fleet_config_policy_v2"><CopyableCode code="update_fleet_config_policy_v2" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Replace all mutable fields of a configuration policy while preserving creation metadata and&lt;br /&gt;increasing the version. Omitted optional fields reset to their defaults (`active` status,&lt;br /&gt;empty description and query, empty packages and tags). Supply `version` for optimistic&lt;br /&gt;concurrency control (`409` on mismatch). Retaining the exact unchanged set of `SEC&#91;uuid&#93;`&lt;br /&gt;references reuses the existing secret revision; modifying managed secrets while retaining&lt;br /&gt;existing `SEC&#91;uuid&#93;` references requires organization-matching secret access and returns&lt;br /&gt;`403` without saving if denied. Replacing a&lt;br /&gt;policy does not deploy configuration to hosts.</td>
+    <td>Replace all mutable fields of a configuration policy while preserving creation metadata and<br />increasing the version. Omitted optional fields reset to their defaults (`active` status,<br />empty description and query, empty packages and tags). Supply `version` for optimistic<br />concurrency control (`409` on mismatch). Retaining the exact unchanged set of `SEC&#91;uuid&#93;`<br />references reuses the existing secret revision; modifying managed secrets while retaining<br />existing `SEC&#91;uuid&#93;` references requires organization-matching secret access and returns<br />`403` without saving if denied. Replacing a<br />policy does not deploy configuration to hosts.</td>
 </tr>
 <tr>
     <td><a href="#delete_fleet_config_policy_v2"><CopyableCode code="delete_fleet_config_policy_v2" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete a configuration policy in the authenticated organization. Historical deployment&lt;br /&gt;records and immutable secret snapshots are retained. Deleting a missing policy or one in&lt;br /&gt;another organization returns `404`.</td>
+    <td>Delete a configuration policy in the authenticated organization. Historical deployment<br />records and immutable secret snapshots are retained. Deleting a missing policy or one in<br />another organization returns `404`.</td>
 </tr>
 </tbody>
 </table>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_fleet_config_policy_v2">
 
-Retrieve a single configuration policy and its latest reconciliation summary in the&lt;br /&gt;authenticated organization. Missing IDs and IDs belonging to another organization return&lt;br /&gt;`404`. Secret values are returned as `SEC&#91;uuid&#93;` references, never plain text.
+Retrieve a single configuration policy and its latest reconciliation summary in the<br />authenticated organization. Missing IDs and IDs belonging to another organization return<br />`404`. Secret values are returned as `SEC&#91;uuid&#93;` references, never plain text.
 
 ```sql
 SELECT
@@ -203,7 +203,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list_fleet_config_policies_v2">
 
-Retrieve all configuration policies in the authenticated organization, ordered by most&lt;br /&gt;recent update. This endpoint does not support pagination or filtering. Secret values are&lt;br /&gt;always returned as `SEC&#91;uuid&#93;` references, never plain text.
+Retrieve all configuration policies in the authenticated organization, ordered by most<br />recent update. This endpoint does not support pagination or filtering. Secret values are<br />always returned as `SEC&#91;uuid&#93;` references, never plain text.
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ FROM datadog.fleet.config_policies
 >
 <TabItem value="create_fleet_config_policy_v2">
 
-Create a reusable host query and set of configuration operations in the authenticated&lt;br /&gt;organization. The server assigns the policy ID and version `1`; supplying a non-empty&lt;br /&gt;`data.id` returns `400` and server-owned fields are ignored. Omitted optional fields use&lt;br /&gt;defaults (`active` status, empty description and query, empty packages and tags). Creating a&lt;br /&gt;policy does not deploy configuration to hosts.
+Create a reusable host query and set of configuration operations in the authenticated<br />organization. The server assigns the policy ID and version `1`; supplying a non-empty<br />`data.id` returns `400` and server-owned fields are ignored. Omitted optional fields use<br />defaults (`active` status, empty description and query, empty packages and tags). Creating a<br />policy does not deploy configuration to hosts.
 
 ```sql
 INSERT INTO datadog.fleet.config_policies (
@@ -278,7 +278,7 @@ data
 >
 <TabItem value="update_fleet_config_policy_v2">
 
-Replace all mutable fields of a configuration policy while preserving creation metadata and&lt;br /&gt;increasing the version. Omitted optional fields reset to their defaults (`active` status,&lt;br /&gt;empty description and query, empty packages and tags). Supply `version` for optimistic&lt;br /&gt;concurrency control (`409` on mismatch). Retaining the exact unchanged set of `SEC&#91;uuid&#93;`&lt;br /&gt;references reuses the existing secret revision; modifying managed secrets while retaining&lt;br /&gt;existing `SEC&#91;uuid&#93;` references requires organization-matching secret access and returns&lt;br /&gt;`403` without saving if denied. Replacing a&lt;br /&gt;policy does not deploy configuration to hosts.
+Replace all mutable fields of a configuration policy while preserving creation metadata and<br />increasing the version. Omitted optional fields reset to their defaults (`active` status,<br />empty description and query, empty packages and tags). Supply `version` for optimistic<br />concurrency control (`409` on mismatch). Retaining the exact unchanged set of `SEC&#91;uuid&#93;`<br />references reuses the existing secret revision; modifying managed secrets while retaining<br />existing `SEC&#91;uuid&#93;` references requires organization-matching secret access and returns<br />`403` without saving if denied. Replacing a<br />policy does not deploy configuration to hosts.
 
 ```sql
 REPLACE datadog.fleet.config_policies
@@ -304,7 +304,7 @@ data;
 >
 <TabItem value="delete_fleet_config_policy_v2">
 
-Delete a configuration policy in the authenticated organization. Historical deployment&lt;br /&gt;records and immutable secret snapshots are retained. Deleting a missing policy or one in&lt;br /&gt;another organization returns `404`.
+Delete a configuration policy in the authenticated organization. Historical deployment<br />records and immutable secret snapshots are retained. Deleting a missing policy or one in<br />another organization returns `404`.
 
 ```sql
 DELETE FROM datadog.fleet.config_policies

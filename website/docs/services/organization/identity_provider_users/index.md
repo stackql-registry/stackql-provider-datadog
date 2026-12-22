@@ -94,7 +94,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-idp_id"><code>idp_id</code></a></td>
     <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-sort_dir"><code>sort_dir</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-filter[status]"><code>filter[status]</code></a></td>
-    <td>Get all users in the organization whose login method has been overridden&lt;br /&gt;to use the specified identity provider.</td>
+    <td>Get all users in the organization whose login method has been overridden<br />to use the specified identity provider.</td>
 </tr>
 </tbody>
 </table>
@@ -165,7 +165,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_identity_provider_users">
 
-Get all users in the organization whose login method has been overridden&lt;br /&gt;to use the specified identity provider.
+Get all users in the organization whose login method has been overridden<br />to use the specified identity provider.
 
 ```sql
 SELECT

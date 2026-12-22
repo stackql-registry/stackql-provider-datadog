@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-view"><code>view</code></a>, <a href="#parameter-include_connected_accounts"><code>include_connected_accounts</code></a></td>
-    <td>Get projected cost across multi-org and single root-org accounts.&lt;br /&gt;Projected cost data is only available for the current month and becomes available around the 12th of the month.&lt;br /&gt;&lt;br /&gt;This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).</td>
+    <td>Get projected cost across multi-org and single root-org accounts.<br />Projected cost data is only available for the current month and becomes available around the 12th of the month.<br /><br />This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).</td>
 </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_projected_cost">
 
-Get projected cost across multi-org and single root-org accounts.&lt;br /&gt;Projected cost data is only available for the current month and becomes available around the 12th of the month.&lt;br /&gt;&lt;br /&gt;This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).
+Get projected cost across multi-org and single root-org accounts.<br />Projected cost data is only available for the current month and becomes available around the 12th of the month.<br /><br />This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).
 
 ```sql
 SELECT

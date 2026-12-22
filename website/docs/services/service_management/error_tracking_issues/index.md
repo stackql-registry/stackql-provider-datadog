@@ -62,7 +62,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-issue_id"><code>issue_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Snooze an issue by `issue_id`: move it to `IGNORED` until a condition is met, then back to `OPEN`.&lt;br /&gt;The condition can be a number of occurrences, a number of distinct values of an attribute such as `@usr.id`,&lt;br /&gt;an elapsed time, or any or all of several conditions.&lt;br /&gt;Snoozing an issue that is already snoozed replaces its snooze. Updating the state of the issue with&lt;br /&gt;`UpdateIssueState` cancels the snooze.&lt;br /&gt;The response includes the watch that reopens the issue.</td>
+    <td>Snooze an issue by `issue_id`: move it to `IGNORED` until a condition is met, then back to `OPEN`.<br />The condition can be a number of occurrences, a number of distinct values of an attribute such as `@usr.id`,<br />an elapsed time, or any or all of several conditions.<br />Snoozing an issue that is already snoozed replaces its snooze. Updating the state of the issue with<br />`UpdateIssueState` cancels the snooze.<br />The response includes the watch that reopens the issue.</td>
 </tr>
 </tbody>
 </table>
@@ -126,7 +126,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="snooze_issue">
 
-Snooze an issue by `issue_id`: move it to `IGNORED` until a condition is met, then back to `OPEN`.&lt;br /&gt;The condition can be a number of occurrences, a number of distinct values of an attribute such as `@usr.id`,&lt;br /&gt;an elapsed time, or any or all of several conditions.&lt;br /&gt;Snoozing an issue that is already snoozed replaces its snooze. Updating the state of the issue with&lt;br /&gt;`UpdateIssueState` cancels the snooze.&lt;br /&gt;The response includes the watch that reopens the issue.
+Snooze an issue by `issue_id`: move it to `IGNORED` until a condition is met, then back to `OPEN`.<br />The condition can be a number of occurrences, a number of distinct values of an attribute such as `@usr.id`,<br />an elapsed time, or any or all of several conditions.<br />Snoozing an issue that is already snoozed replaces its snooze. Updating the state of the issue with<br />`UpdateIssueState` cancels the snooze.<br />The response includes the watch that reopens the issue.
 
 ```sql
 EXEC datadog.service_management.error_tracking_issues.snooze_issue 

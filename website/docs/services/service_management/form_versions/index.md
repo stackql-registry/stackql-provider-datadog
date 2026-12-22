@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-form_id"><code>form_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create or update the latest draft version of a form. The `upsert_params` field controls&lt;br /&gt;optimistic concurrency behavior.</td>
+    <td>Create or update the latest draft version of a form. The `upsert_params` field controls<br />optimistic concurrency behavior.</td>
 </tr>
 <tr>
     <td><a href="#upsert_and_publish_form_version"><CopyableCode code="upsert_and_publish_form_version" /></a></td>
@@ -104,7 +104,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="upsert_form_version">
 
-Create or update the latest draft version of a form. The `upsert_params` field controls&lt;br /&gt;optimistic concurrency behavior.
+Create or update the latest draft version of a form. The `upsert_params` field controls<br />optimistic concurrency behavior.
 
 ```sql
 INSERT INTO datadog.service_management.form_versions (

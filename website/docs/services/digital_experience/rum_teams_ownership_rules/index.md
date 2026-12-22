@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[view_name]"><code>filter[view_name]</code></a>, <a href="#parameter-filter[team_handle]"><code>filter[team_handle]</code></a>, <a href="#parameter-filter[application_id]"><code>filter[application_id]</code></a>, <a href="#parameter-filter[service]"><code>filter[service]</code></a></td>
-    <td>Get the list of teams ownership rules for your organization, optionally filtered.&lt;br /&gt;Rules group the underlying mappings by `view_name`, `application_id`, `service`, and `match_type`,&lt;br /&gt;collapsing every team that owns the same view into a single entry.</td>
+    <td>Get the list of teams ownership rules for your organization, optionally filtered.<br />Rules group the underlying mappings by `view_name`, `application_id`, `service`, and `match_type`,<br />collapsing every team that owns the same view into a single entry.</td>
 </tr>
 </tbody>
 </table>
@@ -145,7 +145,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_teams_ownership_rules">
 
-Get the list of teams ownership rules for your organization, optionally filtered.&lt;br /&gt;Rules group the underlying mappings by `view_name`, `application_id`, `service`, and `match_type`,&lt;br /&gt;collapsing every team that owns the same view into a single entry.
+Get the list of teams ownership rules for your organization, optionally filtered.<br />Rules group the underlying mappings by `view_name`, `application_id`, `service`, and `match_type`,<br />collapsing every team that owns the same view into a single entry.
 
 ```sql
 SELECT

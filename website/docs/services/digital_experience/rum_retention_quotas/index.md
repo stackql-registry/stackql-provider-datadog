@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-scope_type"><code>scope_type</code></a>, <a href="#parameter-scope_id"><code>scope_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create or update the RUM retention quota configuration for a given scope.&lt;br /&gt;Returns the retention quota configuration object when the request is successful.</td>
+    <td>Create or update the RUM retention quota configuration for a given scope.<br />Returns the retention quota configuration object when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#delete_rum_quota_config"><CopyableCode code="delete_rum_quota_config" /></a></td>
@@ -175,7 +175,7 @@ AND scope_id = '{{ scope_id }}' -- required
 >
 <TabItem value="upsert_rum_quota_config">
 
-Create or update the RUM retention quota configuration for a given scope.&lt;br /&gt;Returns the retention quota configuration object when the request is successful.
+Create or update the RUM retention quota configuration for a given scope.<br />Returns the retention quota configuration object when the request is successful.
 
 ```sql
 REPLACE datadog.digital_experience.rum_retention_quotas

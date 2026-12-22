@@ -130,35 +130,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a></td>
-    <td>Get all inbox rules for the current organization.&lt;br /&gt;An inbox rule adds the findings that match its `rule` to the Security Inbox. This list&lt;br /&gt;doesn't include the default inbox rules that Datadog manages. To get those, use&lt;br /&gt;`ListSecurityFindingsAutomationDefaultInboxRules`.&lt;br /&gt;The response lists rules in evaluation order: Datadog checks each finding against the inbox&lt;br /&gt;rules in this order and applies the first one that matches. Datadog checks the default inbox rules&lt;br /&gt;before these rules. To change the order, use `ReorderSecurityFindingsAutomationInboxRules`.</td>
+    <td>Get all inbox rules for the current organization.<br />An inbox rule adds the findings that match its `rule` to the Security Inbox. This list<br />doesn't include the default inbox rules that Datadog manages. To get those, use<br />`ListSecurityFindingsAutomationDefaultInboxRules`.<br />The response lists rules in evaluation order: Datadog checks each finding against the inbox<br />rules in this order and applies the first one that matches. Datadog checks the default inbox rules<br />before these rules. To change the order, use `ReorderSecurityFindingsAutomationInboxRules`.</td>
 </tr>
 <tr>
     <td><a href="#create_security_findings_automation_inbox_rule"><CopyableCode code="create_security_findings_automation_inbox_rule" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create an inbox rule for the current organization.&lt;br /&gt;The rule adds every finding that matches `rule.finding_types` and `rule.query` to the&lt;br /&gt;Security Inbox. It applies immediately to new findings; existing findings can&lt;br /&gt;take up to two hours to update. Use inbox rules to surface findings that the Datadog default inbox rules&lt;br /&gt;(`ListSecurityFindingsAutomationDefaultInboxRules`) don't cover.&lt;br /&gt;Datadog adds the new rule to the end of the evaluation order. To move it, use&lt;br /&gt;`ReorderSecurityFindingsAutomationInboxRules`. An organization can have at most 1,000 inbox rules;&lt;br /&gt;creating more fails with a `422` error.</td>
+    <td>Create an inbox rule for the current organization.<br />The rule adds every finding that matches `rule.finding_types` and `rule.query` to the<br />Security Inbox. It applies immediately to new findings; existing findings can<br />take up to two hours to update. Use inbox rules to surface findings that the Datadog default inbox rules<br />(`ListSecurityFindingsAutomationDefaultInboxRules`) don't cover.<br />Datadog adds the new rule to the end of the evaluation order. To move it, use<br />`ReorderSecurityFindingsAutomationInboxRules`. An organization can have at most 1,000 inbox rules;<br />creating more fails with a `422` error.</td>
 </tr>
 <tr>
     <td><a href="#update_security_findings_automation_inbox_rule"><CopyableCode code="update_security_findings_automation_inbox_rule" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update an inbox rule by ID.&lt;br /&gt;This request replaces the whole rule. Send every attribute you want to keep, because the API clears&lt;br /&gt;optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and&lt;br /&gt;its position in the evaluation order.</td>
+    <td>Update an inbox rule by ID.<br />This request replaces the whole rule. Send every attribute you want to keep, because the API clears<br />optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and<br />its position in the evaluation order.</td>
 </tr>
 <tr>
     <td><a href="#delete_security_findings_automation_inbox_rule"><CopyableCode code="delete_security_findings_automation_inbox_rule" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Delete an inbox rule by ID.&lt;br /&gt;Datadog removes findings that the rule added from the Security Inbox, unless another inbox rule&lt;br /&gt;matches them. Existing findings can take up to two hours to update.&lt;br /&gt;You can't restore a deleted rule. To stop a rule temporarily, update it with `enabled: false`&lt;br /&gt;instead.</td>
+    <td>Delete an inbox rule by ID.<br />Datadog removes findings that the rule added from the Security Inbox, unless another inbox rule<br />matches them. Existing findings can take up to two hours to update.<br />You can't restore a deleted rule. To stop a rule temporarily, update it with `enabled: false`<br />instead.</td>
 </tr>
 <tr>
     <td><a href="#reorder_security_findings_automation_inbox_rules"><CopyableCode code="reorder_security_findings_automation_inbox_rules" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Set the order in which inbox rules are evaluated for the current organization.&lt;br /&gt;Datadog checks each finding against the inbox rules in this order and applies only the first rule that matches.&lt;br /&gt;Datadog checks the default inbox rules (`ListSecurityFindingsAutomationDefaultInboxRules`) before these rules.&lt;br /&gt;The first item in `data` is evaluated first.&lt;br /&gt;`data` must list every inbox rule exactly once, using the IDs that&lt;br /&gt;`ListSecurityFindingsAutomationInboxRules` returns. If a rule is missing, unknown, or listed twice, the&lt;br /&gt;request fails with a `422` error and the order doesn't change. Datadog adds rules created later&lt;br /&gt;to the end of the evaluation order.</td>
+    <td>Set the order in which inbox rules are evaluated for the current organization.<br />Datadog checks each finding against the inbox rules in this order and applies only the first rule that matches.<br />Datadog checks the default inbox rules (`ListSecurityFindingsAutomationDefaultInboxRules`) before these rules.<br />The first item in `data` is evaluated first.<br />`data` must list every inbox rule exactly once, using the IDs that<br />`ListSecurityFindingsAutomationInboxRules` returns. If a rule is missing, unknown, or listed twice, the<br />request fails with a `422` error and the order doesn't change. Datadog adds rules created later<br />to the end of the evaluation order.</td>
 </tr>
 </tbody>
 </table>
@@ -224,7 +224,7 @@ WHERE rule_id = '{{ rule_id }}' -- required
 </TabItem>
 <TabItem value="list_security_findings_automation_inbox_rules">
 
-Get all inbox rules for the current organization.&lt;br /&gt;An inbox rule adds the findings that match its `rule` to the Security Inbox. This list&lt;br /&gt;doesn't include the default inbox rules that Datadog manages. To get those, use&lt;br /&gt;`ListSecurityFindingsAutomationDefaultInboxRules`.&lt;br /&gt;The response lists rules in evaluation order: Datadog checks each finding against the inbox&lt;br /&gt;rules in this order and applies the first one that matches. Datadog checks the default inbox rules&lt;br /&gt;before these rules. To change the order, use `ReorderSecurityFindingsAutomationInboxRules`.
+Get all inbox rules for the current organization.<br />An inbox rule adds the findings that match its `rule` to the Security Inbox. This list<br />doesn't include the default inbox rules that Datadog manages. To get those, use<br />`ListSecurityFindingsAutomationDefaultInboxRules`.<br />The response lists rules in evaluation order: Datadog checks each finding against the inbox<br />rules in this order and applies the first one that matches. Datadog checks the default inbox rules<br />before these rules. To change the order, use `ReorderSecurityFindingsAutomationInboxRules`.
 
 ```sql
 SELECT
@@ -251,7 +251,7 @@ AND page[number] = '{{ page[number] }}'
 >
 <TabItem value="create_security_findings_automation_inbox_rule">
 
-Create an inbox rule for the current organization.&lt;br /&gt;The rule adds every finding that matches `rule.finding_types` and `rule.query` to the&lt;br /&gt;Security Inbox. It applies immediately to new findings; existing findings can&lt;br /&gt;take up to two hours to update. Use inbox rules to surface findings that the Datadog default inbox rules&lt;br /&gt;(`ListSecurityFindingsAutomationDefaultInboxRules`) don't cover.&lt;br /&gt;Datadog adds the new rule to the end of the evaluation order. To move it, use&lt;br /&gt;`ReorderSecurityFindingsAutomationInboxRules`. An organization can have at most 1,000 inbox rules;&lt;br /&gt;creating more fails with a `422` error.
+Create an inbox rule for the current organization.<br />The rule adds every finding that matches `rule.finding_types` and `rule.query` to the<br />Security Inbox. It applies immediately to new findings; existing findings can<br />take up to two hours to update. Use inbox rules to surface findings that the Datadog default inbox rules<br />(`ListSecurityFindingsAutomationDefaultInboxRules`) don't cover.<br />Datadog adds the new rule to the end of the evaluation order. To move it, use<br />`ReorderSecurityFindingsAutomationInboxRules`. An organization can have at most 1,000 inbox rules;<br />creating more fails with a `422` error.
 
 ```sql
 INSERT INTO datadog.security.finding_automation_inbox_rules (
@@ -299,7 +299,7 @@ data
 >
 <TabItem value="update_security_findings_automation_inbox_rule">
 
-Update an inbox rule by ID.&lt;br /&gt;This request replaces the whole rule. Send every attribute you want to keep, because the API clears&lt;br /&gt;optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and&lt;br /&gt;its position in the evaluation order.
+Update an inbox rule by ID.<br />This request replaces the whole rule. Send every attribute you want to keep, because the API clears<br />optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and<br />its position in the evaluation order.
 
 ```sql
 REPLACE datadog.security.finding_automation_inbox_rules
@@ -325,7 +325,7 @@ data;
 >
 <TabItem value="delete_security_findings_automation_inbox_rule">
 
-Delete an inbox rule by ID.&lt;br /&gt;Datadog removes findings that the rule added from the Security Inbox, unless another inbox rule&lt;br /&gt;matches them. Existing findings can take up to two hours to update.&lt;br /&gt;You can't restore a deleted rule. To stop a rule temporarily, update it with `enabled: false`&lt;br /&gt;instead.
+Delete an inbox rule by ID.<br />Datadog removes findings that the rule added from the Security Inbox, unless another inbox rule<br />matches them. Existing findings can take up to two hours to update.<br />You can't restore a deleted rule. To stop a rule temporarily, update it with `enabled: false`<br />instead.
 
 ```sql
 DELETE FROM datadog.security.finding_automation_inbox_rules
@@ -348,7 +348,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="reorder_security_findings_automation_inbox_rules">
 
-Set the order in which inbox rules are evaluated for the current organization.&lt;br /&gt;Datadog checks each finding against the inbox rules in this order and applies only the first rule that matches.&lt;br /&gt;Datadog checks the default inbox rules (`ListSecurityFindingsAutomationDefaultInboxRules`) before these rules.&lt;br /&gt;The first item in `data` is evaluated first.&lt;br /&gt;`data` must list every inbox rule exactly once, using the IDs that&lt;br /&gt;`ListSecurityFindingsAutomationInboxRules` returns. If a rule is missing, unknown, or listed twice, the&lt;br /&gt;request fails with a `422` error and the order doesn't change. Datadog adds rules created later&lt;br /&gt;to the end of the evaluation order.
+Set the order in which inbox rules are evaluated for the current organization.<br />Datadog checks each finding against the inbox rules in this order and applies only the first rule that matches.<br />Datadog checks the default inbox rules (`ListSecurityFindingsAutomationDefaultInboxRules`) before these rules.<br />The first item in `data` is evaluated first.<br />`data` must list every inbox rule exactly once, using the IDs that<br />`ListSecurityFindingsAutomationInboxRules` returns. If a rule is missing, unknown, or listed twice, the<br />request fails with a `422` error and the order doesn't change. Datadog adds rules created later<br />to the end of the evaluation order.
 
 ```sql
 EXEC datadog.security.finding_automation_inbox_rules.reorder_security_findings_automation_inbox_rules 

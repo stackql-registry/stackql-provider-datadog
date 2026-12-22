@@ -119,14 +119,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-issue_id"><code>issue_id</code></a></td>
     <td></td>
-    <td>Get an Agent Health issue and its available remediation in your organization.&lt;br /&gt;The `remediation` attribute is omitted when the issue has no remediation.&lt;br /&gt;&lt;br /&gt;Returns `404` if the issue does not exist, belongs to another organization, or&lt;br /&gt;you do not have access to its data. This response does not reveal whether the&lt;br /&gt;issue exists. Returns `403` if you lack the `hosts_read` permission.</td>
+    <td>Get an Agent Health issue and its available remediation in your organization.<br />The `remediation` attribute is omitted when the issue has no remediation.<br /><br />Returns `404` if the issue does not exist, belongs to another organization, or<br />you do not have access to its data. This response does not reveal whether the<br />issue exists. Returns `403` if you lack the `hosts_read` permission.</td>
 </tr>
 <tr>
     <td><a href="#list_agent_health_issues"><CopyableCode code="list_agent_health_issues" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-count_by"><code>count_by</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-page[offset]"><code>page[offset]</code></a>, <a href="#parameter-filter[severity]"><code>filter[severity]</code></a>, <a href="#parameter-filter[category]"><code>filter[category]</code></a>, <a href="#parameter-filter[issue_type]"><code>filter[issue_type]</code></a>, <a href="#parameter-filter[resource_kind]"><code>filter[resource_kind]</code></a>, <a href="#parameter-filter[resource_id]"><code>filter[resource_id]</code></a></td>
-    <td>List open Agent Health issues across your organization. Returns `403` if you&lt;br /&gt;lack the `hosts_read` permission.&lt;br /&gt;&lt;br /&gt;Each item in `data` is a JSON:API resource object whose `attributes` hold the issue&lt;br /&gt;fields, including its `issue_type`. Issues use a stable order: severity rank&lt;br /&gt;(`high`, `medium`, `low`, then other values), then `first_seen_at` descending with&lt;br /&gt;missing timestamps last, then issue ID ascending.&lt;br /&gt;&lt;br /&gt;The response always includes `meta.page` with the applied `limit`, `offset`, and&lt;br /&gt;`total_count` (the number of open issues matching the filters). Set `count_by=issue_type`&lt;br /&gt;to also include `counts_by_issue_type` with per-issue-type counts.&lt;br /&gt;&lt;br /&gt;Each filter accepts up to 50 comma-separated exact values of at most 256 characters&lt;br /&gt;each, combined with OR within a filter and AND across filters. Blank entries are ignored; an all-blank filter&lt;br /&gt;is treated as absent.</td>
+    <td>List open Agent Health issues across your organization. Returns `403` if you<br />lack the `hosts_read` permission.<br /><br />Each item in `data` is a JSON:API resource object whose `attributes` hold the issue<br />fields, including its `issue_type`. Issues use a stable order: severity rank<br />(`high`, `medium`, `low`, then other values), then `first_seen_at` descending with<br />missing timestamps last, then issue ID ascending.<br /><br />The response always includes `meta.page` with the applied `limit`, `offset`, and<br />`total_count` (the number of open issues matching the filters). Set `count_by=issue_type`<br />to also include `counts_by_issue_type` with per-issue-type counts.<br /><br />Each filter accepts up to 50 comma-separated exact values of at most 256 characters<br />each, combined with OR within a filter and AND across filters. Blank entries are ignored; an all-blank filter<br />is treated as absent.</td>
 </tr>
 </tbody>
 </table>
@@ -208,7 +208,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_agent_health_issue">
 
-Get an Agent Health issue and its available remediation in your organization.&lt;br /&gt;The `remediation` attribute is omitted when the issue has no remediation.&lt;br /&gt;&lt;br /&gt;Returns `404` if the issue does not exist, belongs to another organization, or&lt;br /&gt;you do not have access to its data. This response does not reveal whether the&lt;br /&gt;issue exists. Returns `403` if you lack the `hosts_read` permission.
+Get an Agent Health issue and its available remediation in your organization.<br />The `remediation` attribute is omitted when the issue has no remediation.<br /><br />Returns `404` if the issue does not exist, belongs to another organization, or<br />you do not have access to its data. This response does not reveal whether the<br />issue exists. Returns `403` if you lack the `hosts_read` permission.
 
 ```sql
 SELECT
@@ -222,7 +222,7 @@ WHERE issue_id = '{{ issue_id }}' -- required
 </TabItem>
 <TabItem value="list_agent_health_issues">
 
-List open Agent Health issues across your organization. Returns `403` if you&lt;br /&gt;lack the `hosts_read` permission.&lt;br /&gt;&lt;br /&gt;Each item in `data` is a JSON:API resource object whose `attributes` hold the issue&lt;br /&gt;fields, including its `issue_type`. Issues use a stable order: severity rank&lt;br /&gt;(`high`, `medium`, `low`, then other values), then `first_seen_at` descending with&lt;br /&gt;missing timestamps last, then issue ID ascending.&lt;br /&gt;&lt;br /&gt;The response always includes `meta.page` with the applied `limit`, `offset`, and&lt;br /&gt;`total_count` (the number of open issues matching the filters). Set `count_by=issue_type`&lt;br /&gt;to also include `counts_by_issue_type` with per-issue-type counts.&lt;br /&gt;&lt;br /&gt;Each filter accepts up to 50 comma-separated exact values of at most 256 characters&lt;br /&gt;each, combined with OR within a filter and AND across filters. Blank entries are ignored; an all-blank filter&lt;br /&gt;is treated as absent.
+List open Agent Health issues across your organization. Returns `403` if you<br />lack the `hosts_read` permission.<br /><br />Each item in `data` is a JSON:API resource object whose `attributes` hold the issue<br />fields, including its `issue_type`. Issues use a stable order: severity rank<br />(`high`, `medium`, `low`, then other values), then `first_seen_at` descending with<br />missing timestamps last, then issue ID ascending.<br /><br />The response always includes `meta.page` with the applied `limit`, `offset`, and<br />`total_count` (the number of open issues matching the filters). Set `count_by=issue_type`<br />to also include `counts_by_issue_type` with per-issue-type counts.<br /><br />Each filter accepts up to 50 comma-separated exact values of at most 256 characters<br />each, combined with OR within a filter and AND across filters. Blank entries are ignored; an all-blank filter<br />is treated as absent.
 
 ```sql
 SELECT

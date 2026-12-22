@@ -171,14 +171,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td></td>
     <td></td>
-    <td>Create a Datadog-Azure integration.&lt;br /&gt;&lt;br /&gt;Using the `POST` method updates your integration configuration by adding your new&lt;br /&gt;configuration to the existing one in your Datadog organization.&lt;br /&gt;&lt;br /&gt;Using the `PUT` method updates your integration configuration by replacing your&lt;br /&gt;current configuration with the new one sent to your Datadog organization.</td>
+    <td>Create a Datadog-Azure integration.<br /><br />Using the `POST` method updates your integration configuration by adding your new<br />configuration to the existing one in your Datadog organization.<br /><br />Using the `PUT` method updates your integration configuration by replacing your<br />current configuration with the new one sent to your Datadog organization.</td>
 </tr>
 <tr>
     <td><a href="#update_azure_integration"><CopyableCode code="update_azure_integration" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td></td>
     <td></td>
-    <td>Update a Datadog-Azure integration. Requires an existing `tenant_name` and `client_id`.&lt;br /&gt;Any other fields supplied will overwrite existing values. To overwrite `tenant_name` or `client_id`,&lt;br /&gt;use `new_tenant_name` and `new_client_id`. To leave a field unchanged, do not supply that field in the payload.</td>
+    <td>Update a Datadog-Azure integration. Requires an existing `tenant_name` and `client_id`.<br />Any other fields supplied will overwrite existing values. To overwrite `tenant_name` or `client_id`,<br />use `new_tenant_name` and `new_client_id`. To leave a field unchanged, do not supply that field in the payload.</td>
 </tr>
 <tr>
     <td><a href="#delete_azure_integration"><CopyableCode code="delete_azure_integration" /></a></td>
@@ -261,7 +261,7 @@ FROM datadog.integrations.azure_accounts
 >
 <TabItem value="create_azure_integration">
 
-Create a Datadog-Azure integration.&lt;br /&gt;&lt;br /&gt;Using the `POST` method updates your integration configuration by adding your new&lt;br /&gt;configuration to the existing one in your Datadog organization.&lt;br /&gt;&lt;br /&gt;Using the `PUT` method updates your integration configuration by replacing your&lt;br /&gt;current configuration with the new one sent to your Datadog organization.
+Create a Datadog-Azure integration.<br /><br />Using the `POST` method updates your integration configuration by adding your new<br />configuration to the existing one in your Datadog organization.<br /><br />Using the `PUT` method updates your integration configuration by replacing your<br />current configuration with the new one sent to your Datadog organization.
 
 ```sql
 INSERT INTO datadog.integrations.azure_accounts (
@@ -406,7 +406,7 @@ SELECT
 >
 <TabItem value="update_azure_integration">
 
-Update a Datadog-Azure integration. Requires an existing `tenant_name` and `client_id`.&lt;br /&gt;Any other fields supplied will overwrite existing values. To overwrite `tenant_name` or `client_id`,&lt;br /&gt;use `new_tenant_name` and `new_client_id`. To leave a field unchanged, do not supply that field in the payload.
+Update a Datadog-Azure integration. Requires an existing `tenant_name` and `client_id`.<br />Any other fields supplied will overwrite existing values. To overwrite `tenant_name` or `client_id`,<br />use `new_tenant_name` and `new_client_id`. To leave a field unchanged, do not supply that field in the payload.
 
 ```sql
 REPLACE datadog.integrations.azure_accounts

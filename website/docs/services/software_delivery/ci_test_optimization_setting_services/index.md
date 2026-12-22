@@ -62,7 +62,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Partially update Test Optimization settings for a specific service identified by repository, service name, and environment.&lt;br /&gt;Only provided fields are updated; setting a field to `null` is a no-op.&lt;br /&gt;To reset a setting to inherit from the repository level, use the corresponding `&lt;setting&gt;_inherit` field.&lt;br /&gt;The `pr_comments_enabled` field is ignored as it cannot be overridden at the service level.</td>
+    <td>Partially update Test Optimization settings for a specific service identified by repository, service name, and environment.<br />Only provided fields are updated; setting a field to `null` is a no-op.<br />To reset a setting to inherit from the repository level, use the corresponding `&lt;setting&gt;_inherit` field.<br />The `pr_comments_enabled` field is ignored as it cannot be overridden at the service level.</td>
 </tr>
 <tr>
     <td><a href="#delete_test_optimization_service_settings"><CopyableCode code="delete_test_optimization_service_settings" /></a></td>
@@ -149,7 +149,7 @@ data
 >
 <TabItem value="update_test_optimization_service_settings">
 
-Partially update Test Optimization settings for a specific service identified by repository, service name, and environment.&lt;br /&gt;Only provided fields are updated; setting a field to `null` is a no-op.&lt;br /&gt;To reset a setting to inherit from the repository level, use the corresponding `&lt;setting&gt;_inherit` field.&lt;br /&gt;The `pr_comments_enabled` field is ignored as it cannot be overridden at the service level.
+Partially update Test Optimization settings for a specific service identified by repository, service name, and environment.<br />Only provided fields are updated; setting a field to `null` is a no-op.<br />To reset a setting to inherit from the repository level, use the corresponding `&lt;setting&gt;_inherit` field.<br />The `pr_comments_enabled` field is ignored as it cannot be overridden at the service level.
 
 ```sql
 UPDATE datadog.software_delivery.ci_test_optimization_setting_services

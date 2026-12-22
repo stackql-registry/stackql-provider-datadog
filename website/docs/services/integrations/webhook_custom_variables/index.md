@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-custom_variable_name"><code>custom_variable_name</code></a></td>
     <td></td>
-    <td>Shows the content of the custom variable with the name <code>&lt;CUSTOM_VARIABLE_NAME&gt;</code>.&lt;br /&gt;&lt;br /&gt;If the custom variable is secret, the value does not return in the&lt;br /&gt;response payload.</td>
+    <td>Shows the content of the custom variable with the name <code>&lt;CUSTOM_VARIABLE_NAME&gt;</code>.<br /><br />If the custom variable is secret, the value does not return in the<br />response payload.</td>
 </tr>
 <tr>
     <td><a href="#create_webhooks_integration_custom_variable"><CopyableCode code="create_webhooks_integration_custom_variable" /></a></td>
@@ -151,7 +151,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_webhooks_integration_custom_variable">
 
-Shows the content of the custom variable with the name <code>&lt;CUSTOM_VARIABLE_NAME&gt;</code>.&lt;br /&gt;&lt;br /&gt;If the custom variable is secret, the value does not return in the&lt;br /&gt;response payload.
+Shows the content of the custom variable with the name <code>&lt;CUSTOM_VARIABLE_NAME&gt;</code>.<br /><br />If the custom variable is secret, the value does not return in the<br />response payload.
 
 ```sql
 SELECT

@@ -119,35 +119,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-metric_id"><code>metric_id</code></a></td>
     <td></td>
-    <td>Get a specific RUM-based metric from your organization.&lt;br /&gt;The `metric_id` is the metric name returned in `data.id` by `ListRUMMetrics` and `CreateRUMMetric`.</td>
+    <td>Get a specific RUM-based metric from your organization.<br />The `metric_id` is the metric name returned in `data.id` by `ListRUMMetrics` and `CreateRUMMetric`.</td>
 </tr>
 <tr>
     <td><a href="#list_rum_metrics"><CopyableCode code="list_rum_metrics" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the list of all RUM-based metrics configured for your organization, with their definitions.&lt;br /&gt;The list is not paginated.&lt;br /&gt;Metrics whose stored definition cannot be converted to the RUM format are omitted from the list.&lt;br /&gt;To retrieve a single metric, use `GetRUMMetric`.</td>
+    <td>Get the list of all RUM-based metrics configured for your organization, with their definitions.<br />The list is not paginated.<br />Metrics whose stored definition cannot be converted to the RUM format are omitted from the list.<br />To retrieve a single metric, use `GetRUMMetric`.</td>
 </tr>
 <tr>
     <td><a href="#create_rum_metric"><CopyableCode code="create_rum_metric" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a metric based on your organization's RUM data.&lt;br /&gt;The metric name is set in `data.id`, is unique within your organization, and cannot be changed after creation.&lt;br /&gt;The `event_type`, `compute`, and `uniqueness` settings cannot be changed after creation either. Only `filter`, `group_by`, and `compute.include_percentiles` can be changed with `UpdateRUMMetric`.&lt;br /&gt;`uniqueness` is required when `event_type` is `session` or `view`, and must be omitted for any other event type.&lt;br /&gt;When `aggregation_type` is `distribution`, `include_percentiles` is required. When it is `count`, `include_percentiles` and `path` must be omitted.&lt;br /&gt;Returns the created RUM-based metric when the request is successful.&lt;br /&gt;The request returns a `409 Conflict` error if a metric with the same name already exists.</td>
+    <td>Create a metric based on your organization's RUM data.<br />The metric name is set in `data.id`, is unique within your organization, and cannot be changed after creation.<br />The `event_type`, `compute`, and `uniqueness` settings cannot be changed after creation either. Only `filter`, `group_by`, and `compute.include_percentiles` can be changed with `UpdateRUMMetric`.<br />`uniqueness` is required when `event_type` is `session` or `view`, and must be omitted for any other event type.<br />When `aggregation_type` is `distribution`, `include_percentiles` is required. When it is `count`, `include_percentiles` and `path` must be omitted.<br />Returns the created RUM-based metric when the request is successful.<br />The request returns a `409 Conflict` error if a metric with the same name already exists.</td>
 </tr>
 <tr>
     <td><a href="#update_rum_metric"><CopyableCode code="update_rum_metric" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-metric_id"><code>metric_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a specific RUM-based metric from your organization.&lt;br /&gt;Only `filter`, `group_by`, and `compute.include_percentiles` can be updated. `event_type`, `uniqueness`, `compute.aggregation_type`, `compute.path`, and the metric name are immutable. To change them, delete the metric and create a new one.&lt;br /&gt;Omitted attributes keep their current value. When provided, `filter.query` replaces the whole filter query (an empty query is ignored) and `group_by` replaces the whole list of group by rules.&lt;br /&gt;`data.id` is required and must match the `metric_id` path parameter, otherwise the request returns a `409 Conflict` error.&lt;br /&gt;The request also returns a `409 Conflict` error when `compute.include_percentiles` is set on a metric whose `aggregation_type` is not `distribution`.&lt;br /&gt;Returns the updated RUM-based metric when the request is successful.</td>
+    <td>Update a specific RUM-based metric from your organization.<br />Only `filter`, `group_by`, and `compute.include_percentiles` can be updated. `event_type`, `uniqueness`, `compute.aggregation_type`, `compute.path`, and the metric name are immutable. To change them, delete the metric and create a new one.<br />Omitted attributes keep their current value. When provided, `filter.query` replaces the whole filter query (an empty query is ignored) and `group_by` replaces the whole list of group by rules.<br />`data.id` is required and must match the `metric_id` path parameter, otherwise the request returns a `409 Conflict` error.<br />The request also returns a `409 Conflict` error when `compute.include_percentiles` is set on a metric whose `aggregation_type` is not `distribution`.<br />Returns the updated RUM-based metric when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#delete_rum_metric"><CopyableCode code="delete_rum_metric" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-metric_id"><code>metric_id</code></a></td>
     <td></td>
-    <td>Delete a specific RUM-based metric from your organization.&lt;br /&gt;Metric data that was already generated is not deleted. Deleting a metric cannot be undone.</td>
+    <td>Delete a specific RUM-based metric from your organization.<br />Metric data that was already generated is not deleted. Deleting a metric cannot be undone.</td>
 </tr>
 </tbody>
 </table>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_rum_metric">
 
-Get a specific RUM-based metric from your organization.&lt;br /&gt;The `metric_id` is the metric name returned in `data.id` by `ListRUMMetrics` and `CreateRUMMetric`.
+Get a specific RUM-based metric from your organization.<br />The `metric_id` is the metric name returned in `data.id` by `ListRUMMetrics` and `CreateRUMMetric`.
 
 ```sql
 SELECT
@@ -203,7 +203,7 @@ WHERE metric_id = '{{ metric_id }}' -- required
 </TabItem>
 <TabItem value="list_rum_metrics">
 
-Get the list of all RUM-based metrics configured for your organization, with their definitions.&lt;br /&gt;The list is not paginated.&lt;br /&gt;Metrics whose stored definition cannot be converted to the RUM format are omitted from the list.&lt;br /&gt;To retrieve a single metric, use `GetRUMMetric`.
+Get the list of all RUM-based metrics configured for your organization, with their definitions.<br />The list is not paginated.<br />Metrics whose stored definition cannot be converted to the RUM format are omitted from the list.<br />To retrieve a single metric, use `GetRUMMetric`.
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ FROM datadog.digital_experience.rum_metrics
 >
 <TabItem value="create_rum_metric">
 
-Create a metric based on your organization's RUM data.&lt;br /&gt;The metric name is set in `data.id`, is unique within your organization, and cannot be changed after creation.&lt;br /&gt;The `event_type`, `compute`, and `uniqueness` settings cannot be changed after creation either. Only `filter`, `group_by`, and `compute.include_percentiles` can be changed with `UpdateRUMMetric`.&lt;br /&gt;`uniqueness` is required when `event_type` is `session` or `view`, and must be omitted for any other event type.&lt;br /&gt;When `aggregation_type` is `distribution`, `include_percentiles` is required. When it is `count`, `include_percentiles` and `path` must be omitted.&lt;br /&gt;Returns the created RUM-based metric when the request is successful.&lt;br /&gt;The request returns a `409 Conflict` error if a metric with the same name already exists.
+Create a metric based on your organization's RUM data.<br />The metric name is set in `data.id`, is unique within your organization, and cannot be changed after creation.<br />The `event_type`, `compute`, and `uniqueness` settings cannot be changed after creation either. Only `filter`, `group_by`, and `compute.include_percentiles` can be changed with `UpdateRUMMetric`.<br />`uniqueness` is required when `event_type` is `session` or `view`, and must be omitted for any other event type.<br />When `aggregation_type` is `distribution`, `include_percentiles` is required. When it is `count`, `include_percentiles` and `path` must be omitted.<br />Returns the created RUM-based metric when the request is successful.<br />The request returns a `409 Conflict` error if a metric with the same name already exists.
 
 ```sql
 INSERT INTO datadog.digital_experience.rum_metrics (
@@ -281,7 +281,7 @@ data
 >
 <TabItem value="update_rum_metric">
 
-Update a specific RUM-based metric from your organization.&lt;br /&gt;Only `filter`, `group_by`, and `compute.include_percentiles` can be updated. `event_type`, `uniqueness`, `compute.aggregation_type`, `compute.path`, and the metric name are immutable. To change them, delete the metric and create a new one.&lt;br /&gt;Omitted attributes keep their current value. When provided, `filter.query` replaces the whole filter query (an empty query is ignored) and `group_by` replaces the whole list of group by rules.&lt;br /&gt;`data.id` is required and must match the `metric_id` path parameter, otherwise the request returns a `409 Conflict` error.&lt;br /&gt;The request also returns a `409 Conflict` error when `compute.include_percentiles` is set on a metric whose `aggregation_type` is not `distribution`.&lt;br /&gt;Returns the updated RUM-based metric when the request is successful.
+Update a specific RUM-based metric from your organization.<br />Only `filter`, `group_by`, and `compute.include_percentiles` can be updated. `event_type`, `uniqueness`, `compute.aggregation_type`, `compute.path`, and the metric name are immutable. To change them, delete the metric and create a new one.<br />Omitted attributes keep their current value. When provided, `filter.query` replaces the whole filter query (an empty query is ignored) and `group_by` replaces the whole list of group by rules.<br />`data.id` is required and must match the `metric_id` path parameter, otherwise the request returns a `409 Conflict` error.<br />The request also returns a `409 Conflict` error when `compute.include_percentiles` is set on a metric whose `aggregation_type` is not `distribution`.<br />Returns the updated RUM-based metric when the request is successful.
 
 ```sql
 UPDATE datadog.digital_experience.rum_metrics
@@ -307,7 +307,7 @@ data;
 >
 <TabItem value="delete_rum_metric">
 
-Delete a specific RUM-based metric from your organization.&lt;br /&gt;Metric data that was already generated is not deleted. Deleting a metric cannot be undone.
+Delete a specific RUM-based metric from your organization.<br />Metric data that was already generated is not deleted. Deleting a metric cannot be undone.
 
 ```sql
 DELETE FROM datadog.digital_experience.rum_metrics

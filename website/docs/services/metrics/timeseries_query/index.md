@@ -144,7 +144,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-from"><code>from</code></a>, <a href="#parameter-to"><code>to</code></a>, <a href="#parameter-query"><code>query</code></a></td>
     <td></td>
-    <td>Query timeseries points. Datadog recommends using the v2&lt;br /&gt;`/api/v2/query/timeseries` endpoint over this endpoint for&lt;br /&gt;querying timeseries data.</td>
+    <td>Query timeseries points. Datadog recommends using the v2<br />`/api/v2/query/timeseries` endpoint over this endpoint for<br />querying timeseries data.</td>
 </tr>
 </tbody>
 </table>
@@ -195,7 +195,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="query_metrics">
 
-Query timeseries points. Datadog recommends using the v2&lt;br /&gt;`/api/v2/query/timeseries` endpoint over this endpoint for&lt;br /&gt;querying timeseries data.
+Query timeseries points. Datadog recommends using the v2<br />`/api/v2/query/timeseries` endpoint over this endpoint for<br />querying timeseries data.
 
 ```sql
 SELECT

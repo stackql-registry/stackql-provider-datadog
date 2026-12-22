@@ -55,21 +55,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Return the individual sessions that reached, or dropped off at, a given step of the journey.&lt;br /&gt;Each row contains the identity join key, the event timestamp, and the columns requested&lt;br /&gt;in `entity_columns`.&lt;br /&gt;This endpoint lists only sessions. Omit `query.search.join_keys`, or set its `primary` to `@session.id`.&lt;br /&gt;Any other primary join key, such as `@usr.id`, returns a 400 error.&lt;br /&gt;To get the users behind the sessions, add `@usr.id` or `@usr.email` to `entity_columns`.</td>
+    <td>Return the individual sessions that reached, or dropped off at, a given step of the journey.<br />Each row contains the identity join key, the event timestamp, and the columns requested<br />in `entity_columns`.<br />This endpoint lists only sessions. Omit `query.search.join_keys`, or set its `primary` to `@session.id`.<br />Any other primary join key, such as `@usr.id`, returns a 400 error.<br />To get the users behind the sessions, add `@usr.id` or `@usr.email` to `entity_columns`.</td>
 </tr>
 <tr>
     <td><a href="#query_product_analytics_journey_scalar"><CopyableCode code="query_product_analytics_journey_scalar" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Compute scalar results for a journey query, such as the conversion count,&lt;br /&gt;the conversion rate, or the time to convert, optionally segmented by group-by facets.</td>
+    <td>Compute scalar results for a journey query, such as the conversion count,<br />the conversion rate, or the time to convert, optionally segmented by group-by facets.</td>
 </tr>
 <tr>
     <td><a href="#query_product_analytics_journey_timeseries"><CopyableCode code="query_product_analytics_journey_timeseries" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Compute timeseries results for a journey query.&lt;br /&gt;Returns one series per group-by combination, bucketed by the requested interval.</td>
+    <td>Compute timeseries results for a journey query.<br />Returns one series per group-by combination, bucketed by the requested interval.</td>
 </tr>
 </tbody>
 </table>
@@ -109,7 +109,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="query_product_analytics_journey_list">
 
-Return the individual sessions that reached, or dropped off at, a given step of the journey.&lt;br /&gt;Each row contains the identity join key, the event timestamp, and the columns requested&lt;br /&gt;in `entity_columns`.&lt;br /&gt;This endpoint lists only sessions. Omit `query.search.join_keys`, or set its `primary` to `@session.id`.&lt;br /&gt;Any other primary join key, such as `@usr.id`, returns a 400 error.&lt;br /&gt;To get the users behind the sessions, add `@usr.id` or `@usr.email` to `entity_columns`.
+Return the individual sessions that reached, or dropped off at, a given step of the journey.<br />Each row contains the identity join key, the event timestamp, and the columns requested<br />in `entity_columns`.<br />This endpoint lists only sessions. Omit `query.search.join_keys`, or set its `primary` to `@session.id`.<br />Any other primary join key, such as `@usr.id`, returns a 400 error.<br />To get the users behind the sessions, add `@usr.id` or `@usr.email` to `entity_columns`.
 
 ```sql
 EXEC datadog.digital_experience.product_analytics_journeys.query_product_analytics_journey_list 
@@ -122,7 +122,7 @@ EXEC datadog.digital_experience.product_analytics_journeys.query_product_analyti
 </TabItem>
 <TabItem value="query_product_analytics_journey_scalar">
 
-Compute scalar results for a journey query, such as the conversion count,&lt;br /&gt;the conversion rate, or the time to convert, optionally segmented by group-by facets.
+Compute scalar results for a journey query, such as the conversion count,<br />the conversion rate, or the time to convert, optionally segmented by group-by facets.
 
 ```sql
 EXEC datadog.digital_experience.product_analytics_journeys.query_product_analytics_journey_scalar 
@@ -135,7 +135,7 @@ EXEC datadog.digital_experience.product_analytics_journeys.query_product_analyti
 </TabItem>
 <TabItem value="query_product_analytics_journey_timeseries">
 
-Compute timeseries results for a journey query.&lt;br /&gt;Returns one series per group-by combination, bucketed by the requested interval.
+Compute timeseries results for a journey query.<br />Returns one series per group-by combination, bucketed by the requested interval.
 
 ```sql
 EXEC datadog.digital_experience.product_analytics_journeys.query_product_analytics_journey_timeseries 

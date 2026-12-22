@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-slo_id"><code>slo_id</code></a>, <a href="#parameter-from_ts"><code>from_ts</code></a>, <a href="#parameter-to_ts"><code>to_ts</code></a></td>
     <td><a href="#parameter-disable_corrections"><code>disable_corrections</code></a></td>
-    <td>Get the status of a Service Level Objective (SLO) for a given time period.&lt;br /&gt;&lt;br /&gt;This endpoint returns the current SLI value, error budget remaining, and other status information for the specified SLO.</td>
+    <td>Get the status of a Service Level Objective (SLO) for a given time period.<br /><br />This endpoint returns the current SLI value, error budget remaining, and other status information for the specified SLO.</td>
 </tr>
 </tbody>
 </table>
@@ -145,7 +145,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_slo_status">
 
-Get the status of a Service Level Objective (SLO) for a given time period.&lt;br /&gt;&lt;br /&gt;This endpoint returns the current SLI value, error budget remaining, and other status information for the specified SLO.
+Get the status of a Service Level Objective (SLO) for a given time period.<br /><br />This endpoint returns the current SLI value, error budget remaining, and other status information for the specified SLO.
 
 ```sql
 SELECT

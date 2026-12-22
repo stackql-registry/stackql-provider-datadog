@@ -123,7 +123,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Use this API endpoint to provide incident data for DORA Metrics.&lt;br /&gt;Note that change failure rate and failed deployment recovery time are computed from change failures detected on deployments, not from incident events sent through this endpoint.&lt;br /&gt;Tracking incidents gives a side-by-side view of how failed deployments translate into real-world incidents, including their severity and frequency.</td>
+    <td>Use this API endpoint to provide incident data for DORA Metrics.<br />Note that change failure rate and failed deployment recovery time are computed from change failures detected on deployments, not from incident events sent through this endpoint.<br />Tracking incidents gives a side-by-side view of how failed deployments translate into real-world incidents, including their severity and frequency.</td>
 </tr>
 <tr>
     <td><a href="#delete_dorafailure"><CopyableCode code="delete_dorafailure" /></a></td>
@@ -209,7 +209,7 @@ FROM datadog.software_delivery.dora_failures
 >
 <TabItem value="create_dorafailure">
 
-Use this API endpoint to provide incident data for DORA Metrics.&lt;br /&gt;Note that change failure rate and failed deployment recovery time are computed from change failures detected on deployments, not from incident events sent through this endpoint.&lt;br /&gt;Tracking incidents gives a side-by-side view of how failed deployments translate into real-world incidents, including their severity and frequency.
+Use this API endpoint to provide incident data for DORA Metrics.<br />Note that change failure rate and failed deployment recovery time are computed from change failures detected on deployments, not from incident events sent through this endpoint.<br />Tracking incidents gives a side-by-side view of how failed deployments translate into real-world incidents, including their severity and frequency.
 
 ```sql
 INSERT INTO datadog.software_delivery.dora_failures (

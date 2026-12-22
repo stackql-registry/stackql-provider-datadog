@@ -246,14 +246,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[shared]"><code>filter[shared]</code></a>, <a href="#parameter-filter[deleted]"><code>filter[deleted]</code></a>, <a href="#parameter-count"><code>count</code></a>, <a href="#parameter-start"><code>start</code></a></td>
-    <td>Get all dashboards.&lt;br /&gt;&lt;br /&gt;**Note**: This query will only return custom created or cloned dashboards.&lt;br /&gt;This query will not return preset dashboards.</td>
+    <td>Get all dashboards.<br /><br />**Note**: This query will only return custom created or cloned dashboards.<br />This query will not return preset dashboards.</td>
 </tr>
 <tr>
     <td><a href="#create_dashboard"><CopyableCode code="create_dashboard" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-title"><code>title</code></a>, <a href="#parameter-layout_type"><code>layout_type</code></a>, <a href="#parameter-widgets"><code>widgets</code></a></td>
     <td></td>
-    <td>Create a dashboard using the specified options. When defining queries in your widgets, take note of which queries should have the `as_count()` or `as_rate()` modifiers appended.&lt;br /&gt;Refer to the following &#91;documentation&#93;(https:​//docs.datadoghq.com/developers/metrics/type_modifiers/?tab=count#in-application-modifiers) for more information on these modifiers.</td>
+    <td>Create a dashboard using the specified options. When defining queries in your widgets, take note of which queries should have the `as_count()` or `as_rate()` modifiers appended.<br />Refer to the following &#91;documentation&#93;(https:​//docs.datadoghq.com/developers/metrics/type_modifiers/?tab=count#in-application-modifiers) for more information on these modifiers.</td>
 </tr>
 <tr>
     <td><a href="#restore_dashboards"><CopyableCode code="restore_dashboards" /></a></td>
@@ -375,7 +375,7 @@ WHERE dashboard_id = '{{ dashboard_id }}' -- required
 </TabItem>
 <TabItem value="list_dashboards">
 
-Get all dashboards.&lt;br /&gt;&lt;br /&gt;**Note**: This query will only return custom created or cloned dashboards.&lt;br /&gt;This query will not return preset dashboards.
+Get all dashboards.<br /><br />**Note**: This query will only return custom created or cloned dashboards.<br />This query will not return preset dashboards.
 
 ```sql
 SELECT
@@ -410,7 +410,7 @@ AND start = '{{ start }}'
 >
 <TabItem value="create_dashboard">
 
-Create a dashboard using the specified options. When defining queries in your widgets, take note of which queries should have the `as_count()` or `as_rate()` modifiers appended.&lt;br /&gt;Refer to the following &#91;documentation&#93;(https:​//docs.datadoghq.com/developers/metrics/type_modifiers/?tab=count#in-application-modifiers) for more information on these modifiers.
+Create a dashboard using the specified options. When defining queries in your widgets, take note of which queries should have the `as_count()` or `as_rate()` modifiers appended.<br />Refer to the following &#91;documentation&#93;(https:​//docs.datadoghq.com/developers/metrics/type_modifiers/?tab=count#in-application-modifiers) for more information on these modifiers.
 
 ```sql
 INSERT INTO datadog.dashboards.dashboards (

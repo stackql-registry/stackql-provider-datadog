@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a></td>
     <td><a href="#parameter-window[seconds]"><code>window[seconds]</code></a></td>
-    <td>List tags and aggregations that are actively queried on dashboards, notebooks, monitors, the Metrics Explorer, and using the API for a given metric name.&lt;br /&gt;&lt;br /&gt;To find which of many metrics are queried or not queried, use `GET /api/v2/metrics` with `filter&#91;queried&#93;`&lt;br /&gt;instead of calling this endpoint for each metric.</td>
+    <td>List tags and aggregations that are actively queried on dashboards, notebooks, monitors, the Metrics Explorer, and using the API for a given metric name.<br /><br />To find which of many metrics are queried or not queried, use `GET /api/v2/metrics` with `filter&#91;queried&#93;`<br />instead of calling this endpoint for each metric.</td>
 </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_active_metric_configurations">
 
-List tags and aggregations that are actively queried on dashboards, notebooks, monitors, the Metrics Explorer, and using the API for a given metric name.&lt;br /&gt;&lt;br /&gt;To find which of many metrics are queried or not queried, use `GET /api/v2/metrics` with `filter&#91;queried&#93;`&lt;br /&gt;instead of calling this endpoint for each metric.
+List tags and aggregations that are actively queried on dashboards, notebooks, monitors, the Metrics Explorer, and using the API for a given metric name.<br /><br />To find which of many metrics are queried or not queried, use `GET /api/v2/metrics` with `filter&#91;queried&#93;`<br />instead of calling this endpoint for each metric.
 
 ```sql
 SELECT

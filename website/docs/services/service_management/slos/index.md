@@ -298,7 +298,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-ids"><code>ids</code></a></td>
     <td></td>
-    <td>Check if an SLO can be safely deleted. For example,&lt;br /&gt;assure an SLO can be deleted without disrupting a dashboard.</td>
+    <td>Check if an SLO can be safely deleted. For example,<br />assure an SLO can be deleted without disrupting a dashboard.</td>
 </tr>
 <tr>
     <td><a href="#create_slo"><CopyableCode code="create_slo" /></a></td>
@@ -319,14 +319,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-slo_id"><code>slo_id</code></a></td>
     <td><a href="#parameter-force"><code>force</code></a></td>
-    <td>Permanently delete the specified service level objective object.&lt;br /&gt;&lt;br /&gt;If an SLO is used in a dashboard, the `DELETE /v1/slo/` endpoint returns&lt;br /&gt;a 409 conflict error because the SLO is referenced in a dashboard.</td>
+    <td>Permanently delete the specified service level objective object.<br /><br />If an SLO is used in a dashboard, the `DELETE /v1/slo/` endpoint returns<br />a 409 conflict error because the SLO is referenced in a dashboard.</td>
 </tr>
 <tr>
     <td><a href="#delete_slotimeframe_in_bulk"><CopyableCode code="delete_slotimeframe_in_bulk" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>Delete (or partially delete) multiple service level objective objects.&lt;br /&gt;&lt;br /&gt;This endpoint facilitates deletion of one or more thresholds for one or more&lt;br /&gt;service level objective objects. If all thresholds are deleted, the service level&lt;br /&gt;objective object is deleted as well.</td>
+    <td>Delete (or partially delete) multiple service level objective objects.<br /><br />This endpoint facilitates deletion of one or more thresholds for one or more<br />service level objective objects. If all thresholds are deleted, the service level<br />objective object is deleted as well.</td>
 </tr>
 </tbody>
 </table>
@@ -483,7 +483,7 @@ AND is_deleted = '{{ is_deleted }}'
 </TabItem>
 <TabItem value="check_can_delete_slo">
 
-Check if an SLO can be safely deleted. For example,&lt;br /&gt;assure an SLO can be deleted without disrupting a dashboard.
+Check if an SLO can be safely deleted. For example,<br />assure an SLO can be deleted without disrupting a dashboard.
 
 ```sql
 SELECT
@@ -711,7 +711,7 @@ metadata;
 >
 <TabItem value="delete_slo">
 
-Permanently delete the specified service level objective object.&lt;br /&gt;&lt;br /&gt;If an SLO is used in a dashboard, the `DELETE /v1/slo/` endpoint returns&lt;br /&gt;a 409 conflict error because the SLO is referenced in a dashboard.
+Permanently delete the specified service level objective object.<br /><br />If an SLO is used in a dashboard, the `DELETE /v1/slo/` endpoint returns<br />a 409 conflict error because the SLO is referenced in a dashboard.
 
 ```sql
 DELETE FROM datadog.service_management.slos
@@ -735,7 +735,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="delete_slotimeframe_in_bulk">
 
-Delete (or partially delete) multiple service level objective objects.&lt;br /&gt;&lt;br /&gt;This endpoint facilitates deletion of one or more thresholds for one or more&lt;br /&gt;service level objective objects. If all thresholds are deleted, the service level&lt;br /&gt;objective object is deleted as well.
+Delete (or partially delete) multiple service level objective objects.<br /><br />This endpoint facilitates deletion of one or more thresholds for one or more<br />service level objective objects. If all thresholds are deleted, the service level<br />objective object is deleted as well.
 
 ```sql
 EXEC datadog.service_management.slos.delete_slotimeframe_in_bulk 

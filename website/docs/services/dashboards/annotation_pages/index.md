@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-page_id"><code>page_id</code></a>, <a href="#parameter-start_time"><code>start_time</code></a>, <a href="#parameter-end_time"><code>end_time</code></a></td>
     <td></td>
-    <td>Returns all annotations on a specific page for a given time window, grouped by widget.&lt;br /&gt;Unlike `ListAnnotations`, this endpoint returns a single structured object with annotations&lt;br /&gt;indexed by their ID and a widget-to-annotation mapping for easy UI rendering.</td>
+    <td>Returns all annotations on a specific page for a given time window, grouped by widget.<br />Unlike `ListAnnotations`, this endpoint returns a single structured object with annotations<br />indexed by their ID and a widget-to-annotation mapping for easy UI rendering.</td>
 </tr>
 </tbody>
 </table>
@@ -140,7 +140,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_page_annotations">
 
-Returns all annotations on a specific page for a given time window, grouped by widget.&lt;br /&gt;Unlike `ListAnnotations`, this endpoint returns a single structured object with annotations&lt;br /&gt;indexed by their ID and a widget-to-annotation mapping for easy UI rendering.
+Returns all annotations on a specific page for a given time window, grouped by widget.<br />Unlike `ListAnnotations`, this endpoint returns a single structured object with annotations<br />indexed by their ID and a widget-to-annotation mapping for easy UI rendering.
 
 ```sql
 SELECT

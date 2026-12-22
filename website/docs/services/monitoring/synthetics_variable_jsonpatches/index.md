@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-variable_id"><code>variable_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Patch a global variable using JSON Patch (RFC 6902).&lt;br /&gt;This endpoint allows partial updates to a global variable by specifying only the fields to modify.&lt;br /&gt;&lt;br /&gt;Common operations include:&lt;br /&gt;- Replace field values: `&#123;"op": "replace", "path": "/name", "value": "new_name"&#125;`&lt;br /&gt;- Update nested values: `&#123;"op": "replace", "path": "/value/value", "value": "new_value"&#125;`&lt;br /&gt;- Add/update tags: `&#123;"op": "add", "path": "/tags/-", "value": "new_tag"&#125;`&lt;br /&gt;- Remove fields: `&#123;"op": "remove", "path": "/description"&#125;`</td>
+    <td>Patch a global variable using JSON Patch (RFC 6902).<br />This endpoint allows partial updates to a global variable by specifying only the fields to modify.<br /><br />Common operations include:<br />- Replace field values: `&#123;"op": "replace", "path": "/name", "value": "new_name"&#125;`<br />- Update nested values: `&#123;"op": "replace", "path": "/value/value", "value": "new_value"&#125;`<br />- Add/update tags: `&#123;"op": "add", "path": "/tags/-", "value": "new_tag"&#125;`<br />- Remove fields: `&#123;"op": "remove", "path": "/description"&#125;`</td>
 </tr>
 </tbody>
 </table>
@@ -96,7 +96,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="patch_global_variable">
 
-Patch a global variable using JSON Patch (RFC 6902).&lt;br /&gt;This endpoint allows partial updates to a global variable by specifying only the fields to modify.&lt;br /&gt;&lt;br /&gt;Common operations include:&lt;br /&gt;- Replace field values: `&#123;"op": "replace", "path": "/name", "value": "new_name"&#125;`&lt;br /&gt;- Update nested values: `&#123;"op": "replace", "path": "/value/value", "value": "new_value"&#125;`&lt;br /&gt;- Add/update tags: `&#123;"op": "add", "path": "/tags/-", "value": "new_tag"&#125;`&lt;br /&gt;- Remove fields: `&#123;"op": "remove", "path": "/description"&#125;`
+Patch a global variable using JSON Patch (RFC 6902).<br />This endpoint allows partial updates to a global variable by specifying only the fields to modify.<br /><br />Common operations include:<br />- Replace field values: `&#123;"op": "replace", "path": "/name", "value": "new_name"&#125;`<br />- Update nested values: `&#123;"op": "replace", "path": "/value/value", "value": "new_value"&#125;`<br />- Add/update tags: `&#123;"op": "add", "path": "/tags/-", "value": "new_tag"&#125;`<br />- Remove fields: `&#123;"op": "remove", "path": "/description"&#125;`
 
 ```sql
 UPDATE datadog.monitoring.synthetics_variable_jsonpatches

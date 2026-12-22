@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create or replace the custom forecast for an existing budget.&lt;br /&gt;Pass an empty `entries` list to delete the custom forecast for the budget.</td>
+    <td>Create or replace the custom forecast for an existing budget.<br />Pass an empty `entries` list to delete the custom forecast for the budget.</td>
 </tr>
 <tr>
     <td><a href="#delete_custom_forecast"><CopyableCode code="delete_custom_forecast" /></a></td>
@@ -169,7 +169,7 @@ WHERE budget_id = '{{ budget_id }}' -- required
 >
 <TabItem value="upsert_custom_forecast">
 
-Create or replace the custom forecast for an existing budget.&lt;br /&gt;Pass an empty `entries` list to delete the custom forecast for the budget.
+Create or replace the custom forecast for an existing budget.<br />Pass an empty `entries` list to delete the custom forecast for the budget.
 
 ```sql
 REPLACE datadog.cloud_costs.budget_custom_forecasts

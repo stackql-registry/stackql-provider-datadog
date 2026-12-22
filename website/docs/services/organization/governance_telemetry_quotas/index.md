@@ -119,35 +119,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-quota_id"><code>quota_id</code></a></td>
     <td></td>
-    <td>Retrieve a single telemetry quota by its unique identifier, with its current enforcement&lt;br /&gt;status. Requires the `telemetry_quota_read` permission.</td>
+    <td>Retrieve a single telemetry quota by its unique identifier, with its current enforcement<br />status. Requires the `telemetry_quota_read` permission.</td>
 </tr>
 <tr>
     <td><a href="#list_telemetry_quotas"><CopyableCode code="list_telemetry_quotas" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Retrieve all telemetry quotas configured for the organization, with the current&lt;br /&gt;enforcement status of each quota. Requires the `telemetry_quota_read` permission.</td>
+    <td>Retrieve all telemetry quotas configured for the organization, with the current<br />enforcement status of each quota. Requires the `telemetry_quota_read` permission.</td>
 </tr>
 <tr>
     <td><a href="#create_telemetry_quota"><CopyableCode code="create_telemetry_quota" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a telemetry quota that caps how many events of one telemetry origin the&lt;br /&gt;organization ingests in each daily or monthly window. Once usage passes the configured&lt;br /&gt;thresholds, the quota can send notifications, sample events, or drop events.&lt;br /&gt;&lt;br /&gt;An organization can have one quota for each combination of origin and granularity; creating&lt;br /&gt;another returns `409 Conflict`. An organization can have at most 100 quotas.&lt;br /&gt;&lt;br /&gt;Requires the `telemetry_quota_write` permission. Creating a quota that samples or drops events&lt;br /&gt;(with `sampling_rate` and `sampling_threshold`, or `dropping_threshold`) also requires the&lt;br /&gt;`telemetry_quotas_enforce` permission.</td>
+    <td>Create a telemetry quota that caps how many events of one telemetry origin the<br />organization ingests in each daily or monthly window. Once usage passes the configured<br />thresholds, the quota can send notifications, sample events, or drop events.<br /><br />An organization can have one quota for each combination of origin and granularity; creating<br />another returns `409 Conflict`. An organization can have at most 100 quotas.<br /><br />Requires the `telemetry_quota_write` permission. Creating a quota that samples or drops events<br />(with `sampling_rate` and `sampling_threshold`, or `dropping_threshold`) also requires the<br />`telemetry_quotas_enforce` permission.</td>
 </tr>
 <tr>
     <td><a href="#update_telemetry_quota"><CopyableCode code="update_telemetry_quota" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-quota_id"><code>quota_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a telemetry quota. Only the attributes present in the request are changed. The&lt;br /&gt;`origin` and `granularity` of a quota can't be changed; requests that include them are&lt;br /&gt;rejected. Send `0` for both `sampling_rate` and `sampling_threshold` to turn off sampling, or&lt;br /&gt;`0` for `dropping_threshold` to turn off dropping. `notification_thresholds` replaces the&lt;br /&gt;whole list.&lt;br /&gt;&lt;br /&gt;Requires the `telemetry_quota_write` permission. Adding sampling or dropping to a quota, or&lt;br /&gt;re-enabling a quota that samples or drops events, also requires the `telemetry_quotas_enforce`&lt;br /&gt;permission.</td>
+    <td>Update a telemetry quota. Only the attributes present in the request are changed. The<br />`origin` and `granularity` of a quota can't be changed; requests that include them are<br />rejected. Send `0` for both `sampling_rate` and `sampling_threshold` to turn off sampling, or<br />`0` for `dropping_threshold` to turn off dropping. `notification_thresholds` replaces the<br />whole list.<br /><br />Requires the `telemetry_quota_write` permission. Adding sampling or dropping to a quota, or<br />re-enabling a quota that samples or drops events, also requires the `telemetry_quotas_enforce`<br />permission.</td>
 </tr>
 <tr>
     <td><a href="#delete_telemetry_quota"><CopyableCode code="delete_telemetry_quota" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-quota_id"><code>quota_id</code></a></td>
     <td></td>
-    <td>Delete a telemetry quota. The quota stops being enforced. Requires the&lt;br /&gt;`telemetry_quota_write` permission.</td>
+    <td>Delete a telemetry quota. The quota stops being enforced. Requires the<br />`telemetry_quota_write` permission.</td>
 </tr>
 </tbody>
 </table>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_telemetry_quota">
 
-Retrieve a single telemetry quota by its unique identifier, with its current enforcement&lt;br /&gt;status. Requires the `telemetry_quota_read` permission.
+Retrieve a single telemetry quota by its unique identifier, with its current enforcement<br />status. Requires the `telemetry_quota_read` permission.
 
 ```sql
 SELECT
@@ -203,7 +203,7 @@ WHERE quota_id = '{{ quota_id }}' -- required
 </TabItem>
 <TabItem value="list_telemetry_quotas">
 
-Retrieve all telemetry quotas configured for the organization, with the current&lt;br /&gt;enforcement status of each quota. Requires the `telemetry_quota_read` permission.
+Retrieve all telemetry quotas configured for the organization, with the current<br />enforcement status of each quota. Requires the `telemetry_quota_read` permission.
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ FROM datadog.organization.governance_telemetry_quotas
 >
 <TabItem value="create_telemetry_quota">
 
-Create a telemetry quota that caps how many events of one telemetry origin the&lt;br /&gt;organization ingests in each daily or monthly window. Once usage passes the configured&lt;br /&gt;thresholds, the quota can send notifications, sample events, or drop events.&lt;br /&gt;&lt;br /&gt;An organization can have one quota for each combination of origin and granularity; creating&lt;br /&gt;another returns `409 Conflict`. An organization can have at most 100 quotas.&lt;br /&gt;&lt;br /&gt;Requires the `telemetry_quota_write` permission. Creating a quota that samples or drops events&lt;br /&gt;(with `sampling_rate` and `sampling_threshold`, or `dropping_threshold`) also requires the&lt;br /&gt;`telemetry_quotas_enforce` permission.
+Create a telemetry quota that caps how many events of one telemetry origin the<br />organization ingests in each daily or monthly window. Once usage passes the configured<br />thresholds, the quota can send notifications, sample events, or drop events.<br /><br />An organization can have one quota for each combination of origin and granularity; creating<br />another returns `409 Conflict`. An organization can have at most 100 quotas.<br /><br />Requires the `telemetry_quota_write` permission. Creating a quota that samples or drops events<br />(with `sampling_rate` and `sampling_threshold`, or `dropping_threshold`) also requires the<br />`telemetry_quotas_enforce` permission.
 
 ```sql
 INSERT INTO datadog.organization.governance_telemetry_quotas (
@@ -279,7 +279,7 @@ data
 >
 <TabItem value="update_telemetry_quota">
 
-Update a telemetry quota. Only the attributes present in the request are changed. The&lt;br /&gt;`origin` and `granularity` of a quota can't be changed; requests that include them are&lt;br /&gt;rejected. Send `0` for both `sampling_rate` and `sampling_threshold` to turn off sampling, or&lt;br /&gt;`0` for `dropping_threshold` to turn off dropping. `notification_thresholds` replaces the&lt;br /&gt;whole list.&lt;br /&gt;&lt;br /&gt;Requires the `telemetry_quota_write` permission. Adding sampling or dropping to a quota, or&lt;br /&gt;re-enabling a quota that samples or drops events, also requires the `telemetry_quotas_enforce`&lt;br /&gt;permission.
+Update a telemetry quota. Only the attributes present in the request are changed. The<br />`origin` and `granularity` of a quota can't be changed; requests that include them are<br />rejected. Send `0` for both `sampling_rate` and `sampling_threshold` to turn off sampling, or<br />`0` for `dropping_threshold` to turn off dropping. `notification_thresholds` replaces the<br />whole list.<br /><br />Requires the `telemetry_quota_write` permission. Adding sampling or dropping to a quota, or<br />re-enabling a quota that samples or drops events, also requires the `telemetry_quotas_enforce`<br />permission.
 
 ```sql
 UPDATE datadog.organization.governance_telemetry_quotas
@@ -305,7 +305,7 @@ data;
 >
 <TabItem value="delete_telemetry_quota">
 
-Delete a telemetry quota. The quota stops being enforced. Requires the&lt;br /&gt;`telemetry_quota_write` permission.
+Delete a telemetry quota. The quota stops being enforced. Requires the<br />`telemetry_quota_write` permission.
 
 ```sql
 DELETE FROM datadog.organization.governance_telemetry_quotas

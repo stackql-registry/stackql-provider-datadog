@@ -96,14 +96,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create the RUM configuration for your organization.&lt;br /&gt;Returns the RUM configuration object from the request body when the request is successful.</td>
+    <td>Create the RUM configuration for your organization.<br />Returns the RUM configuration object from the request body when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#update_rum_config"><CopyableCode code="update_rum_config" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the RUM configuration for your organization.&lt;br /&gt;Returns the RUM configuration object from the request body when the request is successful.</td>
+    <td>Update the RUM configuration for your organization.<br />Returns the RUM configuration object from the request body when the request is successful.</td>
 </tr>
 </tbody>
 </table>
@@ -164,7 +164,7 @@ FROM datadog.digital_experience.rum_configs
 >
 <TabItem value="create_rum_config">
 
-Create the RUM configuration for your organization.&lt;br /&gt;Returns the RUM configuration object from the request body when the request is successful.
+Create the RUM configuration for your organization.<br />Returns the RUM configuration object from the request body when the request is successful.
 
 ```sql
 INSERT INTO datadog.digital_experience.rum_configs (
@@ -205,7 +205,7 @@ data
 >
 <TabItem value="update_rum_config">
 
-Update the RUM configuration for your organization.&lt;br /&gt;Returns the RUM configuration object from the request body when the request is successful.
+Update the RUM configuration for your organization.<br />Returns the RUM configuration object from the request body when the request is successful.
 
 ```sql
 UPDATE datadog.digital_experience.rum_configs

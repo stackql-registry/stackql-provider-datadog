@@ -133,7 +133,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a teams ownership mapping for your organization.&lt;br /&gt;Returns the teams ownership mapping object from the request body when the request is successful.</td>
+    <td>Create a teams ownership mapping for your organization.<br />Returns the teams ownership mapping object from the request body when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#delete_teams_ownership_mapping"><CopyableCode code="delete_teams_ownership_mapping" /></a></td>
@@ -245,7 +245,7 @@ AND filter[service] = '{{ filter[service] }}'
 >
 <TabItem value="create_teams_ownership_mapping">
 
-Create a teams ownership mapping for your organization.&lt;br /&gt;Returns the teams ownership mapping object from the request body when the request is successful.
+Create a teams ownership mapping for your organization.<br />Returns the teams ownership mapping object from the request body when the request is successful.
 
 ```sql
 INSERT INTO datadog.digital_experience.rum_teams_ownership_mappings (

@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[id]"><code>filter[id]</code></a>, <a href="#parameter-filter[source]"><code>filter[source]</code></a></td>
-    <td>List the reasons Error Tracking can skip errors. Each skip reason includes its category, severity, the settings page&lt;br /&gt;where it's managed, and per-source explanations, resolutions, and links.</td>
+    <td>List the reasons Error Tracking can skip errors. Each skip reason includes its category, severity, the settings page<br />where it's managed, and per-source explanations, resolutions, and links.</td>
 </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_error_tracking_skip_reasons">
 
-List the reasons Error Tracking can skip errors. Each skip reason includes its category, severity, the settings page&lt;br /&gt;where it's managed, and per-source explanations, resolutions, and links.
+List the reasons Error Tracking can skip errors. Each skip reason includes its category, severity, the settings page<br />where it's managed, and per-source explanations, resolutions, and links.
 
 ```sql
 SELECT

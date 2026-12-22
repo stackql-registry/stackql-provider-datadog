@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-user_id"><code>user_id</code></a></td>
     <td></td>
-    <td>Cancel all pending invitations for a specified user.&lt;br /&gt;Requires the `user_access_invite` permission.</td>
+    <td>Cancel all pending invitations for a specified user.<br />Requires the `user_access_invite` permission.</td>
 </tr>
 </tbody>
 </table>
@@ -96,7 +96,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="delete_user_invitations">
 
-Cancel all pending invitations for a specified user.&lt;br /&gt;Requires the `user_access_invite` permission.
+Cancel all pending invitations for a specified user.<br />Requires the `user_access_invite` permission.
 
 ```sql
 DELETE FROM datadog.organization.user_invitations

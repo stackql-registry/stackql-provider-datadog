@@ -119,14 +119,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-entity_type"><code>entity_type</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-to"><code>to</code></a>, <a href="#parameter-as_of"><code>as_of</code></a></td>
-    <td>Get a single entity from the Cloud SIEM entity context store by its identifier, returning the historical&lt;br /&gt;revisions of the entity in the requested time range. The endpoint can either return revisions across an&lt;br /&gt;interval (`from` / `to`) or the snapshot of the entity at a single point in time (`as_of`); the two modes&lt;br /&gt;are mutually exclusive.</td>
+    <td>Get a single entity from the Cloud SIEM entity context store by its identifier, returning the historical<br />revisions of the entity in the requested time range. The endpoint can either return revisions across an<br />interval (`from` / `to`) or the snapshot of the entity at a single point in time (`as_of`); the two modes<br />are mutually exclusive.</td>
 </tr>
 <tr>
     <td><a href="#get_entity_context"><CopyableCode code="get_entity_context" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-query"><code>query</code></a>, <a href="#parameter-entity_type"><code>entity_type</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-to"><code>to</code></a>, <a href="#parameter-as_of"><code>as_of</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
-    <td>Search the Cloud SIEM entity context store for entities that match a query, and return the historical&lt;br /&gt;revisions of each entity in the requested time range. The endpoint can either return revisions across an&lt;br /&gt;interval (`from` / `to`) or the snapshot of each entity at a single point in time (`as_of`); the two modes&lt;br /&gt;are mutually exclusive.</td>
+    <td>Search the Cloud SIEM entity context store for entities that match a query, and return the historical<br />revisions of each entity in the requested time range. The endpoint can either return revisions across an<br />interval (`from` / `to`) or the snapshot of each entity at a single point in time (`as_of`); the two modes<br />are mutually exclusive.</td>
 </tr>
 </tbody>
 </table>
@@ -203,7 +203,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_single_entity_context">
 
-Get a single entity from the Cloud SIEM entity context store by its identifier, returning the historical&lt;br /&gt;revisions of the entity in the requested time range. The endpoint can either return revisions across an&lt;br /&gt;interval (`from` / `to`) or the snapshot of the entity at a single point in time (`as_of`); the two modes&lt;br /&gt;are mutually exclusive.
+Get a single entity from the Cloud SIEM entity context store by its identifier, returning the historical<br />revisions of the entity in the requested time range. The endpoint can either return revisions across an<br />interval (`from` / `to`) or the snapshot of the entity at a single point in time (`as_of`); the two modes<br />are mutually exclusive.
 
 ```sql
 SELECT
@@ -221,7 +221,7 @@ AND as_of = '{{ as_of }}'
 </TabItem>
 <TabItem value="get_entity_context">
 
-Search the Cloud SIEM entity context store for entities that match a query, and return the historical&lt;br /&gt;revisions of each entity in the requested time range. The endpoint can either return revisions across an&lt;br /&gt;interval (`from` / `to`) or the snapshot of each entity at a single point in time (`as_of`); the two modes&lt;br /&gt;are mutually exclusive.
+Search the Cloud SIEM entity context store for entities that match a query, and return the historical<br />revisions of each entity in the requested time range. The endpoint can either return revisions across an<br />interval (`from` / `to`) or the snapshot of each entity at a single point in time (`as_of`); the two modes<br />are mutually exclusive.
 
 ```sql
 SELECT

@@ -126,21 +126,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a></td>
-    <td>List endpoint returns events that match an events search query.&lt;br /&gt;&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest events.</td>
+    <td>List endpoint returns events that match an events search query.<br />&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).<br /><br />Use this endpoint to see your latest events.</td>
 </tr>
 <tr>
     <td><a href="#create_event"><CopyableCode code="create_event" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>This endpoint allows you to publish events.&lt;br /&gt;&lt;br /&gt;**Note:** To utilize this endpoint with our client libraries, please ensure you are using the latest version released on or after July 1, 2025. Earlier versions do not support this functionality.&lt;br /&gt;&lt;br /&gt;**Important:** Upgrade to the latest client library version to use the updated endpoint at `https:​//event-management-intake.&#123;site&#125;/api/v2/events`. Older client library versions of the Post an event (v2) API send requests to a deprecated endpoint (`https:​//api.&#123;site&#125;/api/v2/events`).&lt;br /&gt;&lt;br /&gt;Supported event categories are `change` and `alert`. For more information about change events, see &#91;Change Tracking&#93;(https:​//docs.datadoghq.com/change_tracking).</td>
+    <td>This endpoint allows you to publish events.<br /><br />**Note:** To utilize this endpoint with our client libraries, please ensure you are using the latest version released on or after July 1, 2025. Earlier versions do not support this functionality.<br /><br />**Important:** Upgrade to the latest client library version to use the updated endpoint at `https:​//event-management-intake.&#123;site&#125;/api/v2/events`. Older client library versions of the Post an event (v2) API send requests to a deprecated endpoint (`https:​//api.&#123;site&#125;/api/v2/events`).<br /><br />Supported event categories are `change` and `alert`. For more information about change events, see &#91;Change Tracking&#93;(https:​//docs.datadoghq.com/change_tracking).</td>
 </tr>
 <tr>
     <td><a href="#search_events"><CopyableCode code="search_events" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>List endpoint returns events that match an events search query.&lt;br /&gt;&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex events filtering and search.&lt;br /&gt;&lt;br /&gt;To find a monitor’s events, set `filter.query` to `@monitor.id:&lt;monitor_id&gt;` and specify the time range&lt;br /&gt;with `filter.from` and `filter.to`. A value of `renotify` in&lt;br /&gt;`data&#91;&#93;.attributes.attributes.monitor.transition.transition_type` identifies a re-notification event.&lt;br /&gt;When present, `data&#91;&#93;.attributes.attributes.monitor_notifications` lists the destinations recorded for&lt;br /&gt;the event. Confirm delivery separately.</td>
+    <td>List endpoint returns events that match an events search query.<br />&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).<br /><br />Use this endpoint to build complex events filtering and search.<br /><br />To find a monitor’s events, set `filter.query` to `@monitor.id:&lt;monitor_id&gt;` and specify the time range<br />with `filter.from` and `filter.to`. A value of `renotify` in<br />`data&#91;&#93;.attributes.attributes.monitor.transition.transition_type` identifies a re-notification event.<br />When present, `data&#91;&#93;.attributes.attributes.monitor_notifications` lists the destinations recorded for<br />the event. Confirm delivery separately.</td>
 </tr>
 </tbody>
 </table>
@@ -226,7 +226,7 @@ WHERE event_id = '{{ event_id }}' -- required
 </TabItem>
 <TabItem value="list_events">
 
-List endpoint returns events that match an events search query.&lt;br /&gt;&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest events.
+List endpoint returns events that match an events search query.<br />&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).<br /><br />Use this endpoint to see your latest events.
 
 ```sql
 SELECT
@@ -257,7 +257,7 @@ AND page[limit] = '{{ page[limit] }}'
 >
 <TabItem value="create_event">
 
-This endpoint allows you to publish events.&lt;br /&gt;&lt;br /&gt;**Note:** To utilize this endpoint with our client libraries, please ensure you are using the latest version released on or after July 1, 2025. Earlier versions do not support this functionality.&lt;br /&gt;&lt;br /&gt;**Important:** Upgrade to the latest client library version to use the updated endpoint at `https:​//event-management-intake.&#123;site&#125;/api/v2/events`. Older client library versions of the Post an event (v2) API send requests to a deprecated endpoint (`https:​//api.&#123;site&#125;/api/v2/events`).&lt;br /&gt;&lt;br /&gt;Supported event categories are `change` and `alert`. For more information about change events, see &#91;Change Tracking&#93;(https:​//docs.datadoghq.com/change_tracking).
+This endpoint allows you to publish events.<br /><br />**Note:** To utilize this endpoint with our client libraries, please ensure you are using the latest version released on or after July 1, 2025. Earlier versions do not support this functionality.<br /><br />**Important:** Upgrade to the latest client library version to use the updated endpoint at `https:​//event-management-intake.&#123;site&#125;/api/v2/events`. Older client library versions of the Post an event (v2) API send requests to a deprecated endpoint (`https:​//api.&#123;site&#125;/api/v2/events`).<br /><br />Supported event categories are `change` and `alert`. For more information about change events, see &#91;Change Tracking&#93;(https:​//docs.datadoghq.com/change_tracking).
 
 ```sql
 INSERT INTO datadog.service_management.events (
@@ -329,7 +329,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="search_events">
 
-List endpoint returns events that match an events search query.&lt;br /&gt;&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex events filtering and search.&lt;br /&gt;&lt;br /&gt;To find a monitor’s events, set `filter.query` to `@monitor.id:&lt;monitor_id&gt;` and specify the time range&lt;br /&gt;with `filter.from` and `filter.to`. A value of `renotify` in&lt;br /&gt;`data&#91;&#93;.attributes.attributes.monitor.transition.transition_type` identifies a re-notification event.&lt;br /&gt;When present, `data&#91;&#93;.attributes.attributes.monitor_notifications` lists the destinations recorded for&lt;br /&gt;the event. Confirm delivery separately.
+List endpoint returns events that match an events search query.<br />&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).<br /><br />Use this endpoint to build complex events filtering and search.<br /><br />To find a monitor’s events, set `filter.query` to `@monitor.id:&lt;monitor_id&gt;` and specify the time range<br />with `filter.from` and `filter.to`. A value of `renotify` in<br />`data&#91;&#93;.attributes.attributes.monitor.transition.transition_type` identifies a re-notification event.<br />When present, `data&#91;&#93;.attributes.attributes.monitor_notifications` lists the destinations recorded for<br />the event. Confirm delivery separately.
 
 ```sql
 EXEC datadog.service_management.events.search_events 

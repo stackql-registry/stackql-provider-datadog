@@ -140,7 +140,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-archive_id"><code>archive_id</code></a></td>
     <td></td>
-    <td>Update a given archive configuration.&lt;br /&gt;&lt;br /&gt;**Note**: Using this method updates your archive configuration by **replacing**&lt;br /&gt;your current configuration with the new one sent to your Datadog organization.</td>
+    <td>Update a given archive configuration.<br /><br />**Note**: Using this method updates your archive configuration by **replacing**<br />your current configuration with the new one sent to your Datadog organization.</td>
 </tr>
 <tr>
     <td><a href="#delete_logs_archive"><CopyableCode code="delete_logs_archive" /></a></td>
@@ -293,7 +293,7 @@ data
 >
 <TabItem value="update_logs_archive">
 
-Update a given archive configuration.&lt;br /&gt;&lt;br /&gt;**Note**: Using this method updates your archive configuration by **replacing**&lt;br /&gt;your current configuration with the new one sent to your Datadog organization.
+Update a given archive configuration.<br /><br />**Note**: Using this method updates your archive configuration by **replacing**<br />your current configuration with the new one sent to your Datadog organization.
 
 ```sql
 REPLACE datadog.logs.archives

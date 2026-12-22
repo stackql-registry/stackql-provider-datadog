@@ -196,7 +196,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>The Index object describes the configuration of a log index.&lt;br /&gt;This endpoint returns an array of the `LogIndex` objects of your organization.</td>
+    <td>The Index object describes the configuration of a log index.<br />This endpoint returns an array of the `LogIndex` objects of your organization.</td>
 </tr>
 <tr>
     <td><a href="#create_logs_index"><CopyableCode code="create_logs_index" /></a></td>
@@ -210,14 +210,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-filter"><code>filter</code></a></td>
     <td></td>
-    <td>Update an index as identified by its name.&lt;br /&gt;Returns the Index object passed in the request body when the request is successful.&lt;br /&gt;&lt;br /&gt;Using the `PUT` method updates your index's configuration by **replacing**&lt;br /&gt;your current configuration with the new one sent to your Datadog organization.</td>
+    <td>Update an index as identified by its name.<br />Returns the Index object passed in the request body when the request is successful.<br /><br />Using the `PUT` method updates your index's configuration by **replacing**<br />your current configuration with the new one sent to your Datadog organization.</td>
 </tr>
 <tr>
     <td><a href="#delete_logs_index"><CopyableCode code="delete_logs_index" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-name"><code>name</code></a></td>
     <td></td>
-    <td>Delete an existing index from your organization. Index deletions are permanent and cannot be reverted.&lt;br /&gt;You cannot recreate an index with the same name as deleted ones.</td>
+    <td>Delete an existing index from your organization. Index deletions are permanent and cannot be reverted.<br />You cannot recreate an index with the same name as deleted ones.</td>
 </tr>
 </tbody>
 </table>
@@ -280,7 +280,7 @@ WHERE name = '{{ name }}' -- required
 </TabItem>
 <TabItem value="list_log_indexes">
 
-The Index object describes the configuration of a log index.&lt;br /&gt;This endpoint returns an array of the `LogIndex` objects of your organization.
+The Index object describes the configuration of a log index.<br />This endpoint returns an array of the `LogIndex` objects of your organization.
 
 ```sql
 SELECT
@@ -423,7 +423,7 @@ tags
 >
 <TabItem value="update_logs_index">
 
-Update an index as identified by its name.&lt;br /&gt;Returns the Index object passed in the request body when the request is successful.&lt;br /&gt;&lt;br /&gt;Using the `PUT` method updates your index's configuration by **replacing**&lt;br /&gt;your current configuration with the new one sent to your Datadog organization.
+Update an index as identified by its name.<br />Returns the Index object passed in the request body when the request is successful.<br /><br />Using the `PUT` method updates your index's configuration by **replacing**<br />your current configuration with the new one sent to your Datadog organization.
 
 ```sql
 REPLACE datadog.logs.indexes
@@ -466,7 +466,7 @@ tags;
 >
 <TabItem value="delete_logs_index">
 
-Delete an existing index from your organization. Index deletions are permanent and cannot be reverted.&lt;br /&gt;You cannot recreate an index with the same name as deleted ones.
+Delete an existing index from your organization. Index deletions are permanent and cannot be reverted.<br />You cannot recreate an index with the same name as deleted ones.
 
 ```sql
 DELETE FROM datadog.logs.indexes

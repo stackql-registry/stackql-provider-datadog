@@ -119,21 +119,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-detection_type"><code>detection_type</code></a></td>
     <td></td>
-    <td>Retrieve a single governance control by its detection type, including the organization's current&lt;br /&gt;detection, notification, and mitigation configuration and detection counts.</td>
+    <td>Retrieve a single governance control by its detection type, including the organization's current<br />detection, notification, and mitigation configuration and detection counts.</td>
 </tr>
 <tr>
     <td><a href="#list_governance_controls"><CopyableCode code="list_governance_controls" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Retrieve the list of governance controls configured for the organization. Each control pairs a&lt;br /&gt;detection definition with the organization's current detection, notification, and mitigation&lt;br /&gt;configuration, along with counts of active and mitigated detections.</td>
+    <td>Retrieve the list of governance controls configured for the organization. Each control pairs a<br />detection definition with the organization's current detection, notification, and mitigation<br />configuration, along with counts of active and mitigated detections.</td>
 </tr>
 <tr>
     <td><a href="#update_governance_control"><CopyableCode code="update_governance_control" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-detection_type"><code>detection_type</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the detection, notification, and mitigation configuration of a governance control. Only&lt;br /&gt;the attributes present in the request are modified. Changing the mitigation type or its&lt;br /&gt;parameters may require additional permissions.</td>
+    <td>Update the detection, notification, and mitigation configuration of a governance control. Only<br />the attributes present in the request are modified. Changing the mitigation type or its<br />parameters may require additional permissions.</td>
 </tr>
 </tbody>
 </table>
@@ -175,7 +175,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_governance_control">
 
-Retrieve a single governance control by its detection type, including the organization's current&lt;br /&gt;detection, notification, and mitigation configuration and detection counts.
+Retrieve a single governance control by its detection type, including the organization's current<br />detection, notification, and mitigation configuration and detection counts.
 
 ```sql
 SELECT
@@ -189,7 +189,7 @@ WHERE detection_type = '{{ detection_type }}' -- required
 </TabItem>
 <TabItem value="list_governance_controls">
 
-Retrieve the list of governance controls configured for the organization. Each control pairs a&lt;br /&gt;detection definition with the organization's current detection, notification, and mitigation&lt;br /&gt;configuration, along with counts of active and mitigated detections.
+Retrieve the list of governance controls configured for the organization. Each control pairs a<br />detection definition with the organization's current detection, notification, and mitigation<br />configuration, along with counts of active and mitigated detections.
 
 ```sql
 SELECT
@@ -213,7 +213,7 @@ FROM datadog.organization.governance_controls
 >
 <TabItem value="update_governance_control">
 
-Update the detection, notification, and mitigation configuration of a governance control. Only&lt;br /&gt;the attributes present in the request are modified. Changing the mitigation type or its&lt;br /&gt;parameters may require additional permissions.
+Update the detection, notification, and mitigation configuration of a governance control. Only<br />the attributes present in the request are modified. Changing the mitigation type or its<br />parameters may require additional permissions.
 
 ```sql
 UPDATE datadog.organization.governance_controls

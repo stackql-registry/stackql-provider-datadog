@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-filter[metric_name]"><code>filter[metric_name]</code></a></td>
     <td></td>
-    <td>Estimate the Ingested cardinality of metrics once Agent-side tag aggregation is applied, compared with their current Ingested cardinality.&lt;br /&gt;The Agent aggregates a metric down to its configured tags but always keeps `host`, so the estimate groups the metric by its configured tags and `host`.&lt;br /&gt;A metric that can't be estimated gets a non-`ok` status instead of failing the request.</td>
+    <td>Estimate the Ingested cardinality of metrics once Agent-side tag aggregation is applied, compared with their current Ingested cardinality.<br />The Agent aggregates a metric down to its configured tags but always keeps `host`, so the estimate groups the metric by its configured tags and `host`.<br />A metric that can't be estimated gets a non-`ok` status instead of failing the request.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_metric_tag_aggregation_estimates">
 
-Estimate the Ingested cardinality of metrics once Agent-side tag aggregation is applied, compared with their current Ingested cardinality.&lt;br /&gt;The Agent aggregates a metric down to its configured tags but always keeps `host`, so the estimate groups the metric by its configured tags and `host`.&lt;br /&gt;A metric that can't be estimated gets a non-`ok` status instead of failing the request.
+Estimate the Ingested cardinality of metrics once Agent-side tag aggregation is applied, compared with their current Ingested cardinality.<br />The Agent aggregates a metric down to its configured tags but always keeps `host`, so the estimate groups the metric by its configured tags and `host`.<br />A metric that can't be estimated gets a non-`ok` status instead of failing the request.
 
 ```sql
 SELECT

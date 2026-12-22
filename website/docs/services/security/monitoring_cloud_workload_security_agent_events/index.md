@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>Search the events sent by the Workload Protection agent, as shown in the Agent Events explorer.&lt;br /&gt;Results are paginated &#91;similarly to logs&#93;&#91;1&#93;: pass `meta.page.after` from a response as `page.cursor`&lt;br /&gt;to get the next page.&lt;br /&gt;&lt;br /&gt;The query is always scoped to Workload Protection agent events. Internal agent events are excluded&lt;br /&gt;unless `filter.include_internal_events` is `true`. Results respect the caller's data access restrictions.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination</td>
+    <td>Search the events sent by the Workload Protection agent, as shown in the Agent Events explorer.<br />Results are paginated &#91;similarly to logs&#93;&#91;1&#93;: pass `meta.page.after` from a response as `page.cursor`<br />to get the next page.<br /><br />The query is always scoped to Workload Protection agent events. Internal agent events are excluded<br />unless `filter.include_internal_events` is `true`. Results respect the caller's data access restrictions.<br /><br />&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination</td>
 </tr>
 </tbody>
 </table>
@@ -93,7 +93,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="search_csmthreats_agent_events">
 
-Search the events sent by the Workload Protection agent, as shown in the Agent Events explorer.&lt;br /&gt;Results are paginated &#91;similarly to logs&#93;&#91;1&#93;: pass `meta.page.after` from a response as `page.cursor`&lt;br /&gt;to get the next page.&lt;br /&gt;&lt;br /&gt;The query is always scoped to Workload Protection agent events. Internal agent events are excluded&lt;br /&gt;unless `filter.include_internal_events` is `true`. Results respect the caller's data access restrictions.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination
+Search the events sent by the Workload Protection agent, as shown in the Agent Events explorer.<br />Results are paginated &#91;similarly to logs&#93;&#91;1&#93;: pass `meta.page.after` from a response as `page.cursor`<br />to get the next page.<br /><br />The query is always scoped to Workload Protection agent events. Internal agent events are excluded<br />unless `filter.include_internal_events` is `true`. Results respect the caller's data access restrictions.<br /><br />&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination
 
 ```sql
 EXEC datadog.security.monitoring_cloud_workload_security_agent_events.search_csmthreats_agent_events 

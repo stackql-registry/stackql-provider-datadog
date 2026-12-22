@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-start_date"><code>start_date</code></a>, <a href="#parameter-end_date"><code>end_date</code></a>, <a href="#parameter-teams"><code>teams</code></a>, <a href="#parameter-tags"><code>tags</code></a>, <a href="#parameter-feature_flag_id"><code>feature_flag_id</code></a>, <a href="#parameter-environment_id"><code>environment_id</code></a>, <a href="#parameter-include_suggestion_events"><code>include_suggestion_events</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-page[offset]"><code>page[offset]</code></a></td>
-    <td>Returns the organization's feature flag change events, newest first.&lt;br /&gt;Each event includes a readable description of the change.&lt;br /&gt;All filters are optional, and events must match every filter you set. Without a date range, the whole history is listed.&lt;br /&gt;Results are paginated with `page&#91;limit&#93;` and `page&#91;offset&#93;`; follow `links.next` to read further back.</td>
+    <td>Returns the organization's feature flag change events, newest first.<br />Each event includes a readable description of the change.<br />All filters are optional, and events must match every filter you set. Without a date range, the whole history is listed.<br />Results are paginated with `page&#91;limit&#93;` and `page&#91;offset&#93;`; follow `links.next` to read further back.</td>
 </tr>
 </tbody>
 </table>
@@ -170,7 +170,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_feature_flag_history">
 
-Returns the organization's feature flag change events, newest first.&lt;br /&gt;Each event includes a readable description of the change.&lt;br /&gt;All filters are optional, and events must match every filter you set. Without a date range, the whole history is listed.&lt;br /&gt;Results are paginated with `page&#91;limit&#93;` and `page&#91;offset&#93;`; follow `links.next` to read further back.
+Returns the organization's feature flag change events, newest first.<br />Each event includes a readable description of the change.<br />All filters are optional, and events must match every filter you set. Without a date range, the whole history is listed.<br />Results are paginated with `page&#91;limit&#93;` and `page&#91;offset&#93;`; follow `links.next` to read further back.
 
 ```sql
 SELECT

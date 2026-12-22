@@ -94,7 +94,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-dataset_id"><code>dataset_id</code></a></td>
     <td></td>
-    <td>Retrieve all report schedules for a given published dataset.&lt;br /&gt;Returns report schedules belonging to the authenticated user's organization that target the specified dataset.&lt;br /&gt;Requires the `generate_log_reports` or `manage_log_reports` permission.</td>
+    <td>Retrieve all report schedules for a given published dataset.<br />Returns report schedules belonging to the authenticated user's organization that target the specified dataset.<br />Requires the `generate_log_reports` or `manage_log_reports` permission.</td>
 </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_dataset_report_schedules">
 
-Retrieve all report schedules for a given published dataset.&lt;br /&gt;Returns report schedules belonging to the authenticated user's organization that target the specified dataset.&lt;br /&gt;Requires the `generate_log_reports` or `manage_log_reports` permission.
+Retrieve all report schedules for a given published dataset.<br />Returns report schedules belonging to the authenticated user's organization that target the specified dataset.<br />Requires the `generate_log_reports` or `manage_log_reports` permission.
 
 ```sql
 SELECT

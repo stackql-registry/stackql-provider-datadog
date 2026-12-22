@@ -119,14 +119,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a>, <a href="#parameter-version_number"><code>version_number</code></a></td>
     <td><a href="#parameter-include_change_metadata"><code>include_change_metadata</code></a>, <a href="#parameter-only_check_existence"><code>only_check_existence</code></a></td>
-    <td>Get a specific version of a Synthetic test by its version number.&lt;br /&gt;&lt;br /&gt;To compare saved configurations, fetch each version you want to compare.&lt;br /&gt;Use the version recorded on the run or the `version_number` returned by&lt;br /&gt;**Get version history of a test** (`ListSyntheticsTestVersions`) for the same `public_id`.&lt;br /&gt;If history does not identify the version you need, stop rather than guessing.&lt;br /&gt;If a known version returns `404`, its configuration may no longer be available.&lt;br /&gt;Do not retry the same lookup or substitute another version.&lt;br /&gt;&lt;br /&gt;If you only need current settings, use **Get a test configuration** (`GetTest`) instead.</td>
+    <td>Get a specific version of a Synthetic test by its version number.<br /><br />To compare saved configurations, fetch each version you want to compare.<br />Use the version recorded on the run or the `version_number` returned by<br />**Get version history of a test** (`ListSyntheticsTestVersions`) for the same `public_id`.<br />If history does not identify the version you need, stop rather than guessing.<br />If a known version returns `404`, its configuration may no longer be available.<br />Do not retry the same lookup or substitute another version.<br /><br />If you only need current settings, use **Get a test configuration** (`GetTest`) instead.</td>
 </tr>
 <tr>
     <td><a href="#list_synthetics_test_versions"><CopyableCode code="list_synthetics_test_versions" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a></td>
     <td><a href="#parameter-last_version_number"><code>last_version_number</code></a>, <a href="#parameter-limit"><code>limit</code></a></td>
-    <td>List retained configuration versions for a Synthetic test, newest first.&lt;br /&gt;Each item's `attributes` contains `version_number` and `version_payload_created_at`.&lt;br /&gt;To fetch a listed configuration, pass its `version_number` to&lt;br /&gt;**Get a specific version of a test** (`GetSyntheticsTestVersion`) for the same test.&lt;br /&gt;&lt;br /&gt;For older entries, pass `meta.next_last_version_number` as `last_version_number`.&lt;br /&gt;Stop paging when the response contains no entries or the cursor is absent or `null`.&lt;br /&gt;For the current configuration, use **Get a test configuration** (`GetTest`).</td>
+    <td>List retained configuration versions for a Synthetic test, newest first.<br />Each item's `attributes` contains `version_number` and `version_payload_created_at`.<br />To fetch a listed configuration, pass its `version_number` to<br />**Get a specific version of a test** (`GetSyntheticsTestVersion`) for the same test.<br /><br />For older entries, pass `meta.next_last_version_number` as `last_version_number`.<br />Stop paging when the response contains no entries or the cursor is absent or `null`.<br />For the current configuration, use **Get a test configuration** (`GetTest`).</td>
 </tr>
 </tbody>
 </table>
@@ -193,7 +193,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_synthetics_test_version">
 
-Get a specific version of a Synthetic test by its version number.&lt;br /&gt;&lt;br /&gt;To compare saved configurations, fetch each version you want to compare.&lt;br /&gt;Use the version recorded on the run or the `version_number` returned by&lt;br /&gt;**Get version history of a test** (`ListSyntheticsTestVersions`) for the same `public_id`.&lt;br /&gt;If history does not identify the version you need, stop rather than guessing.&lt;br /&gt;If a known version returns `404`, its configuration may no longer be available.&lt;br /&gt;Do not retry the same lookup or substitute another version.&lt;br /&gt;&lt;br /&gt;If you only need current settings, use **Get a test configuration** (`GetTest`) instead.
+Get a specific version of a Synthetic test by its version number.<br /><br />To compare saved configurations, fetch each version you want to compare.<br />Use the version recorded on the run or the `version_number` returned by<br />**Get version history of a test** (`ListSyntheticsTestVersions`) for the same `public_id`.<br />If history does not identify the version you need, stop rather than guessing.<br />If a known version returns `404`, its configuration may no longer be available.<br />Do not retry the same lookup or substitute another version.<br /><br />If you only need current settings, use **Get a test configuration** (`GetTest`) instead.
 
 ```sql
 SELECT
@@ -210,7 +210,7 @@ AND only_check_existence = '{{ only_check_existence }}'
 </TabItem>
 <TabItem value="list_synthetics_test_versions">
 
-List retained configuration versions for a Synthetic test, newest first.&lt;br /&gt;Each item's `attributes` contains `version_number` and `version_payload_created_at`.&lt;br /&gt;To fetch a listed configuration, pass its `version_number` to&lt;br /&gt;**Get a specific version of a test** (`GetSyntheticsTestVersion`) for the same test.&lt;br /&gt;&lt;br /&gt;For older entries, pass `meta.next_last_version_number` as `last_version_number`.&lt;br /&gt;Stop paging when the response contains no entries or the cursor is absent or `null`.&lt;br /&gt;For the current configuration, use **Get a test configuration** (`GetTest`).
+List retained configuration versions for a Synthetic test, newest first.<br />Each item's `attributes` contains `version_number` and `version_payload_created_at`.<br />To fetch a listed configuration, pass its `version_number` to<br />**Get a specific version of a test** (`GetSyntheticsTestVersion`) for the same test.<br /><br />For older entries, pass `meta.next_last_version_number` as `last_version_number`.<br />Stop paging when the response contains no entries or the cursor is absent or `null`.<br />For the current configuration, use **Get a test configuration** (`GetTest`).
 
 ```sql
 SELECT

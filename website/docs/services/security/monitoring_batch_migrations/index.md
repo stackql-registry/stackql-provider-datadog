@@ -89,49 +89,49 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-filter[query]"><code>filter[query]</code></a></td>
-    <td>List the batch migrations of your organization. A batch migration groups detection&lt;br /&gt;rules from another SIEM that the Datadog Detection Agent translates into Cloud SIEM&lt;br /&gt;detection rules. To retrieve a single batch migration, filter by its ID with&lt;br /&gt;`filter&#91;query&#93;=id:&lt;batch_id&gt;`. Poll this endpoint to follow the progress of a batch&lt;br /&gt;migration through its `status` and `resourceStatusCounts`.</td>
+    <td>List the batch migrations of your organization. A batch migration groups detection<br />rules from another SIEM that the Datadog Detection Agent translates into Cloud SIEM<br />detection rules. To retrieve a single batch migration, filter by its ID with<br />`filter&#91;query&#93;=id:&lt;batch_id&gt;`. Poll this endpoint to follow the progress of a batch<br />migration through its `status` and `resourceStatusCounts`.</td>
 </tr>
 <tr>
     <td><a href="#create_security_monitoring_batch_migration"><CopyableCode code="create_security_monitoring_batch_migration" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a batch migration in the `draft` status, together with 1 to 100 initial&lt;br /&gt;resources. Each resource holds one source rule to translate into a Cloud SIEM detection&lt;br /&gt;rule. To load more rules, add them with the add resources endpoint before starting the&lt;br /&gt;batch migration. A batch migration can hold up to 1000 resources. The response does not&lt;br /&gt;include the created resources: list the resources of the batch migration to retrieve them.&lt;br /&gt;Alternatively, use the start-a-rule-proposal endpoint to get a single proposed rule.</td>
+    <td>Create a batch migration in the `draft` status, together with 1 to 100 initial<br />resources. Each resource holds one source rule to translate into a Cloud SIEM detection<br />rule. To load more rules, add them with the add resources endpoint before starting the<br />batch migration. A batch migration can hold up to 1000 resources. The response does not<br />include the created resources: list the resources of the batch migration to retrieve them.<br />Alternatively, use the start-a-rule-proposal endpoint to get a single proposed rule.</td>
 </tr>
 <tr>
     <td><a href="#update_security_monitoring_batch_migration"><CopyableCode code="update_security_monitoring_batch_migration" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-batch_id"><code>batch_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the name, description, or tags of a batch migration, in any status. At least&lt;br /&gt;one of these attributes must be provided. Omitted attributes are left unchanged, and&lt;br /&gt;`tags` replaces the full list of tags.</td>
+    <td>Update the name, description, or tags of a batch migration, in any status. At least<br />one of these attributes must be provided. Omitted attributes are left unchanged, and<br />`tags` replaces the full list of tags.</td>
 </tr>
 <tr>
     <td><a href="#delete_security_monitoring_batch_migration"><CopyableCode code="delete_security_monitoring_batch_migration" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-batch_id"><code>batch_id</code></a></td>
     <td></td>
-    <td>Delete a batch migration and its resources. Detection rules that were already&lt;br /&gt;published are not deleted. Returns `409 Conflict` while any resource is `in_progress`&lt;br /&gt;or `publishing`: cancel the batch migration, or wait for publishing to finish, and&lt;br /&gt;then try again.</td>
+    <td>Delete a batch migration and its resources. Detection rules that were already<br />published are not deleted. Returns `409 Conflict` while any resource is `in_progress`<br />or `publishing`: cancel the batch migration, or wait for publishing to finish, and<br />then try again.</td>
 </tr>
 <tr>
     <td><a href="#cancel_security_monitoring_batch_migration"><CopyableCode code="cancel_security_monitoring_batch_migration" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-batch_id"><code>batch_id</code></a></td>
     <td></td>
-    <td>Cancel an `in_progress` batch migration. Resources that are `pending` or `in_progress`&lt;br /&gt;become `canceled`. Resources that are already `completed` or `failed` keep their status&lt;br /&gt;and output, so completed resources can still be published. Canceling a `canceled` batch&lt;br /&gt;migration succeeds, so the request can be safely retried. Returns `409 Conflict` if the&lt;br /&gt;batch migration is `draft` or `completed`.</td>
+    <td>Cancel an `in_progress` batch migration. Resources that are `pending` or `in_progress`<br />become `canceled`. Resources that are already `completed` or `failed` keep their status<br />and output, so completed resources can still be published. Canceling a `canceled` batch<br />migration succeeds, so the request can be safely retried. Returns `409 Conflict` if the<br />batch migration is `draft` or `completed`.</td>
 </tr>
 <tr>
     <td><a href="#publish_security_monitoring_batch_migration"><CopyableCode code="publish_security_monitoring_batch_migration" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-batch_id"><code>batch_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a Cloud SIEM detection rule from the `output` of each selected `completed`&lt;br /&gt;resource of a batch migration. Completed resources can be published while the rest of&lt;br /&gt;the batch migration is still being translated. When `resourceIds` is omitted or empty,&lt;br /&gt;every `completed` resource is published. Published rules are created disabled.&lt;br /&gt;&lt;br /&gt;Every requested resource must be publishable: `completed`, or left in `publishing` for&lt;br /&gt;more than one minute after an uncertain result. Otherwise, the request returns&lt;br /&gt;`409 Conflict` and nothing is published. Already published resources are not publishable.&lt;br /&gt;&lt;br /&gt;The response reports the outcome of each resource, and some resources can be published&lt;br /&gt;while others fail. A `failed` result that contains a `ruleId` means the rule was created:&lt;br /&gt;do not retry that resource. Publishing a rule with a `block_ip` or `block_user` action&lt;br /&gt;requires the `appsec_protect_write` permission.</td>
+    <td>Create a Cloud SIEM detection rule from the `output` of each selected `completed`<br />resource of a batch migration. Completed resources can be published while the rest of<br />the batch migration is still being translated. When `resourceIds` is omitted or empty,<br />every `completed` resource is published. Published rules are created disabled.<br /><br />Every requested resource must be publishable: `completed`, or left in `publishing` for<br />more than one minute after an uncertain result. Otherwise, the request returns<br />`409 Conflict` and nothing is published. Already published resources are not publishable.<br /><br />The response reports the outcome of each resource, and some resources can be published<br />while others fail. A `failed` result that contains a `ruleId` means the rule was created:<br />do not retry that resource. Publishing a rule with a `block_ip` or `block_user` action<br />requires the `appsec_protect_write` permission.</td>
 </tr>
 <tr>
     <td><a href="#start_security_monitoring_batch_migration"><CopyableCode code="start_security_monitoring_batch_migration" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-batch_id"><code>batch_id</code></a></td>
     <td></td>
-    <td>Start translating the `pending` resources of a `draft` batch migration into Cloud SIEM&lt;br /&gt;detection rules. The batch migration moves to `in_progress`, and its resources are&lt;br /&gt;translated asynchronously. Once no resource is `pending` or `in_progress`, the batch&lt;br /&gt;migration moves to `completed`. Starting an `in_progress` batch migration again does not&lt;br /&gt;queue duplicate work, so the request can be safely retried, including after a timeout or&lt;br /&gt;a `5xx` error. Returns `409 Conflict` if the batch migration is `completed` or `canceled`.&lt;br /&gt;&lt;br /&gt;An organization can translate up to 2000 resources in total across all of its batch&lt;br /&gt;migrations. Resources that were already processed count toward this limit even after&lt;br /&gt;they are deleted, and `pending` resources of `in_progress` batch migrations reserve&lt;br /&gt;capacity. Returns `409 Conflict` if starting the batch migration would exceed this limit.&lt;br /&gt;To request a higher limit for your organization, contact&lt;br /&gt;&#91;Datadog support&#93;(https:​//docs.datadoghq.com/help/).</td>
+    <td>Start translating the `pending` resources of a `draft` batch migration into Cloud SIEM<br />detection rules. The batch migration moves to `in_progress`, and its resources are<br />translated asynchronously. Once no resource is `pending` or `in_progress`, the batch<br />migration moves to `completed`. Starting an `in_progress` batch migration again does not<br />queue duplicate work, so the request can be safely retried, including after a timeout or<br />a `5xx` error. Returns `409 Conflict` if the batch migration is `completed` or `canceled`.<br /><br />An organization can translate up to 2000 resources in total across all of its batch<br />migrations. Resources that were already processed count toward this limit even after<br />they are deleted, and `pending` resources of `in_progress` batch migrations reserve<br />capacity. Returns `409 Conflict` if starting the batch migration would exceed this limit.<br />To request a higher limit for your organization, contact<br />&#91;Datadog support&#93;(https:​//docs.datadoghq.com/help/).</td>
 </tr>
 </tbody>
 </table>
@@ -187,7 +187,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_security_monitoring_batch_migrations">
 
-List the batch migrations of your organization. A batch migration groups detection&lt;br /&gt;rules from another SIEM that the Datadog Detection Agent translates into Cloud SIEM&lt;br /&gt;detection rules. To retrieve a single batch migration, filter by its ID with&lt;br /&gt;`filter&#91;query&#93;=id:&lt;batch_id&gt;`. Poll this endpoint to follow the progress of a batch&lt;br /&gt;migration through its `status` and `resourceStatusCounts`.
+List the batch migrations of your organization. A batch migration groups detection<br />rules from another SIEM that the Datadog Detection Agent translates into Cloud SIEM<br />detection rules. To retrieve a single batch migration, filter by its ID with<br />`filter&#91;query&#93;=id:&lt;batch_id&gt;`. Poll this endpoint to follow the progress of a batch<br />migration through its `status` and `resourceStatusCounts`.
 
 ```sql
 SELECT
@@ -215,7 +215,7 @@ AND filter[query] = '{{ filter[query] }}'
 >
 <TabItem value="create_security_monitoring_batch_migration">
 
-Create a batch migration in the `draft` status, together with 1 to 100 initial&lt;br /&gt;resources. Each resource holds one source rule to translate into a Cloud SIEM detection&lt;br /&gt;rule. To load more rules, add them with the add resources endpoint before starting the&lt;br /&gt;batch migration. A batch migration can hold up to 1000 resources. The response does not&lt;br /&gt;include the created resources: list the resources of the batch migration to retrieve them.&lt;br /&gt;Alternatively, use the start-a-rule-proposal endpoint to get a single proposed rule.
+Create a batch migration in the `draft` status, together with 1 to 100 initial<br />resources. Each resource holds one source rule to translate into a Cloud SIEM detection<br />rule. To load more rules, add them with the add resources endpoint before starting the<br />batch migration. A batch migration can hold up to 1000 resources. The response does not<br />include the created resources: list the resources of the batch migration to retrieve them.<br />Alternatively, use the start-a-rule-proposal endpoint to get a single proposed rule.
 
 ```sql
 INSERT INTO datadog.security.monitoring_batch_migrations (
@@ -264,7 +264,7 @@ data
 >
 <TabItem value="update_security_monitoring_batch_migration">
 
-Update the name, description, or tags of a batch migration, in any status. At least&lt;br /&gt;one of these attributes must be provided. Omitted attributes are left unchanged, and&lt;br /&gt;`tags` replaces the full list of tags.
+Update the name, description, or tags of a batch migration, in any status. At least<br />one of these attributes must be provided. Omitted attributes are left unchanged, and<br />`tags` replaces the full list of tags.
 
 ```sql
 UPDATE datadog.security.monitoring_batch_migrations
@@ -290,7 +290,7 @@ data;
 >
 <TabItem value="delete_security_monitoring_batch_migration">
 
-Delete a batch migration and its resources. Detection rules that were already&lt;br /&gt;published are not deleted. Returns `409 Conflict` while any resource is `in_progress`&lt;br /&gt;or `publishing`: cancel the batch migration, or wait for publishing to finish, and&lt;br /&gt;then try again.
+Delete a batch migration and its resources. Detection rules that were already<br />published are not deleted. Returns `409 Conflict` while any resource is `in_progress`<br />or `publishing`: cancel the batch migration, or wait for publishing to finish, and<br />then try again.
 
 ```sql
 DELETE FROM datadog.security.monitoring_batch_migrations
@@ -315,7 +315,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="cancel_security_monitoring_batch_migration">
 
-Cancel an `in_progress` batch migration. Resources that are `pending` or `in_progress`&lt;br /&gt;become `canceled`. Resources that are already `completed` or `failed` keep their status&lt;br /&gt;and output, so completed resources can still be published. Canceling a `canceled` batch&lt;br /&gt;migration succeeds, so the request can be safely retried. Returns `409 Conflict` if the&lt;br /&gt;batch migration is `draft` or `completed`.
+Cancel an `in_progress` batch migration. Resources that are `pending` or `in_progress`<br />become `canceled`. Resources that are already `completed` or `failed` keep their status<br />and output, so completed resources can still be published. Canceling a `canceled` batch<br />migration succeeds, so the request can be safely retried. Returns `409 Conflict` if the<br />batch migration is `draft` or `completed`.
 
 ```sql
 EXEC datadog.security.monitoring_batch_migrations.cancel_security_monitoring_batch_migration 
@@ -325,7 +325,7 @@ EXEC datadog.security.monitoring_batch_migrations.cancel_security_monitoring_bat
 </TabItem>
 <TabItem value="publish_security_monitoring_batch_migration">
 
-Create a Cloud SIEM detection rule from the `output` of each selected `completed`&lt;br /&gt;resource of a batch migration. Completed resources can be published while the rest of&lt;br /&gt;the batch migration is still being translated. When `resourceIds` is omitted or empty,&lt;br /&gt;every `completed` resource is published. Published rules are created disabled.&lt;br /&gt;&lt;br /&gt;Every requested resource must be publishable: `completed`, or left in `publishing` for&lt;br /&gt;more than one minute after an uncertain result. Otherwise, the request returns&lt;br /&gt;`409 Conflict` and nothing is published. Already published resources are not publishable.&lt;br /&gt;&lt;br /&gt;The response reports the outcome of each resource, and some resources can be published&lt;br /&gt;while others fail. A `failed` result that contains a `ruleId` means the rule was created:&lt;br /&gt;do not retry that resource. Publishing a rule with a `block_ip` or `block_user` action&lt;br /&gt;requires the `appsec_protect_write` permission.
+Create a Cloud SIEM detection rule from the `output` of each selected `completed`<br />resource of a batch migration. Completed resources can be published while the rest of<br />the batch migration is still being translated. When `resourceIds` is omitted or empty,<br />every `completed` resource is published. Published rules are created disabled.<br /><br />Every requested resource must be publishable: `completed`, or left in `publishing` for<br />more than one minute after an uncertain result. Otherwise, the request returns<br />`409 Conflict` and nothing is published. Already published resources are not publishable.<br /><br />The response reports the outcome of each resource, and some resources can be published<br />while others fail. A `failed` result that contains a `ruleId` means the rule was created:<br />do not retry that resource. Publishing a rule with a `block_ip` or `block_user` action<br />requires the `appsec_protect_write` permission.
 
 ```sql
 EXEC datadog.security.monitoring_batch_migrations.publish_security_monitoring_batch_migration 
@@ -339,7 +339,7 @@ EXEC datadog.security.monitoring_batch_migrations.publish_security_monitoring_ba
 </TabItem>
 <TabItem value="start_security_monitoring_batch_migration">
 
-Start translating the `pending` resources of a `draft` batch migration into Cloud SIEM&lt;br /&gt;detection rules. The batch migration moves to `in_progress`, and its resources are&lt;br /&gt;translated asynchronously. Once no resource is `pending` or `in_progress`, the batch&lt;br /&gt;migration moves to `completed`. Starting an `in_progress` batch migration again does not&lt;br /&gt;queue duplicate work, so the request can be safely retried, including after a timeout or&lt;br /&gt;a `5xx` error. Returns `409 Conflict` if the batch migration is `completed` or `canceled`.&lt;br /&gt;&lt;br /&gt;An organization can translate up to 2000 resources in total across all of its batch&lt;br /&gt;migrations. Resources that were already processed count toward this limit even after&lt;br /&gt;they are deleted, and `pending` resources of `in_progress` batch migrations reserve&lt;br /&gt;capacity. Returns `409 Conflict` if starting the batch migration would exceed this limit.&lt;br /&gt;To request a higher limit for your organization, contact&lt;br /&gt;&#91;Datadog support&#93;(https:​//docs.datadoghq.com/help/).
+Start translating the `pending` resources of a `draft` batch migration into Cloud SIEM<br />detection rules. The batch migration moves to `in_progress`, and its resources are<br />translated asynchronously. Once no resource is `pending` or `in_progress`, the batch<br />migration moves to `completed`. Starting an `in_progress` batch migration again does not<br />queue duplicate work, so the request can be safely retried, including after a timeout or<br />a `5xx` error. Returns `409 Conflict` if the batch migration is `completed` or `canceled`.<br /><br />An organization can translate up to 2000 resources in total across all of its batch<br />migrations. Resources that were already processed count toward this limit even after<br />they are deleted, and `pending` resources of `in_progress` batch migrations reserve<br />capacity. Returns `409 Conflict` if starting the batch migration would exceed this limit.<br />To request a higher limit for your organization, contact<br />&#91;Datadog support&#93;(https:​//docs.datadoghq.com/help/).
 
 ```sql
 EXEC datadog.security.monitoring_batch_migrations.start_security_monitoring_batch_migration 

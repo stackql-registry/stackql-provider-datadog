@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-config_id"><code>config_id</code></a></td>
     <td></td>
-    <td>Retrieve the status and step-by-step progress of the current or most recent&lt;br /&gt;patterns run for a configuration.</td>
+    <td>Retrieve the status and step-by-step progress of the current or most recent<br />patterns run for a configuration.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_llmobs_patterns_run_status">
 
-Retrieve the status and step-by-step progress of the current or most recent&lt;br /&gt;patterns run for a configuration.
+Retrieve the status and step-by-step progress of the current or most recent<br />patterns run for a configuration.
 
 ```sql
 SELECT

@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a></td>
     <td><a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[source]"><code>filter[source]</code></a></td>
-    <td>Get counts of tracked and skipped errors per source over a time window, along with top breakdowns and event&lt;br /&gt;search queries for each entry.&lt;br /&gt;The response omits sources that you don't have read access to.</td>
+    <td>Get counts of tracked and skipped errors per source over a time window, along with top breakdowns and event<br />search queries for each entry.<br />The response omits sources that you don't have read access to.</td>
 </tr>
 </tbody>
 </table>
@@ -145,7 +145,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_error_tracking_ingestion_summary">
 
-Get counts of tracked and skipped errors per source over a time window, along with top breakdowns and event&lt;br /&gt;search queries for each entry.&lt;br /&gt;The response omits sources that you don't have read access to.
+Get counts of tracked and skipped errors per source over a time window, along with top breakdowns and event<br />search queries for each entry.<br />The response omits sources that you don't have read access to.
 
 ```sql
 SELECT

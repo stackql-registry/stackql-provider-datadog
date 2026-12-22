@@ -55,21 +55,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-item"><code>item</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Move one notebook or folder into a destination folder by adding its parent relationship. The item URL uses&lt;br /&gt;the item's existing ID, remains stable across moves, and has no source-folder precondition.</td>
+    <td>Move one notebook or folder into a destination folder by adding its parent relationship. The item URL uses<br />the item's existing ID, remains stable across moves, and has no source-folder precondition.</td>
 </tr>
 <tr>
     <td><a href="#update_folder_item_parent"><CopyableCode code="update_folder_item_parent" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-item"><code>item</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Move or file one notebook or folder by updating its parent relationship. Set `data` to null to detach the&lt;br /&gt;item from its folder. The item URL is stable across moves and has no source-folder precondition.</td>
+    <td>Move or file one notebook or folder by updating its parent relationship. Set `data` to null to detach the<br />item from its folder. The item URL is stable across moves and has no source-folder precondition.</td>
 </tr>
 <tr>
     <td><a href="#remove_folder_item_parent"><CopyableCode code="remove_folder_item_parent" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-item"><code>item</code></a></td>
     <td></td>
-    <td>Detach one notebook or folder from its parent folder without deleting the item. The detached item becomes a&lt;br /&gt;top-level item. The API ignores an item that has no parent.</td>
+    <td>Detach one notebook or folder from its parent folder without deleting the item. The detached item becomes a<br />top-level item. The API ignores an item that has no parent.</td>
 </tr>
 </tbody>
 </table>
@@ -111,7 +111,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="add_folder_item_parent">
 
-Move one notebook or folder into a destination folder by adding its parent relationship. The item URL uses&lt;br /&gt;the item's existing ID, remains stable across moves, and has no source-folder precondition.
+Move one notebook or folder into a destination folder by adding its parent relationship. The item URL uses<br />the item's existing ID, remains stable across moves, and has no source-folder precondition.
 
 ```sql
 INSERT INTO datadog.dashboards.notebook_folder_item_relationship_parents (
@@ -156,7 +156,7 @@ data
 >
 <TabItem value="update_folder_item_parent">
 
-Move or file one notebook or folder by updating its parent relationship. Set `data` to null to detach the&lt;br /&gt;item from its folder. The item URL is stable across moves and has no source-folder precondition.
+Move or file one notebook or folder by updating its parent relationship. Set `data` to null to detach the<br />item from its folder. The item URL is stable across moves and has no source-folder precondition.
 
 ```sql
 UPDATE datadog.dashboards.notebook_folder_item_relationship_parents
@@ -182,7 +182,7 @@ data;
 >
 <TabItem value="remove_folder_item_parent">
 
-Detach one notebook or folder from its parent folder without deleting the item. The detached item becomes a&lt;br /&gt;top-level item. The API ignores an item that has no parent.
+Detach one notebook or folder from its parent folder without deleting the item. The detached item becomes a<br />top-level item. The API ignores an item that has no parent.
 
 ```sql
 DELETE FROM datadog.dashboards.notebook_folder_item_relationship_parents

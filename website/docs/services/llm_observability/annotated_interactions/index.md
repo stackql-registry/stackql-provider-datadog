@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-content_ids"><code>content_ids</code></a></td>
     <td><a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-limit"><code>limit</code></a></td>
-    <td>Returns annotated interactions across all annotation queues for the given content IDs.&lt;br /&gt;Results include queue metadata (ID and name) for each interaction.</td>
+    <td>Returns annotated interactions across all annotation queues for the given content IDs.<br />Results include queue metadata (ID and name) for each interaction.</td>
 </tr>
 </tbody>
 </table>
@@ -140,7 +140,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_llmobs_annotated_interactions_by_trace_ids">
 
-Returns annotated interactions across all annotation queues for the given content IDs.&lt;br /&gt;Results include queue metadata (ID and name) for each interaction.
+Returns annotated interactions across all annotation queues for the given content IDs.<br />Results include queue metadata (ID and name) for each interaction.
 
 ```sql
 SELECT

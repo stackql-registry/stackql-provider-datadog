@@ -89,14 +89,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Retrieve the High Availability Multi-Region (HAMR) organization connection details for the authenticated organization.&lt;br /&gt;This endpoint returns information about the HAMR connection configuration, including the target organization,&lt;br /&gt;datacenter, status, and whether this is the primary or secondary organization in the HAMR relationship.</td>
+    <td>Retrieve the High Availability Multi-Region (HAMR) organization connection details for the authenticated organization.<br />This endpoint returns information about the HAMR connection configuration, including the target organization,<br />datacenter, status, and whether this is the primary or secondary organization in the HAMR relationship.</td>
 </tr>
 <tr>
     <td><a href="#create_hamr_org_connection"><CopyableCode code="create_hamr_org_connection" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create or update the High Availability Multi-Region (HAMR) organization connection.&lt;br /&gt;This endpoint allows you to configure the HAMR connection between the authenticated organization&lt;br /&gt;and a target organization, including setting the connection status (ONBOARDING, PASSIVE, FAILOVER, ACTIVE, RECOVERY)</td>
+    <td>Create or update the High Availability Multi-Region (HAMR) organization connection.<br />This endpoint allows you to configure the HAMR connection between the authenticated organization<br />and a target organization, including setting the connection status (ONBOARDING, PASSIVE, FAILOVER, ACTIVE, RECOVERY)</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_hamr_org_connection">
 
-Retrieve the High Availability Multi-Region (HAMR) organization connection details for the authenticated organization.&lt;br /&gt;This endpoint returns information about the HAMR connection configuration, including the target organization,&lt;br /&gt;datacenter, status, and whether this is the primary or secondary organization in the HAMR relationship.
+Retrieve the High Availability Multi-Region (HAMR) organization connection details for the authenticated organization.<br />This endpoint returns information about the HAMR connection configuration, including the target organization,<br />datacenter, status, and whether this is the primary or secondary organization in the HAMR relationship.
 
 ```sql
 SELECT
@@ -157,7 +157,7 @@ FROM datadog.organization.hamr_connections
 >
 <TabItem value="create_hamr_org_connection">
 
-Create or update the High Availability Multi-Region (HAMR) organization connection.&lt;br /&gt;This endpoint allows you to configure the HAMR connection between the authenticated organization&lt;br /&gt;and a target organization, including setting the connection status (ONBOARDING, PASSIVE, FAILOVER, ACTIVE, RECOVERY)
+Create or update the High Availability Multi-Region (HAMR) organization connection.<br />This endpoint allows you to configure the HAMR connection between the authenticated organization<br />and a target organization, including setting the connection status (ONBOARDING, PASSIVE, FAILOVER, ACTIVE, RECOVERY)
 
 ```sql
 INSERT INTO datadog.organization.hamr_connections (

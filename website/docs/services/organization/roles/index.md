@@ -143,14 +143,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new role for your organization.&lt;br /&gt;&lt;br /&gt;&#91;Restricted permissions&#93;(https:​//docs.datadoghq.com/account_management/rbac/permissions/#restricted-permissions),&lt;br /&gt;such as Dashboards Read and Monitors Read, are added to every new role by default, even if they are omitted from&lt;br /&gt;the request. To exclude them, set `default_permissions_opt_out` to `true`.</td>
+    <td>Create a new role for your organization.<br /><br />&#91;Restricted permissions&#93;(https:​//docs.datadoghq.com/account_management/rbac/permissions/#restricted-permissions),<br />such as Dashboards Read and Monitors Read, are added to every new role by default, even if they are omitted from<br />the request. To exclude them, set `default_permissions_opt_out` to `true`.</td>
 </tr>
 <tr>
     <td><a href="#update_role"><CopyableCode code="update_role" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-role_id"><code>role_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Edit a role. Can only be used with application keys belonging to administrators.&lt;br /&gt;&lt;br /&gt;&#91;Restricted permissions&#93;(https:​//docs.datadoghq.com/account_management/rbac/permissions/#restricted-permissions),&lt;br /&gt;such as Dashboards Read and Monitors Read, remain on the role by default, even if they are omitted from&lt;br /&gt;the request. To exclude them, set `default_permissions_opt_out` to `true`.&lt;br /&gt;&lt;br /&gt;Omitting the `permissions` relationship from the request leaves the role's existing permissions&lt;br /&gt;unchanged. Sending `"permissions": &#123;"data": &#91;&#93;&#125;` removes all permissions except restricted default&lt;br /&gt;permissions, which remain unless `default_permissions_opt_out` is `true`. Some restricted permissions&lt;br /&gt;can only be excluded after Minimal Access Roles is enabled for the organization.</td>
+    <td>Edit a role. Can only be used with application keys belonging to administrators.<br /><br />&#91;Restricted permissions&#93;(https:​//docs.datadoghq.com/account_management/rbac/permissions/#restricted-permissions),<br />such as Dashboards Read and Monitors Read, remain on the role by default, even if they are omitted from<br />the request. To exclude them, set `default_permissions_opt_out` to `true`.<br /><br />Omitting the `permissions` relationship from the request leaves the role's existing permissions<br />unchanged. Sending `"permissions": &#123;"data": &#91;&#93;&#125;` removes all permissions except restricted default<br />permissions, which remain unless `default_permissions_opt_out` is `true`. Some restricted permissions<br />can only be excluded after Minimal Access Roles is enabled for the organization.</td>
 </tr>
 <tr>
     <td><a href="#delete_role"><CopyableCode code="delete_role" /></a></td>
@@ -277,7 +277,7 @@ AND filter[id] = '{{ filter[id] }}'
 >
 <TabItem value="create_role">
 
-Create a new role for your organization.&lt;br /&gt;&lt;br /&gt;&#91;Restricted permissions&#93;(https:​//docs.datadoghq.com/account_management/rbac/permissions/#restricted-permissions),&lt;br /&gt;such as Dashboards Read and Monitors Read, are added to every new role by default, even if they are omitted from&lt;br /&gt;the request. To exclude them, set `default_permissions_opt_out` to `true`.
+Create a new role for your organization.<br /><br />&#91;Restricted permissions&#93;(https:​//docs.datadoghq.com/account_management/rbac/permissions/#restricted-permissions),<br />such as Dashboards Read and Monitors Read, are added to every new role by default, even if they are omitted from<br />the request. To exclude them, set `default_permissions_opt_out` to `true`.
 
 ```sql
 INSERT INTO datadog.organization.roles (
@@ -328,7 +328,7 @@ data
 >
 <TabItem value="update_role">
 
-Edit a role. Can only be used with application keys belonging to administrators.&lt;br /&gt;&lt;br /&gt;&#91;Restricted permissions&#93;(https:​//docs.datadoghq.com/account_management/rbac/permissions/#restricted-permissions),&lt;br /&gt;such as Dashboards Read and Monitors Read, remain on the role by default, even if they are omitted from&lt;br /&gt;the request. To exclude them, set `default_permissions_opt_out` to `true`.&lt;br /&gt;&lt;br /&gt;Omitting the `permissions` relationship from the request leaves the role's existing permissions&lt;br /&gt;unchanged. Sending `"permissions": &#123;"data": &#91;&#93;&#125;` removes all permissions except restricted default&lt;br /&gt;permissions, which remain unless `default_permissions_opt_out` is `true`. Some restricted permissions&lt;br /&gt;can only be excluded after Minimal Access Roles is enabled for the organization.
+Edit a role. Can only be used with application keys belonging to administrators.<br /><br />&#91;Restricted permissions&#93;(https:​//docs.datadoghq.com/account_management/rbac/permissions/#restricted-permissions),<br />such as Dashboards Read and Monitors Read, remain on the role by default, even if they are omitted from<br />the request. To exclude them, set `default_permissions_opt_out` to `true`.<br /><br />Omitting the `permissions` relationship from the request leaves the role's existing permissions<br />unchanged. Sending `"permissions": &#123;"data": &#91;&#93;&#125;` removes all permissions except restricted default<br />permissions, which remain unless `default_permissions_opt_out` is `true`. Some restricted permissions<br />can only be excluded after Minimal Access Roles is enabled for the organization.
 
 ```sql
 UPDATE datadog.organization.roles

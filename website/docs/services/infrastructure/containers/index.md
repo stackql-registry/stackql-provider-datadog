@@ -94,7 +94,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[tags]"><code>filter[tags]</code></a>, <a href="#parameter-group_by"><code>group_by</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a></td>
-    <td>Get all containers for your organization. Use `group_by` to return container groups with counts.&lt;br /&gt;Grouped results are limited by `page&#91;size&#93;` and do not support pagination.&lt;br /&gt;&lt;br /&gt;To get CPU or memory metrics, use a `container` data source query with `/api/v2/query/scalar`&lt;br /&gt;or `/api/v2/query/timeseries`.</td>
+    <td>Get all containers for your organization. Use `group_by` to return container groups with counts.<br />Grouped results are limited by `page&#91;size&#93;` and do not support pagination.<br /><br />To get CPU or memory metrics, use a `container` data source query with `/api/v2/query/scalar`<br />or `/api/v2/query/timeseries`.</td>
 </tr>
 </tbody>
 </table>
@@ -155,7 +155,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_containers">
 
-Get all containers for your organization. Use `group_by` to return container groups with counts.&lt;br /&gt;Grouped results are limited by `page&#91;size&#93;` and do not support pagination.&lt;br /&gt;&lt;br /&gt;To get CPU or memory metrics, use a `container` data source query with `/api/v2/query/scalar`&lt;br /&gt;or `/api/v2/query/timeseries`.
+Get all containers for your organization. Use `group_by` to return container groups with counts.<br />Grouped results are limited by `page&#91;size&#93;` and do not support pagination.<br /><br />To get CPU or memory metrics, use a `container` data source query with `/api/v2/query/scalar`<br />or `/api/v2/query/timeseries`.
 
 ```sql
 SELECT

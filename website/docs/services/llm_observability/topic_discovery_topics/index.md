@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-config_id"><code>config_id</code></a></td>
     <td><a href="#parameter-run_id"><code>run_id</code></a></td>
-    <td>List the topics discovered by a patterns run. When no run is specified,&lt;br /&gt;the most recent completed run is used.</td>
+    <td>List the topics discovered by a patterns run. When no run is specified,<br />the most recent completed run is used.</td>
 </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_llmobs_patterns_topics">
 
-List the topics discovered by a patterns run. When no run is specified,&lt;br /&gt;the most recent completed run is used.
+List the topics discovered by a patterns run. When no run is specified,<br />the most recent completed run is used.
 
 ```sql
 SELECT

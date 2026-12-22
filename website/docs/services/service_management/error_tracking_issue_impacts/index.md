@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-issue_id"><code>issue_id</code></a>, <a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a></td>
     <td></td>
-    <td>Get an issue's impact over a time window: its error counts by source, and the users, sessions, accounts,&lt;br /&gt;RUM views, and endpoints it affects most.&lt;br /&gt;Returns 403 if the caller lacks the `error_tracking_read` permission or does not have access to the issue's&lt;br /&gt;data.</td>
+    <td>Get an issue's impact over a time window: its error counts by source, and the users, sessions, accounts,<br />RUM views, and endpoints it affects most.<br />Returns 403 if the caller lacks the `error_tracking_read` permission or does not have access to the issue's<br />data.</td>
 </tr>
 </tbody>
 </table>
@@ -140,7 +140,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_issue_impact">
 
-Get an issue's impact over a time window: its error counts by source, and the users, sessions, accounts,&lt;br /&gt;RUM views, and endpoints it affects most.&lt;br /&gt;Returns 403 if the caller lacks the `error_tracking_read` permission or does not have access to the issue's&lt;br /&gt;data.
+Get an issue's impact over a time window: its error counts by source, and the users, sessions, accounts,<br />RUM views, and endpoints it affects most.<br />Returns 403 if the caller lacks the `error_tracking_read` permission or does not have access to the issue's<br />data.
 
 ```sql
 SELECT

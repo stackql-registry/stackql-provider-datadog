@@ -144,7 +144,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-sort_field"><code>sort_field</code></a>, <a href="#parameter-sort_dir"><code>sort_dir</code></a>, <a href="#parameter-start"><code>start</code></a>, <a href="#parameter-count"><code>count</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-include_muted_hosts_data"><code>include_muted_hosts_data</code></a>, <a href="#parameter-include_hosts_metadata"><code>include_hosts_metadata</code></a></td>
-    <td>This endpoint allows searching for hosts by name, alias, or tag.&lt;br /&gt;Hosts live within the past 3 hours are included by default.&lt;br /&gt;Retention is 7 days.&lt;br /&gt;Results are paginated with a max of 1000 results at a time.&lt;br /&gt;**Note:** If the host is an Amazon EC2 instance, `id` is replaced with `aws_id` in the response.&lt;br /&gt;**Note**: To enrich the data returned by this endpoint with security scans, see the new &#91;api/v2/security/scanned-assets-metadata&#93;(https:​//docs.datadoghq.com/api/latest/security-monitoring/#list-scanned-assets-metadata) endpoint.</td>
+    <td>This endpoint allows searching for hosts by name, alias, or tag.<br />Hosts live within the past 3 hours are included by default.<br />Retention is 7 days.<br />Results are paginated with a max of 1000 results at a time.<br />**Note:** If the host is an Amazon EC2 instance, `id` is replaced with `aws_id` in the response.<br />**Note**: To enrich the data returned by this endpoint with security scans, see the new &#91;api/v2/security/scanned-assets-metadata&#93;(https:​//docs.datadoghq.com/api/latest/security-monitoring/#list-scanned-assets-metadata) endpoint.</td>
 </tr>
 <tr>
     <td><a href="#mute_host"><CopyableCode code="mute_host" /></a></td>
@@ -239,7 +239,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_hosts">
 
-This endpoint allows searching for hosts by name, alias, or tag.&lt;br /&gt;Hosts live within the past 3 hours are included by default.&lt;br /&gt;Retention is 7 days.&lt;br /&gt;Results are paginated with a max of 1000 results at a time.&lt;br /&gt;**Note:** If the host is an Amazon EC2 instance, `id` is replaced with `aws_id` in the response.&lt;br /&gt;**Note**: To enrich the data returned by this endpoint with security scans, see the new &#91;api/v2/security/scanned-assets-metadata&#93;(https:​//docs.datadoghq.com/api/latest/security-monitoring/#list-scanned-assets-metadata) endpoint.
+This endpoint allows searching for hosts by name, alias, or tag.<br />Hosts live within the past 3 hours are included by default.<br />Retention is 7 days.<br />Results are paginated with a max of 1000 results at a time.<br />**Note:** If the host is an Amazon EC2 instance, `id` is replaced with `aws_id` in the response.<br />**Note**: To enrich the data returned by this endpoint with security scans, see the new &#91;api/v2/security/scanned-assets-metadata&#93;(https:​//docs.datadoghq.com/api/latest/security-monitoring/#list-scanned-assets-metadata) endpoint.
 
 ```sql
 SELECT

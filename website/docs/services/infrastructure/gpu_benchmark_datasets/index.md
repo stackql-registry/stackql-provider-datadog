@@ -133,21 +133,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a dataset, for benchmarks that replay the organization's own traffic (Mooncake&lt;br /&gt;or Weka traces). By default the dataset is uploaded: upload its parts, then complete it.&lt;br /&gt;With a `cluster` location, the dataset stays on a volume of that cluster, which only&lt;br /&gt;benchmarks that run there can replay: it is ready once created and has no parts.&lt;br /&gt;An organization can have at most 20 datasets.</td>
+    <td>Create a dataset, for benchmarks that replay the organization's own traffic (Mooncake<br />or Weka traces). By default the dataset is uploaded: upload its parts, then complete it.<br />With a `cluster` location, the dataset stays on a volume of that cluster, which only<br />benchmarks that run there can replay: it is ready once created and has no parts.<br />An organization can have at most 20 datasets.</td>
 </tr>
 <tr>
     <td><a href="#delete_gpubenchmark_dataset"><CopyableCode code="delete_gpubenchmark_dataset" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-dataset_id"><code>dataset_id</code></a></td>
     <td></td>
-    <td>Delete a benchmark dataset and its content. A dataset that a benchmark or a run&lt;br /&gt;in progress uses cannot be deleted.</td>
+    <td>Delete a benchmark dataset and its content. A dataset that a benchmark or a run<br />in progress uses cannot be deleted.</td>
 </tr>
 <tr>
     <td><a href="#complete_gpubenchmark_dataset"><CopyableCode code="complete_gpubenchmark_dataset" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Complete a dataset's upload: every part from 1 to `part_count` must be uploaded.&lt;br /&gt;The dataset becomes ready and can no longer change. A dataset in a cluster has nothing&lt;br /&gt;to complete, so the request returns 409 for it.</td>
+    <td>Complete a dataset's upload: every part from 1 to `part_count` must be uploaded.<br />The dataset becomes ready and can no longer change. A dataset in a cluster has nothing<br />to complete, so the request returns 409 for it.</td>
 </tr>
 </tbody>
 </table>
@@ -240,7 +240,7 @@ AND page[offset] = '{{ page[offset] }}'
 >
 <TabItem value="create_gpubenchmark_dataset">
 
-Create a dataset, for benchmarks that replay the organization's own traffic (Mooncake&lt;br /&gt;or Weka traces). By default the dataset is uploaded: upload its parts, then complete it.&lt;br /&gt;With a `cluster` location, the dataset stays on a volume of that cluster, which only&lt;br /&gt;benchmarks that run there can replay: it is ready once created and has no parts.&lt;br /&gt;An organization can have at most 20 datasets.
+Create a dataset, for benchmarks that replay the organization's own traffic (Mooncake<br />or Weka traces). By default the dataset is uploaded: upload its parts, then complete it.<br />With a `cluster` location, the dataset stays on a volume of that cluster, which only<br />benchmarks that run there can replay: it is ready once created and has no parts.<br />An organization can have at most 20 datasets.
 
 ```sql
 INSERT INTO datadog.infrastructure.gpu_benchmark_datasets (
@@ -289,7 +289,7 @@ data
 >
 <TabItem value="delete_gpubenchmark_dataset">
 
-Delete a benchmark dataset and its content. A dataset that a benchmark or a run&lt;br /&gt;in progress uses cannot be deleted.
+Delete a benchmark dataset and its content. A dataset that a benchmark or a run<br />in progress uses cannot be deleted.
 
 ```sql
 DELETE FROM datadog.infrastructure.gpu_benchmark_datasets
@@ -312,7 +312,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="complete_gpubenchmark_dataset">
 
-Complete a dataset's upload: every part from 1 to `part_count` must be uploaded.&lt;br /&gt;The dataset becomes ready and can no longer change. A dataset in a cluster has nothing&lt;br /&gt;to complete, so the request returns 409 for it.
+Complete a dataset's upload: every part from 1 to `part_count` must be uploaded.<br />The dataset becomes ready and can no longer change. A dataset in a cluster has nothing<br />to complete, so the request returns 409 for it.
 
 ```sql
 EXEC datadog.infrastructure.gpu_benchmark_datasets.complete_gpubenchmark_dataset 

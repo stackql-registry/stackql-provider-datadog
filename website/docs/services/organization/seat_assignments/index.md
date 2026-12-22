@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-product_code"><code>product_code</code></a></td>
     <td><a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a></td>
-    <td>Get the list of users assigned seats for a product code.&lt;br /&gt;&lt;br /&gt;This endpoint requires the `user_access_read` (User Access Read) permission&lt;br /&gt;in addition to at least one of `billing_read`, `incident_read`, or `on_call_read`.&lt;br /&gt;Scoped application keys, personal access tokens, and service access tokens&lt;br /&gt;must include the `user_access_read` scope. Credentials without this scope&lt;br /&gt;receive a `403 Forbidden` response.</td>
+    <td>Get the list of users assigned seats for a product code.<br /><br />This endpoint requires the `user_access_read` (User Access Read) permission<br />in addition to at least one of `billing_read`, `incident_read`, or `on_call_read`.<br />Scoped application keys, personal access tokens, and service access tokens<br />must include the `user_access_read` scope. Credentials without this scope<br />receive a `403 Forbidden` response.</td>
 </tr>
 <tr>
     <td><a href="#assign_seats_user"><CopyableCode code="assign_seats_user" /></a></td>
@@ -154,7 +154,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_seats_users">
 
-Get the list of users assigned seats for a product code.&lt;br /&gt;&lt;br /&gt;This endpoint requires the `user_access_read` (User Access Read) permission&lt;br /&gt;in addition to at least one of `billing_read`, `incident_read`, or `on_call_read`.&lt;br /&gt;Scoped application keys, personal access tokens, and service access tokens&lt;br /&gt;must include the `user_access_read` scope. Credentials without this scope&lt;br /&gt;receive a `403 Forbidden` response.
+Get the list of users assigned seats for a product code.<br /><br />This endpoint requires the `user_access_read` (User Access Read) permission<br />in addition to at least one of `billing_read`, `incident_read`, or `on_call_read`.<br />Scoped application keys, personal access tokens, and service access tokens<br />must include the `user_access_read` scope. Credentials without this scope<br />receive a `403 Forbidden` response.
 
 ```sql
 SELECT

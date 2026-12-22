@@ -133,7 +133,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create an AI Gateway model group from a name and any combination of model catalog entries, providers, and&lt;br /&gt;routing rules, with optional fast-mode and reasoning limits. Include initial access bindings when creating a&lt;br /&gt;restricted policy. If the bindings cannot be applied, the policy is not created. To update sharing on an&lt;br /&gt;existing policy, use the restriction policy API. If a creation request fails without confirming whether the&lt;br /&gt;policy was created, check the policy list before retrying to avoid duplicates.</td>
+    <td>Create an AI Gateway model group from a name and any combination of model catalog entries, providers, and<br />routing rules, with optional fast-mode and reasoning limits. Include initial access bindings when creating a<br />restricted policy. If the bindings cannot be applied, the policy is not created. To update sharing on an<br />existing policy, use the restriction policy API. If a creation request fails without confirming whether the<br />policy was created, check the policy list before retrying to avoid duplicates.</td>
 </tr>
 <tr>
     <td><a href="#update_ai_gateway_model_group"><CopyableCode code="update_ai_gateway_model_group" /></a></td>
@@ -228,7 +228,7 @@ FROM datadog.llm_observability.ai_gateway_model_groups
 >
 <TabItem value="create_ai_gateway_model_group">
 
-Create an AI Gateway model group from a name and any combination of model catalog entries, providers, and&lt;br /&gt;routing rules, with optional fast-mode and reasoning limits. Include initial access bindings when creating a&lt;br /&gt;restricted policy. If the bindings cannot be applied, the policy is not created. To update sharing on an&lt;br /&gt;existing policy, use the restriction policy API. If a creation request fails without confirming whether the&lt;br /&gt;policy was created, check the policy list before retrying to avoid duplicates.
+Create an AI Gateway model group from a name and any combination of model catalog entries, providers, and<br />routing rules, with optional fast-mode and reasoning limits. Include initial access bindings when creating a<br />restricted policy. If the bindings cannot be applied, the policy is not created. To update sharing on an<br />existing policy, use the restriction policy API. If a creation request fails without confirming whether the<br />policy was created, check the policy list before retrying to avoid duplicates.
 
 ```sql
 INSERT INTO datadog.llm_observability.ai_gateway_model_groups (

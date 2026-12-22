@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-topic_id"><code>topic_id</code></a></td>
     <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_token"><code>page_token</code></a></td>
-    <td>List the data points grouped into a topic. For a parent topic, points from all&lt;br /&gt;of its leaf topics are returned.</td>
+    <td>List the data points grouped into a topic. For a parent topic, points from all<br />of its leaf topics are returned.</td>
 </tr>
 </tbody>
 </table>
@@ -140,7 +140,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_llmobs_patterns_clustered_points">
 
-List the data points grouped into a topic. For a parent topic, points from all&lt;br /&gt;of its leaf topics are returned.
+List the data points grouped into a topic. For a parent topic, points from all<br />of its leaf topics are returned.
 
 ```sql
 SELECT

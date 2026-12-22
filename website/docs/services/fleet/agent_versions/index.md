@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Retrieve the list of Datadog Agent versions available for deployment.&lt;br /&gt;&lt;br /&gt;Returns `200` with an empty `data` array if the Agent package exists in the catalog&lt;br /&gt;but has no available versions, and `404` only if the Agent package itself is absent&lt;br /&gt;from the catalog.</td>
+    <td>Retrieve the list of Datadog Agent versions available for deployment.<br /><br />Returns `200` with an empty `data` array if the Agent package exists in the catalog<br />but has no available versions, and `404` only if the Agent package itself is absent<br />from the catalog.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_fleet_agent_versions_v2">
 
-Retrieve the list of Datadog Agent versions available for deployment.&lt;br /&gt;&lt;br /&gt;Returns `200` with an empty `data` array if the Agent package exists in the catalog&lt;br /&gt;but has no available versions, and `404` only if the Agent package itself is absent&lt;br /&gt;from the catalog.
+Retrieve the list of Datadog Agent versions available for deployment.<br /><br />Returns `200` with an empty `data` array if the Agent package exists in the catalog<br />but has no available versions, and `404` only if the Agent package itself is absent<br />from the catalog.
 
 ```sql
 SELECT
