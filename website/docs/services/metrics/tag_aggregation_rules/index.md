@@ -133,14 +133,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create one tag aggregation rule. Each metric's tags are copied from its tag configuration.&lt;br /&gt;Metrics without a tag configuration, and metrics that are not distributions or rates submitted through the Datadog Agent, are skipped and counted in the response. The request fails when every metric is skipped.</td>
+    <td>Create one tag aggregation rule. Each metric's tags are copied from its tag configuration.<br />Metrics without a tag configuration, and metrics that are not distributions or rates submitted through the Datadog Agent, are skipped and counted in the response. The request fails when every metric is skipped.</td>
 </tr>
 <tr>
     <td><a href="#update_tag_aggregation_rule"><CopyableCode code="update_tag_aggregation_rule" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Rename a tag aggregation rule, or add or remove its metrics.&lt;br /&gt;Each added metric's tags are copied from its tag configuration. Metrics that can't be added are skipped&lt;br /&gt;and counted in the response, as on create.</td>
+    <td>Rename a tag aggregation rule, or add or remove its metrics.<br />Each added metric's tags are copied from its tag configuration. Metrics that can't be added are skipped<br />and counted in the response, as on create.</td>
 </tr>
 <tr>
     <td><a href="#delete_tag_aggregation_rule"><CopyableCode code="delete_tag_aggregation_rule" /></a></td>
@@ -246,7 +246,7 @@ FROM datadog.metrics.tag_aggregation_rules
 >
 <TabItem value="create_tag_aggregation_rule">
 
-Create one tag aggregation rule. Each metric's tags are copied from its tag configuration.&lt;br /&gt;Metrics without a tag configuration, and metrics that are not distributions or rates submitted through the Datadog Agent, are skipped and counted in the response. The request fails when every metric is skipped.
+Create one tag aggregation rule. Each metric's tags are copied from its tag configuration.<br />Metrics without a tag configuration, and metrics that are not distributions or rates submitted through the Datadog Agent, are skipped and counted in the response. The request fails when every metric is skipped.
 
 ```sql
 INSERT INTO datadog.metrics.tag_aggregation_rules (
@@ -290,7 +290,7 @@ meta
 >
 <TabItem value="update_tag_aggregation_rule">
 
-Rename a tag aggregation rule, or add or remove its metrics.&lt;br /&gt;Each added metric's tags are copied from its tag configuration. Metrics that can't be added are skipped&lt;br /&gt;and counted in the response, as on create.
+Rename a tag aggregation rule, or add or remove its metrics.<br />Each added metric's tags are copied from its tag configuration. Metrics that can't be added are skipped<br />and counted in the response, as on create.
 
 ```sql
 UPDATE datadog.metrics.tag_aggregation_rules

@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-app_id"><code>app_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the GeoIP processing configuration of a RUM application.&lt;br /&gt;This is a partial update: only the attributes present in the request are changed. `data.type` must be `rum_geoip_processing` and `data.id` must match the `app_id` path parameter, otherwise `409` is returned. `409` is also returned when the RUM pipelines of the organization change during the update: retry the request. The error `detail` tells the two cases apart.</td>
+    <td>Update the GeoIP processing configuration of a RUM application.<br />This is a partial update: only the attributes present in the request are changed. `data.type` must be `rum_geoip_processing` and `data.id` must match the `app_id` path parameter, otherwise `409` is returned. `409` is also returned when the RUM pipelines of the organization change during the update: retry the request. The error `detail` tells the two cases apart.</td>
 </tr>
 </tbody>
 </table>
@@ -162,7 +162,7 @@ WHERE app_id = '{{ app_id }}' -- required
 >
 <TabItem value="update_rumgeo_ipprocessing">
 
-Update the GeoIP processing configuration of a RUM application.&lt;br /&gt;This is a partial update: only the attributes present in the request are changed. `data.type` must be `rum_geoip_processing` and `data.id` must match the `app_id` path parameter, otherwise `409` is returned. `409` is also returned when the RUM pipelines of the organization change during the update: retry the request. The error `detail` tells the two cases apart.
+Update the GeoIP processing configuration of a RUM application.<br />This is a partial update: only the attributes present in the request are changed. `data.type` must be `rum_geoip_processing` and `data.id` must match the `app_id` path parameter, otherwise `409` is returned. `409` is also returned when the RUM pipelines of the organization change during the update: retry the request. The error `detail` tells the two cases apart.
 
 ```sql
 UPDATE datadog.digital_experience.rum_application_geoip_processings

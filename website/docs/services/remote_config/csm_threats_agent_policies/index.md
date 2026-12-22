@@ -140,14 +140,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-policy_id"><code>policy_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a specific Workload Protection policy.&lt;br /&gt;Returns the policy object when the request is successful.</td>
+    <td>Update a specific Workload Protection policy.<br />Returns the policy object when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#delete_csmthreats_agent_policy"><CopyableCode code="delete_csmthreats_agent_policy" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-policy_id"><code>policy_id</code></a></td>
     <td></td>
-    <td>Delete a specific Workload Protection policy.&lt;br /&gt;&lt;br /&gt;Datadog-managed policies cannot be deleted. This action cannot be undone.</td>
+    <td>Delete a specific Workload Protection policy.<br /><br />Datadog-managed policies cannot be deleted. This action cannot be undone.</td>
 </tr>
 </tbody>
 </table>
@@ -275,7 +275,7 @@ data
 >
 <TabItem value="update_csmthreats_agent_policy">
 
-Update a specific Workload Protection policy.&lt;br /&gt;Returns the policy object when the request is successful.
+Update a specific Workload Protection policy.<br />Returns the policy object when the request is successful.
 
 ```sql
 UPDATE datadog.remote_config.csm_threats_agent_policies
@@ -301,7 +301,7 @@ data;
 >
 <TabItem value="delete_csmthreats_agent_policy">
 
-Delete a specific Workload Protection policy.&lt;br /&gt;&lt;br /&gt;Datadog-managed policies cannot be deleted. This action cannot be undone.
+Delete a specific Workload Protection policy.<br /><br />Datadog-managed policies cannot be deleted. This action cannot be undone.
 
 ```sql
 DELETE FROM datadog.remote_config.csm_threats_agent_policies

@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-agent_key"><code>agent_key</code></a></td>
     <td><a href="#parameter-page_number"><code>page_number</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-sort_attribute"><code>sort_attribute</code></a>, <a href="#parameter-sort_descending"><code>sort_descending</code></a></td>
-    <td>Retrieve a paginated list of tracers for a specific agent.&lt;br /&gt;&lt;br /&gt;This endpoint returns tracers associated with a given agent key, identified by the&lt;br /&gt;agent's hostname. Use this to discover telemetry-derived service names for a particular host.</td>
+    <td>Retrieve a paginated list of tracers for a specific agent.<br /><br />This endpoint returns tracers associated with a given agent key, identified by the<br />agent's hostname. Use this to discover telemetry-derived service names for a particular host.</td>
 </tr>
 </tbody>
 </table>
@@ -150,7 +150,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_fleet_agent_tracers">
 
-Retrieve a paginated list of tracers for a specific agent.&lt;br /&gt;&lt;br /&gt;This endpoint returns tracers associated with a given agent key, identified by the&lt;br /&gt;agent's hostname. Use this to discover telemetry-derived service names for a particular host.
+Retrieve a paginated list of tracers for a specific agent.<br /><br />This endpoint returns tracers associated with a given agent key, identified by the<br />agent's hostname. Use this to discover telemetry-derived service names for a particular host.
 
 ```sql
 SELECT

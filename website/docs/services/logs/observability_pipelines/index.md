@@ -154,7 +154,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Validates a pipeline configuration without creating or updating any resources.&lt;br /&gt;Returns a list of validation errors, if any.</td>
+    <td>Validates a pipeline configuration without creating or updating any resources.<br />Returns a list of validation errors, if any.</td>
 </tr>
 </tbody>
 </table>
@@ -536,7 +536,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="validate_pipeline">
 
-Validates a pipeline configuration without creating or updating any resources.&lt;br /&gt;Returns a list of validation errors, if any.
+Validates a pipeline configuration without creating or updating any resources.<br />Returns a list of validation errors, if any.
 
 ```sql
 EXEC datadog.logs.observability_pipelines.validate_pipeline 

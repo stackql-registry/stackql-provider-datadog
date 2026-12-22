@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the CSM Coverage Analysis of your Cloud Accounts.&lt;br /&gt;This is calculated based on the number of your Cloud Accounts that are&lt;br /&gt;scanned for security issues.</td>
+    <td>Get the CSM Coverage Analysis of your Cloud Accounts.<br />This is calculated based on the number of your Cloud Accounts that are<br />scanned for security issues.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_csmcloud_accounts_coverage_analysis">
 
-Get the CSM Coverage Analysis of your Cloud Accounts.&lt;br /&gt;This is calculated based on the number of your Cloud Accounts that are&lt;br /&gt;scanned for security issues.
+Get the CSM Coverage Analysis of your Cloud Accounts.<br />This is calculated based on the number of your Cloud Accounts that are<br />scanned for security issues.
 
 ```sql
 SELECT

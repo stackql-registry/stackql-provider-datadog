@@ -126,21 +126,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get every event pipeline of your organization, in processing order.&lt;br /&gt;The list includes read-only integration pipelines.</td>
+    <td>Get every event pipeline of your organization, in processing order.<br />The list includes read-only integration pipelines.</td>
 </tr>
 <tr>
     <td><a href="#create_event_pipeline"><CopyableCode code="create_event_pipeline" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create an event pipeline, with its processors, at the end of the pipeline order.&lt;br /&gt;The `events_write_pipelines` permission also grants writing the pipeline's processors.</td>
+    <td>Create an event pipeline, with its processors, at the end of the pipeline order.<br />The `events_write_pipelines` permission also grants writing the pipeline's processors.</td>
 </tr>
 <tr>
     <td><a href="#update_event_pipeline"><CopyableCode code="update_event_pipeline" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-pipeline_id"><code>pipeline_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Replace an event pipeline, including its full ordered list of processors.&lt;br /&gt;Any omitted optional attribute is reset, and omitting `processors` removes every processor.&lt;br /&gt;The `events_write_pipelines` permission also grants writing the pipeline's processors.&lt;br /&gt;Updating a read-only integration pipeline returns 403.</td>
+    <td>Replace an event pipeline, including its full ordered list of processors.<br />Any omitted optional attribute is reset, and omitting `processors` removes every processor.<br />The `events_write_pipelines` permission also grants writing the pipeline's processors.<br />Updating a read-only integration pipeline returns 403.</td>
 </tr>
 <tr>
     <td><a href="#delete_event_pipeline"><CopyableCode code="delete_event_pipeline" /></a></td>
@@ -203,7 +203,7 @@ WHERE pipeline_id = '{{ pipeline_id }}' -- required
 </TabItem>
 <TabItem value="list_event_pipelines">
 
-Get every event pipeline of your organization, in processing order.&lt;br /&gt;The list includes read-only integration pipelines.
+Get every event pipeline of your organization, in processing order.<br />The list includes read-only integration pipelines.
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ FROM datadog.service_management.event_pipelines
 >
 <TabItem value="create_event_pipeline">
 
-Create an event pipeline, with its processors, at the end of the pipeline order.&lt;br /&gt;The `events_write_pipelines` permission also grants writing the pipeline's processors.
+Create an event pipeline, with its processors, at the end of the pipeline order.<br />The `events_write_pipelines` permission also grants writing the pipeline's processors.
 
 ```sql
 INSERT INTO datadog.service_management.event_pipelines (
@@ -300,7 +300,7 @@ data
 >
 <TabItem value="update_event_pipeline">
 
-Replace an event pipeline, including its full ordered list of processors.&lt;br /&gt;Any omitted optional attribute is reset, and omitting `processors` removes every processor.&lt;br /&gt;The `events_write_pipelines` permission also grants writing the pipeline's processors.&lt;br /&gt;Updating a read-only integration pipeline returns 403.
+Replace an event pipeline, including its full ordered list of processors.<br />Any omitted optional attribute is reset, and omitting `processors` removes every processor.<br />The `events_write_pipelines` permission also grants writing the pipeline's processors.<br />Updating a read-only integration pipeline returns 403.
 
 ```sql
 REPLACE datadog.service_management.event_pipelines

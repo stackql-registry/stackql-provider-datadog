@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-view"><code>view</code></a>, <a href="#parameter-start_month"><code>start_month</code></a>, <a href="#parameter-end_month"><code>end_month</code></a>, <a href="#parameter-start_date"><code>start_date</code></a>, <a href="#parameter-end_date"><code>end_date</code></a>, <a href="#parameter-cost_aggregation"><code>cost_aggregation</code></a>, <a href="#parameter-include_connected_accounts"><code>include_connected_accounts</code></a></td>
-    <td>Get estimated cost across multi-org and single root-org accounts.&lt;br /&gt;Estimated cost data is only available for the current month and previous month&lt;br /&gt;and is delayed by up to 72 hours from when it was incurred.&lt;br /&gt;To access historical costs prior to this, use the `/historical_cost` endpoint.&lt;br /&gt;&lt;br /&gt;This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).</td>
+    <td>Get estimated cost across multi-org and single root-org accounts.<br />Estimated cost data is only available for the current month and previous month<br />and is delayed by up to 72 hours from when it was incurred.<br />To access historical costs prior to this, use the `/historical_cost` endpoint.<br /><br />This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).</td>
 </tr>
 </tbody>
 </table>
@@ -160,7 +160,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_estimated_cost_by_org">
 
-Get estimated cost across multi-org and single root-org accounts.&lt;br /&gt;Estimated cost data is only available for the current month and previous month&lt;br /&gt;and is delayed by up to 72 hours from when it was incurred.&lt;br /&gt;To access historical costs prior to this, use the `/historical_cost` endpoint.&lt;br /&gt;&lt;br /&gt;This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).
+Get estimated cost across multi-org and single root-org accounts.<br />Estimated cost data is only available for the current month and previous month<br />and is delayed by up to 72 hours from when it was incurred.<br />To access historical costs prior to this, use the `/historical_cost` endpoint.<br /><br />This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).
 
 ```sql
 SELECT

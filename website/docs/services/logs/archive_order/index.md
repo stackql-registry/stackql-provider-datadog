@@ -84,14 +84,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the current order of your archives.&lt;br /&gt;This endpoint takes no JSON arguments.</td>
+    <td>Get the current order of your archives.<br />This endpoint takes no JSON arguments.</td>
 </tr>
 <tr>
     <td><a href="#update_logs_archive_order"><CopyableCode code="update_logs_archive_order" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td></td>
     <td></td>
-    <td>Update the order of your archives. Since logs are processed sequentially, reordering an archive may change&lt;br /&gt;the structure and content of the data processed by other archives.&lt;br /&gt;&lt;br /&gt;**Note**: Using the `PUT` method updates your archive's order by replacing the current order&lt;br /&gt;with the new one.</td>
+    <td>Update the order of your archives. Since logs are processed sequentially, reordering an archive may change<br />the structure and content of the data processed by other archives.<br /><br />**Note**: Using the `PUT` method updates your archive's order by replacing the current order<br />with the new one.</td>
 </tr>
 </tbody>
 </table>
@@ -127,7 +127,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_logs_archive_order">
 
-Get the current order of your archives.&lt;br /&gt;This endpoint takes no JSON arguments.
+Get the current order of your archives.<br />This endpoint takes no JSON arguments.
 
 ```sql
 SELECT
@@ -150,7 +150,7 @@ FROM datadog.logs.archive_order
 >
 <TabItem value="update_logs_archive_order">
 
-Update the order of your archives. Since logs are processed sequentially, reordering an archive may change&lt;br /&gt;the structure and content of the data processed by other archives.&lt;br /&gt;&lt;br /&gt;**Note**: Using the `PUT` method updates your archive's order by replacing the current order&lt;br /&gt;with the new one.
+Update the order of your archives. Since logs are processed sequentially, reordering an archive may change<br />the structure and content of the data processed by other archives.<br /><br />**Note**: Using the `PUT` method updates your archive's order by replacing the current order<br />with the new one.
 
 ```sql
 REPLACE datadog.logs.archive_order

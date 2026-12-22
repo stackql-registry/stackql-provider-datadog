@@ -119,35 +119,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get a spend budget by ID, including its capacity, scope, reset window, warning threshold, and enforcement mode.&lt;br /&gt;Requires parent-budget View in addition to the existing coarse permission.&lt;br /&gt;Child counters and historical windows inherit access from the immutable parent budget UUID.&lt;br /&gt;Hidden and absent budgets return 404.</td>
+    <td>Get a spend budget by ID, including its capacity, scope, reset window, warning threshold, and enforcement mode.<br />Requires parent-budget View in addition to the existing coarse permission.<br />Child counters and historical windows inherit access from the immutable parent budget UUID.<br />Hidden and absent budgets return 404.</td>
 </tr>
 <tr>
     <td><a href="#list_ai_gateway_budgets"><CopyableCode code="list_ai_gateway_budgets" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>List spend budgets for the organization, including active-window spend and effective capacity.&lt;br /&gt;Requires `ai_gateway_config_read` and budget View. Hidden budgets are omitted before loading their detailed usage.&lt;br /&gt;This visible collection must not be used to reconstruct complete organization spend totals.</td>
+    <td>List spend budgets for the organization, including active-window spend and effective capacity.<br />Requires `ai_gateway_config_read` and budget View. Hidden budgets are omitted before loading their detailed usage.<br />This visible collection must not be used to reconstruct complete organization spend totals.</td>
 </tr>
 <tr>
     <td><a href="#create_ai_gateway_budget"><CopyableCode code="create_ai_gateway_budget" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a spend budget. Scope tags may include provider, model, and custom dimensions.&lt;br /&gt;Reserved metadata keys are rejected.&lt;br /&gt;Creation uses the existing coarse configuration-write permission.&lt;br /&gt;Supply `bindings` to set initial View/Edit grants before the budget is created. The caller must retain Edit access,&lt;br /&gt;and a failed initial policy write prevents creation. Invalid bindings return HTTP 400; policy-write authorization&lt;br /&gt;denials return HTTP 403. Omit `bindings` or send an empty list to use unrestricted defaults.&lt;br /&gt;To change sharing after creation, update the restriction policy using the returned budget UUID.</td>
+    <td>Create a spend budget. Scope tags may include provider, model, and custom dimensions.<br />Reserved metadata keys are rejected.<br />Creation uses the existing coarse configuration-write permission.<br />Supply `bindings` to set initial View/Edit grants before the budget is created. The caller must retain Edit access,<br />and a failed initial policy write prevents creation. Invalid bindings return HTTP 400; policy-write authorization<br />denials return HTTP 403. Omit `bindings` or send an empty list to use unrestricted defaults.<br />To change sharing after creation, update the restriction policy using the returned budget UUID.</td>
 </tr>
 <tr>
     <td><a href="#update_ai_gateway_budget"><CopyableCode code="update_ai_gateway_budget" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a budget's mutable definition. Only the attributes sent are changed. Capacity changes apply to future&lt;br /&gt;accounting periods unless `apply_to_current_period` is true.&lt;br /&gt;&lt;br /&gt;You can change the budget's scope (the requests it covers): `user_id`, `team_id`, and `tags` on a budget&lt;br /&gt;without a selector, or the `values` of each `selector` entry on a template budget. New requests match the&lt;br /&gt;new scope shortly after the update. Spend already counted in the current period is kept unless&lt;br /&gt;`track_existing` is true, which recounts the period with the new scope. If the scope change is saved but its&lt;br /&gt;recount fails (`track_existing_status` is `failed`), finish it with an update that sets `track_existing` to&lt;br /&gt;`true` and passes the `scope_updated_at` from that response as `expected_scope_updated_at`, so the retry&lt;br /&gt;recounts the same scope. The window policy and a template budget's dimensions and `per_value` splits cannot change. To&lt;br /&gt;change them, create a new budget.&lt;br /&gt;&lt;br /&gt;Returns 400 when a scope attribute does not apply to the budget or a selector change alters its dimensions&lt;br /&gt;or `per_value` flags or breaks the list rules described on `selector`. If the request sends a scope&lt;br /&gt;attribute, returns 403 when the current or new scope names a provider or model you cannot view. Returns 409&lt;br /&gt;when the new scope duplicates another budget or the scope changed concurrently, including when&lt;br /&gt;`expected_scope_updated_at` no longer matches. That check detects only scope changes whose timestamps differ&lt;br /&gt;at millisecond precision.&lt;br /&gt;&lt;br /&gt;Requires parent-budget View and Edit in addition to the existing coarse permission.&lt;br /&gt;Child counters and historical windows inherit access from the immutable parent budget UUID.&lt;br /&gt;Hidden and absent budgets return 404. Visible budgets without Edit return 403.</td>
+    <td>Update a budget's mutable definition. Only the attributes sent are changed. Capacity changes apply to future<br />accounting periods unless `apply_to_current_period` is true.<br /><br />You can change the budget's scope (the requests it covers): `user_id`, `team_id`, and `tags` on a budget<br />without a selector, or the `values` of each `selector` entry on a template budget. New requests match the<br />new scope shortly after the update. Spend already counted in the current period is kept unless<br />`track_existing` is true, which recounts the period with the new scope. If the scope change is saved but its<br />recount fails (`track_existing_status` is `failed`), finish it with an update that sets `track_existing` to<br />`true` and passes the `scope_updated_at` from that response as `expected_scope_updated_at`, so the retry<br />recounts the same scope. The window policy and a template budget's dimensions and `per_value` splits cannot change. To<br />change them, create a new budget.<br /><br />Returns 400 when a scope attribute does not apply to the budget or a selector change alters its dimensions<br />or `per_value` flags or breaks the list rules described on `selector`. If the request sends a scope<br />attribute, returns 403 when the current or new scope names a provider or model you cannot view. Returns 409<br />when the new scope duplicates another budget or the scope changed concurrently, including when<br />`expected_scope_updated_at` no longer matches. That check detects only scope changes whose timestamps differ<br />at millisecond precision.<br /><br />Requires parent-budget View and Edit in addition to the existing coarse permission.<br />Child counters and historical windows inherit access from the immutable parent budget UUID.<br />Hidden and absent budgets return 404. Visible budgets without Edit return 403.</td>
 </tr>
 <tr>
     <td><a href="#delete_ai_gateway_budget"><CopyableCode code="delete_ai_gateway_budget" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Archive a spend budget by ID while retaining its accounting history.&lt;br /&gt;Requires parent-budget View and Edit in addition to the existing coarse permission.&lt;br /&gt;Child counters and historical windows inherit access from the immutable parent budget UUID.&lt;br /&gt;Hidden and absent budgets return 404. Visible budgets without Edit return 403. Archiving retains the restriction policy and accounting history.</td>
+    <td>Archive a spend budget by ID while retaining its accounting history.<br />Requires parent-budget View and Edit in addition to the existing coarse permission.<br />Child counters and historical windows inherit access from the immutable parent budget UUID.<br />Hidden and absent budgets return 404. Visible budgets without Edit return 403. Archiving retains the restriction policy and accounting history.</td>
 </tr>
 </tbody>
 </table>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_ai_gateway_budget">
 
-Get a spend budget by ID, including its capacity, scope, reset window, warning threshold, and enforcement mode.&lt;br /&gt;Requires parent-budget View in addition to the existing coarse permission.&lt;br /&gt;Child counters and historical windows inherit access from the immutable parent budget UUID.&lt;br /&gt;Hidden and absent budgets return 404.
+Get a spend budget by ID, including its capacity, scope, reset window, warning threshold, and enforcement mode.<br />Requires parent-budget View in addition to the existing coarse permission.<br />Child counters and historical windows inherit access from the immutable parent budget UUID.<br />Hidden and absent budgets return 404.
 
 ```sql
 SELECT
@@ -203,7 +203,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list_ai_gateway_budgets">
 
-List spend budgets for the organization, including active-window spend and effective capacity.&lt;br /&gt;Requires `ai_gateway_config_read` and budget View. Hidden budgets are omitted before loading their detailed usage.&lt;br /&gt;This visible collection must not be used to reconstruct complete organization spend totals.
+List spend budgets for the organization, including active-window spend and effective capacity.<br />Requires `ai_gateway_config_read` and budget View. Hidden budgets are omitted before loading their detailed usage.<br />This visible collection must not be used to reconstruct complete organization spend totals.
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ FROM datadog.llm_observability.ai_gateway_budgets
 >
 <TabItem value="create_ai_gateway_budget">
 
-Create a spend budget. Scope tags may include provider, model, and custom dimensions.&lt;br /&gt;Reserved metadata keys are rejected.&lt;br /&gt;Creation uses the existing coarse configuration-write permission.&lt;br /&gt;Supply `bindings` to set initial View/Edit grants before the budget is created. The caller must retain Edit access,&lt;br /&gt;and a failed initial policy write prevents creation. Invalid bindings return HTTP 400; policy-write authorization&lt;br /&gt;denials return HTTP 403. Omit `bindings` or send an empty list to use unrestricted defaults.&lt;br /&gt;To change sharing after creation, update the restriction policy using the returned budget UUID.
+Create a spend budget. Scope tags may include provider, model, and custom dimensions.<br />Reserved metadata keys are rejected.<br />Creation uses the existing coarse configuration-write permission.<br />Supply `bindings` to set initial View/Edit grants before the budget is created. The caller must retain Edit access,<br />and a failed initial policy write prevents creation. Invalid bindings return HTTP 400; policy-write authorization<br />denials return HTTP 403. Omit `bindings` or send an empty list to use unrestricted defaults.<br />To change sharing after creation, update the restriction policy using the returned budget UUID.
 
 ```sql
 INSERT INTO datadog.llm_observability.ai_gateway_budgets (
@@ -284,7 +284,7 @@ data
 >
 <TabItem value="update_ai_gateway_budget">
 
-Update a budget's mutable definition. Only the attributes sent are changed. Capacity changes apply to future&lt;br /&gt;accounting periods unless `apply_to_current_period` is true.&lt;br /&gt;&lt;br /&gt;You can change the budget's scope (the requests it covers): `user_id`, `team_id`, and `tags` on a budget&lt;br /&gt;without a selector, or the `values` of each `selector` entry on a template budget. New requests match the&lt;br /&gt;new scope shortly after the update. Spend already counted in the current period is kept unless&lt;br /&gt;`track_existing` is true, which recounts the period with the new scope. If the scope change is saved but its&lt;br /&gt;recount fails (`track_existing_status` is `failed`), finish it with an update that sets `track_existing` to&lt;br /&gt;`true` and passes the `scope_updated_at` from that response as `expected_scope_updated_at`, so the retry&lt;br /&gt;recounts the same scope. The window policy and a template budget's dimensions and `per_value` splits cannot change. To&lt;br /&gt;change them, create a new budget.&lt;br /&gt;&lt;br /&gt;Returns 400 when a scope attribute does not apply to the budget or a selector change alters its dimensions&lt;br /&gt;or `per_value` flags or breaks the list rules described on `selector`. If the request sends a scope&lt;br /&gt;attribute, returns 403 when the current or new scope names a provider or model you cannot view. Returns 409&lt;br /&gt;when the new scope duplicates another budget or the scope changed concurrently, including when&lt;br /&gt;`expected_scope_updated_at` no longer matches. That check detects only scope changes whose timestamps differ&lt;br /&gt;at millisecond precision.&lt;br /&gt;&lt;br /&gt;Requires parent-budget View and Edit in addition to the existing coarse permission.&lt;br /&gt;Child counters and historical windows inherit access from the immutable parent budget UUID.&lt;br /&gt;Hidden and absent budgets return 404. Visible budgets without Edit return 403.
+Update a budget's mutable definition. Only the attributes sent are changed. Capacity changes apply to future<br />accounting periods unless `apply_to_current_period` is true.<br /><br />You can change the budget's scope (the requests it covers): `user_id`, `team_id`, and `tags` on a budget<br />without a selector, or the `values` of each `selector` entry on a template budget. New requests match the<br />new scope shortly after the update. Spend already counted in the current period is kept unless<br />`track_existing` is true, which recounts the period with the new scope. If the scope change is saved but its<br />recount fails (`track_existing_status` is `failed`), finish it with an update that sets `track_existing` to<br />`true` and passes the `scope_updated_at` from that response as `expected_scope_updated_at`, so the retry<br />recounts the same scope. The window policy and a template budget's dimensions and `per_value` splits cannot change. To<br />change them, create a new budget.<br /><br />Returns 400 when a scope attribute does not apply to the budget or a selector change alters its dimensions<br />or `per_value` flags or breaks the list rules described on `selector`. If the request sends a scope<br />attribute, returns 403 when the current or new scope names a provider or model you cannot view. Returns 409<br />when the new scope duplicates another budget or the scope changed concurrently, including when<br />`expected_scope_updated_at` no longer matches. That check detects only scope changes whose timestamps differ<br />at millisecond precision.<br /><br />Requires parent-budget View and Edit in addition to the existing coarse permission.<br />Child counters and historical windows inherit access from the immutable parent budget UUID.<br />Hidden and absent budgets return 404. Visible budgets without Edit return 403.
 
 ```sql
 UPDATE datadog.llm_observability.ai_gateway_budgets
@@ -310,7 +310,7 @@ data;
 >
 <TabItem value="delete_ai_gateway_budget">
 
-Archive a spend budget by ID while retaining its accounting history.&lt;br /&gt;Requires parent-budget View and Edit in addition to the existing coarse permission.&lt;br /&gt;Child counters and historical windows inherit access from the immutable parent budget UUID.&lt;br /&gt;Hidden and absent budgets return 404. Visible budgets without Edit return 403. Archiving retains the restriction policy and accounting history.
+Archive a spend budget by ID while retaining its accounting history.<br />Requires parent-budget View and Edit in addition to the existing coarse permission.<br />Child counters and historical windows inherit access from the immutable parent budget UUID.<br />Hidden and absent budgets return 404. Visible budgets without Edit return 403. Archiving retains the restriction policy and accounting history.
 
 ```sql
 DELETE FROM datadog.llm_observability.ai_gateway_budgets

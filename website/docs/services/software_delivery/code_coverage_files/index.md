@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Retrieve per-file code coverage data for a specific commit, branch, or pull request.&lt;br /&gt;Exactly one of `commit_sha`, `branch`, or `pr_number` must be provided.&lt;br /&gt;Optionally filter by `service`, `codeowner`, or `flag` (at most one).</td>
+    <td>Retrieve per-file code coverage data for a specific commit, branch, or pull request.<br />Exactly one of `commit_sha`, `branch`, or `pr_number` must be provided.<br />Optionally filter by `service`, `codeowner`, or `flag` (at most one).</td>
 </tr>
 </tbody>
 </table>
@@ -93,7 +93,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="get_code_coverage_files">
 
-Retrieve per-file code coverage data for a specific commit, branch, or pull request.&lt;br /&gt;Exactly one of `commit_sha`, `branch`, or `pr_number` must be provided.&lt;br /&gt;Optionally filter by `service`, `codeowner`, or `flag` (at most one).
+Retrieve per-file code coverage data for a specific commit, branch, or pull request.<br />Exactly one of `commit_sha`, `branch`, or `pr_number` must be provided.<br />Optionally filter by `service`, `codeowner`, or `flag` (at most one).
 
 ```sql
 EXEC datadog.software_delivery.code_coverage_files.get_code_coverage_files 

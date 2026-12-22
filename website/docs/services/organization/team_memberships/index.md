@@ -103,21 +103,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Add a user to a team.&lt;br /&gt;&lt;br /&gt;**Note**: Each team has a setting that determines who is allowed to modify membership of the team. The `user_access_manage` permission generally grants access to modify membership of any team. To get the full picture, see &#91;Team Membership documentation&#93;(https:​//docs.datadoghq.com/account_management/teams/manage/#team-membership).</td>
+    <td>Add a user to a team.<br /><br />**Note**: Each team has a setting that determines who is allowed to modify membership of the team. The `user_access_manage` permission generally grants access to modify membership of any team. To get the full picture, see &#91;Team Membership documentation&#93;(https:​//docs.datadoghq.com/account_management/teams/manage/#team-membership).</td>
 </tr>
 <tr>
     <td><a href="#update_team_membership"><CopyableCode code="update_team_membership" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a user's membership attributes on a team.&lt;br /&gt;&lt;br /&gt;**Note**: Each team has a setting that determines who is allowed to modify membership of the team. The `user_access_manage` permission generally grants access to modify membership of any team. To get the full picture, see &#91;Team Membership documentation&#93;(https:​//docs.datadoghq.com/account_management/teams/manage/#team-membership).</td>
+    <td>Update a user's membership attributes on a team.<br /><br />**Note**: Each team has a setting that determines who is allowed to modify membership of the team. The `user_access_manage` permission generally grants access to modify membership of any team. To get the full picture, see &#91;Team Membership documentation&#93;(https:​//docs.datadoghq.com/account_management/teams/manage/#team-membership).</td>
 </tr>
 <tr>
     <td><a href="#delete_team_membership"><CopyableCode code="delete_team_membership" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-user_id"><code>user_id</code></a></td>
     <td></td>
-    <td>Remove a user from a team.&lt;br /&gt;&lt;br /&gt;**Note**: Each team has a setting that determines who is allowed to modify membership of the team. The `user_access_manage` permission generally grants access to modify membership of any team. To get the full picture, see &#91;Team Membership documentation&#93;(https:​//docs.datadoghq.com/account_management/teams/manage/#team-membership).</td>
+    <td>Remove a user from a team.<br /><br />**Note**: Each team has a setting that determines who is allowed to modify membership of the team. The `user_access_manage` permission generally grants access to modify membership of any team. To get the full picture, see &#91;Team Membership documentation&#93;(https:​//docs.datadoghq.com/account_management/teams/manage/#team-membership).</td>
 </tr>
 </tbody>
 </table>
@@ -214,7 +214,7 @@ AND filter[keyword] = '{{ filter[keyword] }}'
 >
 <TabItem value="create_team_membership">
 
-Add a user to a team.&lt;br /&gt;&lt;br /&gt;**Note**: Each team has a setting that determines who is allowed to modify membership of the team. The `user_access_manage` permission generally grants access to modify membership of any team. To get the full picture, see &#91;Team Membership documentation&#93;(https:​//docs.datadoghq.com/account_management/teams/manage/#team-membership).
+Add a user to a team.<br /><br />**Note**: Each team has a setting that determines who is allowed to modify membership of the team. The `user_access_manage` permission generally grants access to modify membership of any team. To get the full picture, see &#91;Team Membership documentation&#93;(https:​//docs.datadoghq.com/account_management/teams/manage/#team-membership).
 
 ```sql
 INSERT INTO datadog.organization.team_memberships (
@@ -272,7 +272,7 @@ included
 >
 <TabItem value="update_team_membership">
 
-Update a user's membership attributes on a team.&lt;br /&gt;&lt;br /&gt;**Note**: Each team has a setting that determines who is allowed to modify membership of the team. The `user_access_manage` permission generally grants access to modify membership of any team. To get the full picture, see &#91;Team Membership documentation&#93;(https:​//docs.datadoghq.com/account_management/teams/manage/#team-membership).
+Update a user's membership attributes on a team.<br /><br />**Note**: Each team has a setting that determines who is allowed to modify membership of the team. The `user_access_manage` permission generally grants access to modify membership of any team. To get the full picture, see &#91;Team Membership documentation&#93;(https:​//docs.datadoghq.com/account_management/teams/manage/#team-membership).
 
 ```sql
 UPDATE datadog.organization.team_memberships
@@ -300,7 +300,7 @@ included;
 >
 <TabItem value="delete_team_membership">
 
-Remove a user from a team.&lt;br /&gt;&lt;br /&gt;**Note**: Each team has a setting that determines who is allowed to modify membership of the team. The `user_access_manage` permission generally grants access to modify membership of any team. To get the full picture, see &#91;Team Membership documentation&#93;(https:​//docs.datadoghq.com/account_management/teams/manage/#team-membership).
+Remove a user from a team.<br /><br />**Note**: Each team has a setting that determines who is allowed to modify membership of the team. The `user_access_manage` permission generally grants access to modify membership of any team. To get the full picture, see &#91;Team Membership documentation&#93;(https:​//docs.datadoghq.com/account_management/teams/manage/#team-membership).
 
 ```sql
 DELETE FROM datadog.organization.team_memberships

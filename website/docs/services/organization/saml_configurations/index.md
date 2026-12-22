@@ -143,7 +143,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-saml_config_uuid"><code>saml_config_uuid</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a single SAML configuration for the current organization.&lt;br /&gt;&lt;br /&gt;Use this endpoint to enable or disable identity-provider-initiated login, set the&lt;br /&gt;just-in-time provisioning domains, and set the default role assigned to&lt;br /&gt;just-in-time provisioned users. A default role is required to enable just-in-time provisioning.</td>
+    <td>Update a single SAML configuration for the current organization.<br /><br />Use this endpoint to enable or disable identity-provider-initiated login, set the<br />just-in-time provisioning domains, and set the default role assigned to<br />just-in-time provisioned users. A default role is required to enable just-in-time provisioning.</td>
 </tr>
 </tbody>
 </table>
@@ -225,7 +225,7 @@ FROM datadog.organization.saml_configurations
 >
 <TabItem value="update_samlconfiguration">
 
-Update a single SAML configuration for the current organization.&lt;br /&gt;&lt;br /&gt;Use this endpoint to enable or disable identity-provider-initiated login, set the&lt;br /&gt;just-in-time provisioning domains, and set the default role assigned to&lt;br /&gt;just-in-time provisioned users. A default role is required to enable just-in-time provisioning.
+Update a single SAML configuration for the current organization.<br /><br />Use this endpoint to enable or disable identity-provider-initiated login, set the<br />just-in-time provisioning domains, and set the default role assigned to<br />just-in-time provisioned users. A default role is required to enable just-in-time provisioning.
 
 ```sql
 UPDATE datadog.organization.saml_configurations

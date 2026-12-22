@@ -146,7 +146,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-filter[metric_name]"><code>filter[metric_name]</code></a></td>
     <td></td>
-    <td>Get metadata for up to 50 metrics in one request: type, description, units, StatsD interval, percentile and&lt;br /&gt;historical metrics settings, how the metric is ingested, and the product that reports it.&lt;br /&gt;Results are returned in the order the metrics were requested. Metrics that don't exist are left out of `data`,&lt;br /&gt;and no not-found entry is returned. To find missing metrics, compare the returned `id` values with the names you&lt;br /&gt;requested. If the service can't check which of the requested metrics belong to your organization, the whole&lt;br /&gt;request fails with a server error instead of leaving metrics out; retry the request.</td>
+    <td>Get metadata for up to 50 metrics in one request: type, description, units, StatsD interval, percentile and<br />historical metrics settings, how the metric is ingested, and the product that reports it.<br />Results are returned in the order the metrics were requested. Metrics that don't exist are left out of `data`,<br />and no not-found entry is returned. To find missing metrics, compare the returned `id` values with the names you<br />requested. If the service can't check which of the requested metrics belong to your organization, the whole<br />request fails with a server error instead of leaving metrics out; retry the request.</td>
 </tr>
 <tr>
     <td><a href="#update_metric_metadata"><CopyableCode code="update_metric_metadata" /></a></td>
@@ -218,7 +218,7 @@ WHERE metric_name = '{{ metric_name }}' -- required
 </TabItem>
 <TabItem value="list_metric_metadata">
 
-Get metadata for up to 50 metrics in one request: type, description, units, StatsD interval, percentile and&lt;br /&gt;historical metrics settings, how the metric is ingested, and the product that reports it.&lt;br /&gt;Results are returned in the order the metrics were requested. Metrics that don't exist are left out of `data`,&lt;br /&gt;and no not-found entry is returned. To find missing metrics, compare the returned `id` values with the names you&lt;br /&gt;requested. If the service can't check which of the requested metrics belong to your organization, the whole&lt;br /&gt;request fails with a server error instead of leaving metrics out; retry the request.
+Get metadata for up to 50 metrics in one request: type, description, units, StatsD interval, percentile and<br />historical metrics settings, how the metric is ingested, and the product that reports it.<br />Results are returned in the order the metrics were requested. Metrics that don't exist are left out of `data`,<br />and no not-found entry is returned. To find missing metrics, compare the returned `id` values with the names you<br />requested. If the service can't check which of the requested metrics belong to your organization, the whole<br />request fails with a server error instead of leaving metrics out; retry the request.
 
 ```sql
 SELECT

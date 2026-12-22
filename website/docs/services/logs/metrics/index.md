@@ -133,14 +133,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a metric based on your ingested logs in your organization.&lt;br /&gt;Returns the log-based metric object from the request body when the request is successful.</td>
+    <td>Create a metric based on your ingested logs in your organization.<br />Returns the log-based metric object from the request body when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#update_logs_metric"><CopyableCode code="update_logs_metric" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-metric_id"><code>metric_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a specific log-based metric from your organization.&lt;br /&gt;Returns the log-based metric object from the request body when the request is successful.</td>
+    <td>Update a specific log-based metric from your organization.<br />Returns the log-based metric object from the request body when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#delete_logs_metric"><CopyableCode code="delete_logs_metric" /></a></td>
@@ -228,7 +228,7 @@ FROM datadog.logs.metrics
 >
 <TabItem value="create_logs_metric">
 
-Create a metric based on your ingested logs in your organization.&lt;br /&gt;Returns the log-based metric object from the request body when the request is successful.
+Create a metric based on your ingested logs in your organization.<br />Returns the log-based metric object from the request body when the request is successful.
 
 ```sql
 INSERT INTO datadog.logs.metrics (
@@ -278,7 +278,7 @@ data
 >
 <TabItem value="update_logs_metric">
 
-Update a specific log-based metric from your organization.&lt;br /&gt;Returns the log-based metric object from the request body when the request is successful.
+Update a specific log-based metric from your organization.<br />Returns the log-based metric object from the request body when the request is successful.
 
 ```sql
 UPDATE datadog.logs.metrics

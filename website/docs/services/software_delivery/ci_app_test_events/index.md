@@ -89,14 +89,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a></td>
-    <td>List endpoint returns CI Visibility test events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).&lt;br /&gt;&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest test events.</td>
+    <td>List endpoint returns CI Visibility test events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).<br />&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).<br /><br />Use this endpoint to see your latest test events.</td>
 </tr>
 <tr>
     <td><a href="#search_ciapp_test_events"><CopyableCode code="search_ciapp_test_events" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td></td>
     <td></td>
-    <td>List endpoint returns CI Visibility test events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).&lt;br /&gt;&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex events filtering and search.</td>
+    <td>List endpoint returns CI Visibility test events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).<br />&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).<br /><br />Use this endpoint to build complex events filtering and search.</td>
 </tr>
 <tr>
     <td><a href="#aggregate_ciapp_test_events"><CopyableCode code="aggregate_ciapp_test_events" /></a></td>
@@ -169,7 +169,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_ciapp_test_events">
 
-List endpoint returns CI Visibility test events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).&lt;br /&gt;&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest test events.
+List endpoint returns CI Visibility test events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).<br />&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).<br /><br />Use this endpoint to see your latest test events.
 
 ```sql
 SELECT
@@ -200,7 +200,7 @@ AND page[limit] = '{{ page[limit] }}'
 >
 <TabItem value="search_ciapp_test_events">
 
-List endpoint returns CI Visibility test events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).&lt;br /&gt;&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex events filtering and search.
+List endpoint returns CI Visibility test events that match a &#91;search query&#93;(https:​//docs.datadoghq.com/continuous_integration/explorer/search_syntax/).<br />&#91;Results are paginated similarly to logs&#93;(https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).<br /><br />Use this endpoint to build complex events filtering and search.
 
 ```sql
 INSERT INTO datadog.software_delivery.ci_app_test_events (

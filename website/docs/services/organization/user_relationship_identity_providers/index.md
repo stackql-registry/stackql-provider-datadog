@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Set the identity provider overrides for a specific user in the organization.&lt;br /&gt;Pass an empty list to remove all overrides, reverting the user to the organization's&lt;br /&gt;default identity providers.</td>
+    <td>Set the identity provider overrides for a specific user in the organization.<br />Pass an empty list to remove all overrides, reverting the user to the organization's<br />default identity providers.</td>
 </tr>
 </tbody>
 </table>
@@ -96,7 +96,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="update_user_identity_providers">
 
-Set the identity provider overrides for a specific user in the organization.&lt;br /&gt;Pass an empty list to remove all overrides, reverting the user to the organization's&lt;br /&gt;default identity providers.
+Set the identity provider overrides for a specific user in the organization.<br />Pass an empty list to remove all overrides, reverting the user to the organization's<br />default identity providers.
 
 ```sql
 UPDATE datadog.organization.user_relationship_identity_providers

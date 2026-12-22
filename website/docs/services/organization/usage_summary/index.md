@@ -1579,7 +1579,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-start_month"><code>start_month</code></a></td>
     <td><a href="#parameter-end_month"><code>end_month</code></a>, <a href="#parameter-include_org_details"><code>include_org_details</code></a>, <a href="#parameter-include_connected_accounts"><code>include_connected_accounts</code></a></td>
-    <td>Get all usage across your account.&lt;br /&gt;&lt;br /&gt;For SDK users only: all fields on `UsageSummaryResponse`, `UsageSummaryDate`, and&lt;br /&gt;`UsageSummaryDateOrg` are accessible through each object's `additionalProperties` map.&lt;br /&gt;Existing typed-field getters are unchanged. New billing dimensions will not have&lt;br /&gt;typed-field getters. Use&lt;br /&gt;&#91;Get available fields for usage summary&#93;(https:​//docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/)&lt;br /&gt;to enumerate every available key at each response level.&lt;br /&gt;&lt;br /&gt;This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).</td>
+    <td>Get all usage across your account.<br /><br />For SDK users only: all fields on `UsageSummaryResponse`, `UsageSummaryDate`, and<br />`UsageSummaryDateOrg` are accessible through each object's `additionalProperties` map.<br />Existing typed-field getters are unchanged. New billing dimensions will not have<br />typed-field getters. Use<br />&#91;Get available fields for usage summary&#93;(https:​//docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/)<br />to enumerate every available key at each response level.<br /><br />This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).</td>
 </tr>
 </tbody>
 </table>
@@ -1635,7 +1635,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_usage_summary">
 
-Get all usage across your account.&lt;br /&gt;&lt;br /&gt;For SDK users only: all fields on `UsageSummaryResponse`, `UsageSummaryDate`, and&lt;br /&gt;`UsageSummaryDateOrg` are accessible through each object's `additionalProperties` map.&lt;br /&gt;Existing typed-field getters are unchanged. New billing dimensions will not have&lt;br /&gt;typed-field getters. Use&lt;br /&gt;&#91;Get available fields for usage summary&#93;(https:​//docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/)&lt;br /&gt;to enumerate every available key at each response level.&lt;br /&gt;&lt;br /&gt;This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).
+Get all usage across your account.<br /><br />For SDK users only: all fields on `UsageSummaryResponse`, `UsageSummaryDate`, and<br />`UsageSummaryDateOrg` are accessible through each object's `additionalProperties` map.<br />Existing typed-field getters are unchanged. New billing dimensions will not have<br />typed-field getters. Use<br />&#91;Get available fields for usage summary&#93;(https:​//docs.datadoghq.com/api/latest/usage-metering/get-available-fields-for-usage-summary/)<br />to enumerate every available key at each response level.<br /><br />This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).
 
 ```sql
 SELECT

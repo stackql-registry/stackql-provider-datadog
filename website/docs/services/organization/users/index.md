@@ -136,7 +136,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-sort_dir"><code>sort_dir</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-filter[status]"><code>filter[status]</code></a></td>
-    <td>Get the list of all users in the organization. This list includes&lt;br /&gt;all users even if they are deactivated or unverified.</td>
+    <td>Get the list of all users in the organization. This list includes<br />all users even if they are deactivated or unverified.</td>
 </tr>
 <tr>
     <td><a href="#create_user"><CopyableCode code="create_user" /></a></td>
@@ -150,21 +150,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-user_id"><code>user_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Edit a user. Can only be used with an application key belonging&lt;br /&gt;to an administrator user.</td>
+    <td>Edit a user. Can only be used with an application key belonging<br />to an administrator user.</td>
 </tr>
 <tr>
     <td><a href="#anonymize_users"><CopyableCode code="anonymize_users" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Anonymize a list of users, removing their personal data. This operation is irreversible.&lt;br /&gt;Requires the `user_access_manage` permission.</td>
+    <td>Anonymize a list of users, removing their personal data. This operation is irreversible.<br />Requires the `user_access_manage` permission.</td>
 </tr>
 <tr>
     <td><a href="#disable_user"><CopyableCode code="disable_user" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-user_id"><code>user_id</code></a></td>
     <td></td>
-    <td>Disable a user. Can only be used with an application key belonging&lt;br /&gt;to an administrator user.</td>
+    <td>Disable a user. Can only be used with an application key belonging<br />to an administrator user.</td>
 </tr>
 </tbody>
 </table>
@@ -251,7 +251,7 @@ WHERE user_id = '{{ user_id }}' -- required
 </TabItem>
 <TabItem value="list_users">
 
-Get the list of all users in the organization. This list includes&lt;br /&gt;all users even if they are deactivated or unverified.
+Get the list of all users in the organization. This list includes<br />all users even if they are deactivated or unverified.
 
 ```sql
 SELECT
@@ -332,7 +332,7 @@ included
 >
 <TabItem value="update_user">
 
-Edit a user. Can only be used with an application key belonging&lt;br /&gt;to an administrator user.
+Edit a user. Can only be used with an application key belonging<br />to an administrator user.
 
 ```sql
 UPDATE datadog.organization.users
@@ -362,7 +362,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="anonymize_users">
 
-Anonymize a list of users, removing their personal data. This operation is irreversible.&lt;br /&gt;Requires the `user_access_manage` permission.
+Anonymize a list of users, removing their personal data. This operation is irreversible.<br />Requires the `user_access_manage` permission.
 
 ```sql
 EXEC datadog.organization.users.anonymize_users 
@@ -375,7 +375,7 @@ EXEC datadog.organization.users.anonymize_users
 </TabItem>
 <TabItem value="disable_user">
 
-Disable a user. Can only be used with an application key belonging&lt;br /&gt;to an administrator user.
+Disable a user. Can only be used with an application key belonging<br />to an administrator user.
 
 ```sql
 EXEC datadog.organization.users.disable_user 

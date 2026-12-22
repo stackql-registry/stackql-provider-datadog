@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the integrated AWS accounts that the AWS IAM Identity Center entity context sync reads users from, and&lt;br /&gt;whether users have been collected from them. Collected users are a prerequisite for creating or enabling the&lt;br /&gt;AWS IAM Identity Center entity context sync configuration. The accounts include AWS Organization management&lt;br /&gt;accounts and any accounts that users were collected from.&lt;br /&gt;&lt;br /&gt;This endpoint requires the `aws_configuration_read` permission and either the `siem_entities_read` or&lt;br /&gt;`siem_entities_admin` permission.</td>
+    <td>Get the integrated AWS accounts that the AWS IAM Identity Center entity context sync reads users from, and<br />whether users have been collected from them. Collected users are a prerequisite for creating or enabling the<br />AWS IAM Identity Center entity context sync configuration. The accounts include AWS Organization management<br />accounts and any accounts that users were collected from.<br /><br />This endpoint requires the `aws_configuration_read` permission and either the `siem_entities_read` or<br />`siem_entities_admin` permission.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_awsidentity_center_awsaccounts">
 
-Get the integrated AWS accounts that the AWS IAM Identity Center entity context sync reads users from, and&lt;br /&gt;whether users have been collected from them. Collected users are a prerequisite for creating or enabling the&lt;br /&gt;AWS IAM Identity Center entity context sync configuration. The accounts include AWS Organization management&lt;br /&gt;accounts and any accounts that users were collected from.&lt;br /&gt;&lt;br /&gt;This endpoint requires the `aws_configuration_read` permission and either the `siem_entities_read` or&lt;br /&gt;`siem_entities_admin` permission.
+Get the integrated AWS accounts that the AWS IAM Identity Center entity context sync reads users from, and<br />whether users have been collected from them. Collected users are a prerequisite for creating or enabling the<br />AWS IAM Identity Center entity context sync configuration. The accounts include AWS Organization management<br />accounts and any accounts that users were collected from.<br /><br />This endpoint requires the `aws_configuration_read` permission and either the `siem_entities_read` or<br />`siem_entities_admin` permission.
 
 ```sql
 SELECT

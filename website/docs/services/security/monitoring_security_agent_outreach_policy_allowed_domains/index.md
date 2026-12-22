@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Add one allowed email domain. User outreach is only sent to users whose email domain is allowed. The&lt;br /&gt;domain must be a fully qualified domain name, like `example.com`; it is lowercased before being stored.&lt;br /&gt;An organization can allow at most 20 domains.</td>
+    <td>Add one allowed email domain. User outreach is only sent to users whose email domain is allowed. The<br />domain must be a fully qualified domain name, like `example.com`; it is lowercased before being stored.<br />An organization can allow at most 20 domains.</td>
 </tr>
 <tr>
     <td><a href="#remove_security_agent_outreach_policy_domain"><CopyableCode code="remove_security_agent_outreach_policy_domain" /></a></td>
@@ -104,7 +104,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="add_security_agent_outreach_policy_domain">
 
-Add one allowed email domain. User outreach is only sent to users whose email domain is allowed. The&lt;br /&gt;domain must be a fully qualified domain name, like `example.com`; it is lowercased before being stored.&lt;br /&gt;An organization can allow at most 20 domains.
+Add one allowed email domain. User outreach is only sent to users whose email domain is allowed. The<br />domain must be a fully qualified domain name, like `example.com`; it is lowercased before being stored.<br />An organization can allow at most 20 domains.
 
 ```sql
 INSERT INTO datadog.security.monitoring_security_agent_outreach_policy_allowed_domains (

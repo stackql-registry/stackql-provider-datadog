@@ -55,21 +55,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-series"><code>series</code></a></td>
     <td><a href="#parameter-content-_encoding"><code>content-_encoding</code></a></td>
-    <td>The metrics end-point allows you to post time-series data that can be graphed on Datadog’s dashboards.&lt;br /&gt;The maximum payload size is 500 kilobytes (512000 bytes). Compressed payloads must have a decompressed size of less than 5 megabytes (5242880 bytes).&lt;br /&gt;&lt;br /&gt;If you’re submitting metrics directly to the Datadog API without using DogStatsD, expect:&lt;br /&gt;&lt;br /&gt;- 64 bits for the timestamp&lt;br /&gt;- 64 bits for the value&lt;br /&gt;- 20 bytes for the metric names&lt;br /&gt;- 50 bytes for the timeseries&lt;br /&gt;- The full payload is approximately 100 bytes.&lt;br /&gt;&lt;br /&gt;Host name is one of the resources in the Resources field.</td>
+    <td>The metrics end-point allows you to post time-series data that can be graphed on Datadog’s dashboards.<br />The maximum payload size is 500 kilobytes (512000 bytes). Compressed payloads must have a decompressed size of less than 5 megabytes (5242880 bytes).<br /><br />If you’re submitting metrics directly to the Datadog API without using DogStatsD, expect:<br /><br />- 64 bits for the timestamp<br />- 64 bits for the value<br />- 20 bytes for the metric names<br />- 50 bytes for the timeseries<br />- The full payload is approximately 100 bytes.<br /><br />Host name is one of the resources in the Resources field.</td>
 </tr>
 <tr>
     <td><a href="#query_scalar_data"><CopyableCode code="query_scalar_data" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Query scalar values (as seen on Query Value, Table, and Toplist widgets).&lt;br /&gt;Multiple data sources are supported with the ability to&lt;br /&gt;process the data using formulas and functions.</td>
+    <td>Query scalar values (as seen on Query Value, Table, and Toplist widgets).<br />Multiple data sources are supported with the ability to<br />process the data using formulas and functions.</td>
 </tr>
 <tr>
     <td><a href="#query_timeseries_data"><CopyableCode code="query_timeseries_data" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Query timeseries data across various data sources and&lt;br /&gt;process the data by applying formulas and functions. Datadog recommends&lt;br /&gt;using this endpoint over the v1 `/api/v1/query` endpoint for querying&lt;br /&gt;timeseries data.</td>
+    <td>Query timeseries data across various data sources and<br />process the data by applying formulas and functions. Datadog recommends<br />using this endpoint over the v1 `/api/v1/query` endpoint for querying<br />timeseries data.</td>
 </tr>
 </tbody>
 </table>
@@ -111,7 +111,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="submit_metrics">
 
-The metrics end-point allows you to post time-series data that can be graphed on Datadog’s dashboards.&lt;br /&gt;The maximum payload size is 500 kilobytes (512000 bytes). Compressed payloads must have a decompressed size of less than 5 megabytes (5242880 bytes).&lt;br /&gt;&lt;br /&gt;If you’re submitting metrics directly to the Datadog API without using DogStatsD, expect:&lt;br /&gt;&lt;br /&gt;- 64 bits for the timestamp&lt;br /&gt;- 64 bits for the value&lt;br /&gt;- 20 bytes for the metric names&lt;br /&gt;- 50 bytes for the timeseries&lt;br /&gt;- The full payload is approximately 100 bytes.&lt;br /&gt;&lt;br /&gt;Host name is one of the resources in the Resources field.
+The metrics end-point allows you to post time-series data that can be graphed on Datadog’s dashboards.<br />The maximum payload size is 500 kilobytes (512000 bytes). Compressed payloads must have a decompressed size of less than 5 megabytes (5242880 bytes).<br /><br />If you’re submitting metrics directly to the Datadog API without using DogStatsD, expect:<br /><br />- 64 bits for the timestamp<br />- 64 bits for the value<br />- 20 bytes for the metric names<br />- 50 bytes for the timeseries<br />- The full payload is approximately 100 bytes.<br /><br />Host name is one of the resources in the Resources field.
 
 ```sql
 INSERT INTO datadog.metrics.metrics (
@@ -171,7 +171,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="query_scalar_data">
 
-Query scalar values (as seen on Query Value, Table, and Toplist widgets).&lt;br /&gt;Multiple data sources are supported with the ability to&lt;br /&gt;process the data using formulas and functions.
+Query scalar values (as seen on Query Value, Table, and Toplist widgets).<br />Multiple data sources are supported with the ability to<br />process the data using formulas and functions.
 
 ```sql
 EXEC datadog.metrics.metrics.query_scalar_data 
@@ -184,7 +184,7 @@ EXEC datadog.metrics.metrics.query_scalar_data
 </TabItem>
 <TabItem value="query_timeseries_data">
 
-Query timeseries data across various data sources and&lt;br /&gt;process the data by applying formulas and functions. Datadog recommends&lt;br /&gt;using this endpoint over the v1 `/api/v1/query` endpoint for querying&lt;br /&gt;timeseries data.
+Query timeseries data across various data sources and<br />process the data by applying formulas and functions. Datadog recommends<br />using this endpoint over the v1 `/api/v1/query` endpoint for querying<br />timeseries data.
 
 ```sql
 EXEC datadog.metrics.metrics.query_timeseries_data 

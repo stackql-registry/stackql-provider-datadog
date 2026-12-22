@@ -86,7 +86,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-index_names"><code>index_names</code></a></td>
     <td></td>
-    <td>This endpoint updates the index order of your organization.&lt;br /&gt;It returns the index order object passed in the request body when the request is successful.</td>
+    <td>This endpoint updates the index order of your organization.<br />It returns the index order object passed in the request body when the request is successful.</td>
 </tr>
 </tbody>
 </table>
@@ -144,7 +144,7 @@ FROM datadog.logs.index_order
 >
 <TabItem value="update_logs_index_order">
 
-This endpoint updates the index order of your organization.&lt;br /&gt;It returns the index order object passed in the request body when the request is successful.
+This endpoint updates the index order of your organization.<br />It returns the index order object passed in the request body when the request is successful.
 
 ```sql
 REPLACE datadog.logs.index_order

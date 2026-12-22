@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the CSM Coverage Analysis of your Hosts and Containers.&lt;br /&gt;This is calculated based on the number of agents running on your Hosts&lt;br /&gt;and Containers with CSM feature(s) enabled.</td>
+    <td>Get the CSM Coverage Analysis of your Hosts and Containers.<br />This is calculated based on the number of agents running on your Hosts<br />and Containers with CSM feature(s) enabled.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_csmhosts_and_containers_coverage_analysis">
 
-Get the CSM Coverage Analysis of your Hosts and Containers.&lt;br /&gt;This is calculated based on the number of agents running on your Hosts&lt;br /&gt;and Containers with CSM feature(s) enabled.
+Get the CSM Coverage Analysis of your Hosts and Containers.<br />This is calculated based on the number of agents running on your Hosts<br />and Containers with CSM feature(s) enabled.
 
 ```sql
 SELECT

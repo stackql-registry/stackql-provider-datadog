@@ -126,21 +126,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-key"><code>key</code></a>, <a href="#parameter-dd_env"><code>dd_env</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a></td>
-    <td>Returns a list of environments for the organization.&lt;br /&gt;Use `dd_env` to filter by an exact DD_ENV value in an environment's `queries` list.</td>
+    <td>Returns a list of environments for the organization.<br />Use `dd_env` to filter by an exact DD_ENV value in an environment's `queries` list.</td>
 </tr>
 <tr>
     <td><a href="#create_feature_flags_environment"><CopyableCode code="create_feature_flags_environment" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Creates an environment for organizing feature flags. A non-null subject authorization provider ID&lt;br /&gt;must be registered in the current organization and site, even when authorization is disabled. An unknown&lt;br /&gt;ID returns `400 Bad Request`; an unavailable registry returns `503 Service Unavailable`.</td>
+    <td>Creates an environment for organizing feature flags. A non-null subject authorization provider ID<br />must be registered in the current organization and site, even when authorization is disabled. An unknown<br />ID returns `400 Bad Request`; an unavailable registry returns `503 Service Unavailable`.</td>
 </tr>
 <tr>
     <td><a href="#update_feature_flags_environment"><CopyableCode code="update_feature_flags_environment" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-environment_id"><code>environment_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Updates an environment's name, DD_ENV values, and settings.&lt;br /&gt;&lt;br /&gt;Every request must include `name` and `queries`, even when changing only subject authorization or evaluation data settings.&lt;br /&gt;To preserve the current name and DD_ENV values, get the environment first and include those values in the request.&lt;br /&gt;&lt;br /&gt;Omitting `is_production` or `require_feature_flag_approval` resets that setting to `false`.&lt;br /&gt;Include their current values to preserve them. Omitting `observe_full_evaluation_data` preserves its current value. Omitting either subject authorization field preserves its stored value. Set `subject_authorization_oidc_provider_id` to `null` to clear the association while subject authorization is disabled. The following requests return `400 Bad Request`: enabling subject authorization without a provider, an unrecognized `subject_authorization_state` value, a malformed or zero UUID provider ID, or an unregistered provider ID. If the provider registry is unavailable, a new provider ID returns `503 Service Unavailable`. Omitted, cleared, or unchanged provider IDs skip the registry check, including when enabling a retained provider. Saving does not verify provider eligibility or key publication, so a successful save does not mean the environment is ready for assignment requests. Concurrent policy changes return `409 Conflict`; reload the environment and retry.</td>
+    <td>Updates an environment's name, DD_ENV values, and settings.<br /><br />Every request must include `name` and `queries`, even when changing only subject authorization or evaluation data settings.<br />To preserve the current name and DD_ENV values, get the environment first and include those values in the request.<br /><br />Omitting `is_production` or `require_feature_flag_approval` resets that setting to `false`.<br />Include their current values to preserve them. Omitting `observe_full_evaluation_data` preserves its current value. Omitting either subject authorization field preserves its stored value. Set `subject_authorization_oidc_provider_id` to `null` to clear the association while subject authorization is disabled. The following requests return `400 Bad Request`: enabling subject authorization without a provider, an unrecognized `subject_authorization_state` value, a malformed or zero UUID provider ID, or an unregistered provider ID. If the provider registry is unavailable, a new provider ID returns `503 Service Unavailable`. Omitted, cleared, or unchanged provider IDs skip the registry check, including when enabling a retained provider. Saving does not verify provider eligibility or key publication, so a successful save does not mean the environment is ready for assignment requests. Concurrent policy changes return `409 Conflict`; reload the environment and retry.</td>
 </tr>
 <tr>
     <td><a href="#delete_feature_flags_environment"><CopyableCode code="delete_feature_flags_environment" /></a></td>
@@ -154,14 +154,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-feature_flag_id"><code>feature_flag_id</code></a>, <a href="#parameter-environment_id"><code>environment_id</code></a></td>
     <td></td>
-    <td>Disables a feature flag in a specific environment.&lt;br /&gt;&lt;br /&gt;When backend approvals are enabled and this change requires approval, callers without&lt;br /&gt;the Feature Flag Approvals Override permission receive `201 Created` with a persisted&lt;br /&gt;suggestion, in the same format as the `GetFlagSuggestion` response. The change is not&lt;br /&gt;applied until the suggestion is approved and applied.&lt;br /&gt;Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`,&lt;br /&gt;`RejectFlagSuggestion`, or `DeleteFlagSuggestion`.&lt;br /&gt;&lt;br /&gt;While backend approvals are enabled, a conflicting suggestion that is pending, or approved but&lt;br /&gt;not yet applied, returns `409 Conflict` without applying the change, including for callers with&lt;br /&gt;override permission or when approval is no longer required.</td>
+    <td>Disables a feature flag in a specific environment.<br /><br />When backend approvals are enabled and this change requires approval, callers without<br />the Feature Flag Approvals Override permission receive `201 Created` with a persisted<br />suggestion, in the same format as the `GetFlagSuggestion` response. The change is not<br />applied until the suggestion is approved and applied.<br />Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`,<br />`RejectFlagSuggestion`, or `DeleteFlagSuggestion`.<br /><br />While backend approvals are enabled, a conflicting suggestion that is pending, or approved but<br />not yet applied, returns `409 Conflict` without applying the change, including for callers with<br />override permission or when approval is no longer required.</td>
 </tr>
 <tr>
     <td><a href="#enable_feature_flag_environment"><CopyableCode code="enable_feature_flag_environment" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-feature_flag_id"><code>feature_flag_id</code></a>, <a href="#parameter-environment_id"><code>environment_id</code></a></td>
     <td></td>
-    <td>Enables a feature flag in a specific environment.&lt;br /&gt;&lt;br /&gt;When backend approvals are enabled and this change requires approval, callers without&lt;br /&gt;the Feature Flag Approvals Override permission receive `201 Created` with a persisted&lt;br /&gt;suggestion, in the same format as the `GetFlagSuggestion` response. The change is not&lt;br /&gt;applied until the suggestion is approved and applied.&lt;br /&gt;Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`,&lt;br /&gt;`RejectFlagSuggestion`, or `DeleteFlagSuggestion`.&lt;br /&gt;&lt;br /&gt;While backend approvals are enabled, a conflicting suggestion that is pending, or approved but&lt;br /&gt;not yet applied, returns `409 Conflict` without applying the change, including for callers with&lt;br /&gt;override permission or when approval is no longer required.</td>
+    <td>Enables a feature flag in a specific environment.<br /><br />When backend approvals are enabled and this change requires approval, callers without<br />the Feature Flag Approvals Override permission receive `201 Created` with a persisted<br />suggestion, in the same format as the `GetFlagSuggestion` response. The change is not<br />applied until the suggestion is approved and applied.<br />Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`,<br />`RejectFlagSuggestion`, or `DeleteFlagSuggestion`.<br /><br />While backend approvals are enabled, a conflicting suggestion that is pending, or approved but<br />not yet applied, returns `409 Conflict` without applying the change, including for callers with<br />override permission or when approval is no longer required.</td>
 </tr>
 </tbody>
 </table>
@@ -247,7 +247,7 @@ WHERE environment_id = '{{ environment_id }}' -- required
 </TabItem>
 <TabItem value="list_feature_flags_environments">
 
-Returns a list of environments for the organization.&lt;br /&gt;Use `dd_env` to filter by an exact DD_ENV value in an environment's `queries` list.
+Returns a list of environments for the organization.<br />Use `dd_env` to filter by an exact DD_ENV value in an environment's `queries` list.
 
 ```sql
 SELECT
@@ -277,7 +277,7 @@ AND offset = '{{ offset }}'
 >
 <TabItem value="create_feature_flags_environment">
 
-Creates an environment for organizing feature flags. A non-null subject authorization provider ID&lt;br /&gt;must be registered in the current organization and site, even when authorization is disabled. An unknown&lt;br /&gt;ID returns `400 Bad Request`; an unavailable registry returns `503 Service Unavailable`.
+Creates an environment for organizing feature flags. A non-null subject authorization provider ID<br />must be registered in the current organization and site, even when authorization is disabled. An unknown<br />ID returns `400 Bad Request`; an unavailable registry returns `503 Service Unavailable`.
 
 ```sql
 INSERT INTO datadog.software_delivery.feature_flag_environments (
@@ -325,7 +325,7 @@ data
 >
 <TabItem value="update_feature_flags_environment">
 
-Updates an environment's name, DD_ENV values, and settings.&lt;br /&gt;&lt;br /&gt;Every request must include `name` and `queries`, even when changing only subject authorization or evaluation data settings.&lt;br /&gt;To preserve the current name and DD_ENV values, get the environment first and include those values in the request.&lt;br /&gt;&lt;br /&gt;Omitting `is_production` or `require_feature_flag_approval` resets that setting to `false`.&lt;br /&gt;Include their current values to preserve them. Omitting `observe_full_evaluation_data` preserves its current value. Omitting either subject authorization field preserves its stored value. Set `subject_authorization_oidc_provider_id` to `null` to clear the association while subject authorization is disabled. The following requests return `400 Bad Request`: enabling subject authorization without a provider, an unrecognized `subject_authorization_state` value, a malformed or zero UUID provider ID, or an unregistered provider ID. If the provider registry is unavailable, a new provider ID returns `503 Service Unavailable`. Omitted, cleared, or unchanged provider IDs skip the registry check, including when enabling a retained provider. Saving does not verify provider eligibility or key publication, so a successful save does not mean the environment is ready for assignment requests. Concurrent policy changes return `409 Conflict`; reload the environment and retry.
+Updates an environment's name, DD_ENV values, and settings.<br /><br />Every request must include `name` and `queries`, even when changing only subject authorization or evaluation data settings.<br />To preserve the current name and DD_ENV values, get the environment first and include those values in the request.<br /><br />Omitting `is_production` or `require_feature_flag_approval` resets that setting to `false`.<br />Include their current values to preserve them. Omitting `observe_full_evaluation_data` preserves its current value. Omitting either subject authorization field preserves its stored value. Set `subject_authorization_oidc_provider_id` to `null` to clear the association while subject authorization is disabled. The following requests return `400 Bad Request`: enabling subject authorization without a provider, an unrecognized `subject_authorization_state` value, a malformed or zero UUID provider ID, or an unregistered provider ID. If the provider registry is unavailable, a new provider ID returns `503 Service Unavailable`. Omitted, cleared, or unchanged provider IDs skip the registry check, including when enabling a retained provider. Saving does not verify provider eligibility or key publication, so a successful save does not mean the environment is ready for assignment requests. Concurrent policy changes return `409 Conflict`; reload the environment and retry.
 
 ```sql
 REPLACE datadog.software_delivery.feature_flag_environments
@@ -375,7 +375,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="disable_feature_flag_environment">
 
-Disables a feature flag in a specific environment.&lt;br /&gt;&lt;br /&gt;When backend approvals are enabled and this change requires approval, callers without&lt;br /&gt;the Feature Flag Approvals Override permission receive `201 Created` with a persisted&lt;br /&gt;suggestion, in the same format as the `GetFlagSuggestion` response. The change is not&lt;br /&gt;applied until the suggestion is approved and applied.&lt;br /&gt;Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`,&lt;br /&gt;`RejectFlagSuggestion`, or `DeleteFlagSuggestion`.&lt;br /&gt;&lt;br /&gt;While backend approvals are enabled, a conflicting suggestion that is pending, or approved but&lt;br /&gt;not yet applied, returns `409 Conflict` without applying the change, including for callers with&lt;br /&gt;override permission or when approval is no longer required.
+Disables a feature flag in a specific environment.<br /><br />When backend approvals are enabled and this change requires approval, callers without<br />the Feature Flag Approvals Override permission receive `201 Created` with a persisted<br />suggestion, in the same format as the `GetFlagSuggestion` response. The change is not<br />applied until the suggestion is approved and applied.<br />Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`,<br />`RejectFlagSuggestion`, or `DeleteFlagSuggestion`.<br /><br />While backend approvals are enabled, a conflicting suggestion that is pending, or approved but<br />not yet applied, returns `409 Conflict` without applying the change, including for callers with<br />override permission or when approval is no longer required.
 
 ```sql
 EXEC datadog.software_delivery.feature_flag_environments.disable_feature_flag_environment 
@@ -386,7 +386,7 @@ EXEC datadog.software_delivery.feature_flag_environments.disable_feature_flag_en
 </TabItem>
 <TabItem value="enable_feature_flag_environment">
 
-Enables a feature flag in a specific environment.&lt;br /&gt;&lt;br /&gt;When backend approvals are enabled and this change requires approval, callers without&lt;br /&gt;the Feature Flag Approvals Override permission receive `201 Created` with a persisted&lt;br /&gt;suggestion, in the same format as the `GetFlagSuggestion` response. The change is not&lt;br /&gt;applied until the suggestion is approved and applied.&lt;br /&gt;Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`,&lt;br /&gt;`RejectFlagSuggestion`, or `DeleteFlagSuggestion`.&lt;br /&gt;&lt;br /&gt;While backend approvals are enabled, a conflicting suggestion that is pending, or approved but&lt;br /&gt;not yet applied, returns `409 Conflict` without applying the change, including for callers with&lt;br /&gt;override permission or when approval is no longer required.
+Enables a feature flag in a specific environment.<br /><br />When backend approvals are enabled and this change requires approval, callers without<br />the Feature Flag Approvals Override permission receive `201 Created` with a persisted<br />suggestion, in the same format as the `GetFlagSuggestion` response. The change is not<br />applied until the suggestion is approved and applied.<br />Use the returned suggestion ID with `GetFlagSuggestion`, `ApproveFlagSuggestion`,<br />`RejectFlagSuggestion`, or `DeleteFlagSuggestion`.<br /><br />While backend approvals are enabled, a conflicting suggestion that is pending, or approved but<br />not yet applied, returns `409 Conflict` without applying the change, including for callers with<br />override permission or when approval is no longer required.
 
 ```sql
 EXEC datadog.software_delivery.feature_flag_environments.enable_feature_flag_environment 

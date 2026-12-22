@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Set the order in which event pipelines run. The request must list the ID of every event pipeline&lt;br /&gt;in the organization, including read-only integration pipelines, each exactly once.</td>
+    <td>Set the order in which event pipelines run. The request must list the ID of every event pipeline<br />in the organization, including read-only integration pipelines, each exactly once.</td>
 </tr>
 </tbody>
 </table>
@@ -156,7 +156,7 @@ FROM datadog.service_management.event_pipeline_orders
 >
 <TabItem value="update_event_pipeline_order">
 
-Set the order in which event pipelines run. The request must list the ID of every event pipeline&lt;br /&gt;in the organization, including read-only integration pipelines, each exactly once.
+Set the order in which event pipelines run. The request must list the ID of every event pipeline<br />in the organization, including read-only integration pipelines, each exactly once.
 
 ```sql
 REPLACE datadog.service_management.event_pipeline_orders

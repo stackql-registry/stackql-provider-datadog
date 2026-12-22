@@ -94,7 +94,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-team_id"><code>team_id</code></a></td>
     <td><a href="#parameter-filter[is_direct_only]"><code>filter[is_direct_only]</code></a>, <a href="#parameter-filter[include_service_accounts]"><code>filter[include_service_accounts]</code></a>, <a href="#parameter-filter[keyword]"><code>filter[keyword]</code></a>, <a href="#parameter-include"><code>include</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a></td>
-    <td>List the direct and inherited members of a team, deduplicated by user.&lt;br /&gt;Members of descendant teams are included unless `filter&#91;is_direct_only&#93;` is true.&lt;br /&gt;Datadog support users are always excluded.&lt;br /&gt;&lt;br /&gt;Use `page&#91;number&#93;` and `page&#91;size&#93;` to paginate through the results.&lt;br /&gt;Invalid query parameters return a JSON:API error with status 400.&lt;br /&gt;Invalid or unknown team UUIDs return status 404.</td>
+    <td>List the direct and inherited members of a team, deduplicated by user.<br />Members of descendant teams are included unless `filter&#91;is_direct_only&#93;` is true.<br />Datadog support users are always excluded.<br /><br />Use `page&#91;number&#93;` and `page&#91;size&#93;` to paginate through the results.<br />Invalid query parameters return a JSON:API error with status 400.<br />Invalid or unknown team UUIDs return status 404.</td>
 </tr>
 </tbody>
 </table>
@@ -170,7 +170,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_team_hierarchy_members">
 
-List the direct and inherited members of a team, deduplicated by user.&lt;br /&gt;Members of descendant teams are included unless `filter&#91;is_direct_only&#93;` is true.&lt;br /&gt;Datadog support users are always excluded.&lt;br /&gt;&lt;br /&gt;Use `page&#91;number&#93;` and `page&#91;size&#93;` to paginate through the results.&lt;br /&gt;Invalid query parameters return a JSON:API error with status 400.&lt;br /&gt;Invalid or unknown team UUIDs return status 404.
+List the direct and inherited members of a team, deduplicated by user.<br />Members of descendant teams are included unless `filter&#91;is_direct_only&#93;` is true.<br />Datadog support users are always excluded.<br /><br />Use `page&#91;number&#93;` and `page&#91;size&#93;` to paginate through the results.<br />Invalid query parameters return a JSON:API error with status 400.<br />Invalid or unknown team UUIDs return status 404.
 
 ```sql
 SELECT

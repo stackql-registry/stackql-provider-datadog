@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create or update annotations on interactions in a queue. Each annotation is matched&lt;br /&gt;by `interaction_id` and the requesting user's identity.&lt;br /&gt;Use the optional `annotator` field to name an external person or automated system that produced the labels&lt;br /&gt;without changing the authenticated creator, modifier, permissions, or per-user matching behavior.&lt;br /&gt;Results and errors in the response are linked to request items by `interaction_id`.&lt;br /&gt;Errors for individual items are returned in the `errors` field without blocking the rest of the batch.&lt;br /&gt;Requests where every item is denied by queue access rules return `403`.</td>
+    <td>Create or update annotations on interactions in a queue. Each annotation is matched<br />by `interaction_id` and the requesting user's identity.<br />Use the optional `annotator` field to name an external person or automated system that produced the labels<br />without changing the authenticated creator, modifier, permissions, or per-user matching behavior.<br />Results and errors in the response are linked to request items by `interaction_id`.<br />Errors for individual items are returned in the `errors` field without blocking the rest of the batch.<br />Requests where every item is denied by queue access rules return `403`.</td>
 </tr>
 <tr>
     <td><a href="#delete_llmobs_annotations"><CopyableCode code="delete_llmobs_annotations" /></a></td>
@@ -104,7 +104,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="upsert_llmobs_annotations">
 
-Create or update annotations on interactions in a queue. Each annotation is matched&lt;br /&gt;by `interaction_id` and the requesting user's identity.&lt;br /&gt;Use the optional `annotator` field to name an external person or automated system that produced the labels&lt;br /&gt;without changing the authenticated creator, modifier, permissions, or per-user matching behavior.&lt;br /&gt;Results and errors in the response are linked to request items by `interaction_id`.&lt;br /&gt;Errors for individual items are returned in the `errors` field without blocking the rest of the batch.&lt;br /&gt;Requests where every item is denied by queue access rules return `403`.
+Create or update annotations on interactions in a queue. Each annotation is matched<br />by `interaction_id` and the requesting user's identity.<br />Use the optional `annotator` field to name an external person or automated system that produced the labels<br />without changing the authenticated creator, modifier, permissions, or per-user matching behavior.<br />Results and errors in the response are linked to request items by `interaction_id`.<br />Errors for individual items are returned in the `errors` field without blocking the rest of the batch.<br />Requests where every item is denied by queue access rules return `403`.
 
 ```sql
 INSERT INTO datadog.llm_observability.annotation_queue_annotations (

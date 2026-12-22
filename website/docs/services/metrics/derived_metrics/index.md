@@ -96,21 +96,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a derived metric for the org. The metric name is supplied as the resource `id`,&lt;br /&gt;and the `definition` sets the formula and the queries the formula is computed from.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.</td>
+    <td>Create a derived metric for the org. The metric name is supplied as the resource `id`,<br />and the `definition` sets the formula and the queries the formula is computed from.<br />Requires the `Manage Tags for Metrics` permission.</td>
 </tr>
 <tr>
     <td><a href="#update_derived_metric"><CopyableCode code="update_derived_metric" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the definition of an existing derived metric. The `id` in the request body&lt;br /&gt;must match the `metric_name` path parameter. Requires the `Manage Tags for Metrics` permission.</td>
+    <td>Update the definition of an existing derived metric. The `id` in the request body<br />must match the `metric_name` path parameter. Requires the `Manage Tags for Metrics` permission.</td>
 </tr>
 <tr>
     <td><a href="#delete_derived_metric"><CopyableCode code="delete_derived_metric" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a></td>
     <td></td>
-    <td>Delete a derived metric by name. Idempotent: returns 204 regardless of whether the derived&lt;br /&gt;metric existed. Requires the `Manage Tags for Metrics` permission.</td>
+    <td>Delete a derived metric by name. Idempotent: returns 204 regardless of whether the derived<br />metric existed. Requires the `Manage Tags for Metrics` permission.</td>
 </tr>
 </tbody>
 </table>
@@ -177,7 +177,7 @@ WHERE metric_name = '{{ metric_name }}' -- required
 >
 <TabItem value="create_derived_metric">
 
-Create a derived metric for the org. The metric name is supplied as the resource `id`,&lt;br /&gt;and the `definition` sets the formula and the queries the formula is computed from.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.
+Create a derived metric for the org. The metric name is supplied as the resource `id`,<br />and the `definition` sets the formula and the queries the formula is computed from.<br />Requires the `Manage Tags for Metrics` permission.
 
 ```sql
 INSERT INTO datadog.metrics.derived_metrics (
@@ -224,7 +224,7 @@ data
 >
 <TabItem value="update_derived_metric">
 
-Update the definition of an existing derived metric. The `id` in the request body&lt;br /&gt;must match the `metric_name` path parameter. Requires the `Manage Tags for Metrics` permission.
+Update the definition of an existing derived metric. The `id` in the request body<br />must match the `metric_name` path parameter. Requires the `Manage Tags for Metrics` permission.
 
 ```sql
 REPLACE datadog.metrics.derived_metrics
@@ -250,7 +250,7 @@ data;
 >
 <TabItem value="delete_derived_metric">
 
-Delete a derived metric by name. Idempotent: returns 204 regardless of whether the derived&lt;br /&gt;metric existed. Requires the `Manage Tags for Metrics` permission.
+Delete a derived metric by name. Idempotent: returns 204 regardless of whether the derived<br />metric existed. Requires the `Manage Tags for Metrics` permission.
 
 ```sql
 DELETE FROM datadog.metrics.derived_metrics

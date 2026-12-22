@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Compute a Sankey diagram of how sessions flow from or to one view,&lt;br /&gt;showing where users continue and where they drop off at each step.&lt;br /&gt;Set either `definition.source` or `definition.target`, and send the other one as an empty string.</td>
+    <td>Compute a Sankey diagram of how sessions flow from or to one view,<br />showing where users continue and where they drop off at each step.<br />Set either `definition.source` or `definition.target`, and send the other one as an empty string.</td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="query_product_analytics_sankey">
 
-Compute a Sankey diagram of how sessions flow from or to one view,&lt;br /&gt;showing where users continue and where they drop off at each step.&lt;br /&gt;Set either `definition.source` or `definition.target`, and send the other one as an empty string.
+Compute a Sankey diagram of how sessions flow from or to one view,<br />showing where users continue and where they drop off at each step.<br />Set either `definition.source` or `definition.target`, and send the other one as an empty string.
 
 ```sql
 INSERT INTO datadog.digital_experience.product_analytics_sankeys (

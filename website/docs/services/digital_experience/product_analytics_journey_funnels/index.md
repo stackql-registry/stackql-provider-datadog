@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Compute a funnel over an ordered sequence of Product Analytics events.&lt;br /&gt;Returns the per-step conversion counts, conversion rates, and elapsed times,&lt;br /&gt;optionally segmented by group-by facets.</td>
+    <td>Compute a funnel over an ordered sequence of Product Analytics events.<br />Returns the per-step conversion counts, conversion rates, and elapsed times,<br />optionally segmented by group-by facets.</td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="query_product_analytics_journey_funnel">
 
-Compute a funnel over an ordered sequence of Product Analytics events.&lt;br /&gt;Returns the per-step conversion counts, conversion rates, and elapsed times,&lt;br /&gt;optionally segmented by group-by facets.
+Compute a funnel over an ordered sequence of Product Analytics events.<br />Returns the per-step conversion counts, conversion rates, and elapsed times,<br />optionally segmented by group-by facets.
 
 ```sql
 INSERT INTO datadog.digital_experience.product_analytics_journey_funnels (

@@ -129,14 +129,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-group_id"><code>group_id</code></a></td>
     <td></td>
-    <td>Get an Agent Observability, AI Guard, or Code Security scanning group, with its rules included.&lt;br /&gt;Scanning groups of logs, RUM, events, and APM are reported as not found.</td>
+    <td>Get an Agent Observability, AI Guard, or Code Security scanning group, with its rules included.<br />Scanning groups of logs, RUM, events, and APM are reported as not found.</td>
 </tr>
 <tr>
     <td><a href="#list_target_scanning_groups"><CopyableCode code="list_target_scanning_groups" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-filter[target]"><code>filter[target]</code></a></td>
     <td></td>
-    <td>List the scanning groups of a target, such as Agent Observability, AI Guard, or Code Security, with their rules included.&lt;br /&gt;The list always includes the default scanning groups of the target.&lt;br /&gt;Scanning groups of logs, RUM, events, and APM are listed by the List Scanning Groups endpoint.</td>
+    <td>List the scanning groups of a target, such as Agent Observability, AI Guard, or Code Security, with their rules included.<br />The list always includes the default scanning groups of the target.<br />Scanning groups of logs, RUM, events, and APM are listed by the List Scanning Groups endpoint.</td>
 </tr>
 </tbody>
 </table>
@@ -183,7 +183,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_scanning_group">
 
-Get an Agent Observability, AI Guard, or Code Security scanning group, with its rules included.&lt;br /&gt;Scanning groups of logs, RUM, events, and APM are reported as not found.
+Get an Agent Observability, AI Guard, or Code Security scanning group, with its rules included.<br />Scanning groups of logs, RUM, events, and APM are reported as not found.
 
 ```sql
 SELECT
@@ -198,7 +198,7 @@ WHERE group_id = '{{ group_id }}' -- required
 </TabItem>
 <TabItem value="list_target_scanning_groups">
 
-List the scanning groups of a target, such as Agent Observability, AI Guard, or Code Security, with their rules included.&lt;br /&gt;The list always includes the default scanning groups of the target.&lt;br /&gt;Scanning groups of logs, RUM, events, and APM are listed by the List Scanning Groups endpoint.
+List the scanning groups of a target, such as Agent Observability, AI Guard, or Code Security, with their rules included.<br />The list always includes the default scanning groups of the target.<br />Scanning groups of logs, RUM, events, and APM are listed by the List Scanning Groups endpoint.
 
 ```sql
 SELECT

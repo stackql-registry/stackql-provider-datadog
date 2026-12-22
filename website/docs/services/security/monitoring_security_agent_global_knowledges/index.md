@@ -89,14 +89,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the organization's global knowledge, shown as General Org Context in Datadog: one free-text document that&lt;br /&gt;Bits Security Analyst reads in every investigation.</td>
+    <td>Get the organization's global knowledge, shown as General Org Context in Datadog: one free-text document that<br />Bits Security Analyst reads in every investigation.</td>
 </tr>
 <tr>
     <td><a href="#update_security_agent_global_knowledge"><CopyableCode code="update_security_agent_global_knowledge" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Replace the whole global knowledge document, shown as General Org Context in Datadog. To change part of it,&lt;br /&gt;get it first and send the full new text.</td>
+    <td>Replace the whole global knowledge document, shown as General Org Context in Datadog. To change part of it,<br />get it first and send the full new text.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_security_agent_global_knowledge">
 
-Get the organization's global knowledge, shown as General Org Context in Datadog: one free-text document that&lt;br /&gt;Bits Security Analyst reads in every investigation.
+Get the organization's global knowledge, shown as General Org Context in Datadog: one free-text document that<br />Bits Security Analyst reads in every investigation.
 
 ```sql
 SELECT
@@ -156,7 +156,7 @@ FROM datadog.security.monitoring_security_agent_global_knowledges
 >
 <TabItem value="update_security_agent_global_knowledge">
 
-Replace the whole global knowledge document, shown as General Org Context in Datadog. To change part of it,&lt;br /&gt;get it first and send the full new text.
+Replace the whole global knowledge document, shown as General Org Context in Datadog. To change part of it,<br />get it first and send the full new text.
 
 ```sql
 REPLACE datadog.security.monitoring_security_agent_global_knowledges

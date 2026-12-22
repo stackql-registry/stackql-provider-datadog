@@ -126,7 +126,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-author_handle"><code>author_handle</code></a>, <a href="#parameter-exclude_author_handle"><code>exclude_author_handle</code></a>, <a href="#parameter-start"><code>start</code></a>, <a href="#parameter-count"><code>count</code></a>, <a href="#parameter-sort_field"><code>sort_field</code></a>, <a href="#parameter-sort_dir"><code>sort_dir</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-include_cells"><code>include_cells</code></a>, <a href="#parameter-is_template"><code>is_template</code></a>, <a href="#parameter-type"><code>type</code></a></td>
-    <td>Get all notebooks. This can also be used to search for notebooks with a particular `query` in the notebook&lt;br /&gt;`name` or author `handle`.</td>
+    <td>Get all notebooks. This can also be used to search for notebooks with a particular `query` in the notebook<br />`name` or author `handle`.</td>
 </tr>
 <tr>
     <td><a href="#create_notebook"><CopyableCode code="create_notebook" /></a></td>
@@ -253,7 +253,7 @@ WHERE notebook_id = '{{ notebook_id }}' -- required
 </TabItem>
 <TabItem value="list_notebooks">
 
-Get all notebooks. This can also be used to search for notebooks with a particular `query` in the notebook&lt;br /&gt;`name` or author `handle`.
+Get all notebooks. This can also be used to search for notebooks with a particular `query` in the notebook<br />`name` or author `handle`.
 
 ```sql
 SELECT

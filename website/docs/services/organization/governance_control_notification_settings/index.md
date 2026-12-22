@@ -89,14 +89,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-detection_type"><code>detection_type</code></a></td>
     <td></td>
-    <td>Retrieve the notification settings for the governance control with the given detection type,&lt;br /&gt;including, for each supported event type, whether notifications are enabled and which&lt;br /&gt;destinations receive them.</td>
+    <td>Retrieve the notification settings for the governance control with the given detection type,<br />including, for each supported event type, whether notifications are enabled and which<br />destinations receive them.</td>
 </tr>
 <tr>
     <td><a href="#update_governance_control_notification_settings"><CopyableCode code="update_governance_control_notification_settings" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-detection_type"><code>detection_type</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Replace the notification settings for the governance control with the given detection type,&lt;br /&gt;setting, for each supported event type, whether notifications are enabled and which&lt;br /&gt;destinations receive them.</td>
+    <td>Replace the notification settings for the governance control with the given detection type,<br />setting, for each supported event type, whether notifications are enabled and which<br />destinations receive them.</td>
 </tr>
 </tbody>
 </table>
@@ -137,7 +137,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_governance_control_notification_settings">
 
-Retrieve the notification settings for the governance control with the given detection type,&lt;br /&gt;including, for each supported event type, whether notifications are enabled and which&lt;br /&gt;destinations receive them.
+Retrieve the notification settings for the governance control with the given detection type,<br />including, for each supported event type, whether notifications are enabled and which<br />destinations receive them.
 
 ```sql
 SELECT
@@ -162,7 +162,7 @@ WHERE detection_type = '{{ detection_type }}' -- required
 >
 <TabItem value="update_governance_control_notification_settings">
 
-Replace the notification settings for the governance control with the given detection type,&lt;br /&gt;setting, for each supported event type, whether notifications are enabled and which&lt;br /&gt;destinations receive them.
+Replace the notification settings for the governance control with the given detection type,<br />setting, for each supported event type, whether notifications are enabled and which<br />destinations receive them.
 
 ```sql
 REPLACE datadog.organization.governance_control_notification_settings

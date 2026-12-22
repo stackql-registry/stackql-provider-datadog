@@ -129,7 +129,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-month"><code>month</code></a>, <a href="#parameter-include_connected_accounts"><code>include_connected_accounts</code></a></td>
-    <td>Get billable usage across your account.&lt;br /&gt;&lt;br /&gt;This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).</td>
+    <td>Get billable usage across your account.<br /><br />This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).</td>
 </tr>
 </tbody>
 </table>
@@ -175,7 +175,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_usage_billable_summary">
 
-Get billable usage across your account.&lt;br /&gt;&lt;br /&gt;This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).
+Get billable usage across your account.<br /><br />This endpoint is only accessible for &#91;parent-level organizations&#93;(https:​//docs.datadoghq.com/account_management/multi_organization/).
 
 ```sql
 SELECT

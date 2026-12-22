@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create or replace the label schema for a given annotation queue.&lt;br /&gt;The label schema defines the labels annotators can apply to interactions in the queue.&lt;br /&gt;Label names must be unique within the queue and match the pattern `^&#91;a-zA-Z0-9_-&#93;+$`.&lt;br /&gt;Each label must have a valid type: score, categorical, boolean, or text.</td>
+    <td>Create or replace the label schema for a given annotation queue.<br />The label schema defines the labels annotators can apply to interactions in the queue.<br />Label names must be unique within the queue and match the pattern `^&#91;a-zA-Z0-9_-&#93;+$`.<br />Each label must have a valid type: score, categorical, boolean, or text.</td>
 </tr>
 </tbody>
 </table>
@@ -162,7 +162,7 @@ WHERE queue_id = '{{ queue_id }}' -- required
 >
 <TabItem value="update_llmobs_annotation_queue_label_schema">
 
-Create or replace the label schema for a given annotation queue.&lt;br /&gt;The label schema defines the labels annotators can apply to interactions in the queue.&lt;br /&gt;Label names must be unique within the queue and match the pattern `^&#91;a-zA-Z0-9_-&#93;+$`.&lt;br /&gt;Each label must have a valid type: score, categorical, boolean, or text.
+Create or replace the label schema for a given annotation queue.<br />The label schema defines the labels annotators can apply to interactions in the queue.<br />Label names must be unique within the queue and match the pattern `^&#91;a-zA-Z0-9_-&#93;+$`.<br />Each label must have a valid type: score, categorical, boolean, or text.
 
 ```sql
 REPLACE datadog.llm_observability.annotation_queue_label_schemas

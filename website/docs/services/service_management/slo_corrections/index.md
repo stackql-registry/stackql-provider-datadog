@@ -170,7 +170,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td></td>
     <td></td>
-    <td>Create an SLO correction. Use `slo_id` to apply the correction to a single SLO, or `slo_query` to apply the&lt;br /&gt;correction to SLOs that match a query. Exactly one of `slo_id` or `slo_query` is required.</td>
+    <td>Create an SLO correction. Use `slo_id` to apply the correction to a single SLO, or `slo_query` to apply the<br />correction to SLOs that match a query. Exactly one of `slo_id` or `slo_query` is required.</td>
 </tr>
 <tr>
     <td><a href="#update_slocorrection"><CopyableCode code="update_slocorrection" /></a></td>
@@ -297,7 +297,7 @@ AND limit = '{{ limit }}'
 >
 <TabItem value="create_slocorrection">
 
-Create an SLO correction. Use `slo_id` to apply the correction to a single SLO, or `slo_query` to apply the&lt;br /&gt;correction to SLOs that match a query. Exactly one of `slo_id` or `slo_query` is required.
+Create an SLO correction. Use `slo_id` to apply the correction to a single SLO, or `slo_query` to apply the<br />correction to SLOs that match a query. Exactly one of `slo_id` or `slo_query` is required.
 
 ```sql
 INSERT INTO datadog.service_management.slo_corrections (

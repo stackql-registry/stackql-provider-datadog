@@ -133,7 +133,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-restriction_query_id"><code>restriction_query_id</code></a></td>
     <td></td>
-    <td>Adds a role to a restriction query.&lt;br /&gt;&lt;br /&gt;**Note**: This operation automatically grants the `logs_read_data` permission to the role if it doesn't already have it.</td>
+    <td>Adds a role to a restriction query.<br /><br />**Note**: This operation automatically grants the `logs_read_data` permission to the role if it doesn't already have it.</td>
 </tr>
 <tr>
     <td><a href="#remove_role_from_restriction_query"><CopyableCode code="remove_role_from_restriction_query" /></a></td>
@@ -239,7 +239,7 @@ AND page[number] = '{{ page[number] }}'
 >
 <TabItem value="add_role_to_restriction_query">
 
-Adds a role to a restriction query.&lt;br /&gt;&lt;br /&gt;**Note**: This operation automatically grants the `logs_read_data` permission to the role if it doesn't already have it.
+Adds a role to a restriction query.<br /><br />**Note**: This operation automatically grants the `logs_read_data` permission to the role if it doesn't already have it.
 
 ```sql
 INSERT INTO datadog.logs.restriction_query_roles (

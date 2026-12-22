@@ -130,35 +130,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a></td>
-    <td>Get all ticket creation rules for the current organization.&lt;br /&gt;A ticket creation rule automatically creates tickets for new findings that match its `rule`,&lt;br /&gt;in Jira, Linear, or Datadog Work Management (`action.target`; formerly Case Management), up to&lt;br /&gt;`action.max_tickets_per_day`.&lt;br /&gt;Each returned rule includes its scope (`rule`), its target project, assignee, and ticket&lt;br /&gt;fields (`action`), and `action.auto_disabled_reason` when Datadog disabled the rule after a&lt;br /&gt;ticketing integration error.&lt;br /&gt;The response lists rules in evaluation order: Datadog checks each finding against the ticket creation&lt;br /&gt;rules in this order and applies the first one that matches. To change the order, use&lt;br /&gt;`ReorderSecurityFindingsAutomationTicketCreationRules`.</td>
+    <td>Get all ticket creation rules for the current organization.<br />A ticket creation rule automatically creates tickets for new findings that match its `rule`,<br />in Jira, Linear, or Datadog Work Management (`action.target`; formerly Case Management), up to<br />`action.max_tickets_per_day`.<br />Each returned rule includes its scope (`rule`), its target project, assignee, and ticket<br />fields (`action`), and `action.auto_disabled_reason` when Datadog disabled the rule after a<br />ticketing integration error.<br />The response lists rules in evaluation order: Datadog checks each finding against the ticket creation<br />rules in this order and applies the first one that matches. To change the order, use<br />`ReorderSecurityFindingsAutomationTicketCreationRules`.</td>
 </tr>
 <tr>
     <td><a href="#create_security_findings_automation_ticket_creation_rule"><CopyableCode code="create_security_findings_automation_ticket_creation_rule" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a ticket creation rule for the current organization.&lt;br /&gt;The rule automatically creates tickets for new findings that match `rule.finding_types` and&lt;br /&gt;`rule.query`, in the project set by `action.target` and `action.project_id`. It doesn't&lt;br /&gt;create tickets for findings that existed before the rule. Use a rule to create tickets for findings&lt;br /&gt;continuously as Datadog detects them. To create tickets for specific existing findings, use&lt;br /&gt;`CreateJiraIssues` or `CreateCases` instead.&lt;br /&gt;Datadog adds the new rule to the end of the evaluation order. To move it, use&lt;br /&gt;`ReorderSecurityFindingsAutomationTicketCreationRules`. An organization can have at most 1,000 ticket creation rules;&lt;br /&gt;creating more fails with a `422` error.</td>
+    <td>Create a ticket creation rule for the current organization.<br />The rule automatically creates tickets for new findings that match `rule.finding_types` and<br />`rule.query`, in the project set by `action.target` and `action.project_id`. It doesn't<br />create tickets for findings that existed before the rule. Use a rule to create tickets for findings<br />continuously as Datadog detects them. To create tickets for specific existing findings, use<br />`CreateJiraIssues` or `CreateCases` instead.<br />Datadog adds the new rule to the end of the evaluation order. To move it, use<br />`ReorderSecurityFindingsAutomationTicketCreationRules`. An organization can have at most 1,000 ticket creation rules;<br />creating more fails with a `422` error.</td>
 </tr>
 <tr>
     <td><a href="#update_security_findings_automation_ticket_creation_rule"><CopyableCode code="update_security_findings_automation_ticket_creation_rule" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a ticket creation rule by ID.&lt;br /&gt;This request replaces the whole rule. Send every attribute you want to keep, because the API clears&lt;br /&gt;optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and&lt;br /&gt;its position in the evaluation order.&lt;br /&gt;To re-enable a rule that Datadog disabled after a ticketing integration error, update it.&lt;br /&gt;Updating a rule clears `action.auto_disabled_reason`.</td>
+    <td>Update a ticket creation rule by ID.<br />This request replaces the whole rule. Send every attribute you want to keep, because the API clears<br />optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and<br />its position in the evaluation order.<br />To re-enable a rule that Datadog disabled after a ticketing integration error, update it.<br />Updating a rule clears `action.auto_disabled_reason`.</td>
 </tr>
 <tr>
     <td><a href="#delete_security_findings_automation_ticket_creation_rule"><CopyableCode code="delete_security_findings_automation_ticket_creation_rule" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Delete a ticket creation rule by ID.&lt;br /&gt;Tickets that the rule already created stay attached to their findings and aren't deleted.&lt;br /&gt;You can't restore a deleted rule. To stop a rule temporarily, update it with&lt;br /&gt;`enabled: false` instead.</td>
+    <td>Delete a ticket creation rule by ID.<br />Tickets that the rule already created stay attached to their findings and aren't deleted.<br />You can't restore a deleted rule. To stop a rule temporarily, update it with<br />`enabled: false` instead.</td>
 </tr>
 <tr>
     <td><a href="#reorder_security_findings_automation_ticket_creation_rules"><CopyableCode code="reorder_security_findings_automation_ticket_creation_rules" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Set the order in which ticket creation rules are evaluated for the current organization.&lt;br /&gt;Datadog checks each finding against the ticket creation rules in this order and applies only the first rule that matches.&lt;br /&gt;The first item in `data` is evaluated first.&lt;br /&gt;`data` must list every ticket creation rule exactly once, using the IDs that&lt;br /&gt;`ListSecurityFindingsAutomationTicketCreationRules` returns. If a rule is missing, unknown, or listed twice, the&lt;br /&gt;request fails with a `422` error and the order doesn't change. Datadog adds rules created later&lt;br /&gt;to the end of the order.</td>
+    <td>Set the order in which ticket creation rules are evaluated for the current organization.<br />Datadog checks each finding against the ticket creation rules in this order and applies only the first rule that matches.<br />The first item in `data` is evaluated first.<br />`data` must list every ticket creation rule exactly once, using the IDs that<br />`ListSecurityFindingsAutomationTicketCreationRules` returns. If a rule is missing, unknown, or listed twice, the<br />request fails with a `422` error and the order doesn't change. Datadog adds rules created later<br />to the end of the order.</td>
 </tr>
 </tbody>
 </table>
@@ -224,7 +224,7 @@ WHERE rule_id = '{{ rule_id }}' -- required
 </TabItem>
 <TabItem value="list_security_findings_automation_ticket_creation_rules">
 
-Get all ticket creation rules for the current organization.&lt;br /&gt;A ticket creation rule automatically creates tickets for new findings that match its `rule`,&lt;br /&gt;in Jira, Linear, or Datadog Work Management (`action.target`; formerly Case Management), up to&lt;br /&gt;`action.max_tickets_per_day`.&lt;br /&gt;Each returned rule includes its scope (`rule`), its target project, assignee, and ticket&lt;br /&gt;fields (`action`), and `action.auto_disabled_reason` when Datadog disabled the rule after a&lt;br /&gt;ticketing integration error.&lt;br /&gt;The response lists rules in evaluation order: Datadog checks each finding against the ticket creation&lt;br /&gt;rules in this order and applies the first one that matches. To change the order, use&lt;br /&gt;`ReorderSecurityFindingsAutomationTicketCreationRules`.
+Get all ticket creation rules for the current organization.<br />A ticket creation rule automatically creates tickets for new findings that match its `rule`,<br />in Jira, Linear, or Datadog Work Management (`action.target`; formerly Case Management), up to<br />`action.max_tickets_per_day`.<br />Each returned rule includes its scope (`rule`), its target project, assignee, and ticket<br />fields (`action`), and `action.auto_disabled_reason` when Datadog disabled the rule after a<br />ticketing integration error.<br />The response lists rules in evaluation order: Datadog checks each finding against the ticket creation<br />rules in this order and applies the first one that matches. To change the order, use<br />`ReorderSecurityFindingsAutomationTicketCreationRules`.
 
 ```sql
 SELECT
@@ -251,7 +251,7 @@ AND page[number] = '{{ page[number] }}'
 >
 <TabItem value="create_security_findings_automation_ticket_creation_rule">
 
-Create a ticket creation rule for the current organization.&lt;br /&gt;The rule automatically creates tickets for new findings that match `rule.finding_types` and&lt;br /&gt;`rule.query`, in the project set by `action.target` and `action.project_id`. It doesn't&lt;br /&gt;create tickets for findings that existed before the rule. Use a rule to create tickets for findings&lt;br /&gt;continuously as Datadog detects them. To create tickets for specific existing findings, use&lt;br /&gt;`CreateJiraIssues` or `CreateCases` instead.&lt;br /&gt;Datadog adds the new rule to the end of the evaluation order. To move it, use&lt;br /&gt;`ReorderSecurityFindingsAutomationTicketCreationRules`. An organization can have at most 1,000 ticket creation rules;&lt;br /&gt;creating more fails with a `422` error.
+Create a ticket creation rule for the current organization.<br />The rule automatically creates tickets for new findings that match `rule.finding_types` and<br />`rule.query`, in the project set by `action.target` and `action.project_id`. It doesn't<br />create tickets for findings that existed before the rule. Use a rule to create tickets for findings<br />continuously as Datadog detects them. To create tickets for specific existing findings, use<br />`CreateJiraIssues` or `CreateCases` instead.<br />Datadog adds the new rule to the end of the evaluation order. To move it, use<br />`ReorderSecurityFindingsAutomationTicketCreationRules`. An organization can have at most 1,000 ticket creation rules;<br />creating more fails with a `422` error.
 
 ```sql
 INSERT INTO datadog.security.finding_automation_ticket_creation_rules (
@@ -303,7 +303,7 @@ data
 >
 <TabItem value="update_security_findings_automation_ticket_creation_rule">
 
-Update a ticket creation rule by ID.&lt;br /&gt;This request replaces the whole rule. Send every attribute you want to keep, because the API clears&lt;br /&gt;optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and&lt;br /&gt;its position in the evaluation order.&lt;br /&gt;To re-enable a rule that Datadog disabled after a ticketing integration error, update it.&lt;br /&gt;Updating a rule clears `action.auto_disabled_reason`.
+Update a ticket creation rule by ID.<br />This request replaces the whole rule. Send every attribute you want to keep, because the API clears<br />optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and<br />its position in the evaluation order.<br />To re-enable a rule that Datadog disabled after a ticketing integration error, update it.<br />Updating a rule clears `action.auto_disabled_reason`.
 
 ```sql
 REPLACE datadog.security.finding_automation_ticket_creation_rules
@@ -329,7 +329,7 @@ data;
 >
 <TabItem value="delete_security_findings_automation_ticket_creation_rule">
 
-Delete a ticket creation rule by ID.&lt;br /&gt;Tickets that the rule already created stay attached to their findings and aren't deleted.&lt;br /&gt;You can't restore a deleted rule. To stop a rule temporarily, update it with&lt;br /&gt;`enabled: false` instead.
+Delete a ticket creation rule by ID.<br />Tickets that the rule already created stay attached to their findings and aren't deleted.<br />You can't restore a deleted rule. To stop a rule temporarily, update it with<br />`enabled: false` instead.
 
 ```sql
 DELETE FROM datadog.security.finding_automation_ticket_creation_rules
@@ -352,7 +352,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="reorder_security_findings_automation_ticket_creation_rules">
 
-Set the order in which ticket creation rules are evaluated for the current organization.&lt;br /&gt;Datadog checks each finding against the ticket creation rules in this order and applies only the first rule that matches.&lt;br /&gt;The first item in `data` is evaluated first.&lt;br /&gt;`data` must list every ticket creation rule exactly once, using the IDs that&lt;br /&gt;`ListSecurityFindingsAutomationTicketCreationRules` returns. If a rule is missing, unknown, or listed twice, the&lt;br /&gt;request fails with a `422` error and the order doesn't change. Datadog adds rules created later&lt;br /&gt;to the end of the order.
+Set the order in which ticket creation rules are evaluated for the current organization.<br />Datadog checks each finding against the ticket creation rules in this order and applies only the first rule that matches.<br />The first item in `data` is evaluated first.<br />`data` must list every ticket creation rule exactly once, using the IDs that<br />`ListSecurityFindingsAutomationTicketCreationRules` returns. If a rule is missing, unknown, or listed twice, the<br />request fails with a `422` error and the order doesn't change. Datadog adds rules created later<br />to the end of the order.
 
 ```sql
 EXEC datadog.security.finding_automation_ticket_creation_rules.reorder_security_findings_automation_ticket_creation_rules 

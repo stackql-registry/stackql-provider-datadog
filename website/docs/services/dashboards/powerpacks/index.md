@@ -129,14 +129,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-powerpack_id"><code>powerpack_id</code></a></td>
     <td></td>
-    <td>Get a powerpack definition by ID. Dashboard powerpack widgets already include their&lt;br /&gt;`powerpack_id`, so you can fetch a referenced powerpack directly without listing all powerpacks.</td>
+    <td>Get a powerpack definition by ID. Dashboard powerpack widgets already include their<br />`powerpack_id`, so you can fetch a referenced powerpack directly without listing all powerpacks.</td>
 </tr>
 <tr>
     <td><a href="#list_powerpacks"><CopyableCode code="list_powerpacks" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-page[offset]"><code>page[offset]</code></a></td>
-    <td>Get a paginated list of powerpacks in the organization. If you already have a `powerpack_id`&lt;br /&gt;from a dashboard widget, fetch it directly with the Get a powerpack endpoint.</td>
+    <td>Get a paginated list of powerpacks in the organization. If you already have a `powerpack_id`<br />from a dashboard widget, fetch it directly with the Get a powerpack endpoint.</td>
 </tr>
 <tr>
     <td><a href="#create_powerpack"><CopyableCode code="create_powerpack" /></a></td>
@@ -209,7 +209,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_powerpack">
 
-Get a powerpack definition by ID. Dashboard powerpack widgets already include their&lt;br /&gt;`powerpack_id`, so you can fetch a referenced powerpack directly without listing all powerpacks.
+Get a powerpack definition by ID. Dashboard powerpack widgets already include their<br />`powerpack_id`, so you can fetch a referenced powerpack directly without listing all powerpacks.
 
 ```sql
 SELECT
@@ -224,7 +224,7 @@ WHERE powerpack_id = '{{ powerpack_id }}' -- required
 </TabItem>
 <TabItem value="list_powerpacks">
 
-Get a paginated list of powerpacks in the organization. If you already have a `powerpack_id`&lt;br /&gt;from a dashboard widget, fetch it directly with the Get a powerpack endpoint.
+Get a paginated list of powerpacks in the organization. If you already have a `powerpack_id`<br />from a dashboard widget, fetch it directly with the Get a powerpack endpoint.
 
 ```sql
 SELECT

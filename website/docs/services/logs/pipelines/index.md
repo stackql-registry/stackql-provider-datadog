@@ -179,14 +179,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-pipeline_id"><code>pipeline_id</code></a></td>
     <td></td>
-    <td>Get a specific pipeline from your organization.&lt;br /&gt;This endpoint takes no JSON arguments.</td>
+    <td>Get a specific pipeline from your organization.<br />This endpoint takes no JSON arguments.</td>
 </tr>
 <tr>
     <td><a href="#list_logs_pipelines"><CopyableCode code="list_logs_pipelines" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get all pipelines from your organization.&lt;br /&gt;This endpoint takes no JSON arguments.</td>
+    <td>Get all pipelines from your organization.<br />This endpoint takes no JSON arguments.</td>
 </tr>
 <tr>
     <td><a href="#create_logs_pipeline"><CopyableCode code="create_logs_pipeline" /></a></td>
@@ -200,14 +200,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-pipeline_id"><code>pipeline_id</code></a>, <a href="#parameter-name"><code>name</code></a></td>
     <td></td>
-    <td>Update a given pipeline configuration to change it’s processors or their order.&lt;br /&gt;&lt;br /&gt;**Note**: Using this method updates your pipeline configuration by **replacing**&lt;br /&gt;your current configuration with the new one sent to your Datadog organization.</td>
+    <td>Update a given pipeline configuration to change it’s processors or their order.<br /><br />**Note**: Using this method updates your pipeline configuration by **replacing**<br />your current configuration with the new one sent to your Datadog organization.</td>
 </tr>
 <tr>
     <td><a href="#delete_logs_pipeline"><CopyableCode code="delete_logs_pipeline" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-pipeline_id"><code>pipeline_id</code></a></td>
     <td></td>
-    <td>Delete a given pipeline from your organization.&lt;br /&gt;This endpoint takes no JSON arguments.</td>
+    <td>Delete a given pipeline from your organization.<br />This endpoint takes no JSON arguments.</td>
 </tr>
 </tbody>
 </table>
@@ -249,7 +249,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_logs_pipeline">
 
-Get a specific pipeline from your organization.&lt;br /&gt;This endpoint takes no JSON arguments.
+Get a specific pipeline from your organization.<br />This endpoint takes no JSON arguments.
 
 ```sql
 SELECT
@@ -269,7 +269,7 @@ WHERE pipeline_id = '{{ pipeline_id }}' -- required
 </TabItem>
 <TabItem value="list_logs_pipelines">
 
-Get all pipelines from your organization.&lt;br /&gt;This endpoint takes no JSON arguments.
+Get all pipelines from your organization.<br />This endpoint takes no JSON arguments.
 
 ```sql
 SELECT
@@ -427,7 +427,7 @@ type
 >
 <TabItem value="update_logs_pipeline">
 
-Update a given pipeline configuration to change it’s processors or their order.&lt;br /&gt;&lt;br /&gt;**Note**: Using this method updates your pipeline configuration by **replacing**&lt;br /&gt;your current configuration with the new one sent to your Datadog organization.
+Update a given pipeline configuration to change it’s processors or their order.<br /><br />**Note**: Using this method updates your pipeline configuration by **replacing**<br />your current configuration with the new one sent to your Datadog organization.
 
 ```sql
 REPLACE datadog.logs.pipelines
@@ -466,7 +466,7 @@ type;
 >
 <TabItem value="delete_logs_pipeline">
 
-Delete a given pipeline from your organization.&lt;br /&gt;This endpoint takes no JSON arguments.
+Delete a given pipeline from your organization.<br />This endpoint takes no JSON arguments.
 
 ```sql
 DELETE FROM datadog.logs.pipelines

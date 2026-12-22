@@ -119,21 +119,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td><a href="#parameter-include_log_counts"><code>include_log_counts</code></a>, <a href="#parameter-include_field_gates"><code>include_field_gates</code></a></td>
-    <td>Get the health detail of a Cloud SIEM detection rule, including the presence of each&lt;br /&gt;field the rule's queries rely on. The status reflects any `MUTED` or `ACK` hygiene&lt;br /&gt;action recorded on the rule.</td>
+    <td>Get the health detail of a Cloud SIEM detection rule, including the presence of each<br />field the rule's queries rely on. The status reflects any `MUTED` or `ACK` hygiene<br />action recorded on the rule.</td>
 </tr>
 <tr>
     <td><a href="#list_security_monitoring_rule_health"><CopyableCode code="list_security_monitoring_rule_health" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-status"><code>status</code></a></td>
-    <td>List the health status of your organization's Cloud SIEM detection rules. The status&lt;br /&gt;reflects any `MUTED` or `ACK` hygiene action recorded on the rule.</td>
+    <td>List the health status of your organization's Cloud SIEM detection rules. The status<br />reflects any `MUTED` or `ACK` hygiene action recorded on the rule.</td>
 </tr>
 <tr>
     <td><a href="#batch_get_security_monitoring_rule_health"><CopyableCode code="batch_get_security_monitoring_rule_health" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Get the health status of up to 500 Cloud SIEM detection rules, in the order of the&lt;br /&gt;requested rule IDs. A rule without health data is returned with the status `UNSUPPORTED`.</td>
+    <td>Get the health status of up to 500 Cloud SIEM detection rules, in the order of the<br />requested rule IDs. A rule without health data is returned with the status `UNSUPPORTED`.</td>
 </tr>
 </tbody>
 </table>
@@ -190,7 +190,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_security_monitoring_rule_health">
 
-Get the health detail of a Cloud SIEM detection rule, including the presence of each&lt;br /&gt;field the rule's queries rely on. The status reflects any `MUTED` or `ACK` hygiene&lt;br /&gt;action recorded on the rule.
+Get the health detail of a Cloud SIEM detection rule, including the presence of each<br />field the rule's queries rely on. The status reflects any `MUTED` or `ACK` hygiene<br />action recorded on the rule.
 
 ```sql
 SELECT
@@ -206,7 +206,7 @@ AND include_field_gates = '{{ include_field_gates }}'
 </TabItem>
 <TabItem value="list_security_monitoring_rule_health">
 
-List the health status of your organization's Cloud SIEM detection rules. The status&lt;br /&gt;reflects any `MUTED` or `ACK` hygiene action recorded on the rule.
+List the health status of your organization's Cloud SIEM detection rules. The status<br />reflects any `MUTED` or `ACK` hygiene action recorded on the rule.
 
 ```sql
 SELECT
@@ -233,7 +233,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="batch_get_security_monitoring_rule_health">
 
-Get the health status of up to 500 Cloud SIEM detection rules, in the order of the&lt;br /&gt;requested rule IDs. A rule without health data is returned with the status `UNSUPPORTED`.
+Get the health status of up to 500 Cloud SIEM detection rules, in the order of the<br />requested rule IDs. A rule without health data is returned with the status `UNSUPPORTED`.
 
 ```sql
 EXEC datadog.security.monitoring_rule_health.batch_get_security_monitoring_rule_health 

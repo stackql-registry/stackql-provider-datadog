@@ -123,28 +123,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Get the details of a default inbox rule by ID.&lt;br /&gt;Datadog manages default inbox rules. Their name, rule, and action are&lt;br /&gt;read-only, and each organization can change only whether they are enabled.</td>
+    <td>Get the details of a default inbox rule by ID.<br />Datadog manages default inbox rules. Their name, rule, and action are<br />read-only, and each organization can change only whether they are enabled.</td>
 </tr>
 <tr>
     <td><a href="#list_security_findings_automation_default_inbox_rules"><CopyableCode code="list_security_findings_automation_default_inbox_rules" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get all default inbox rules for the current organization.&lt;br /&gt;Datadog manages default inbox rules. Their name, rule, and action are&lt;br /&gt;read-only, and each organization can change only whether they are enabled.</td>
+    <td>Get all default inbox rules for the current organization.<br />Datadog manages default inbox rules. Their name, rule, and action are<br />read-only, and each organization can change only whether they are enabled.</td>
 </tr>
 <tr>
     <td><a href="#disable_security_findings_automation_default_inbox_rule"><CopyableCode code="disable_security_findings_automation_default_inbox_rule" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Disable a default inbox rule for the current organization.&lt;br /&gt;A disabled default rule stops adding the findings that match its `rule` to the Security&lt;br /&gt;Inbox, and Datadog removes findings it added from the inbox unless another inbox rule matches them.&lt;br /&gt;Disable a default rule when it doesn't fit how your organization reviews findings. To add your own&lt;br /&gt;rules, use `CreateSecurityFindingsAutomationInboxRule`. Only `enabled`&lt;br /&gt;changes. Existing findings can take up to two hours to update. To turn it back on, use `EnableSecurityFindingsAutomationDefaultInboxRule`.</td>
+    <td>Disable a default inbox rule for the current organization.<br />A disabled default rule stops adding the findings that match its `rule` to the Security<br />Inbox, and Datadog removes findings it added from the inbox unless another inbox rule matches them.<br />Disable a default rule when it doesn't fit how your organization reviews findings. To add your own<br />rules, use `CreateSecurityFindingsAutomationInboxRule`. Only `enabled`<br />changes. Existing findings can take up to two hours to update. To turn it back on, use `EnableSecurityFindingsAutomationDefaultInboxRule`.</td>
 </tr>
 <tr>
     <td><a href="#enable_security_findings_automation_default_inbox_rule"><CopyableCode code="enable_security_findings_automation_default_inbox_rule" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Enable a default inbox rule for the current organization.&lt;br /&gt;An enabled default rule adds the findings that match its `rule` to the Security Inbox.&lt;br /&gt;Default rules are enabled unless the organization disabled them. Only `enabled` changes;&lt;br /&gt;the rule's `name`, `rule`, and `action` stay managed by Datadog. Existing findings can take up to two hours to update.&lt;br /&gt;To turn it off again, use&lt;br /&gt;`DisableSecurityFindingsAutomationDefaultInboxRule`.</td>
+    <td>Enable a default inbox rule for the current organization.<br />An enabled default rule adds the findings that match its `rule` to the Security Inbox.<br />Default rules are enabled unless the organization disabled them. Only `enabled` changes;<br />the rule's `name`, `rule`, and `action` stay managed by Datadog. Existing findings can take up to two hours to update.<br />To turn it off again, use<br />`DisableSecurityFindingsAutomationDefaultInboxRule`.</td>
 </tr>
 </tbody>
 </table>
@@ -186,7 +186,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_security_findings_automation_default_inbox_rule">
 
-Get the details of a default inbox rule by ID.&lt;br /&gt;Datadog manages default inbox rules. Their name, rule, and action are&lt;br /&gt;read-only, and each organization can change only whether they are enabled.
+Get the details of a default inbox rule by ID.<br />Datadog manages default inbox rules. Their name, rule, and action are<br />read-only, and each organization can change only whether they are enabled.
 
 ```sql
 SELECT
@@ -200,7 +200,7 @@ WHERE rule_id = '{{ rule_id }}' -- required
 </TabItem>
 <TabItem value="list_security_findings_automation_default_inbox_rules">
 
-Get all default inbox rules for the current organization.&lt;br /&gt;Datadog manages default inbox rules. Their name, rule, and action are&lt;br /&gt;read-only, and each organization can change only whether they are enabled.
+Get all default inbox rules for the current organization.<br />Datadog manages default inbox rules. Their name, rule, and action are<br />read-only, and each organization can change only whether they are enabled.
 
 ```sql
 SELECT
@@ -227,7 +227,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="disable_security_findings_automation_default_inbox_rule">
 
-Disable a default inbox rule for the current organization.&lt;br /&gt;A disabled default rule stops adding the findings that match its `rule` to the Security&lt;br /&gt;Inbox, and Datadog removes findings it added from the inbox unless another inbox rule matches them.&lt;br /&gt;Disable a default rule when it doesn't fit how your organization reviews findings. To add your own&lt;br /&gt;rules, use `CreateSecurityFindingsAutomationInboxRule`. Only `enabled`&lt;br /&gt;changes. Existing findings can take up to two hours to update. To turn it back on, use `EnableSecurityFindingsAutomationDefaultInboxRule`.
+Disable a default inbox rule for the current organization.<br />A disabled default rule stops adding the findings that match its `rule` to the Security<br />Inbox, and Datadog removes findings it added from the inbox unless another inbox rule matches them.<br />Disable a default rule when it doesn't fit how your organization reviews findings. To add your own<br />rules, use `CreateSecurityFindingsAutomationInboxRule`. Only `enabled`<br />changes. Existing findings can take up to two hours to update. To turn it back on, use `EnableSecurityFindingsAutomationDefaultInboxRule`.
 
 ```sql
 EXEC datadog.security.finding_automation_default_inbox_rules.disable_security_findings_automation_default_inbox_rule 
@@ -237,7 +237,7 @@ EXEC datadog.security.finding_automation_default_inbox_rules.disable_security_fi
 </TabItem>
 <TabItem value="enable_security_findings_automation_default_inbox_rule">
 
-Enable a default inbox rule for the current organization.&lt;br /&gt;An enabled default rule adds the findings that match its `rule` to the Security Inbox.&lt;br /&gt;Default rules are enabled unless the organization disabled them. Only `enabled` changes;&lt;br /&gt;the rule's `name`, `rule`, and `action` stay managed by Datadog. Existing findings can take up to two hours to update.&lt;br /&gt;To turn it off again, use&lt;br /&gt;`DisableSecurityFindingsAutomationDefaultInboxRule`.
+Enable a default inbox rule for the current organization.<br />An enabled default rule adds the findings that match its `rule` to the Security Inbox.<br />Default rules are enabled unless the organization disabled them. Only `enabled` changes;<br />the rule's `name`, `rule`, and `action` stay managed by Datadog. Existing findings can take up to two hours to update.<br />To turn it off again, use<br />`DisableSecurityFindingsAutomationDefaultInboxRule`.
 
 ```sql
 EXEC datadog.security.finding_automation_default_inbox_rules.enable_security_findings_automation_default_inbox_rule 

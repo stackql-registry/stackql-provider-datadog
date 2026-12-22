@@ -55,14 +55,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Adds insights to a work item. If the work item already has an insight with the same `type` and `resource_id`,&lt;br /&gt;that insight stays unchanged. Each request can include up to 100 insights, and each work item can hold up&lt;br /&gt;to 500.</td>
+    <td>Adds insights to a work item. If the work item already has an insight with the same `type` and `resource_id`,<br />that insight stays unchanged. Each request can include up to 100 insights, and each work item can hold up<br />to 500.</td>
 </tr>
 <tr>
     <td><a href="#remove_case_insights"><CopyableCode code="remove_case_insights" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a></td>
     <td></td>
-    <td>Removes insights from a work item. Each insight in the request matches on its `type` and `resource_id`, and the&lt;br /&gt;server ignores `ref`.</td>
+    <td>Removes insights from a work item. Each insight in the request matches on its `type` and `resource_id`, and the<br />server ignores `ref`.</td>
 </tr>
 </tbody>
 </table>
@@ -103,7 +103,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="add_case_insights">
 
-Adds insights to a work item. If the work item already has an insight with the same `type` and `resource_id`,&lt;br /&gt;that insight stays unchanged. Each request can include up to 100 insights, and each work item can hold up&lt;br /&gt;to 500.
+Adds insights to a work item. If the work item already has an insight with the same `type` and `resource_id`,<br />that insight stays unchanged. Each request can include up to 100 insights, and each work item can hold up<br />to 500.
 
 ```sql
 REPLACE datadog.service_management.case_insights
@@ -130,7 +130,7 @@ included;
 >
 <TabItem value="remove_case_insights">
 
-Removes insights from a work item. Each insight in the request matches on its `type` and `resource_id`, and the&lt;br /&gt;server ignores `ref`.
+Removes insights from a work item. Each insight in the request matches on its `type` and `resource_id`, and the<br />server ignores `ref`.
 
 ```sql
 DELETE FROM datadog.service_management.case_insights

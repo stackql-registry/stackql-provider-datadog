@@ -89,14 +89,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Retrieve the list of GitHub accounts (organizations or users) available to this Datadog organization&lt;br /&gt;through its GitHub App installation, along with each account's and repository's CI Visibility opt-in status.</td>
+    <td>Retrieve the list of GitHub accounts (organizations or users) available to this Datadog organization<br />through its GitHub App installation, along with each account's and repository's CI Visibility opt-in status.</td>
 </tr>
 <tr>
     <td><a href="#update_ciapp_git_hub_account"><CopyableCode code="update_ciapp_git_hub_account" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Enable or disable CI Visibility for a GitHub account, one of its repositories, or both in the same request.&lt;br /&gt;The account (and, optionally, repository) are identified by name. Account-level and repository-level&lt;br /&gt;changes are independent and may both be supplied in the same request. At least one of `enabled` or&lt;br /&gt;`repository.enabled` must be provided. If the account name matches installations on more than one host,&lt;br /&gt;`host` must be supplied to disambiguate, otherwise a 409 is returned. Returns a 404 if the CI Visibility&lt;br /&gt;GitHub integration is not enabled for this organization, or if the given account or repository cannot be&lt;br /&gt;found by name.</td>
+    <td>Enable or disable CI Visibility for a GitHub account, one of its repositories, or both in the same request.<br />The account (and, optionally, repository) are identified by name. Account-level and repository-level<br />changes are independent and may both be supplied in the same request. At least one of `enabled` or<br />`repository.enabled` must be provided. If the account name matches installations on more than one host,<br />`host` must be supplied to disambiguate, otherwise a 409 is returned. Returns a 404 if the CI Visibility<br />GitHub integration is not enabled for this organization, or if the given account or repository cannot be<br />found by name.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_ciapp_git_hub_accounts">
 
-Retrieve the list of GitHub accounts (organizations or users) available to this Datadog organization&lt;br /&gt;through its GitHub App installation, along with each account's and repository's CI Visibility opt-in status.
+Retrieve the list of GitHub accounts (organizations or users) available to this Datadog organization<br />through its GitHub App installation, along with each account's and repository's CI Visibility opt-in status.
 
 ```sql
 SELECT
@@ -156,7 +156,7 @@ FROM datadog.software_delivery.ci_github_accounts
 >
 <TabItem value="update_ciapp_git_hub_account">
 
-Enable or disable CI Visibility for a GitHub account, one of its repositories, or both in the same request.&lt;br /&gt;The account (and, optionally, repository) are identified by name. Account-level and repository-level&lt;br /&gt;changes are independent and may both be supplied in the same request. At least one of `enabled` or&lt;br /&gt;`repository.enabled` must be provided. If the account name matches installations on more than one host,&lt;br /&gt;`host` must be supplied to disambiguate, otherwise a 409 is returned. Returns a 404 if the CI Visibility&lt;br /&gt;GitHub integration is not enabled for this organization, or if the given account or repository cannot be&lt;br /&gt;found by name.
+Enable or disable CI Visibility for a GitHub account, one of its repositories, or both in the same request.<br />The account (and, optionally, repository) are identified by name. Account-level and repository-level<br />changes are independent and may both be supplied in the same request. At least one of `enabled` or<br />`repository.enabled` must be provided. If the account name matches installations on more than one host,<br />`host` must be supplied to disambiguate, otherwise a 409 is returned. Returns a 404 if the CI Visibility<br />GitHub integration is not enabled for this organization, or if the given account or repository cannot be<br />found by name.
 
 ```sql
 UPDATE datadog.software_delivery.ci_github_accounts

@@ -89,21 +89,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-queue_ids"><code>queue_ids</code></a></td>
-    <td>List annotation queues. Optionally filter by project ID or queue IDs. These parameters are mutually exclusive.&lt;br /&gt;If neither is provided, all queues in the organization are returned.</td>
+    <td>List annotation queues. Optionally filter by project ID or queue IDs. These parameters are mutually exclusive.<br />If neither is provided, all queues in the organization are returned.</td>
 </tr>
 <tr>
     <td><a href="#create_llmobs_annotation_queue"><CopyableCode code="create_llmobs_annotation_queue" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create an annotation queue. The `name` and `project_id` fields are required.&lt;br /&gt;An optional `annotation_schema` can be provided to define the labels for the queue.&lt;br /&gt;Optional access-control fields can restrict annotation access to reviewers or assignees.&lt;br /&gt;Fields such as `created_by`, `owned_by`, `created_at`, `modified_by`,&lt;br /&gt;and `modified_at` are inferred by the backend.</td>
+    <td>Create an annotation queue. The `name` and `project_id` fields are required.<br />An optional `annotation_schema` can be provided to define the labels for the queue.<br />Optional access-control fields can restrict annotation access to reviewers or assignees.<br />Fields such as `created_by`, `owned_by`, `created_at`, `modified_by`,<br />and `modified_at` are inferred by the backend.</td>
 </tr>
 <tr>
     <td><a href="#update_llmobs_annotation_queue"><CopyableCode code="update_llmobs_annotation_queue" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Partially update an annotation queue. The `name`, `description`,&lt;br /&gt;`annotation_schema`, `reviewer_emails`, `restrict_to_reviewers`, and&lt;br /&gt;`restrict_to_assignees` fields can be updated.</td>
+    <td>Partially update an annotation queue. The `name`, `description`,<br />`annotation_schema`, `reviewer_emails`, `restrict_to_reviewers`, and<br />`restrict_to_assignees` fields can be updated.</td>
 </tr>
 <tr>
     <td><a href="#delete_llmobs_annotation_queue"><CopyableCode code="delete_llmobs_annotation_queue" /></a></td>
@@ -161,7 +161,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_llmobs_annotation_queues">
 
-List annotation queues. Optionally filter by project ID or queue IDs. These parameters are mutually exclusive.&lt;br /&gt;If neither is provided, all queues in the organization are returned.
+List annotation queues. Optionally filter by project ID or queue IDs. These parameters are mutually exclusive.<br />If neither is provided, all queues in the organization are returned.
 
 ```sql
 SELECT
@@ -188,7 +188,7 @@ AND queue_ids = '{{ queue_ids }}'
 >
 <TabItem value="create_llmobs_annotation_queue">
 
-Create an annotation queue. The `name` and `project_id` fields are required.&lt;br /&gt;An optional `annotation_schema` can be provided to define the labels for the queue.&lt;br /&gt;Optional access-control fields can restrict annotation access to reviewers or assignees.&lt;br /&gt;Fields such as `created_by`, `owned_by`, `created_at`, `modified_by`,&lt;br /&gt;and `modified_at` are inferred by the backend.
+Create an annotation queue. The `name` and `project_id` fields are required.<br />An optional `annotation_schema` can be provided to define the labels for the queue.<br />Optional access-control fields can restrict annotation access to reviewers or assignees.<br />Fields such as `created_by`, `owned_by`, `created_at`, `modified_by`,<br />and `modified_at` are inferred by the backend.
 
 ```sql
 INSERT INTO datadog.llm_observability.annotation_queues (
@@ -249,7 +249,7 @@ data
 >
 <TabItem value="update_llmobs_annotation_queue">
 
-Partially update an annotation queue. The `name`, `description`,&lt;br /&gt;`annotation_schema`, `reviewer_emails`, `restrict_to_reviewers`, and&lt;br /&gt;`restrict_to_assignees` fields can be updated.
+Partially update an annotation queue. The `name`, `description`,<br />`annotation_schema`, `reviewer_emails`, `restrict_to_reviewers`, and<br />`restrict_to_assignees` fields can be updated.
 
 ```sql
 UPDATE datadog.llm_observability.annotation_queues

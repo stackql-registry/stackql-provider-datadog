@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Return, for each of the requested datasets, the list of detection rules that depend&lt;br /&gt;on it. Useful for understanding the impact of updating or deleting a dataset.</td>
+    <td>Return, for each of the requested datasets, the list of detection rules that depend<br />on it. Useful for understanding the impact of updating or deleting a dataset.</td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="batch_get_security_monitoring_dataset_dependencies">
 
-Return, for each of the requested datasets, the list of detection rules that depend&lt;br /&gt;on it. Useful for understanding the impact of updating or deleting a dataset.
+Return, for each of the requested datasets, the list of detection rules that depend<br />on it. Useful for understanding the impact of updating or deleting a dataset.
 
 ```sql
 INSERT INTO datadog.security.monitoring_dataset_dependencies (

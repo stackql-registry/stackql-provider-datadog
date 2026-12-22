@@ -133,14 +133,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new WAF exclusion filter with the given parameters.&lt;br /&gt;The server generates the exclusion filter ID; any `id` sent in the request is ignored.&lt;br /&gt;&lt;br /&gt;A request matched by an exclusion filter will be ignored by the Application Security WAF product.&lt;br /&gt;Go to https:​//app.datadoghq.com/security/appsec/passlist to review existing exclusion filters (also called passlist entries).</td>
+    <td>Create a new WAF exclusion filter with the given parameters.<br />The server generates the exclusion filter ID; any `id` sent in the request is ignored.<br /><br />A request matched by an exclusion filter will be ignored by the Application Security WAF product.<br />Go to https:​//app.datadoghq.com/security/appsec/passlist to review existing exclusion filters (also called passlist entries).</td>
 </tr>
 <tr>
     <td><a href="#update_application_security_waf_exclusion_filter"><CopyableCode code="update_application_security_waf_exclusion_filter" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-exclusion_filter_id"><code>exclusion_filter_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a specific WAF exclusion filter using its identifier.&lt;br /&gt;The request body replaces the whole exclusion filter: attributes left out are cleared, and the identifier&lt;br /&gt;in the path is used instead of `data.id`. The creation metadata is kept.&lt;br /&gt;Returns the exclusion filter object when the request is successful.</td>
+    <td>Update a specific WAF exclusion filter using its identifier.<br />The request body replaces the whole exclusion filter: attributes left out are cleared, and the identifier<br />in the path is used instead of `data.id`. The creation metadata is kept.<br />Returns the exclusion filter object when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#delete_application_security_waf_exclusion_filter"><CopyableCode code="delete_application_security_waf_exclusion_filter" /></a></td>
@@ -228,7 +228,7 @@ FROM datadog.remote_config.waf_exclusion_filters
 >
 <TabItem value="create_application_security_waf_exclusion_filter">
 
-Create a new WAF exclusion filter with the given parameters.&lt;br /&gt;The server generates the exclusion filter ID; any `id` sent in the request is ignored.&lt;br /&gt;&lt;br /&gt;A request matched by an exclusion filter will be ignored by the Application Security WAF product.&lt;br /&gt;Go to https:​//app.datadoghq.com/security/appsec/passlist to review existing exclusion filters (also called passlist entries).
+Create a new WAF exclusion filter with the given parameters.<br />The server generates the exclusion filter ID; any `id` sent in the request is ignored.<br /><br />A request matched by an exclusion filter will be ignored by the Application Security WAF product.<br />Go to https:​//app.datadoghq.com/security/appsec/passlist to review existing exclusion filters (also called passlist entries).
 
 ```sql
 INSERT INTO datadog.remote_config.waf_exclusion_filters (
@@ -300,7 +300,7 @@ data
 >
 <TabItem value="update_application_security_waf_exclusion_filter">
 
-Update a specific WAF exclusion filter using its identifier.&lt;br /&gt;The request body replaces the whole exclusion filter: attributes left out are cleared, and the identifier&lt;br /&gt;in the path is used instead of `data.id`. The creation metadata is kept.&lt;br /&gt;Returns the exclusion filter object when the request is successful.
+Update a specific WAF exclusion filter using its identifier.<br />The request body replaces the whole exclusion filter: attributes left out are cleared, and the identifier<br />in the path is used instead of `data.id`. The creation metadata is kept.<br />Returns the exclusion filter object when the request is successful.
 
 ```sql
 REPLACE datadog.remote_config.waf_exclusion_filters

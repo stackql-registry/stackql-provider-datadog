@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a></td>
     <td></td>
-    <td>Get the list of API multistep tests that include a given subtest,&lt;br /&gt;along with their monitor status.</td>
+    <td>Get the list of API multistep tests that include a given subtest,<br />along with their monitor status.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_api_multistep_subtest_parents">
 
-Get the list of API multistep tests that include a given subtest,&lt;br /&gt;along with their monitor status.
+Get the list of API multistep tests that include a given subtest,<br />along with their monitor status.
 
 ```sql
 SELECT

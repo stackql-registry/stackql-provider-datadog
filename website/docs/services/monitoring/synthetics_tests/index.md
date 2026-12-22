@@ -218,14 +218,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-page_number"><code>page_number</code></a></td>
-    <td>Get the list of all Synthetic tests. To use query filters or get monitor-health metadata, use&lt;br /&gt;the Search Synthetic tests with filters endpoint.</td>
+    <td>Get the list of all Synthetic tests. To use query filters or get monitor-health metadata, use<br />the Search Synthetic tests with filters endpoint.</td>
 </tr>
 <tr>
     <td><a href="#patch_test"><CopyableCode code="patch_test" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a></td>
     <td></td>
-    <td>Update and return a saved Synthetic test using JSON Patch.&lt;br /&gt;Send a `data` array of operations. Each operation requires `op` and&lt;br /&gt;`path`. Use `add`, `remove`, `replace`, or `test`.&lt;br /&gt;&lt;br /&gt;In patch paths, use field names exactly as they appear in the API JSON,&lt;br /&gt;even when the SDK uses a different name. For example, use&lt;br /&gt;`/options/tick_every` for the run interval, even if the SDK exposes it&lt;br /&gt;as `tickEvery`. Use `/config/configVariables` for a Synthetic API test's&lt;br /&gt;variables.&lt;br /&gt;&lt;br /&gt;To pause or resume scheduled runs without changing other fields, use the&lt;br /&gt;Pause or start a test endpoint. To change the run interval and resume&lt;br /&gt;scheduled runs in one request, replace `/options/tick_every` and set&lt;br /&gt;`/status` to `live` in the same `data` array.&lt;br /&gt;&lt;br /&gt;Before editing an assertion or step by array index, retrieve the current&lt;br /&gt;test configuration to identify the entry you want to change.</td>
+    <td>Update and return a saved Synthetic test using JSON Patch.<br />Send a `data` array of operations. Each operation requires `op` and<br />`path`. Use `add`, `remove`, `replace`, or `test`.<br /><br />In patch paths, use field names exactly as they appear in the API JSON,<br />even when the SDK uses a different name. For example, use<br />`/options/tick_every` for the run interval, even if the SDK exposes it<br />as `tickEvery`. Use `/config/configVariables` for a Synthetic API test's<br />variables.<br /><br />To pause or resume scheduled runs without changing other fields, use the<br />Pause or start a test endpoint. To change the run interval and resume<br />scheduled runs in one request, replace `/options/tick_every` and set<br />`/status` to `live` in the same `data` array.<br /><br />Before editing an assertion or step by array index, retrieve the current<br />test configuration to identify the entry you want to change.</td>
 </tr>
 <tr>
     <td><a href="#delete_synthetics_tests"><CopyableCode code="delete_synthetics_tests" /></a></td>
@@ -246,21 +246,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-tests"><code>tests</code></a></td>
     <td></td>
-    <td>Trigger on-demand runs for one or more saved Synthetic tests by public ID.&lt;br /&gt;Without overrides, each test runs with its saved configuration.&lt;br /&gt;To trigger runs from CI, use the Trigger tests from CI/CD pipelines endpoint.&lt;br /&gt;&lt;br /&gt;The response returns run IDs in `results&#91;&#93;.result_id`. A test can return&lt;br /&gt;more than one run ID. Use the Poll for test results endpoint to check&lt;br /&gt;whether each run passed or failed.</td>
+    <td>Trigger on-demand runs for one or more saved Synthetic tests by public ID.<br />Without overrides, each test runs with its saved configuration.<br />To trigger runs from CI, use the Trigger tests from CI/CD pipelines endpoint.<br /><br />The response returns run IDs in `results&#91;&#93;.result_id`. A test can return<br />more than one run ID. Use the Poll for test results endpoint to check<br />whether each run passed or failed.</td>
 </tr>
 <tr>
     <td><a href="#trigger_citests"><CopyableCode code="trigger_citests" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>Trigger Synthetic tests from a CI/CD pipeline. For on-demand runs outside&lt;br /&gt;CI/CD, use the Trigger Synthetic tests endpoint.&lt;br /&gt;&lt;br /&gt;Pass the run IDs in `results&#91;&#93;.result_id` to the Poll for test results&lt;br /&gt;endpoint to check whether each run passed or failed.</td>
+    <td>Trigger Synthetic tests from a CI/CD pipeline. For on-demand runs outside<br />CI/CD, use the Trigger Synthetic tests endpoint.<br /><br />Pass the run IDs in `results&#91;&#93;.result_id` to the Poll for test results<br />endpoint to check whether each run passed or failed.</td>
 </tr>
 <tr>
     <td><a href="#update_test_pause_status"><CopyableCode code="update_test_pause_status" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a></td>
     <td></td>
-    <td>Change whether a saved Synthetic test runs on a schedule. Set `new_status`&lt;br /&gt;to `live` to enable scheduled runs or `paused` to stop them. To start an&lt;br /&gt;on-demand run without changing the schedule, use the Trigger Synthetic&lt;br /&gt;tests endpoint.</td>
+    <td>Change whether a saved Synthetic test runs on a schedule. Set `new_status`<br />to `live` to enable scheduled runs or `paused` to stop them. To start an<br />on-demand run without changing the schedule, use the Trigger Synthetic<br />tests endpoint.</td>
 </tr>
 </tbody>
 </table>
@@ -335,7 +335,7 @@ WHERE public_id = '{{ public_id }}' -- required
 </TabItem>
 <TabItem value="list_tests">
 
-Get the list of all Synthetic tests. To use query filters or get monitor-health metadata, use&lt;br /&gt;the Search Synthetic tests with filters endpoint.
+Get the list of all Synthetic tests. To use query filters or get monitor-health metadata, use<br />the Search Synthetic tests with filters endpoint.
 
 ```sql
 SELECT
@@ -370,7 +370,7 @@ AND page_number = '{{ page_number }}'
 >
 <TabItem value="patch_test">
 
-Update and return a saved Synthetic test using JSON Patch.&lt;br /&gt;Send a `data` array of operations. Each operation requires `op` and&lt;br /&gt;`path`. Use `add`, `remove`, `replace`, or `test`.&lt;br /&gt;&lt;br /&gt;In patch paths, use field names exactly as they appear in the API JSON,&lt;br /&gt;even when the SDK uses a different name. For example, use&lt;br /&gt;`/options/tick_every` for the run interval, even if the SDK exposes it&lt;br /&gt;as `tickEvery`. Use `/config/configVariables` for a Synthetic API test's&lt;br /&gt;variables.&lt;br /&gt;&lt;br /&gt;To pause or resume scheduled runs without changing other fields, use the&lt;br /&gt;Pause or start a test endpoint. To change the run interval and resume&lt;br /&gt;scheduled runs in one request, replace `/options/tick_every` and set&lt;br /&gt;`/status` to `live` in the same `data` array.&lt;br /&gt;&lt;br /&gt;Before editing an assertion or step by array index, retrieve the current&lt;br /&gt;test configuration to identify the entry you want to change.
+Update and return a saved Synthetic test using JSON Patch.<br />Send a `data` array of operations. Each operation requires `op` and<br />`path`. Use `add`, `remove`, `replace`, or `test`.<br /><br />In patch paths, use field names exactly as they appear in the API JSON,<br />even when the SDK uses a different name. For example, use<br />`/options/tick_every` for the run interval, even if the SDK exposes it<br />as `tickEvery`. Use `/config/configVariables` for a Synthetic API test's<br />variables.<br /><br />To pause or resume scheduled runs without changing other fields, use the<br />Pause or start a test endpoint. To change the run interval and resume<br />scheduled runs in one request, replace `/options/tick_every` and set<br />`/status` to `live` in the same `data` array.<br /><br />Before editing an assertion or step by array index, retrieve the current<br />test configuration to identify the entry you want to change.
 
 ```sql
 UPDATE datadog.monitoring.synthetics_tests
@@ -440,7 +440,7 @@ EXEC datadog.monitoring.synthetics_tests.delete_tests
 </TabItem>
 <TabItem value="trigger_tests">
 
-Trigger on-demand runs for one or more saved Synthetic tests by public ID.&lt;br /&gt;Without overrides, each test runs with its saved configuration.&lt;br /&gt;To trigger runs from CI, use the Trigger tests from CI/CD pipelines endpoint.&lt;br /&gt;&lt;br /&gt;The response returns run IDs in `results&#91;&#93;.result_id`. A test can return&lt;br /&gt;more than one run ID. Use the Poll for test results endpoint to check&lt;br /&gt;whether each run passed or failed.
+Trigger on-demand runs for one or more saved Synthetic tests by public ID.<br />Without overrides, each test runs with its saved configuration.<br />To trigger runs from CI, use the Trigger tests from CI/CD pipelines endpoint.<br /><br />The response returns run IDs in `results&#91;&#93;.result_id`. A test can return<br />more than one run ID. Use the Poll for test results endpoint to check<br />whether each run passed or failed.
 
 ```sql
 EXEC datadog.monitoring.synthetics_tests.trigger_tests 
@@ -453,7 +453,7 @@ EXEC datadog.monitoring.synthetics_tests.trigger_tests
 </TabItem>
 <TabItem value="trigger_citests">
 
-Trigger Synthetic tests from a CI/CD pipeline. For on-demand runs outside&lt;br /&gt;CI/CD, use the Trigger Synthetic tests endpoint.&lt;br /&gt;&lt;br /&gt;Pass the run IDs in `results&#91;&#93;.result_id` to the Poll for test results&lt;br /&gt;endpoint to check whether each run passed or failed.
+Trigger Synthetic tests from a CI/CD pipeline. For on-demand runs outside<br />CI/CD, use the Trigger Synthetic tests endpoint.<br /><br />Pass the run IDs in `results&#91;&#93;.result_id` to the Poll for test results<br />endpoint to check whether each run passed or failed.
 
 ```sql
 EXEC datadog.monitoring.synthetics_tests.trigger_citests 
@@ -466,7 +466,7 @@ EXEC datadog.monitoring.synthetics_tests.trigger_citests
 </TabItem>
 <TabItem value="update_test_pause_status">
 
-Change whether a saved Synthetic test runs on a schedule. Set `new_status`&lt;br /&gt;to `live` to enable scheduled runs or `paused` to stop them. To start an&lt;br /&gt;on-demand run without changing the schedule, use the Trigger Synthetic&lt;br /&gt;tests endpoint.
+Change whether a saved Synthetic test runs on a schedule. Set `new_status`<br />to `live` to enable scheduled runs or `paused` to stop them. To start an<br />on-demand run without changing the schedule, use the Trigger Synthetic<br />tests endpoint.
 
 ```sql
 EXEC datadog.monitoring.synthetics_tests.update_test_pause_status 

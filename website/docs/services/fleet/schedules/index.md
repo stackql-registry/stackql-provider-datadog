@@ -126,35 +126,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Retrieve all upgrade schedules for the organization.&lt;br /&gt;&lt;br /&gt;Schedules automate package upgrades by defining maintenance windows and recurrence rules.&lt;br /&gt;Each schedule automatically creates deployments based on its configuration.</td>
+    <td>Retrieve all upgrade schedules for the organization.<br /><br />Schedules automate package upgrades by defining maintenance windows and recurrence rules.<br />Each schedule automatically creates deployments based on its configuration.</td>
 </tr>
 <tr>
     <td><a href="#create_fleet_schedule"><CopyableCode code="create_fleet_schedule" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new schedule for automated package upgrades.&lt;br /&gt;&lt;br /&gt;Schedules define when and how often to automatically deploy package upgrades to a fleet&lt;br /&gt;of hosts. Each schedule includes:&lt;br /&gt;- A filter query to select target hosts&lt;br /&gt;- A recurrence rule defining maintenance windows&lt;br /&gt;- A version strategy (e.g., always latest, or N versions behind latest)&lt;br /&gt;&lt;br /&gt;When the schedule triggers during a maintenance window, it automatically creates a&lt;br /&gt;deployment that upgrades the Datadog Agent to the specified version on all matching hosts.</td>
+    <td>Create a new schedule for automated package upgrades.<br /><br />Schedules define when and how often to automatically deploy package upgrades to a fleet<br />of hosts. Each schedule includes:<br />- A filter query to select target hosts<br />- A recurrence rule defining maintenance windows<br />- A version strategy (e.g., always latest, or N versions behind latest)<br /><br />When the schedule triggers during a maintenance window, it automatically creates a<br />deployment that upgrades the Datadog Agent to the specified version on all matching hosts.</td>
 </tr>
 <tr>
     <td><a href="#update_fleet_schedule"><CopyableCode code="update_fleet_schedule" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Partially update a schedule by providing only the fields you want to change.&lt;br /&gt;&lt;br /&gt;This endpoint allows you to modify specific attributes of a schedule without&lt;br /&gt;affecting other fields. Common use cases include:&lt;br /&gt;- Changing the schedule status between active and inactive&lt;br /&gt;- Updating the maintenance window times&lt;br /&gt;- Modifying the filter query to target different hosts&lt;br /&gt;- Adjusting the version strategy&lt;br /&gt;&lt;br /&gt;Only include the fields you want to update in the request body. All fields&lt;br /&gt;are optional in a PATCH request.</td>
+    <td>Partially update a schedule by providing only the fields you want to change.<br /><br />This endpoint allows you to modify specific attributes of a schedule without<br />affecting other fields. Common use cases include:<br />- Changing the schedule status between active and inactive<br />- Updating the maintenance window times<br />- Modifying the filter query to target different hosts<br />- Adjusting the version strategy<br /><br />Only include the fields you want to update in the request body. All fields<br />are optional in a PATCH request.</td>
 </tr>
 <tr>
     <td><a href="#delete_fleet_schedule"><CopyableCode code="delete_fleet_schedule" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete a schedule permanently.&lt;br /&gt;&lt;br /&gt;When you delete a schedule:&lt;br /&gt;- The schedule is permanently removed and will no longer create deployments&lt;br /&gt;- Any deployments already created by this schedule are not affected&lt;br /&gt;- This action cannot be undone&lt;br /&gt;&lt;br /&gt;If you want to temporarily stop a schedule from creating deployments, consider&lt;br /&gt;updating its status to "inactive" instead of deleting it.</td>
+    <td>Delete a schedule permanently.<br /><br />When you delete a schedule:<br />- The schedule is permanently removed and will no longer create deployments<br />- Any deployments already created by this schedule are not affected<br />- This action cannot be undone<br /><br />If you want to temporarily stop a schedule from creating deployments, consider<br />updating its status to "inactive" instead of deleting it.</td>
 </tr>
 <tr>
     <td><a href="#trigger_fleet_schedule"><CopyableCode code="trigger_fleet_schedule" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Manually trigger a schedule to immediately create and start a deployment.&lt;br /&gt;&lt;br /&gt;This endpoint allows you to manually initiate a deployment using the schedule's&lt;br /&gt;configuration, without waiting for the next scheduled maintenance window. This is&lt;br /&gt;useful for:&lt;br /&gt;- Testing a schedule before it runs automatically&lt;br /&gt;- Performing an emergency update outside the regular maintenance window&lt;br /&gt;- Creating an ad-hoc deployment with the same settings as a schedule&lt;br /&gt;&lt;br /&gt;The deployment is created immediately with:&lt;br /&gt;- The same filter query as the schedule&lt;br /&gt;- The package version determined by the schedule's version strategy&lt;br /&gt;- All matching hosts as targets&lt;br /&gt;&lt;br /&gt;The manually triggered deployment is independent of the schedule and does not&lt;br /&gt;affect the schedule's normal recurrence pattern.</td>
+    <td>Manually trigger a schedule to immediately create and start a deployment.<br /><br />This endpoint allows you to manually initiate a deployment using the schedule's<br />configuration, without waiting for the next scheduled maintenance window. This is<br />useful for:<br />- Testing a schedule before it runs automatically<br />- Performing an emergency update outside the regular maintenance window<br />- Creating an ad-hoc deployment with the same settings as a schedule<br /><br />The deployment is created immediately with:<br />- The same filter query as the schedule<br />- The package version determined by the schedule's version strategy<br />- All matching hosts as targets<br /><br />The manually triggered deployment is independent of the schedule and does not<br />affect the schedule's normal recurrence pattern.</td>
 </tr>
 </tbody>
 </table>
@@ -210,7 +210,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list_fleet_schedules_v2">
 
-Retrieve all upgrade schedules for the organization.&lt;br /&gt;&lt;br /&gt;Schedules automate package upgrades by defining maintenance windows and recurrence rules.&lt;br /&gt;Each schedule automatically creates deployments based on its configuration.
+Retrieve all upgrade schedules for the organization.<br /><br />Schedules automate package upgrades by defining maintenance windows and recurrence rules.<br />Each schedule automatically creates deployments based on its configuration.
 
 ```sql
 SELECT
@@ -235,7 +235,7 @@ FROM datadog.fleet.schedules
 >
 <TabItem value="create_fleet_schedule">
 
-Create a new schedule for automated package upgrades.&lt;br /&gt;&lt;br /&gt;Schedules define when and how often to automatically deploy package upgrades to a fleet&lt;br /&gt;of hosts. Each schedule includes:&lt;br /&gt;- A filter query to select target hosts&lt;br /&gt;- A recurrence rule defining maintenance windows&lt;br /&gt;- A version strategy (e.g., always latest, or N versions behind latest)&lt;br /&gt;&lt;br /&gt;When the schedule triggers during a maintenance window, it automatically creates a&lt;br /&gt;deployment that upgrades the Datadog Agent to the specified version on all matching hosts.
+Create a new schedule for automated package upgrades.<br /><br />Schedules define when and how often to automatically deploy package upgrades to a fleet<br />of hosts. Each schedule includes:<br />- A filter query to select target hosts<br />- A recurrence rule defining maintenance windows<br />- A version strategy (e.g., always latest, or N versions behind latest)<br /><br />When the schedule triggers during a maintenance window, it automatically creates a<br />deployment that upgrades the Datadog Agent to the specified version on all matching hosts.
 
 ```sql
 INSERT INTO datadog.fleet.schedules (
@@ -285,7 +285,7 @@ data
 >
 <TabItem value="update_fleet_schedule">
 
-Partially update a schedule by providing only the fields you want to change.&lt;br /&gt;&lt;br /&gt;This endpoint allows you to modify specific attributes of a schedule without&lt;br /&gt;affecting other fields. Common use cases include:&lt;br /&gt;- Changing the schedule status between active and inactive&lt;br /&gt;- Updating the maintenance window times&lt;br /&gt;- Modifying the filter query to target different hosts&lt;br /&gt;- Adjusting the version strategy&lt;br /&gt;&lt;br /&gt;Only include the fields you want to update in the request body. All fields&lt;br /&gt;are optional in a PATCH request.
+Partially update a schedule by providing only the fields you want to change.<br /><br />This endpoint allows you to modify specific attributes of a schedule without<br />affecting other fields. Common use cases include:<br />- Changing the schedule status between active and inactive<br />- Updating the maintenance window times<br />- Modifying the filter query to target different hosts<br />- Adjusting the version strategy<br /><br />Only include the fields you want to update in the request body. All fields<br />are optional in a PATCH request.
 
 ```sql
 UPDATE datadog.fleet.schedules
@@ -311,7 +311,7 @@ data;
 >
 <TabItem value="delete_fleet_schedule">
 
-Delete a schedule permanently.&lt;br /&gt;&lt;br /&gt;When you delete a schedule:&lt;br /&gt;- The schedule is permanently removed and will no longer create deployments&lt;br /&gt;- Any deployments already created by this schedule are not affected&lt;br /&gt;- This action cannot be undone&lt;br /&gt;&lt;br /&gt;If you want to temporarily stop a schedule from creating deployments, consider&lt;br /&gt;updating its status to "inactive" instead of deleting it.
+Delete a schedule permanently.<br /><br />When you delete a schedule:<br />- The schedule is permanently removed and will no longer create deployments<br />- Any deployments already created by this schedule are not affected<br />- This action cannot be undone<br /><br />If you want to temporarily stop a schedule from creating deployments, consider<br />updating its status to "inactive" instead of deleting it.
 
 ```sql
 DELETE FROM datadog.fleet.schedules
@@ -334,7 +334,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="trigger_fleet_schedule">
 
-Manually trigger a schedule to immediately create and start a deployment.&lt;br /&gt;&lt;br /&gt;This endpoint allows you to manually initiate a deployment using the schedule's&lt;br /&gt;configuration, without waiting for the next scheduled maintenance window. This is&lt;br /&gt;useful for:&lt;br /&gt;- Testing a schedule before it runs automatically&lt;br /&gt;- Performing an emergency update outside the regular maintenance window&lt;br /&gt;- Creating an ad-hoc deployment with the same settings as a schedule&lt;br /&gt;&lt;br /&gt;The deployment is created immediately with:&lt;br /&gt;- The same filter query as the schedule&lt;br /&gt;- The package version determined by the schedule's version strategy&lt;br /&gt;- All matching hosts as targets&lt;br /&gt;&lt;br /&gt;The manually triggered deployment is independent of the schedule and does not&lt;br /&gt;affect the schedule's normal recurrence pattern.
+Manually trigger a schedule to immediately create and start a deployment.<br /><br />This endpoint allows you to manually initiate a deployment using the schedule's<br />configuration, without waiting for the next scheduled maintenance window. This is<br />useful for:<br />- Testing a schedule before it runs automatically<br />- Performing an emergency update outside the regular maintenance window<br />- Creating an ad-hoc deployment with the same settings as a schedule<br /><br />The deployment is created immediately with:<br />- The same filter query as the schedule<br />- The package version determined by the schedule's version strategy<br />- All matching hosts as targets<br /><br />The manually triggered deployment is independent of the schedule and does not<br />affect the schedule's normal recurrence pattern.
 
 ```sql
 EXEC datadog.fleet.schedules.trigger_fleet_schedule 

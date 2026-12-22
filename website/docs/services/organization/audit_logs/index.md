@@ -89,14 +89,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a></td>
-    <td>List endpoint returns events that match a Audit Logs search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest Audit Logs events.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination</td>
+    <td>List endpoint returns events that match a Audit Logs search query.<br />&#91;Results are paginated&#93;&#91;1&#93;.<br /><br />Use this endpoint to see your latest Audit Logs events.<br /><br />&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination</td>
 </tr>
 <tr>
     <td><a href="#search_audit_logs"><CopyableCode code="search_audit_logs" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>List endpoint returns Audit Logs events that match an Audit search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex Audit Logs events filtering and search.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination</td>
+    <td>List endpoint returns Audit Logs events that match an Audit search query.<br />&#91;Results are paginated&#93;&#91;1&#93;.<br /><br />Use this endpoint to build complex Audit Logs events filtering and search.<br /><br />&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination</td>
 </tr>
 </tbody>
 </table>
@@ -162,7 +162,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_audit_logs">
 
-List endpoint returns events that match a Audit Logs search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest Audit Logs events.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination
+List endpoint returns events that match a Audit Logs search query.<br />&#91;Results are paginated&#93;&#91;1&#93;.<br /><br />Use this endpoint to see your latest Audit Logs events.<br /><br />&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination
 
 ```sql
 SELECT
@@ -194,7 +194,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="search_audit_logs">
 
-List endpoint returns Audit Logs events that match an Audit search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex Audit Logs events filtering and search.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination
+List endpoint returns Audit Logs events that match an Audit search query.<br />&#91;Results are paginated&#93;&#91;1&#93;.<br /><br />Use this endpoint to build complex Audit Logs events filtering and search.<br /><br />&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination
 
 ```sql
 EXEC datadog.organization.audit_logs.search_audit_logs 

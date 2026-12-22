@@ -119,21 +119,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Retrieves the result of a deployment gate evaluation by its evaluation ID.&lt;br /&gt;If the evaluation is still in progress, `data.attributes.gate_status` will be `in_progress`;&lt;br /&gt;continue polling until it returns `pass` or `fail`.&lt;br /&gt;Polling every 10-20 seconds is recommended.&lt;br /&gt;The endpoint may return a 404 if called too soon after triggering; retry after a few seconds.</td>
+    <td>Retrieves the result of a deployment gate evaluation by its evaluation ID.<br />If the evaluation is still in progress, `data.attributes.gate_status` will be `in_progress`;<br />continue polling until it returns `pass` or `fail`.<br />Polling every 10-20 seconds is recommended.<br />The endpoint may return a 404 if called too soon after triggering; retry after a few seconds.</td>
 </tr>
 <tr>
     <td><a href="#list_deployment_gate_evaluations"><CopyableCode code="list_deployment_gate_evaluations" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a>, <a href="#parameter-filter[service]"><code>filter[service]</code></a>, <a href="#parameter-filter[env]"><code>filter[env]</code></a>, <a href="#parameter-filter[identifier]"><code>filter[identifier]</code></a>, <a href="#parameter-filter[status]"><code>filter[status]</code></a>, <a href="#parameter-filter[dry_run]"><code>filter[dry_run]</code></a>, <a href="#parameter-filter[evaluation_id]"><code>filter[evaluation_id]</code></a>, <a href="#parameter-filter[gate_id]"><code>filter[gate_id]</code></a>, <a href="#parameter-filter[version]"><code>filter[version]</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a></td>
-    <td>Returns deployment gate evaluations started in a maximum 30-day window (the default is the previous 24 hours).&lt;br /&gt;Results are ordered by start time, newest first.&lt;br /&gt;In-progress state is near-real-time and mutable. Finished state is eventually consistent.</td>
+    <td>Returns deployment gate evaluations started in a maximum 30-day window (the default is the previous 24 hours).<br />Results are ordered by start time, newest first.<br />In-progress state is near-real-time and mutable. Finished state is eventually consistent.</td>
 </tr>
 <tr>
     <td><a href="#trigger_deployment_gates_evaluation"><CopyableCode code="trigger_deployment_gates_evaluation" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Triggers an asynchronous deployment gate evaluation for the given service and environment.&lt;br /&gt;Returns an evaluation ID that can be used to poll for the result via the&lt;br /&gt;`GET /api/v2/deployments/gates/evaluation/&#123;id&#125;` endpoint.&lt;br /&gt;&lt;br /&gt;When the `configuration` attribute is provided, rules are evaluated inline from that configuration&lt;br /&gt;and no pre-configured gate is required. When `configuration` is omitted, rules are resolved from the&lt;br /&gt;gate pre-configured for the given service and environment through the Datadog UI, API, or Terraform.</td>
+    <td>Triggers an asynchronous deployment gate evaluation for the given service and environment.<br />Returns an evaluation ID that can be used to poll for the result via the<br />`GET /api/v2/deployments/gates/evaluation/&#123;id&#125;` endpoint.<br /><br />When the `configuration` attribute is provided, rules are evaluated inline from that configuration<br />and no pre-configured gate is required. When `configuration` is omitted, rules are resolved from the<br />gate pre-configured for the given service and environment through the Datadog UI, API, or Terraform.</td>
 </tr>
 </tbody>
 </table>
@@ -235,7 +235,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_deployment_gates_evaluation_result">
 
-Retrieves the result of a deployment gate evaluation by its evaluation ID.&lt;br /&gt;If the evaluation is still in progress, `data.attributes.gate_status` will be `in_progress`;&lt;br /&gt;continue polling until it returns `pass` or `fail`.&lt;br /&gt;Polling every 10-20 seconds is recommended.&lt;br /&gt;The endpoint may return a 404 if called too soon after triggering; retry after a few seconds.
+Retrieves the result of a deployment gate evaluation by its evaluation ID.<br />If the evaluation is still in progress, `data.attributes.gate_status` will be `in_progress`;<br />continue polling until it returns `pass` or `fail`.<br />Polling every 10-20 seconds is recommended.<br />The endpoint may return a 404 if called too soon after triggering; retry after a few seconds.
 
 ```sql
 SELECT
@@ -249,7 +249,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list_deployment_gate_evaluations">
 
-Returns deployment gate evaluations started in a maximum 30-day window (the default is the previous 24 hours).&lt;br /&gt;Results are ordered by start time, newest first.&lt;br /&gt;In-progress state is near-real-time and mutable. Finished state is eventually consistent.
+Returns deployment gate evaluations started in a maximum 30-day window (the default is the previous 24 hours).<br />Results are ordered by start time, newest first.<br />In-progress state is near-real-time and mutable. Finished state is eventually consistent.
 
 ```sql
 SELECT
@@ -287,7 +287,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="trigger_deployment_gates_evaluation">
 
-Triggers an asynchronous deployment gate evaluation for the given service and environment.&lt;br /&gt;Returns an evaluation ID that can be used to poll for the result via the&lt;br /&gt;`GET /api/v2/deployments/gates/evaluation/&#123;id&#125;` endpoint.&lt;br /&gt;&lt;br /&gt;When the `configuration` attribute is provided, rules are evaluated inline from that configuration&lt;br /&gt;and no pre-configured gate is required. When `configuration` is omitted, rules are resolved from the&lt;br /&gt;gate pre-configured for the given service and environment through the Datadog UI, API, or Terraform.
+Triggers an asynchronous deployment gate evaluation for the given service and environment.<br />Returns an evaluation ID that can be used to poll for the result via the<br />`GET /api/v2/deployments/gates/evaluation/&#123;id&#125;` endpoint.<br /><br />When the `configuration` attribute is provided, rules are evaluated inline from that configuration<br />and no pre-configured gate is required. When `configuration` is omitted, rules are resolved from the<br />gate pre-configured for the given service and environment through the Datadog UI, API, or Terraform.
 
 ```sql
 EXEC datadog.software_delivery.deployment_gate_evaluations.trigger_deployment_gates_evaluation 

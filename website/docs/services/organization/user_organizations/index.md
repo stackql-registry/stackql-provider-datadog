@@ -94,7 +94,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-user_id"><code>user_id</code></a></td>
     <td></td>
-    <td>Get a user organization. Returns the user information and all organizations&lt;br /&gt;joined by this user.</td>
+    <td>Get a user organization. Returns the user information and all organizations<br />joined by this user.</td>
 </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_user_organizations">
 
-Get a user organization. Returns the user information and all organizations&lt;br /&gt;joined by this user.
+Get a user organization. Returns the user information and all organizations<br />joined by this user.
 
 ```sql
 SELECT

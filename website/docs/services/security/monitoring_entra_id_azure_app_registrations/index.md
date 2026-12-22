@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the Azure App Registrations discovered for the organization and whether at least one of them has&lt;br /&gt;resource collection enabled, which is a prerequisite for activating the Entra ID entity context sync integration.&lt;br /&gt;&lt;br /&gt;This endpoint requires the `azure_configuration_read` permission and either the `siem_entities_read` or&lt;br /&gt;`siem_entities_admin` permission.</td>
+    <td>Get the Azure App Registrations discovered for the organization and whether at least one of them has<br />resource collection enabled, which is a prerequisite for activating the Entra ID entity context sync integration.<br /><br />This endpoint requires the `azure_configuration_read` permission and either the `siem_entities_read` or<br />`siem_entities_admin` permission.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_entra_id_azure_app_registrations">
 
-Get the Azure App Registrations discovered for the organization and whether at least one of them has&lt;br /&gt;resource collection enabled, which is a prerequisite for activating the Entra ID entity context sync integration.&lt;br /&gt;&lt;br /&gt;This endpoint requires the `azure_configuration_read` permission and either the `siem_entities_read` or&lt;br /&gt;`siem_entities_admin` permission.
+Get the Azure App Registrations discovered for the organization and whether at least one of them has<br />resource collection enabled, which is a prerequisite for activating the Entra ID entity context sync integration.<br /><br />This endpoint requires the `azure_configuration_read` permission and either the `siem_entities_read` or<br />`siem_entities_admin` permission.
 
 ```sql
 SELECT

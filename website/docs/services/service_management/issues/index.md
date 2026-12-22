@@ -94,14 +94,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-issue_id"><code>issue_id</code></a></td>
     <td><a href="#parameter-include"><code>include</code></a>, <a href="#parameter-filter[samples.biases]"><code>filter[samples.biases]</code></a></td>
-    <td>Retrieve the full details for a specific error tracking issue, including attributes and relationships.&lt;br /&gt;Returns 403 if the caller lacks the `error_tracking_read` permission or does not have access to the issue's data.</td>
+    <td>Retrieve the full details for a specific error tracking issue, including attributes and relationships.<br />Returns 403 if the caller lacks the `error_tracking_read` permission or does not have access to the issue's data.</td>
 </tr>
 <tr>
     <td><a href="#search_issues"><CopyableCode code="search_issues" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td><a href="#parameter-include"><code>include</code></a></td>
-    <td>Search issues endpoint allows you to programmatically search for issues within your organization. This endpoint returns a list of issues that match a given search query, following the event search syntax. The search results are limited to a maximum of 100 issues per issue state.&lt;br /&gt;Returns 400 if neither `track` nor `persona` is specified, or if a `team_ids` value does not match an existing team.</td>
+    <td>Search issues endpoint allows you to programmatically search for issues within your organization. This endpoint returns a list of issues that match a given search query, following the event search syntax. The search results are limited to a maximum of 100 issues per issue state.<br />Returns 400 if neither `track` nor `persona` is specified, or if a `team_ids` value does not match an existing team.</td>
 </tr>
 <tr>
     <td><a href="#update_issue_assignee"><CopyableCode code="update_issue_assignee" /></a></td>
@@ -166,7 +166,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_issue">
 
-Retrieve the full details for a specific error tracking issue, including attributes and relationships.&lt;br /&gt;Returns 403 if the caller lacks the `error_tracking_read` permission or does not have access to the issue's data.
+Retrieve the full details for a specific error tracking issue, including attributes and relationships.<br />Returns 403 if the caller lacks the `error_tracking_read` permission or does not have access to the issue's data.
 
 ```sql
 SELECT
@@ -195,7 +195,7 @@ AND filter[samples.biases] = '{{ filter[samples.biases] }}'
 >
 <TabItem value="search_issues">
 
-Search issues endpoint allows you to programmatically search for issues within your organization. This endpoint returns a list of issues that match a given search query, following the event search syntax. The search results are limited to a maximum of 100 issues per issue state.&lt;br /&gt;Returns 400 if neither `track` nor `persona` is specified, or if a `team_ids` value does not match an existing team.
+Search issues endpoint allows you to programmatically search for issues within your organization. This endpoint returns a list of issues that match a given search query, following the event search syntax. The search results are limited to a maximum of 100 issues per issue state.<br />Returns 400 if neither `track` nor `persona` is specified, or if a `team_ids` value does not match an existing team.
 
 ```sql
 INSERT INTO datadog.service_management.issues (

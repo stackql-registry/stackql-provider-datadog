@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-atomic:operations"><code>atomic:operations</code></a></td>
     <td></td>
-    <td>Add and remove teams ownership mappings for your organization in a single atomic request, following&lt;br /&gt;the JSON:API &#91;atomic operations extension&#93;(https:​//jsonapi.org/ext/atomic/).&lt;br /&gt;Operations are applied together: if any operation is invalid, none of the operations are applied.&lt;br /&gt;Add operations are processed before remove operations, so results may not appear in the same&lt;br /&gt;order as the request.</td>
+    <td>Add and remove teams ownership mappings for your organization in a single atomic request, following<br />the JSON:API &#91;atomic operations extension&#93;(https:​//jsonapi.org/ext/atomic/).<br />Operations are applied together: if any operation is invalid, none of the operations are applied.<br />Add operations are processed before remove operations, so results may not appear in the same<br />order as the request.</td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create_teams_ownership_mappings_batch">
 
-Add and remove teams ownership mappings for your organization in a single atomic request, following&lt;br /&gt;the JSON:API &#91;atomic operations extension&#93;(https:​//jsonapi.org/ext/atomic/).&lt;br /&gt;Operations are applied together: if any operation is invalid, none of the operations are applied.&lt;br /&gt;Add operations are processed before remove operations, so results may not appear in the same&lt;br /&gt;order as the request.
+Add and remove teams ownership mappings for your organization in a single atomic request, following<br />the JSON:API &#91;atomic operations extension&#93;(https:​//jsonapi.org/ext/atomic/).<br />Operations are applied together: if any operation is invalid, none of the operations are applied.<br />Add operations are processed before remove operations, so results may not appear in the same<br />order as the request.
 
 ```sql
 INSERT INTO datadog.digital_experience.rum_teams_ownership_mapping_operations (

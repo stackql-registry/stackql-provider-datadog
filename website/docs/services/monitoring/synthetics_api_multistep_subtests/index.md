@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a></td>
     <td></td>
-    <td>Get the list of API tests that can be added as subtests to a given API multistep test.&lt;br /&gt;The current test is excluded from the list since a test cannot be a subtest of itself.</td>
+    <td>Get the list of API tests that can be added as subtests to a given API multistep test.<br />The current test is excluded from the list since a test cannot be a subtest of itself.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_api_multistep_subtests">
 
-Get the list of API tests that can be added as subtests to a given API multistep test.&lt;br /&gt;The current test is excluded from the list since a test cannot be a subtest of itself.
+Get the list of API tests that can be added as subtests to a given API multistep test.<br />The current test is excluded from the list since a test cannot be a subtest of itself.
 
 ```sql
 SELECT

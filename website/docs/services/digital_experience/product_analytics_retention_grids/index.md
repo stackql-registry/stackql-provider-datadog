@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Compute a retention grid, showing how much of each cohort came back over each subsequent period.&lt;br /&gt;Rows are cohorts, columns are return periods, and each cell holds the count and rate of entities that returned.</td>
+    <td>Compute a retention grid, showing how much of each cohort came back over each subsequent period.<br />Rows are cohorts, columns are return periods, and each cell holds the count and rate of entities that returned.</td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="query_product_analytics_retention_grid">
 
-Compute a retention grid, showing how much of each cohort came back over each subsequent period.&lt;br /&gt;Rows are cohorts, columns are return periods, and each cell holds the count and rate of entities that returned.
+Compute a retention grid, showing how much of each cohort came back over each subsequent period.<br />Rows are cohorts, columns are return periods, and each cell holds the count and rate of entities that returned.
 
 ```sql
 INSERT INTO datadog.digital_experience.product_analytics_retention_grids (

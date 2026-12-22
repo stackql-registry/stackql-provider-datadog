@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-user_id"><code>user_id</code></a></td>
     <td></td>
-    <td>Get a user permission set. Returns a list of the user’s permissions&lt;br /&gt;granted by the associated user's roles.</td>
+    <td>Get a user permission set. Returns a list of the user’s permissions<br />granted by the associated user's roles.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_user_permissions">
 
-Get a user permission set. Returns a list of the user’s permissions&lt;br /&gt;granted by the associated user's roles.
+Get a user permission set. Returns a list of the user’s permissions<br />granted by the associated user's roles.
 
 ```sql
 SELECT

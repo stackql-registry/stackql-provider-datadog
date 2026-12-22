@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-resource_id"><code>resource_id</code></a>, <a href="#parameter-owner_type"><code>owner_type</code></a></td>
     <td><a href="#parameter-if-_none-_match"><code>if-_none-_match</code></a></td>
-    <td>Get the evidence versions backing the current ownership inference for a resource and owner type.&lt;br /&gt;&lt;br /&gt;This endpoint supports weak ETag caching. Pass the previously returned `ETag` value in the `If-None-Match` request header to receive a `304 Not Modified` response when the evidence has not changed.</td>
+    <td>Get the evidence versions backing the current ownership inference for a resource and owner type.<br /><br />This endpoint supports weak ETag caching. Pass the previously returned `ETag` value in the `If-None-Match` request header to receive a `304 Not Modified` response when the evidence has not changed.</td>
 </tr>
 </tbody>
 </table>
@@ -140,7 +140,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_ownership_evidence">
 
-Get the evidence versions backing the current ownership inference for a resource and owner type.&lt;br /&gt;&lt;br /&gt;This endpoint supports weak ETag caching. Pass the previously returned `ETag` value in the `If-None-Match` request header to receive a `304 Not Modified` response when the evidence has not changed.
+Get the evidence versions backing the current ownership inference for a resource and owner type.<br /><br />This endpoint supports weak ETag caching. Pass the previously returned `ETag` value in the `If-None-Match` request header to receive a `304 Not Modified` response when the evidence has not changed.
 
 ```sql
 SELECT

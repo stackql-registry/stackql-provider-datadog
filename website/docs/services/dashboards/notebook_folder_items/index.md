@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-folder_id"><code>folder_id</code></a></td>
     <td></td>
-    <td>List the visible notebooks and nested folders directly contained in a notebook folder. Expanded folder trees&lt;br /&gt;are not supported.</td>
+    <td>List the visible notebooks and nested folders directly contained in a notebook folder. Expanded folder trees<br />are not supported.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_folder_items">
 
-List the visible notebooks and nested folders directly contained in a notebook folder. Expanded folder trees&lt;br /&gt;are not supported.
+List the visible notebooks and nested folders directly contained in a notebook folder. Expanded folder trees<br />are not supported.
 
 ```sql
 SELECT

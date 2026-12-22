@@ -136,7 +136,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-text"><code>text</code></a>, <a href="#parameter-include_full_config"><code>include_full_config</code></a>, <a href="#parameter-facets_only"><code>facets_only</code></a>, <a href="#parameter-start"><code>start</code></a>, <a href="#parameter-count"><code>count</code></a>, <a href="#parameter-sort"><code>sort</code></a></td>
-    <td>Search for Synthetic tests that match the `text` query. The response includes monitor health, facet counts,&lt;br /&gt;and pagination metadata. `total` can report 10,000 even when more tests match.&lt;br /&gt;Do not treat that value as an exact total. Access restrictions can return fewer tests than `count`, or none.&lt;br /&gt;Increase `start` by `count` for each page.&lt;br /&gt;In TypeScript, response-level `total` and `facets`, and test-level `monitor_status`&lt;br /&gt;(known values: `OK`, `Alert`, `No Data`), are available through `additionalProperties`.</td>
+    <td>Search for Synthetic tests that match the `text` query. The response includes monitor health, facet counts,<br />and pagination metadata. `total` can report 10,000 even when more tests match.<br />Do not treat that value as an exact total. Access restrictions can return fewer tests than `count`, or none.<br />Increase `start` by `count` for each page.<br />In TypeScript, response-level `total` and `facets`, and test-level `monitor_status`<br />(known values: `OK`, `Alert`, `No Data`), are available through `additionalProperties`.</td>
 </tr>
 </tbody>
 </table>
@@ -202,7 +202,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="search_tests">
 
-Search for Synthetic tests that match the `text` query. The response includes monitor health, facet counts,&lt;br /&gt;and pagination metadata. `total` can report 10,000 even when more tests match.&lt;br /&gt;Do not treat that value as an exact total. Access restrictions can return fewer tests than `count`, or none.&lt;br /&gt;Increase `start` by `count` for each page.&lt;br /&gt;In TypeScript, response-level `total` and `facets`, and test-level `monitor_status`&lt;br /&gt;(known values: `OK`, `Alert`, `No Data`), are available through `additionalProperties`.
+Search for Synthetic tests that match the `text` query. The response includes monitor health, facet counts,<br />and pagination metadata. `total` can report 10,000 even when more tests match.<br />Do not treat that value as an exact total. Access restrictions can return fewer tests than `count`, or none.<br />Increase `start` by `count` for each page.<br />In TypeScript, response-level `total` and `facets`, and test-level `monitor_status`<br />(known values: `OK`, `Alert`, `No Data`), are available through `additionalProperties`.
 
 ```sql
 SELECT

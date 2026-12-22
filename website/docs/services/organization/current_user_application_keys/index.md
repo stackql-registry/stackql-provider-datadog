@@ -129,7 +129,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-app_key_id"><code>app_key_id</code></a></td>
     <td></td>
-    <td>Get an application key owned by current user.&lt;br /&gt;The `key` field is not returned for organizations in &#91;One-Time Read mode&#93;(https:​//docs.datadoghq.com/account_management/api-app-keys/#one-time-read-mode).</td>
+    <td>Get an application key owned by current user.<br />The `key` field is not returned for organizations in &#91;One-Time Read mode&#93;(https:​//docs.datadoghq.com/account_management/api-app-keys/#one-time-read-mode).</td>
 </tr>
 <tr>
     <td><a href="#list_current_user_application_keys"><CopyableCode code="list_current_user_application_keys" /></a></td>
@@ -150,7 +150,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-app_key_id"><code>app_key_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Edit an application key owned by current user.&lt;br /&gt;The `key` field is not returned for organizations in &#91;One-Time Read mode&#93;(https:​//docs.datadoghq.com/account_management/api-app-keys/#one-time-read-mode).</td>
+    <td>Edit an application key owned by current user.<br />The `key` field is not returned for organizations in &#91;One-Time Read mode&#93;(https:​//docs.datadoghq.com/account_management/api-app-keys/#one-time-read-mode).</td>
 </tr>
 <tr>
     <td><a href="#delete_current_user_application_key"><CopyableCode code="delete_current_user_application_key" /></a></td>
@@ -234,7 +234,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_current_user_application_key">
 
-Get an application key owned by current user.&lt;br /&gt;The `key` field is not returned for organizations in &#91;One-Time Read mode&#93;(https:​//docs.datadoghq.com/account_management/api-app-keys/#one-time-read-mode).
+Get an application key owned by current user.<br />The `key` field is not returned for organizations in &#91;One-Time Read mode&#93;(https:​//docs.datadoghq.com/account_management/api-app-keys/#one-time-read-mode).
 
 ```sql
 SELECT
@@ -326,7 +326,7 @@ included
 >
 <TabItem value="update_current_user_application_key">
 
-Edit an application key owned by current user.&lt;br /&gt;The `key` field is not returned for organizations in &#91;One-Time Read mode&#93;(https:​//docs.datadoghq.com/account_management/api-app-keys/#one-time-read-mode).
+Edit an application key owned by current user.<br />The `key` field is not returned for organizations in &#91;One-Time Read mode&#93;(https:​//docs.datadoghq.com/account_management/api-app-keys/#one-time-read-mode).
 
 ```sql
 UPDATE datadog.organization.current_user_application_keys

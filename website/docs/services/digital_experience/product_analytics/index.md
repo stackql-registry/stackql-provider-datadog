@@ -55,21 +55,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>List the individual event records matching an analytics query.&lt;br /&gt;Use `columns` to choose the attributes returned on each row, `sort` to order the rows,&lt;br /&gt;and `limit` to cap how many are returned.</td>
+    <td>List the individual event records matching an analytics query.<br />Use `columns` to choose the attributes returned on each row, `sort` to order the rows,<br />and `limit` to cap how many are returned.</td>
 </tr>
 <tr>
     <td><a href="#query_product_analytics_scalar"><CopyableCode code="query_product_analytics_scalar" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Compute scalar analytics results for Product Analytics data.&lt;br /&gt;Returns aggregated values (counts, averages, percentiles) optionally grouped by facets.</td>
+    <td>Compute scalar analytics results for Product Analytics data.<br />Returns aggregated values (counts, averages, percentiles) optionally grouped by facets.</td>
 </tr>
 <tr>
     <td><a href="#query_product_analytics_timeseries"><CopyableCode code="query_product_analytics_timeseries" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Compute timeseries analytics results for Product Analytics data.&lt;br /&gt;Returns time-bucketed values for charts and trend analysis.&lt;br /&gt;The `compute.interval` field (milliseconds) is required for time bucketing.</td>
+    <td>Compute timeseries analytics results for Product Analytics data.<br />Returns time-bucketed values for charts and trend analysis.<br />The `compute.interval` field (milliseconds) is required for time bucketing.</td>
 </tr>
 </tbody>
 </table>
@@ -109,7 +109,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="query_product_analytics_list">
 
-List the individual event records matching an analytics query.&lt;br /&gt;Use `columns` to choose the attributes returned on each row, `sort` to order the rows,&lt;br /&gt;and `limit` to cap how many are returned.
+List the individual event records matching an analytics query.<br />Use `columns` to choose the attributes returned on each row, `sort` to order the rows,<br />and `limit` to cap how many are returned.
 
 ```sql
 EXEC datadog.digital_experience.product_analytics.query_product_analytics_list 
@@ -122,7 +122,7 @@ EXEC datadog.digital_experience.product_analytics.query_product_analytics_list
 </TabItem>
 <TabItem value="query_product_analytics_scalar">
 
-Compute scalar analytics results for Product Analytics data.&lt;br /&gt;Returns aggregated values (counts, averages, percentiles) optionally grouped by facets.
+Compute scalar analytics results for Product Analytics data.<br />Returns aggregated values (counts, averages, percentiles) optionally grouped by facets.
 
 ```sql
 EXEC datadog.digital_experience.product_analytics.query_product_analytics_scalar 
@@ -135,7 +135,7 @@ EXEC datadog.digital_experience.product_analytics.query_product_analytics_scalar
 </TabItem>
 <TabItem value="query_product_analytics_timeseries">
 
-Compute timeseries analytics results for Product Analytics data.&lt;br /&gt;Returns time-bucketed values for charts and trend analysis.&lt;br /&gt;The `compute.interval` field (milliseconds) is required for time bucketing.
+Compute timeseries analytics results for Product Analytics data.<br />Returns time-bucketed values for charts and trend analysis.<br />The `compute.interval` field (milliseconds) is required for time bucketing.
 
 ```sql
 EXEC datadog.digital_experience.product_analytics.query_product_analytics_timeseries 

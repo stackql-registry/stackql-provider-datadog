@@ -124,7 +124,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-slo_id"><code>slo_id</code></a>, <a href="#parameter-from_ts"><code>from_ts</code></a>, <a href="#parameter-to_ts"><code>to_ts</code></a></td>
     <td><a href="#parameter-target"><code>target</code></a>, <a href="#parameter-apply_correction"><code>apply_correction</code></a></td>
-    <td>Get a specific SLO’s history, regardless of its SLO type.&lt;br /&gt;&lt;br /&gt;The detailed history data is structured according to the source data type.&lt;br /&gt;For example, metric data is included for event SLOs that use&lt;br /&gt;the metric source, and monitor SLO types include the monitor transition history.&lt;br /&gt;&lt;br /&gt;**Note:** There are different response formats for event based and time based SLOs.&lt;br /&gt;Examples of both are shown.</td>
+    <td>Get a specific SLO’s history, regardless of its SLO type.<br /><br />The detailed history data is structured according to the source data type.<br />For example, metric data is included for event SLOs that use<br />the metric source, and monitor SLO types include the monitor transition history.<br /><br />**Note:** There are different response formats for event based and time based SLOs.<br />Examples of both are shown.</td>
 </tr>
 </tbody>
 </table>
@@ -185,7 +185,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_slohistory">
 
-Get a specific SLO’s history, regardless of its SLO type.&lt;br /&gt;&lt;br /&gt;The detailed history data is structured according to the source data type.&lt;br /&gt;For example, metric data is included for event SLOs that use&lt;br /&gt;the metric source, and monitor SLO types include the monitor transition history.&lt;br /&gt;&lt;br /&gt;**Note:** There are different response formats for event based and time based SLOs.&lt;br /&gt;Examples of both are shown.
+Get a specific SLO’s history, regardless of its SLO type.<br /><br />The detailed history data is structured according to the source data type.<br />For example, metric data is included for event SLOs that use<br />the metric source, and monitor SLO types include the monitor transition history.<br /><br />**Note:** There are different response formats for event based and time based SLOs.<br />Examples of both are shown.
 
 ```sql
 SELECT

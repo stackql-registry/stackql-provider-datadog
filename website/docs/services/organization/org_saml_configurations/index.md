@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the SAML preferences for the current organization.&lt;br /&gt;&lt;br /&gt;Use this endpoint to set the just-in-time (JIT) provisioning domains and the default role&lt;br /&gt;assigned to just-in-time provisioned users.</td>
+    <td>Update the SAML preferences for the current organization.<br /><br />Use this endpoint to set the just-in-time (JIT) provisioning domains and the default role<br />assigned to just-in-time provisioned users.</td>
 </tr>
 </tbody>
 </table>
@@ -91,7 +91,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="update_org_saml_configurations">
 
-Update the SAML preferences for the current organization.&lt;br /&gt;&lt;br /&gt;Use this endpoint to set the just-in-time (JIT) provisioning domains and the default role&lt;br /&gt;assigned to just-in-time provisioned users.
+Update the SAML preferences for the current organization.<br /><br />Use this endpoint to set the just-in-time (JIT) provisioning domains and the default role<br />assigned to just-in-time provisioned users.
 
 ```sql
 UPDATE datadog.organization.org_saml_configurations

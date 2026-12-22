@@ -130,35 +130,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a></td>
-    <td>Get all mute rules for the current organization.&lt;br /&gt;A mute rule automatically mutes new and existing findings that match its `rule` (finding types and query),&lt;br /&gt;using the reason in its `action`. To mute or unmute specific findings by ID as a one-time action,&lt;br /&gt;use `MuteSecurityFindings` instead.&lt;br /&gt;The response lists rules in evaluation order: Datadog checks each finding against the mute&lt;br /&gt;rules in this order and applies the first one that matches. To change the order, use&lt;br /&gt;`ReorderSecurityFindingsAutomationMuteRules`.</td>
+    <td>Get all mute rules for the current organization.<br />A mute rule automatically mutes new and existing findings that match its `rule` (finding types and query),<br />using the reason in its `action`. To mute or unmute specific findings by ID as a one-time action,<br />use `MuteSecurityFindings` instead.<br />The response lists rules in evaluation order: Datadog checks each finding against the mute<br />rules in this order and applies the first one that matches. To change the order, use<br />`ReorderSecurityFindingsAutomationMuteRules`.</td>
 </tr>
 <tr>
     <td><a href="#create_security_findings_automation_mute_rule"><CopyableCode code="create_security_findings_automation_mute_rule" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a mute rule for the current organization.&lt;br /&gt;The rule mutes every finding that matches `rule.finding_types` and `rule.query`, with the&lt;br /&gt;reason in `action.reason`, until `action.expire_at` if set. It applies immediately to&lt;br /&gt;new findings; existing findings can take up to two hours to update. Use a rule to keep&lt;br /&gt;muting a class of findings, including ones detected later. To mute or unmute specific&lt;br /&gt;findings by ID as a one-time action, use `MuteSecurityFindings` instead. Mute rules don't change&lt;br /&gt;manually muted findings.&lt;br /&gt;Datadog adds the new rule to the end of the evaluation order. To move it, use&lt;br /&gt;`ReorderSecurityFindingsAutomationMuteRules`. An organization can have at most 1,000 mute rules;&lt;br /&gt;creating more fails with a `422` error.</td>
+    <td>Create a mute rule for the current organization.<br />The rule mutes every finding that matches `rule.finding_types` and `rule.query`, with the<br />reason in `action.reason`, until `action.expire_at` if set. It applies immediately to<br />new findings; existing findings can take up to two hours to update. Use a rule to keep<br />muting a class of findings, including ones detected later. To mute or unmute specific<br />findings by ID as a one-time action, use `MuteSecurityFindings` instead. Mute rules don't change<br />manually muted findings.<br />Datadog adds the new rule to the end of the evaluation order. To move it, use<br />`ReorderSecurityFindingsAutomationMuteRules`. An organization can have at most 1,000 mute rules;<br />creating more fails with a `422` error.</td>
 </tr>
 <tr>
     <td><a href="#update_security_findings_automation_mute_rule"><CopyableCode code="update_security_findings_automation_mute_rule" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a mute rule by ID.&lt;br /&gt;This request replaces the whole rule. Send every attribute you want to keep, because the API clears&lt;br /&gt;optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and&lt;br /&gt;its position in the evaluation order.</td>
+    <td>Update a mute rule by ID.<br />This request replaces the whole rule. Send every attribute you want to keep, because the API clears<br />optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and<br />its position in the evaluation order.</td>
 </tr>
 <tr>
     <td><a href="#delete_security_findings_automation_mute_rule"><CopyableCode code="delete_security_findings_automation_mute_rule" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Delete a mute rule by ID.&lt;br /&gt;Datadog unmutes findings that the rule muted, unless another mute rule matches them. Manually&lt;br /&gt;muted findings stay muted. Existing findings can take up to two hours to update.&lt;br /&gt;You can't restore a deleted rule. To stop a rule temporarily, update it with `enabled: false`&lt;br /&gt;instead. Disabling a rule has the same effect on findings as deleting it.</td>
+    <td>Delete a mute rule by ID.<br />Datadog unmutes findings that the rule muted, unless another mute rule matches them. Manually<br />muted findings stay muted. Existing findings can take up to two hours to update.<br />You can't restore a deleted rule. To stop a rule temporarily, update it with `enabled: false`<br />instead. Disabling a rule has the same effect on findings as deleting it.</td>
 </tr>
 <tr>
     <td><a href="#reorder_security_findings_automation_mute_rules"><CopyableCode code="reorder_security_findings_automation_mute_rules" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Set the order in which mute rules are evaluated for the current organization.&lt;br /&gt;Datadog checks each finding against the mute rules in this order and applies only the first rule that matches.&lt;br /&gt;The first item in `data` is evaluated first.&lt;br /&gt;`data` must list every mute rule exactly once, using the IDs that&lt;br /&gt;`ListSecurityFindingsAutomationMuteRules` returns. If a rule is missing, unknown, or listed twice, the&lt;br /&gt;request fails with a `422` error and the order doesn't change. Datadog adds rules created later&lt;br /&gt;to the end of the order.</td>
+    <td>Set the order in which mute rules are evaluated for the current organization.<br />Datadog checks each finding against the mute rules in this order and applies only the first rule that matches.<br />The first item in `data` is evaluated first.<br />`data` must list every mute rule exactly once, using the IDs that<br />`ListSecurityFindingsAutomationMuteRules` returns. If a rule is missing, unknown, or listed twice, the<br />request fails with a `422` error and the order doesn't change. Datadog adds rules created later<br />to the end of the order.</td>
 </tr>
 </tbody>
 </table>
@@ -224,7 +224,7 @@ WHERE rule_id = '{{ rule_id }}' -- required
 </TabItem>
 <TabItem value="list_security_findings_automation_mute_rules">
 
-Get all mute rules for the current organization.&lt;br /&gt;A mute rule automatically mutes new and existing findings that match its `rule` (finding types and query),&lt;br /&gt;using the reason in its `action`. To mute or unmute specific findings by ID as a one-time action,&lt;br /&gt;use `MuteSecurityFindings` instead.&lt;br /&gt;The response lists rules in evaluation order: Datadog checks each finding against the mute&lt;br /&gt;rules in this order and applies the first one that matches. To change the order, use&lt;br /&gt;`ReorderSecurityFindingsAutomationMuteRules`.
+Get all mute rules for the current organization.<br />A mute rule automatically mutes new and existing findings that match its `rule` (finding types and query),<br />using the reason in its `action`. To mute or unmute specific findings by ID as a one-time action,<br />use `MuteSecurityFindings` instead.<br />The response lists rules in evaluation order: Datadog checks each finding against the mute<br />rules in this order and applies the first one that matches. To change the order, use<br />`ReorderSecurityFindingsAutomationMuteRules`.
 
 ```sql
 SELECT
@@ -251,7 +251,7 @@ AND page[number] = '{{ page[number] }}'
 >
 <TabItem value="create_security_findings_automation_mute_rule">
 
-Create a mute rule for the current organization.&lt;br /&gt;The rule mutes every finding that matches `rule.finding_types` and `rule.query`, with the&lt;br /&gt;reason in `action.reason`, until `action.expire_at` if set. It applies immediately to&lt;br /&gt;new findings; existing findings can take up to two hours to update. Use a rule to keep&lt;br /&gt;muting a class of findings, including ones detected later. To mute or unmute specific&lt;br /&gt;findings by ID as a one-time action, use `MuteSecurityFindings` instead. Mute rules don't change&lt;br /&gt;manually muted findings.&lt;br /&gt;Datadog adds the new rule to the end of the evaluation order. To move it, use&lt;br /&gt;`ReorderSecurityFindingsAutomationMuteRules`. An organization can have at most 1,000 mute rules;&lt;br /&gt;creating more fails with a `422` error.
+Create a mute rule for the current organization.<br />The rule mutes every finding that matches `rule.finding_types` and `rule.query`, with the<br />reason in `action.reason`, until `action.expire_at` if set. It applies immediately to<br />new findings; existing findings can take up to two hours to update. Use a rule to keep<br />muting a class of findings, including ones detected later. To mute or unmute specific<br />findings by ID as a one-time action, use `MuteSecurityFindings` instead. Mute rules don't change<br />manually muted findings.<br />Datadog adds the new rule to the end of the evaluation order. To move it, use<br />`ReorderSecurityFindingsAutomationMuteRules`. An organization can have at most 1,000 mute rules;<br />creating more fails with a `422` error.
 
 ```sql
 INSERT INTO datadog.security.finding_automation_mute_rules (
@@ -301,7 +301,7 @@ data
 >
 <TabItem value="update_security_findings_automation_mute_rule">
 
-Update a mute rule by ID.&lt;br /&gt;This request replaces the whole rule. Send every attribute you want to keep, because the API clears&lt;br /&gt;optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and&lt;br /&gt;its position in the evaluation order.
+Update a mute rule by ID.<br />This request replaces the whole rule. Send every attribute you want to keep, because the API clears<br />optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and<br />its position in the evaluation order.
 
 ```sql
 REPLACE datadog.security.finding_automation_mute_rules
@@ -327,7 +327,7 @@ data;
 >
 <TabItem value="delete_security_findings_automation_mute_rule">
 
-Delete a mute rule by ID.&lt;br /&gt;Datadog unmutes findings that the rule muted, unless another mute rule matches them. Manually&lt;br /&gt;muted findings stay muted. Existing findings can take up to two hours to update.&lt;br /&gt;You can't restore a deleted rule. To stop a rule temporarily, update it with `enabled: false`&lt;br /&gt;instead. Disabling a rule has the same effect on findings as deleting it.
+Delete a mute rule by ID.<br />Datadog unmutes findings that the rule muted, unless another mute rule matches them. Manually<br />muted findings stay muted. Existing findings can take up to two hours to update.<br />You can't restore a deleted rule. To stop a rule temporarily, update it with `enabled: false`<br />instead. Disabling a rule has the same effect on findings as deleting it.
 
 ```sql
 DELETE FROM datadog.security.finding_automation_mute_rules
@@ -350,7 +350,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="reorder_security_findings_automation_mute_rules">
 
-Set the order in which mute rules are evaluated for the current organization.&lt;br /&gt;Datadog checks each finding against the mute rules in this order and applies only the first rule that matches.&lt;br /&gt;The first item in `data` is evaluated first.&lt;br /&gt;`data` must list every mute rule exactly once, using the IDs that&lt;br /&gt;`ListSecurityFindingsAutomationMuteRules` returns. If a rule is missing, unknown, or listed twice, the&lt;br /&gt;request fails with a `422` error and the order doesn't change. Datadog adds rules created later&lt;br /&gt;to the end of the order.
+Set the order in which mute rules are evaluated for the current organization.<br />Datadog checks each finding against the mute rules in this order and applies only the first rule that matches.<br />The first item in `data` is evaluated first.<br />`data` must list every mute rule exactly once, using the IDs that<br />`ListSecurityFindingsAutomationMuteRules` returns. If a rule is missing, unknown, or listed twice, the<br />request fails with a `422` error and the order doesn't change. Datadog adds rules created later<br />to the end of the order.
 
 ```sql
 EXEC datadog.security.finding_automation_mute_rules.reorder_security_findings_automation_mute_rules 

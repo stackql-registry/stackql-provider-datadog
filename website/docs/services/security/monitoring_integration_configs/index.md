@@ -126,14 +126,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[integration_type]"><code>filter[integration_type]</code></a></td>
-    <td>List the entity context sync configurations for Cloud SIEM. Each configuration connects Cloud SIEM&lt;br /&gt;to an external source that provides entities (for example, users from an identity provider) for use&lt;br /&gt;in signals and the entity explorer.</td>
+    <td>List the entity context sync configurations for Cloud SIEM. Each configuration connects Cloud SIEM<br />to an external source that provides entities (for example, users from an identity provider) for use<br />in signals and the entity explorer.</td>
 </tr>
 <tr>
     <td><a href="#create_security_monitoring_integration_config"><CopyableCode code="create_security_monitoring_integration_config" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new entity context sync configuration so Cloud SIEM can ingest entities from an external&lt;br /&gt;source. The credentials provided in `secrets` are validated against the source before the configuration&lt;br /&gt;is stored and never returned in subsequent responses.</td>
+    <td>Create a new entity context sync configuration so Cloud SIEM can ingest entities from an external<br />source. The credentials provided in `secrets` are validated against the source before the configuration<br />is stored and never returned in subsequent responses.</td>
 </tr>
 <tr>
     <td><a href="#update_security_monitoring_integration_config"><CopyableCode code="update_security_monitoring_integration_config" /></a></td>
@@ -147,28 +147,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-integration_config_id"><code>integration_config_id</code></a></td>
     <td></td>
-    <td>Delete an entity context sync configuration. Cloud SIEM stops ingesting entities from this source,&lt;br /&gt;and the credentials stored for the configuration are removed from the secrets store.</td>
+    <td>Delete an entity context sync configuration. Cloud SIEM stops ingesting entities from this source,<br />and the credentials stored for the configuration are removed from the secrets store.</td>
 </tr>
 <tr>
     <td><a href="#validate_security_monitoring_integration_credentials"><CopyableCode code="validate_security_monitoring_integration_credentials" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Validate a set of credentials against the external entity source before creating a sync configuration.&lt;br /&gt;Returns a 200 status code if the credentials are valid.</td>
+    <td>Validate a set of credentials against the external entity source before creating a sync configuration.<br />Returns a 200 status code if the credentials are valid.</td>
 </tr>
 <tr>
     <td><a href="#validate_security_monitoring_integration_config"><CopyableCode code="validate_security_monitoring_integration_config" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-integration_config_id"><code>integration_config_id</code></a></td>
     <td></td>
-    <td>Validate the credentials currently stored on an existing entity context sync configuration.&lt;br /&gt;Returns a 200 status code if the credentials are still valid against the external entity source.</td>
+    <td>Validate the credentials currently stored on an existing entity context sync configuration.<br />Returns a 200 status code if the credentials are still valid against the external entity source.</td>
 </tr>
 <tr>
     <td><a href="#activate_integration"><CopyableCode code="activate_integration" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-integration_type"><code>integration_type</code></a></td>
     <td></td>
-    <td>Activate an entity context sync integration for a source type that does not require manually&lt;br /&gt;supplied credentials (for example, Entra ID). If an integration of this type already exists,&lt;br /&gt;it is returned (re-enabling it first if it was disabled) instead of creating a duplicate.</td>
+    <td>Activate an entity context sync integration for a source type that does not require manually<br />supplied credentials (for example, Entra ID). If an integration of this type already exists,<br />it is returned (re-enabling it first if it was disabled) instead of creating a duplicate.</td>
 </tr>
 <tr>
     <td><a href="#deactivate_integration"><CopyableCode code="deactivate_integration" /></a></td>
@@ -241,7 +241,7 @@ WHERE integration_config_id = '{{ integration_config_id }}' -- required
 </TabItem>
 <TabItem value="list_security_monitoring_integration_configs">
 
-List the entity context sync configurations for Cloud SIEM. Each configuration connects Cloud SIEM&lt;br /&gt;to an external source that provides entities (for example, users from an identity provider) for use&lt;br /&gt;in signals and the entity explorer.
+List the entity context sync configurations for Cloud SIEM. Each configuration connects Cloud SIEM<br />to an external source that provides entities (for example, users from an identity provider) for use<br />in signals and the entity explorer.
 
 ```sql
 SELECT
@@ -267,7 +267,7 @@ WHERE filter[integration_type] = '{{ filter[integration_type] }}'
 >
 <TabItem value="create_security_monitoring_integration_config">
 
-Create a new entity context sync configuration so Cloud SIEM can ingest entities from an external&lt;br /&gt;source. The credentials provided in `secrets` are validated against the source before the configuration&lt;br /&gt;is stored and never returned in subsequent responses.
+Create a new entity context sync configuration so Cloud SIEM can ingest entities from an external<br />source. The credentials provided in `secrets` are validated against the source before the configuration<br />is stored and never returned in subsequent responses.
 
 ```sql
 INSERT INTO datadog.security.monitoring_integration_configs (
@@ -344,7 +344,7 @@ data;
 >
 <TabItem value="delete_security_monitoring_integration_config">
 
-Delete an entity context sync configuration. Cloud SIEM stops ingesting entities from this source,&lt;br /&gt;and the credentials stored for the configuration are removed from the secrets store.
+Delete an entity context sync configuration. Cloud SIEM stops ingesting entities from this source,<br />and the credentials stored for the configuration are removed from the secrets store.
 
 ```sql
 DELETE FROM datadog.security.monitoring_integration_configs
@@ -370,7 +370,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="validate_security_monitoring_integration_credentials">
 
-Validate a set of credentials against the external entity source before creating a sync configuration.&lt;br /&gt;Returns a 200 status code if the credentials are valid.
+Validate a set of credentials against the external entity source before creating a sync configuration.<br />Returns a 200 status code if the credentials are valid.
 
 ```sql
 EXEC datadog.security.monitoring_integration_configs.validate_security_monitoring_integration_credentials 
@@ -383,7 +383,7 @@ EXEC datadog.security.monitoring_integration_configs.validate_security_monitorin
 </TabItem>
 <TabItem value="validate_security_monitoring_integration_config">
 
-Validate the credentials currently stored on an existing entity context sync configuration.&lt;br /&gt;Returns a 200 status code if the credentials are still valid against the external entity source.
+Validate the credentials currently stored on an existing entity context sync configuration.<br />Returns a 200 status code if the credentials are still valid against the external entity source.
 
 ```sql
 EXEC datadog.security.monitoring_integration_configs.validate_security_monitoring_integration_config 
@@ -393,7 +393,7 @@ EXEC datadog.security.monitoring_integration_configs.validate_security_monitorin
 </TabItem>
 <TabItem value="activate_integration">
 
-Activate an entity context sync integration for a source type that does not require manually&lt;br /&gt;supplied credentials (for example, Entra ID). If an integration of this type already exists,&lt;br /&gt;it is returned (re-enabling it first if it was disabled) instead of creating a duplicate.
+Activate an entity context sync integration for a source type that does not require manually<br />supplied credentials (for example, Entra ID). If an integration of this type already exists,<br />it is returned (re-enabling it first if it was disabled) instead of creating a duplicate.
 
 ```sql
 EXEC datadog.security.monitoring_integration_configs.activate_integration 

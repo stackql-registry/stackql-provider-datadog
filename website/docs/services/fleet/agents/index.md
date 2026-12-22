@@ -119,14 +119,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-agent_key"><code>agent_key</code></a></td>
     <td><a href="#parameter-include"><code>include</code></a></td>
-    <td>Retrieve detailed information about a specific Datadog Agent.&lt;br /&gt;&lt;br /&gt;By default, only `agent_infos` is returned. Use the `include` query parameter to&lt;br /&gt;request additional data: `integrations` and/or `configuration_files`.</td>
+    <td>Retrieve detailed information about a specific Datadog Agent.<br /><br />By default, only `agent_infos` is returned. Use the `include` query parameter to<br />request additional data: `integrations` and/or `configuration_files`.</td>
 </tr>
 <tr>
     <td><a href="#list_fleet_agents_v2"><CopyableCode code="list_fleet_agents_v2" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-page_number"><code>page_number</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-tags"><code>tags</code></a>, <a href="#parameter-sort_attribute"><code>sort_attribute</code></a>, <a href="#parameter-sort_descending"><code>sort_descending</code></a></td>
-    <td>Retrieve a paginated list of Datadog Agents.&lt;br /&gt;&lt;br /&gt;Returns agents with support for pagination, sorting, and filtering.&lt;br /&gt;Use `page_number` and `page_size` to navigate pages, `filter` to narrow by field values,&lt;br /&gt;and `tags` to filter by agent tags.</td>
+    <td>Retrieve a paginated list of Datadog Agents.<br /><br />Returns agents with support for pagination, sorting, and filtering.<br />Use `page_number` and `page_size` to navigate pages, `filter` to narrow by field values,<br />and `tags` to filter by agent tags.</td>
 </tr>
 </tbody>
 </table>
@@ -203,7 +203,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_fleet_agent_detail_v2">
 
-Retrieve detailed information about a specific Datadog Agent.&lt;br /&gt;&lt;br /&gt;By default, only `agent_infos` is returned. Use the `include` query parameter to&lt;br /&gt;request additional data: `integrations` and/or `configuration_files`.
+Retrieve detailed information about a specific Datadog Agent.<br /><br />By default, only `agent_infos` is returned. Use the `include` query parameter to<br />request additional data: `integrations` and/or `configuration_files`.
 
 ```sql
 SELECT
@@ -218,7 +218,7 @@ AND include = '{{ include }}'
 </TabItem>
 <TabItem value="list_fleet_agents_v2">
 
-Retrieve a paginated list of Datadog Agents.&lt;br /&gt;&lt;br /&gt;Returns agents with support for pagination, sorting, and filtering.&lt;br /&gt;Use `page_number` and `page_size` to navigate pages, `filter` to narrow by field values,&lt;br /&gt;and `tags` to filter by agent tags.
+Retrieve a paginated list of Datadog Agents.<br /><br />Returns agents with support for pagination, sorting, and filtering.<br />Use `page_number` and `page_size` to navigate pages, `filter` to narrow by field values,<br />and `tags` to filter by agent tags.
 
 ```sql
 SELECT

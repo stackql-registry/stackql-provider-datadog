@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Set the triage state of an indicator of compromise (IoC). This creates or&lt;br /&gt;updates the triage state for the indicator in your organization.</td>
+    <td>Set the triage state of an indicator of compromise (IoC). This creates or<br />updates the triage state for the indicator in your organization.</td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create_io_ctriage_state">
 
-Set the triage state of an indicator of compromise (IoC). This creates or&lt;br /&gt;updates the triage state for the indicator in your organization.
+Set the triage state of an indicator of compromise (IoC). This creates or<br />updates the triage state for the indicator in your organization.
 
 ```sql
 INSERT INTO datadog.security.siem_ioc_explorer_triages (

@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new OAuth2 client credentials auth method for the Webhooks&lt;br /&gt;integration. The `client_secret` is stored securely and never returned.</td>
+    <td>Create a new OAuth2 client credentials auth method for the Webhooks<br />integration. The `client_secret` is stored securely and never returned.</td>
 </tr>
 <tr>
     <td><a href="#update_oauth2_client_credentials"><CopyableCode code="update_oauth2_client_credentials" /></a></td>
@@ -177,7 +177,7 @@ WHERE auth_method_id = '{{ auth_method_id }}' -- required
 >
 <TabItem value="create_oauth2_client_credentials">
 
-Create a new OAuth2 client credentials auth method for the Webhooks&lt;br /&gt;integration. The `client_secret` is stored securely and never returned.
+Create a new OAuth2 client credentials auth method for the Webhooks<br />integration. The `client_secret` is stored securely and never returned.
 
 ```sql
 INSERT INTO datadog.integrations.webhook_oauth2_client_credentials (

@@ -62,7 +62,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Partially update Flaky Tests Management repository-level policies for the given repository.&lt;br /&gt;Only provided policy blocks are updated; omitted blocks are left unchanged.</td>
+    <td>Partially update Flaky Tests Management repository-level policies for the given repository.<br />Only provided policy blocks are updated; omitted blocks are left unchanged.</td>
 </tr>
 </tbody>
 </table>
@@ -140,7 +140,7 @@ data
 >
 <TabItem value="update_flaky_tests_management_policies">
 
-Partially update Flaky Tests Management repository-level policies for the given repository.&lt;br /&gt;Only provided policy blocks are updated; omitted blocks are left unchanged.
+Partially update Flaky Tests Management repository-level policies for the given repository.<br />Only provided policy blocks are updated; omitted blocks are left unchanged.
 
 ```sql
 UPDATE datadog.software_delivery.ci_test_optimization_setting_policies

@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Send daily AI coding tool activity for one or more users. Each entry records whether a&lt;br /&gt;user was active on a given day, along with the AI tools and models they used. An entry&lt;br /&gt;is stored once per tool, and sending the same user, day, and tool again overwrites the&lt;br /&gt;previous value.</td>
+    <td>Send daily AI coding tool activity for one or more users. Each entry records whether a<br />user was active on a given day, along with the AI tools and models they used. An entry<br />is stored once per tool, and sending the same user, day, and tool again overwrites the<br />previous value.</td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create_aiimpact_user_activity">
 
-Send daily AI coding tool activity for one or more users. Each entry records whether a&lt;br /&gt;user was active on a given day, along with the AI tools and models they used. An entry&lt;br /&gt;is stored once per tool, and sending the same user, day, and tool again overwrites the&lt;br /&gt;previous value.
+Send daily AI coding tool activity for one or more users. Each entry records whether a<br />user was active on a given day, along with the AI tools and models they used. An entry<br />is stored once per tool, and sending the same user, day, and tool again overwrites the<br />previous value.
 
 ```sql
 INSERT INTO datadog.software_delivery.ai_impact_user_activities (

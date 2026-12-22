@@ -55,28 +55,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a>, <a href="#parameter-bucketKey"><code>bucketKey</code></a></td>
     <td></td>
-    <td>Get a temporary presigned URL to download a file uploaded to a Synthetic test,&lt;br /&gt;such as a file sent in an API test request.&lt;br /&gt;&lt;br /&gt;Copy the file's existing `bucketKey` unchanged from the test configuration.&lt;br /&gt;For API request files, use `config.request.files&#91;&#93;.bucketKey` from&lt;br /&gt;&#91;Get an API test&#93;(https:​//docs.datadoghq.com/api/latest/synthetics/get-an-api-test/).&lt;br /&gt;&lt;br /&gt;This endpoint does not retrieve screenshots, DOM snapshots, or other files produced during a run.&lt;br /&gt;Do not pass keys from a run result's `bucket_keys`.&lt;br /&gt;To inspect a run's results, use&lt;br /&gt;&#91;Get a test result&#93;(https:​//docs.datadoghq.com/api/latest/synthetics/get-a-test-result/).</td>
+    <td>Get a temporary presigned URL to download a file uploaded to a Synthetic test,<br />such as a file sent in an API test request.<br /><br />Copy the file's existing `bucketKey` unchanged from the test configuration.<br />For API request files, use `config.request.files&#91;&#93;.bucketKey` from<br />&#91;Get an API test&#93;(https:​//docs.datadoghq.com/api/latest/synthetics/get-an-api-test/).<br /><br />This endpoint does not retrieve screenshots, DOM snapshots, or other files produced during a run.<br />Do not pass keys from a run result's `bucket_keys`.<br />To inspect a run's results, use<br />&#91;Get a test result&#93;(https:​//docs.datadoghq.com/api/latest/synthetics/get-a-test-result/).</td>
 </tr>
 <tr>
     <td><a href="#get_test_file_multipart_presigned_urls"><CopyableCode code="get_test_file_multipart_presigned_urls" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a>, <a href="#parameter-bucketKeyPrefix"><code>bucketKeyPrefix</code></a>, <a href="#parameter-parts"><code>parts</code></a></td>
     <td></td>
-    <td>Get presigned URLs for uploading a file to a Synthetic test using multipart upload.&lt;br /&gt;Returns the presigned URLs for each part along with the bucket key that references the file.</td>
+    <td>Get presigned URLs for uploading a file to a Synthetic test using multipart upload.<br />Returns the presigned URLs for each part along with the bucket key that references the file.</td>
 </tr>
 <tr>
     <td><a href="#abort_test_file_multipart_upload"><CopyableCode code="abort_test_file_multipart_upload" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a>, <a href="#parameter-uploadId"><code>uploadId</code></a>, <a href="#parameter-key"><code>key</code></a></td>
     <td></td>
-    <td>Abort an in-progress multipart file upload for a Synthetic test. This cancels the upload&lt;br /&gt;and releases any storage used by already-uploaded parts.</td>
+    <td>Abort an in-progress multipart file upload for a Synthetic test. This cancels the upload<br />and releases any storage used by already-uploaded parts.</td>
 </tr>
 <tr>
     <td><a href="#complete_test_file_multipart_upload"><CopyableCode code="complete_test_file_multipart_upload" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a>, <a href="#parameter-uploadId"><code>uploadId</code></a>, <a href="#parameter-key"><code>key</code></a>, <a href="#parameter-parts"><code>parts</code></a></td>
     <td></td>
-    <td>Complete a multipart file upload for a Synthetic test. Call this endpoint after all parts&lt;br /&gt;have been uploaded using the presigned URLs obtained from the multipart presigned URLs endpoint.</td>
+    <td>Complete a multipart file upload for a Synthetic test. Call this endpoint after all parts<br />have been uploaded using the presigned URLs obtained from the multipart presigned URLs endpoint.</td>
 </tr>
 </tbody>
 </table>
@@ -122,7 +122,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="get_test_file_download_url">
 
-Get a temporary presigned URL to download a file uploaded to a Synthetic test,&lt;br /&gt;such as a file sent in an API test request.&lt;br /&gt;&lt;br /&gt;Copy the file's existing `bucketKey` unchanged from the test configuration.&lt;br /&gt;For API request files, use `config.request.files&#91;&#93;.bucketKey` from&lt;br /&gt;&#91;Get an API test&#93;(https:​//docs.datadoghq.com/api/latest/synthetics/get-an-api-test/).&lt;br /&gt;&lt;br /&gt;This endpoint does not retrieve screenshots, DOM snapshots, or other files produced during a run.&lt;br /&gt;Do not pass keys from a run result's `bucket_keys`.&lt;br /&gt;To inspect a run's results, use&lt;br /&gt;&#91;Get a test result&#93;(https:​//docs.datadoghq.com/api/latest/synthetics/get-a-test-result/).
+Get a temporary presigned URL to download a file uploaded to a Synthetic test,<br />such as a file sent in an API test request.<br /><br />Copy the file's existing `bucketKey` unchanged from the test configuration.<br />For API request files, use `config.request.files&#91;&#93;.bucketKey` from<br />&#91;Get an API test&#93;(https:​//docs.datadoghq.com/api/latest/synthetics/get-an-api-test/).<br /><br />This endpoint does not retrieve screenshots, DOM snapshots, or other files produced during a run.<br />Do not pass keys from a run result's `bucket_keys`.<br />To inspect a run's results, use<br />&#91;Get a test result&#93;(https:​//docs.datadoghq.com/api/latest/synthetics/get-a-test-result/).
 
 ```sql
 EXEC datadog.monitoring.synthetics_test_files.get_test_file_download_url 
@@ -136,7 +136,7 @@ EXEC datadog.monitoring.synthetics_test_files.get_test_file_download_url
 </TabItem>
 <TabItem value="get_test_file_multipart_presigned_urls">
 
-Get presigned URLs for uploading a file to a Synthetic test using multipart upload.&lt;br /&gt;Returns the presigned URLs for each part along with the bucket key that references the file.
+Get presigned URLs for uploading a file to a Synthetic test using multipart upload.<br />Returns the presigned URLs for each part along with the bucket key that references the file.
 
 ```sql
 EXEC datadog.monitoring.synthetics_test_files.get_test_file_multipart_presigned_urls 
@@ -151,7 +151,7 @@ EXEC datadog.monitoring.synthetics_test_files.get_test_file_multipart_presigned_
 </TabItem>
 <TabItem value="abort_test_file_multipart_upload">
 
-Abort an in-progress multipart file upload for a Synthetic test. This cancels the upload&lt;br /&gt;and releases any storage used by already-uploaded parts.
+Abort an in-progress multipart file upload for a Synthetic test. This cancels the upload<br />and releases any storage used by already-uploaded parts.
 
 ```sql
 EXEC datadog.monitoring.synthetics_test_files.abort_test_file_multipart_upload 
@@ -166,7 +166,7 @@ EXEC datadog.monitoring.synthetics_test_files.abort_test_file_multipart_upload
 </TabItem>
 <TabItem value="complete_test_file_multipart_upload">
 
-Complete a multipart file upload for a Synthetic test. Call this endpoint after all parts&lt;br /&gt;have been uploaded using the presigned URLs obtained from the multipart presigned URLs endpoint.
+Complete a multipart file upload for a Synthetic test. Call this endpoint after all parts<br />have been uploaded using the presigned URLs obtained from the multipart presigned URLs endpoint.
 
 ```sql
 EXEC datadog.monitoring.synthetics_test_files.complete_test_file_multipart_upload 

@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-issue_id"><code>issue_id</code></a>, <a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a></td>
     <td><a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[segment_ids]"><code>filter[segment_ids]</code></a>, <a href="#parameter-filter[segment_names]"><code>filter[segment_names]</code></a>, <a href="#parameter-filter[segment_only]"><code>filter[segment_only]</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a></td>
-    <td>Get the users affected by an issue over a time window, most errors first, and the impact on the requested&lt;br /&gt;Product Analytics user segments.&lt;br /&gt;Returns 400 for a missing or invalid time window, or an invalid filter or `page&#91;size&#93;`. Returns 403 if the&lt;br /&gt;caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's&lt;br /&gt;data. Returns 404 if the issue doesn't exist.</td>
+    <td>Get the users affected by an issue over a time window, most errors first, and the impact on the requested<br />Product Analytics user segments.<br />Returns 400 for a missing or invalid time window, or an invalid filter or `page&#91;size&#93;`. Returns 403 if the<br />caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's<br />data. Returns 404 if the issue doesn't exist.</td>
 </tr>
 </tbody>
 </table>
@@ -165,7 +165,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_error_tracking_issue_impacted_users">
 
-Get the users affected by an issue over a time window, most errors first, and the impact on the requested&lt;br /&gt;Product Analytics user segments.&lt;br /&gt;Returns 400 for a missing or invalid time window, or an invalid filter or `page&#91;size&#93;`. Returns 403 if the&lt;br /&gt;caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's&lt;br /&gt;data. Returns 404 if the issue doesn't exist.
+Get the users affected by an issue over a time window, most errors first, and the impact on the requested<br />Product Analytics user segments.<br />Returns 400 for a missing or invalid time window, or an invalid filter or `page&#91;size&#93;`. Returns 403 if the<br />caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's<br />data. Returns 404 if the issue doesn't exist.
 
 ```sql
 SELECT

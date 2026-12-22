@@ -89,14 +89,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-operation_id"><code>operation_id</code></a>, <a href="#parameter-feature_id"><code>feature_id</code></a>, <a href="#parameter-page[offset]"><code>page[offset]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a></td>
-    <td>List links between RUM operations and journeys. A link confirms that a journey&lt;br /&gt;belongs to an operation. Provide `operation_id`, `feature_id` (journey ID), or both to filter results;&lt;br /&gt;at least one is required.</td>
+    <td>List links between RUM operations and journeys. A link confirms that a journey<br />belongs to an operation. Provide `operation_id`, `feature_id` (journey ID), or both to filter results;<br />at least one is required.</td>
 </tr>
 <tr>
     <td><a href="#create_rumoperation_strong_link"><CopyableCode code="create_rumoperation_strong_link" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a link between a RUM operation and a journey, confirming that the journey&lt;br /&gt;belongs to the operation. The operation can be identified by `operation_id` or `operation_name`;&lt;br /&gt;if `operation_name` does not match an existing operation, a stub operation is created.</td>
+    <td>Create a link between a RUM operation and a journey, confirming that the journey<br />belongs to the operation. The operation can be identified by `operation_id` or `operation_name`;<br />if `operation_name` does not match an existing operation, a stub operation is created.</td>
 </tr>
 <tr>
     <td><a href="#update_rumoperation_strong_link"><CopyableCode code="update_rumoperation_strong_link" /></a></td>
@@ -176,7 +176,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_rumoperation_strong_links">
 
-List links between RUM operations and journeys. A link confirms that a journey&lt;br /&gt;belongs to an operation. Provide `operation_id`, `feature_id` (journey ID), or both to filter results;&lt;br /&gt;at least one is required.
+List links between RUM operations and journeys. A link confirms that a journey<br />belongs to an operation. Provide `operation_id`, `feature_id` (journey ID), or both to filter results;<br />at least one is required.
 
 ```sql
 SELECT
@@ -205,7 +205,7 @@ AND page[limit] = '{{ page[limit] }}'
 >
 <TabItem value="create_rumoperation_strong_link">
 
-Create a link between a RUM operation and a journey, confirming that the journey&lt;br /&gt;belongs to the operation. The operation can be identified by `operation_id` or `operation_name`;&lt;br /&gt;if `operation_name` does not match an existing operation, a stub operation is created.
+Create a link between a RUM operation and a journey, confirming that the journey<br />belongs to the operation. The operation can be identified by `operation_id` or `operation_name`;<br />if `operation_name` does not match an existing operation, a stub operation is created.
 
 ```sql
 INSERT INTO datadog.digital_experience.rum_operation_strong_links (

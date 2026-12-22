@@ -89,28 +89,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-status"><code>status</code></a>, <a href="#parameter-start_timestamp"><code>start_timestamp</code></a>, <a href="#parameter-end_timestamp"><code>end_timestamp</code></a></td>
-    <td>Get the sample log generation subscriptions for the organization.&lt;br /&gt;Sample log generation injects representative example logs for a given Cloud SIEM content pack into the Logs platform,&lt;br /&gt;which can be used to test detection rules without onboarding the underlying integration first.&lt;br /&gt;&lt;br /&gt;**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an eligible&lt;br /&gt;pricing model. Other organizations receive a `403 Forbidden` (non-trial orgs) or a `400 Bad Request`&lt;br /&gt;(feature disabled), and legacy pricing tiers receive a response with `status: not_available`.</td>
+    <td>Get the sample log generation subscriptions for the organization.<br />Sample log generation injects representative example logs for a given Cloud SIEM content pack into the Logs platform,<br />which can be used to test detection rules without onboarding the underlying integration first.<br /><br />**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an eligible<br />pricing model. Other organizations receive a `403 Forbidden` (non-trial orgs) or a `400 Bad Request`<br />(feature disabled), and legacy pricing tiers receive a response with `status: not_available`.</td>
 </tr>
 <tr>
     <td><a href="#create_sample_log_generation_subscription"><CopyableCode code="create_sample_log_generation_subscription" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Subscribe to sample log generation for a Cloud SIEM content pack. Sample logs for the&lt;br /&gt;requested content pack are injected into the Logs platform for the duration of the subscription,&lt;br /&gt;so detection rules can be exercised without onboarding the underlying integration first.&lt;br /&gt;&lt;br /&gt;**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an&lt;br /&gt;eligible pricing model. Non-trial orgs receive `403 Forbidden`, the feature flag may also reject&lt;br /&gt;requests with `400 Bad Request`, and legacy pricing tiers receive a response with `status: not_available`.</td>
+    <td>Subscribe to sample log generation for a Cloud SIEM content pack. Sample logs for the<br />requested content pack are injected into the Logs platform for the duration of the subscription,<br />so detection rules can be exercised without onboarding the underlying integration first.<br /><br />**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an<br />eligible pricing model. Non-trial orgs receive `403 Forbidden`, the feature flag may also reject<br />requests with `400 Bad Request`, and legacy pricing tiers receive a response with `status: not_available`.</td>
 </tr>
 <tr>
     <td><a href="#delete_sample_log_generation_subscription"><CopyableCode code="delete_sample_log_generation_subscription" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-content_pack_id"><code>content_pack_id</code></a></td>
     <td></td>
-    <td>Unsubscribe from sample log generation for a Cloud SIEM content pack.&lt;br /&gt;After unsubscribing, no more sample logs are generated for the requested content pack.&lt;br /&gt;&lt;br /&gt;**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an&lt;br /&gt;eligible pricing model. Non-trial orgs receive `403 Forbidden`, the feature flag may also reject&lt;br /&gt;requests with `400 Bad Request`, and legacy pricing tiers receive a response with `status: not_available`.</td>
+    <td>Unsubscribe from sample log generation for a Cloud SIEM content pack.<br />After unsubscribing, no more sample logs are generated for the requested content pack.<br /><br />**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an<br />eligible pricing model. Non-trial orgs receive `403 Forbidden`, the feature flag may also reject<br />requests with `400 Bad Request`, and legacy pricing tiers receive a response with `status: not_available`.</td>
 </tr>
 <tr>
     <td><a href="#bulk_create_sample_log_generation_subscriptions"><CopyableCode code="bulk_create_sample_log_generation_subscriptions" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Subscribe to sample log generation for multiple Cloud SIEM content packs in a single call.&lt;br /&gt;Each requested content pack is processed independently; the response includes a per-item&lt;br /&gt;status so partial successes can be inspected.&lt;br /&gt;&lt;br /&gt;**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an&lt;br /&gt;eligible pricing model. Non-trial orgs receive `403 Forbidden`, the feature flag may also reject&lt;br /&gt;requests with `400 Bad Request`, and legacy pricing tiers receive per-item responses with `status: not_available`.</td>
+    <td>Subscribe to sample log generation for multiple Cloud SIEM content packs in a single call.<br />Each requested content pack is processed independently; the response includes a per-item<br />status so partial successes can be inspected.<br /><br />**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an<br />eligible pricing model. Non-trial orgs receive `403 Forbidden`, the feature flag may also reject<br />requests with `400 Bad Request`, and legacy pricing tiers receive per-item responses with `status: not_available`.</td>
 </tr>
 </tbody>
 </table>
@@ -166,7 +166,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_sample_log_generation_subscriptions">
 
-Get the sample log generation subscriptions for the organization.&lt;br /&gt;Sample log generation injects representative example logs for a given Cloud SIEM content pack into the Logs platform,&lt;br /&gt;which can be used to test detection rules without onboarding the underlying integration first.&lt;br /&gt;&lt;br /&gt;**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an eligible&lt;br /&gt;pricing model. Other organizations receive a `403 Forbidden` (non-trial orgs) or a `400 Bad Request`&lt;br /&gt;(feature disabled), and legacy pricing tiers receive a response with `status: not_available`.
+Get the sample log generation subscriptions for the organization.<br />Sample log generation injects representative example logs for a given Cloud SIEM content pack into the Logs platform,<br />which can be used to test detection rules without onboarding the underlying integration first.<br /><br />**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an eligible<br />pricing model. Other organizations receive a `403 Forbidden` (non-trial orgs) or a `400 Bad Request`<br />(feature disabled), and legacy pricing tiers receive a response with `status: not_available`.
 
 ```sql
 SELECT
@@ -194,7 +194,7 @@ AND end_timestamp = '{{ end_timestamp }}'
 >
 <TabItem value="create_sample_log_generation_subscription">
 
-Subscribe to sample log generation for a Cloud SIEM content pack. Sample logs for the&lt;br /&gt;requested content pack are injected into the Logs platform for the duration of the subscription,&lt;br /&gt;so detection rules can be exercised without onboarding the underlying integration first.&lt;br /&gt;&lt;br /&gt;**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an&lt;br /&gt;eligible pricing model. Non-trial orgs receive `403 Forbidden`, the feature flag may also reject&lt;br /&gt;requests with `400 Bad Request`, and legacy pricing tiers receive a response with `status: not_available`.
+Subscribe to sample log generation for a Cloud SIEM content pack. Sample logs for the<br />requested content pack are injected into the Logs platform for the duration of the subscription,<br />so detection rules can be exercised without onboarding the underlying integration first.<br /><br />**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an<br />eligible pricing model. Non-trial orgs receive `403 Forbidden`, the feature flag may also reject<br />requests with `400 Bad Request`, and legacy pricing tiers receive a response with `status: not_available`.
 
 ```sql
 INSERT INTO datadog.security.monitoring_sample_log_generation_subscriptions (
@@ -236,7 +236,7 @@ data
 >
 <TabItem value="delete_sample_log_generation_subscription">
 
-Unsubscribe from sample log generation for a Cloud SIEM content pack.&lt;br /&gt;After unsubscribing, no more sample logs are generated for the requested content pack.&lt;br /&gt;&lt;br /&gt;**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an&lt;br /&gt;eligible pricing model. Non-trial orgs receive `403 Forbidden`, the feature flag may also reject&lt;br /&gt;requests with `400 Bad Request`, and legacy pricing tiers receive a response with `status: not_available`.
+Unsubscribe from sample log generation for a Cloud SIEM content pack.<br />After unsubscribing, no more sample logs are generated for the requested content pack.<br /><br />**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an<br />eligible pricing model. Non-trial orgs receive `403 Forbidden`, the feature flag may also reject<br />requests with `400 Bad Request`, and legacy pricing tiers receive a response with `status: not_available`.
 
 ```sql
 DELETE FROM datadog.security.monitoring_sample_log_generation_subscriptions
@@ -259,7 +259,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="bulk_create_sample_log_generation_subscriptions">
 
-Subscribe to sample log generation for multiple Cloud SIEM content packs in a single call.&lt;br /&gt;Each requested content pack is processed independently; the response includes a per-item&lt;br /&gt;status so partial successes can be inspected.&lt;br /&gt;&lt;br /&gt;**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an&lt;br /&gt;eligible pricing model. Non-trial orgs receive `403 Forbidden`, the feature flag may also reject&lt;br /&gt;requests with `400 Bad Request`, and legacy pricing tiers receive per-item responses with `status: not_available`.
+Subscribe to sample log generation for multiple Cloud SIEM content packs in a single call.<br />Each requested content pack is processed independently; the response includes a per-item<br />status so partial successes can be inspected.<br /><br />**Availability**: this endpoint is restricted to Cloud SIEM trial organizations on an<br />eligible pricing model. Non-trial orgs receive `403 Forbidden`, the feature flag may also reject<br />requests with `400 Bad Request`, and legacy pricing tiers receive per-item responses with `status: not_available`.
 
 ```sql
 EXEC datadog.security.monitoring_sample_log_generation_subscriptions.bulk_create_sample_log_generation_subscriptions 

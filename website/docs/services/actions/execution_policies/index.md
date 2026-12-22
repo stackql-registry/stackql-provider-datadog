@@ -140,7 +140,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-policy_id"><code>policy_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update an existing execution policy.&lt;br /&gt;Returns the execution policy object when the request is successful.</td>
+    <td>Update an existing execution policy.<br />Returns the execution policy object when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#delete_execution_policy"><CopyableCode code="delete_execution_policy" /></a></td>
@@ -345,7 +345,7 @@ data
 >
 <TabItem value="update_execution_policy">
 
-Update an existing execution policy.&lt;br /&gt;Returns the execution policy object when the request is successful.
+Update an existing execution policy.<br />Returns the execution policy object when the request is successful.
 
 ```sql
 REPLACE datadog.actions.execution_policies

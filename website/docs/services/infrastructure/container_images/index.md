@@ -94,7 +94,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[tags]"><code>filter[tags]</code></a>, <a href="#parameter-group_by"><code>group_by</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a></td>
-    <td>Get all container images for your organization. This endpoint queries current&lt;br /&gt;inventory and does not support time-range parameters.&lt;br /&gt;&lt;br /&gt;Use `group_by` to return image groups with counts. Grouped results are limited&lt;br /&gt;by `page&#91;size&#93;`, may be incomplete, and do not support pagination.&lt;br /&gt;&lt;br /&gt;**Note**: To enrich the data returned by this endpoint with security scans, see the new &#91;api/v2/security/scanned-assets-metadata&#93;(https:​//docs.datadoghq.com/api/latest/security-monitoring/#list-scanned-assets-metadata) endpoint.</td>
+    <td>Get all container images for your organization. This endpoint queries current<br />inventory and does not support time-range parameters.<br /><br />Use `group_by` to return image groups with counts. Grouped results are limited<br />by `page&#91;size&#93;`, may be incomplete, and do not support pagination.<br /><br />**Note**: To enrich the data returned by this endpoint with security scans, see the new &#91;api/v2/security/scanned-assets-metadata&#93;(https:​//docs.datadoghq.com/api/latest/security-monitoring/#list-scanned-assets-metadata) endpoint.</td>
 </tr>
 </tbody>
 </table>
@@ -155,7 +155,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_container_images">
 
-Get all container images for your organization. This endpoint queries current&lt;br /&gt;inventory and does not support time-range parameters.&lt;br /&gt;&lt;br /&gt;Use `group_by` to return image groups with counts. Grouped results are limited&lt;br /&gt;by `page&#91;size&#93;`, may be incomplete, and do not support pagination.&lt;br /&gt;&lt;br /&gt;**Note**: To enrich the data returned by this endpoint with security scans, see the new &#91;api/v2/security/scanned-assets-metadata&#93;(https:​//docs.datadoghq.com/api/latest/security-monitoring/#list-scanned-assets-metadata) endpoint.
+Get all container images for your organization. This endpoint queries current<br />inventory and does not support time-range parameters.<br /><br />Use `group_by` to return image groups with counts. Grouped results are limited<br />by `page&#91;size&#93;`, may be incomplete, and do not support pagination.<br /><br />**Note**: To enrich the data returned by this endpoint with security scans, see the new &#91;api/v2/security/scanned-assets-metadata&#93;(https:​//docs.datadoghq.com/api/latest/security-monitoring/#list-scanned-assets-metadata) endpoint.
 
 ```sql
 SELECT

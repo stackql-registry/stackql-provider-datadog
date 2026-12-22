@@ -126,35 +126,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a></td>
-    <td>The list endpoint returns security signals that match a search query.&lt;br /&gt;Both this endpoint and the POST endpoint can be used interchangeably when listing&lt;br /&gt;security signals.</td>
+    <td>The list endpoint returns security signals that match a search query.<br />Both this endpoint and the POST endpoint can be used interchangeably when listing<br />security signals.</td>
 </tr>
 <tr>
     <td><a href="#bulk_edit_security_monitoring_signals_assignee"><CopyableCode code="bulk_edit_security_monitoring_signals_assignee" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Change the triage assignees of multiple security signals at once.&lt;br /&gt;The maximum number of signals that can be updated in a single request is 199.</td>
+    <td>Change the triage assignees of multiple security signals at once.<br />The maximum number of signals that can be updated in a single request is 199.</td>
 </tr>
 <tr>
     <td><a href="#bulk_edit_security_monitoring_signals_state"><CopyableCode code="bulk_edit_security_monitoring_signals_state" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Change the triage states of multiple security signals at once.&lt;br /&gt;The maximum number of signals that can be updated in a single request is 199.</td>
+    <td>Change the triage states of multiple security signals at once.<br />The maximum number of signals that can be updated in a single request is 199.</td>
 </tr>
 <tr>
     <td><a href="#bulk_edit_security_monitoring_signals"><CopyableCode code="bulk_edit_security_monitoring_signals" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the triage state or assignee of multiple security signals at once.&lt;br /&gt;The maximum number of signals that can be updated in a single request is 199.</td>
+    <td>Update the triage state or assignee of multiple security signals at once.<br />The maximum number of signals that can be updated in a single request is 199.</td>
 </tr>
 <tr>
     <td><a href="#search_security_monitoring_signals"><CopyableCode code="search_security_monitoring_signals" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>Returns security signals that match a search query.&lt;br /&gt;Both this endpoint and the GET endpoint can be used interchangeably for listing&lt;br /&gt;security signals.</td>
+    <td>Returns security signals that match a search query.<br />Both this endpoint and the GET endpoint can be used interchangeably for listing<br />security signals.</td>
 </tr>
 <tr>
     <td><a href="#edit_security_monitoring_signal_assignee"><CopyableCode code="edit_security_monitoring_signal_assignee" /></a></td>
@@ -275,7 +275,7 @@ WHERE signal_id = '{{ signal_id }}' -- required
 </TabItem>
 <TabItem value="list_security_monitoring_signals">
 
-The list endpoint returns security signals that match a search query.&lt;br /&gt;Both this endpoint and the POST endpoint can be used interchangeably when listing&lt;br /&gt;security signals.
+The list endpoint returns security signals that match a search query.<br />Both this endpoint and the POST endpoint can be used interchangeably when listing<br />security signals.
 
 ```sql
 SELECT
@@ -315,7 +315,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="bulk_edit_security_monitoring_signals_assignee">
 
-Change the triage assignees of multiple security signals at once.&lt;br /&gt;The maximum number of signals that can be updated in a single request is 199.
+Change the triage assignees of multiple security signals at once.<br />The maximum number of signals that can be updated in a single request is 199.
 
 ```sql
 EXEC datadog.security.monitoring_signals.bulk_edit_security_monitoring_signals_assignee 
@@ -328,7 +328,7 @@ EXEC datadog.security.monitoring_signals.bulk_edit_security_monitoring_signals_a
 </TabItem>
 <TabItem value="bulk_edit_security_monitoring_signals_state">
 
-Change the triage states of multiple security signals at once.&lt;br /&gt;The maximum number of signals that can be updated in a single request is 199.
+Change the triage states of multiple security signals at once.<br />The maximum number of signals that can be updated in a single request is 199.
 
 ```sql
 EXEC datadog.security.monitoring_signals.bulk_edit_security_monitoring_signals_state 
@@ -341,7 +341,7 @@ EXEC datadog.security.monitoring_signals.bulk_edit_security_monitoring_signals_s
 </TabItem>
 <TabItem value="bulk_edit_security_monitoring_signals">
 
-Update the triage state or assignee of multiple security signals at once.&lt;br /&gt;The maximum number of signals that can be updated in a single request is 199.
+Update the triage state or assignee of multiple security signals at once.<br />The maximum number of signals that can be updated in a single request is 199.
 
 ```sql
 EXEC datadog.security.monitoring_signals.bulk_edit_security_monitoring_signals 
@@ -354,7 +354,7 @@ EXEC datadog.security.monitoring_signals.bulk_edit_security_monitoring_signals
 </TabItem>
 <TabItem value="search_security_monitoring_signals">
 
-Returns security signals that match a search query.&lt;br /&gt;Both this endpoint and the GET endpoint can be used interchangeably for listing&lt;br /&gt;security signals.
+Returns security signals that match a search query.<br />Both this endpoint and the GET endpoint can be used interchangeably for listing<br />security signals.
 
 ```sql
 EXEC datadog.security.monitoring_signals.search_security_monitoring_signals 

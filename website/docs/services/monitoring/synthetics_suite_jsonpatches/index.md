@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Patch a Synthetic test suite using JSON Patch (RFC 6902).&lt;br /&gt;Use partial updates to modify only specific fields of a test suite.&lt;br /&gt;&lt;br /&gt;Common operations include:&lt;br /&gt;- Replace field values: `&#123;"op": "replace", "path": "/name", "value": "new_name"&#125;`&lt;br /&gt;- Add/update tags: `&#123;"op": "add", "path": "/tags/-", "value": "new_tag"&#125;`&lt;br /&gt;- Remove fields: `&#123;"op": "remove", "path": "/message"&#125;`</td>
+    <td>Patch a Synthetic test suite using JSON Patch (RFC 6902).<br />Use partial updates to modify only specific fields of a test suite.<br /><br />Common operations include:<br />- Replace field values: `&#123;"op": "replace", "path": "/name", "value": "new_name"&#125;`<br />- Add/update tags: `&#123;"op": "add", "path": "/tags/-", "value": "new_tag"&#125;`<br />- Remove fields: `&#123;"op": "remove", "path": "/message"&#125;`</td>
 </tr>
 </tbody>
 </table>
@@ -96,7 +96,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="patch_test_suite">
 
-Patch a Synthetic test suite using JSON Patch (RFC 6902).&lt;br /&gt;Use partial updates to modify only specific fields of a test suite.&lt;br /&gt;&lt;br /&gt;Common operations include:&lt;br /&gt;- Replace field values: `&#123;"op": "replace", "path": "/name", "value": "new_name"&#125;`&lt;br /&gt;- Add/update tags: `&#123;"op": "add", "path": "/tags/-", "value": "new_tag"&#125;`&lt;br /&gt;- Remove fields: `&#123;"op": "remove", "path": "/message"&#125;`
+Patch a Synthetic test suite using JSON Patch (RFC 6902).<br />Use partial updates to modify only specific fields of a test suite.<br /><br />Common operations include:<br />- Replace field values: `&#123;"op": "replace", "path": "/name", "value": "new_name"&#125;`<br />- Add/update tags: `&#123;"op": "add", "path": "/tags/-", "value": "new_tag"&#125;`<br />- Remove fields: `&#123;"op": "remove", "path": "/message"&#125;`
 
 ```sql
 UPDATE datadog.monitoring.synthetics_suite_jsonpatches

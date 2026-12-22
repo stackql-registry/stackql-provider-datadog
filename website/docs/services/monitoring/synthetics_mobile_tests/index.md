@@ -129,7 +129,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a></td>
     <td></td>
-    <td>Get the detailed configuration associated with&lt;br /&gt;a Synthetic mobile test.</td>
+    <td>Get the detailed configuration associated with<br />a Synthetic mobile test.</td>
 </tr>
 <tr>
     <td><a href="#create_synthetics_mobile_test"><CopyableCode code="create_synthetics_mobile_test" /></a></td>
@@ -184,7 +184,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_mobile_test">
 
-Get the detailed configuration associated with&lt;br /&gt;a Synthetic mobile test.
+Get the detailed configuration associated with<br />a Synthetic mobile test.
 
 ```sql
 SELECT

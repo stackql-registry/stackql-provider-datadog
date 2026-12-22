@@ -91,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a Statuspage account for your organization. Only one Statuspage&lt;br /&gt;account can be configured per organization.</td>
+    <td>Create a Statuspage account for your organization. Only one Statuspage<br />account can be configured per organization.</td>
 </tr>
 <tr>
     <td><a href="#update_statuspage_account"><CopyableCode code="update_statuspage_account" /></a></td>
@@ -165,7 +165,7 @@ FROM datadog.integrations.statuspage_accounts
 >
 <TabItem value="create_statuspage_account">
 
-Create a Statuspage account for your organization. Only one Statuspage&lt;br /&gt;account can be configured per organization.
+Create a Statuspage account for your organization. Only one Statuspage<br />account can be configured per organization.
 
 ```sql
 INSERT INTO datadog.integrations.statuspage_accounts (

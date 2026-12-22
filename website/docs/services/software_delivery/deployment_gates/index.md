@@ -126,14 +126,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[service]"><code>filter[service]</code></a>, <a href="#parameter-filter[env]"><code>filter[env]</code></a>, <a href="#parameter-filter[identifier]"><code>filter[identifier]</code></a>, <a href="#parameter-filter[dry_run]"><code>filter[dry_run]</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a></td>
-    <td>Returns a paginated list of all deployment gates for the organization.&lt;br /&gt;Use `page&#91;cursor&#93;` and `page&#91;size&#93;` query parameters to paginate through results.</td>
+    <td>Returns a paginated list of all deployment gates for the organization.<br />Use `page&#91;cursor&#93;` and `page&#91;size&#93;` query parameters to paginate through results.</td>
 </tr>
 <tr>
     <td><a href="#create_deployment_gate"><CopyableCode code="create_deployment_gate" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a deployment gate for a specific environment or for all environments using `*`.&lt;br /&gt;A gate for all environments and a gate for a specific environment cannot coexist for the&lt;br /&gt;same organization, service, and identifier. A conflicting creation returns 400 Bad Request.</td>
+    <td>Create a deployment gate for a specific environment or for all environments using `*`.<br />A gate for all environments and a gate for a specific environment cannot coexist for the<br />same organization, service, and identifier. A conflicting creation returns 400 Bad Request.</td>
 </tr>
 <tr>
     <td><a href="#update_deployment_gate"><CopyableCode code="update_deployment_gate" /></a></td>
@@ -233,7 +233,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list_deployment_gates">
 
-Returns a paginated list of all deployment gates for the organization.&lt;br /&gt;Use `page&#91;cursor&#93;` and `page&#91;size&#93;` query parameters to paginate through results.
+Returns a paginated list of all deployment gates for the organization.<br />Use `page&#91;cursor&#93;` and `page&#91;size&#93;` query parameters to paginate through results.
 
 ```sql
 SELECT
@@ -264,7 +264,7 @@ AND page[size] = '{{ page[size] }}'
 >
 <TabItem value="create_deployment_gate">
 
-Create a deployment gate for a specific environment or for all environments using `*`.&lt;br /&gt;A gate for all environments and a gate for a specific environment cannot coexist for the&lt;br /&gt;same organization, service, and identifier. A conflicting creation returns 400 Bad Request.
+Create a deployment gate for a specific environment or for all environments using `*`.<br />A gate for all environments and a gate for a specific environment cannot coexist for the<br />same organization, service, and identifier. A conflicting creation returns 400 Bad Request.
 
 ```sql
 INSERT INTO datadog.software_delivery.deployment_gates (

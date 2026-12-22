@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-batch_id"><code>batch_id</code></a></td>
     <td></td>
-    <td>Get the status and individual results of a CI batch. Use the `batch_id`&lt;br /&gt;returned by the Trigger tests from CI/CD pipelines endpoint.&lt;br /&gt;&lt;br /&gt;Poll while `data.status` is `in_progress`. The batch has finished when&lt;br /&gt;`data.status` is `passed` or `failed`. Read `data.results` for individual&lt;br /&gt;run statuses.</td>
+    <td>Get the status and individual results of a CI batch. Use the `batch_id`<br />returned by the Trigger tests from CI/CD pipelines endpoint.<br /><br />Poll while `data.status` is `in_progress`. The batch has finished when<br />`data.status` is `passed` or `failed`. Read `data.results` for individual<br />run statuses.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_synthetics_cibatch">
 
-Get the status and individual results of a CI batch. Use the `batch_id`&lt;br /&gt;returned by the Trigger tests from CI/CD pipelines endpoint.&lt;br /&gt;&lt;br /&gt;Poll while `data.status` is `in_progress`. The batch has finished when&lt;br /&gt;`data.status` is `passed` or `failed`. Read `data.results` for individual&lt;br /&gt;run statuses.
+Get the status and individual results of a CI batch. Use the `batch_id`<br />returned by the Trigger tests from CI/CD pipelines endpoint.<br /><br />Poll while `data.status` is `in_progress`. The batch has finished when<br />`data.status` is `passed` or `failed`. Read `data.results` for individual<br />run statuses.
 
 ```sql
 SELECT

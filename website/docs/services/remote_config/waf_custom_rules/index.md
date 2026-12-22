@@ -133,14 +133,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new WAF custom rule with the given parameters.&lt;br /&gt;The server generates the rule ID; any `id` sent in the request is ignored.&lt;br /&gt;If another rule has the same name, the new rule is renamed to `&lt;name&gt; - N`.&lt;br /&gt;Making a `business_logic` rule blocking returns a 403.</td>
+    <td>Create a new WAF custom rule with the given parameters.<br />The server generates the rule ID; any `id` sent in the request is ignored.<br />If another rule has the same name, the new rule is renamed to `&lt;name&gt; - N`.<br />Making a `business_logic` rule blocking returns a 403.</td>
 </tr>
 <tr>
     <td><a href="#update_application_security_waf_custom_rule"><CopyableCode code="update_application_security_waf_custom_rule" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-custom_rule_id"><code>custom_rule_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a specific WAF custom Rule.&lt;br /&gt;Returns the Custom Rule object when the request is successful.&lt;br /&gt;If no custom rule has the given ID, the rule is created with that ID.&lt;br /&gt;Creating it this way with an unknown policy identifier returns a 404.&lt;br /&gt;Making a `business_logic` rule blocking returns a 403.</td>
+    <td>Update a specific WAF custom Rule.<br />Returns the Custom Rule object when the request is successful.<br />If no custom rule has the given ID, the rule is created with that ID.<br />Creating it this way with an unknown policy identifier returns a 404.<br />Making a `business_logic` rule blocking returns a 403.</td>
 </tr>
 <tr>
     <td><a href="#delete_application_security_waf_custom_rule"><CopyableCode code="delete_application_security_waf_custom_rule" /></a></td>
@@ -228,7 +228,7 @@ FROM datadog.remote_config.waf_custom_rules
 >
 <TabItem value="create_application_security_waf_custom_rule">
 
-Create a new WAF custom rule with the given parameters.&lt;br /&gt;The server generates the rule ID; any `id` sent in the request is ignored.&lt;br /&gt;If another rule has the same name, the new rule is renamed to `&lt;name&gt; - N`.&lt;br /&gt;Making a `business_logic` rule blocking returns a 403.
+Create a new WAF custom rule with the given parameters.<br />The server generates the rule ID; any `id` sent in the request is ignored.<br />If another rule has the same name, the new rule is renamed to `&lt;name&gt; - N`.<br />Making a `business_logic` rule blocking returns a 403.
 
 ```sql
 INSERT INTO datadog.remote_config.waf_custom_rules (
@@ -316,7 +316,7 @@ data
 >
 <TabItem value="update_application_security_waf_custom_rule">
 
-Update a specific WAF custom Rule.&lt;br /&gt;Returns the Custom Rule object when the request is successful.&lt;br /&gt;If no custom rule has the given ID, the rule is created with that ID.&lt;br /&gt;Creating it this way with an unknown policy identifier returns a 404.&lt;br /&gt;Making a `business_logic` rule blocking returns a 403.
+Update a specific WAF custom Rule.<br />Returns the Custom Rule object when the request is successful.<br />If no custom rule has the given ID, the rule is created with that ID.<br />Creating it this way with an unknown policy identifier returns a 404.<br />Making a `business_logic` rule blocking returns a 403.
 
 ```sql
 REPLACE datadog.remote_config.waf_custom_rules

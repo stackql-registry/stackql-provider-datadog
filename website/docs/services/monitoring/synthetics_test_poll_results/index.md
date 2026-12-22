@@ -94,7 +94,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-result_ids"><code>result_ids</code></a></td>
     <td></td>
-    <td>Get results for runs started with the Trigger Synthetic tests or Trigger&lt;br /&gt;tests from CI/CD pipelines endpoints. Pass the returned run IDs in&lt;br /&gt;`result_ids` as a JSON-encoded array of strings.&lt;br /&gt;&lt;br /&gt;A pending run can appear in the response without `attributes.result.status`.&lt;br /&gt;Keep the finished results and poll the remaining run IDs until each has a&lt;br /&gt;final status or your deadline expires. If any requested run ID can't be&lt;br /&gt;found, the request can return `404`.</td>
+    <td>Get results for runs started with the Trigger Synthetic tests or Trigger<br />tests from CI/CD pipelines endpoints. Pass the returned run IDs in<br />`result_ids` as a JSON-encoded array of strings.<br /><br />A pending run can appear in the response without `attributes.result.status`.<br />Keep the finished results and poll the remaining run IDs until each has a<br />final status or your deadline expires. If any requested run ID can't be<br />found, the request can return `404`.</td>
 </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="poll_synthetics_test_results">
 
-Get results for runs started with the Trigger Synthetic tests or Trigger&lt;br /&gt;tests from CI/CD pipelines endpoints. Pass the returned run IDs in&lt;br /&gt;`result_ids` as a JSON-encoded array of strings.&lt;br /&gt;&lt;br /&gt;A pending run can appear in the response without `attributes.result.status`.&lt;br /&gt;Keep the finished results and poll the remaining run IDs until each has a&lt;br /&gt;final status or your deadline expires. If any requested run ID can't be&lt;br /&gt;found, the request can return `404`.
+Get results for runs started with the Trigger Synthetic tests or Trigger<br />tests from CI/CD pipelines endpoints. Pass the returned run IDs in<br />`result_ids` as a JSON-encoded array of strings.<br /><br />A pending run can appear in the response without `attributes.result.status`.<br />Keep the finished results and poll the remaining run IDs until each has a<br />final status or your deadline expires. If any requested run ID can't be<br />found, the request can return `404`.
 
 ```sql
 SELECT

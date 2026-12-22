@@ -89,14 +89,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Retrieve the organization-wide governance notification settings, including whether users are&lt;br /&gt;notified when detections are assigned to them.</td>
+    <td>Retrieve the organization-wide governance notification settings, including whether users are<br />notified when detections are assigned to them.</td>
 </tr>
 <tr>
     <td><a href="#update_governance_notification_settings"><CopyableCode code="update_governance_notification_settings" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the organization-wide governance notification settings. Only the attributes present in&lt;br /&gt;the request are modified.</td>
+    <td>Update the organization-wide governance notification settings. Only the attributes present in<br />the request are modified.</td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_governance_notification_settings">
 
-Retrieve the organization-wide governance notification settings, including whether users are&lt;br /&gt;notified when detections are assigned to them.
+Retrieve the organization-wide governance notification settings, including whether users are<br />notified when detections are assigned to them.
 
 ```sql
 SELECT
@@ -156,7 +156,7 @@ FROM datadog.organization.governance_notification_settings
 >
 <TabItem value="update_governance_notification_settings">
 
-Update the organization-wide governance notification settings. Only the attributes present in&lt;br /&gt;the request are modified.
+Update the organization-wide governance notification settings. Only the attributes present in<br />the request are modified.
 
 ```sql
 UPDATE datadog.organization.governance_notification_settings

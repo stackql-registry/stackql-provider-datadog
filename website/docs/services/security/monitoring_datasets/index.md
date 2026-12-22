@@ -126,28 +126,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-filter[query]"><code>filter[query]</code></a></td>
-    <td>List all Cloud SIEM datasets available to the organization, including both&lt;br /&gt;customer-defined datasets and Datadog out-of-the-box datasets.</td>
+    <td>List all Cloud SIEM datasets available to the organization, including both<br />customer-defined datasets and Datadog out-of-the-box datasets.</td>
 </tr>
 <tr>
     <td><a href="#create_security_monitoring_dataset"><CopyableCode code="create_security_monitoring_dataset" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new Cloud SIEM dataset. A dataset bundles a data source, a set of&lt;br /&gt;indexes, and a search query that can be referenced from detection rules.</td>
+    <td>Create a new Cloud SIEM dataset. A dataset bundles a data source, a set of<br />indexes, and a search query that can be referenced from detection rules.</td>
 </tr>
 <tr>
     <td><a href="#update_security_monitoring_dataset"><CopyableCode code="update_security_monitoring_dataset" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-dataset_id"><code>dataset_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update an existing Cloud SIEM dataset. The current version of the dataset can be&lt;br /&gt;provided to detect concurrent modifications.</td>
+    <td>Update an existing Cloud SIEM dataset. The current version of the dataset can be<br />provided to detect concurrent modifications.</td>
 </tr>
 <tr>
     <td><a href="#delete_security_monitoring_dataset"><CopyableCode code="delete_security_monitoring_dataset" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-dataset_id"><code>dataset_id</code></a></td>
     <td></td>
-    <td>Delete a Cloud SIEM dataset. Out-of-the-box datasets cannot be deleted and&lt;br /&gt;deleting a dataset that is referenced by a detection rule is rejected.</td>
+    <td>Delete a Cloud SIEM dataset. Out-of-the-box datasets cannot be deleted and<br />deleting a dataset that is referenced by a detection rule is rejected.</td>
 </tr>
 </tbody>
 </table>
@@ -223,7 +223,7 @@ WHERE dataset_id = '{{ dataset_id }}' -- required
 </TabItem>
 <TabItem value="list_security_monitoring_datasets">
 
-List all Cloud SIEM datasets available to the organization, including both&lt;br /&gt;customer-defined datasets and Datadog out-of-the-box datasets.
+List all Cloud SIEM datasets available to the organization, including both<br />customer-defined datasets and Datadog out-of-the-box datasets.
 
 ```sql
 SELECT
@@ -252,7 +252,7 @@ AND filter[query] = '{{ filter[query] }}'
 >
 <TabItem value="create_security_monitoring_dataset">
 
-Create a new Cloud SIEM dataset. A dataset bundles a data source, a set of&lt;br /&gt;indexes, and a search query that can be referenced from detection rules.
+Create a new Cloud SIEM dataset. A dataset bundles a data source, a set of<br />indexes, and a search query that can be referenced from detection rules.
 
 ```sql
 INSERT INTO datadog.security.monitoring_datasets (
@@ -310,7 +310,7 @@ data
 >
 <TabItem value="update_security_monitoring_dataset">
 
-Update an existing Cloud SIEM dataset. The current version of the dataset can be&lt;br /&gt;provided to detect concurrent modifications.
+Update an existing Cloud SIEM dataset. The current version of the dataset can be<br />provided to detect concurrent modifications.
 
 ```sql
 UPDATE datadog.security.monitoring_datasets
@@ -334,7 +334,7 @@ AND data = '{{ data }}' --required;
 >
 <TabItem value="delete_security_monitoring_dataset">
 
-Delete a Cloud SIEM dataset. Out-of-the-box datasets cannot be deleted and&lt;br /&gt;deleting a dataset that is referenced by a detection rule is rejected.
+Delete a Cloud SIEM dataset. Out-of-the-box datasets cannot be deleted and<br />deleting a dataset that is referenced by a detection rule is rejected.
 
 ```sql
 DELETE FROM datadog.security.monitoring_datasets

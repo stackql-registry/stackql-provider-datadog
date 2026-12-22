@@ -96,14 +96,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-detection_id"><code>detection_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a governance detection by its unique identifier. Only the attributes present in the&lt;br /&gt;request are modified, allowing a detection to be acknowledged as an exception, reopened,&lt;br /&gt;reassigned, or deferred for mitigation.</td>
+    <td>Update a governance detection by its unique identifier. Only the attributes present in the<br />request are modified, allowing a detection to be acknowledged as an exception, reopened,<br />reassigned, or deferred for mitigation.</td>
 </tr>
 <tr>
     <td><a href="#mitigate_governance_detections"><CopyableCode code="mitigate_governance_detections" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Apply a mitigation to a set of governance detections of a given detection type. When the&lt;br /&gt;mitigation type is omitted, the control's configured mitigation is used. The request is&lt;br /&gt;accepted for asynchronous processing.</td>
+    <td>Apply a mitigation to a set of governance detections of a given detection type. When the<br />mitigation type is omitted, the control's configured mitigation is used. The request is<br />accepted for asynchronous processing.</td>
 </tr>
 </tbody>
 </table>
@@ -169,7 +169,7 @@ WHERE detection_id = '{{ detection_id }}' -- required
 >
 <TabItem value="update_governance_detection">
 
-Update a governance detection by its unique identifier. Only the attributes present in the&lt;br /&gt;request are modified, allowing a detection to be acknowledged as an exception, reopened,&lt;br /&gt;reassigned, or deferred for mitigation.
+Update a governance detection by its unique identifier. Only the attributes present in the<br />request are modified, allowing a detection to be acknowledged as an exception, reopened,<br />reassigned, or deferred for mitigation.
 
 ```sql
 UPDATE datadog.organization.governance_detections
@@ -197,7 +197,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="mitigate_governance_detections">
 
-Apply a mitigation to a set of governance detections of a given detection type. When the&lt;br /&gt;mitigation type is omitted, the control's configured mitigation is used. The request is&lt;br /&gt;accepted for asynchronous processing.
+Apply a mitigation to a set of governance detections of a given detection type. When the<br />mitigation type is omitted, the control's configured mitigation is used. The request is<br />accepted for asynchronous processing.
 
 ```sql
 EXEC datadog.organization.governance_detections.mitigate_governance_detections 

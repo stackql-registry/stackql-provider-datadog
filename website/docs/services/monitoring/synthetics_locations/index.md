@@ -84,7 +84,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the list of public and private locations available for Synthetic&lt;br /&gt;tests. No arguments required.</td>
+    <td>Get the list of public and private locations available for Synthetic<br />tests. No arguments required.</td>
 </tr>
 </tbody>
 </table>
@@ -120,7 +120,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_locations">
 
-Get the list of public and private locations available for Synthetic&lt;br /&gt;tests. No arguments required.
+Get the list of public and private locations available for Synthetic<br />tests. No arguments required.
 
 ```sql
 SELECT

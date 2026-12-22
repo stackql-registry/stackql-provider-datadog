@@ -143,7 +143,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Creating a provider requires `ai_gateway_config_write`. No provider View check applies before creation.&lt;br /&gt;Create a provider and its initial model catalog. All discovered models are enabled; optional models are&lt;br /&gt;added as manually managed entries. The slug is the immutable routing identifier.&lt;br /&gt;Provider and initial catalog rows are saved in one transaction. Initial sharing is unavailable:&lt;br /&gt;supplying initial_bindings returns 503 with stage initial_permissions and outcome not_saved.&lt;br /&gt;A failed database commit can return 503 with stage database_commit and outcome unknown; check the&lt;br /&gt;provider list before retrying. Creation without initial_bindings keeps normal unrestricted defaults.</td>
+    <td>Creating a provider requires `ai_gateway_config_write`. No provider View check applies before creation.<br />Create a provider and its initial model catalog. All discovered models are enabled; optional models are<br />added as manually managed entries. The slug is the immutable routing identifier.<br />Provider and initial catalog rows are saved in one transaction. Initial sharing is unavailable:<br />supplying initial_bindings returns 503 with stage initial_permissions and outcome not_saved.<br />A failed database commit can return 503 with stage database_commit and outcome unknown; check the<br />provider list before retrying. Creation without initial_bindings keeps normal unrestricted defaults.</td>
 </tr>
 <tr>
     <td><a href="#update_ai_gateway_provider"><CopyableCode code="update_ai_gateway_provider" /></a></td>
@@ -245,7 +245,7 @@ FROM datadog.llm_observability.ai_gateway_providers
 >
 <TabItem value="create_ai_gateway_provider">
 
-Creating a provider requires `ai_gateway_config_write`. No provider View check applies before creation.&lt;br /&gt;Create a provider and its initial model catalog. All discovered models are enabled; optional models are&lt;br /&gt;added as manually managed entries. The slug is the immutable routing identifier.&lt;br /&gt;Provider and initial catalog rows are saved in one transaction. Initial sharing is unavailable:&lt;br /&gt;supplying initial_bindings returns 503 with stage initial_permissions and outcome not_saved.&lt;br /&gt;A failed database commit can return 503 with stage database_commit and outcome unknown; check the&lt;br /&gt;provider list before retrying. Creation without initial_bindings keeps normal unrestricted defaults.
+Creating a provider requires `ai_gateway_config_write`. No provider View check applies before creation.<br />Create a provider and its initial model catalog. All discovered models are enabled; optional models are<br />added as manually managed entries. The slug is the immutable routing identifier.<br />Provider and initial catalog rows are saved in one transaction. Initial sharing is unavailable:<br />supplying initial_bindings returns 503 with stage initial_permissions and outcome not_saved.<br />A failed database commit can return 503 with stage database_commit and outcome unknown; check the<br />provider list before retrying. Creation without initial_bindings keeps normal unrestricted defaults.
 
 ```sql
 INSERT INTO datadog.llm_observability.ai_gateway_providers (

@@ -96,21 +96,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Creates a new annotation on a dashboard or notebook page.&lt;br /&gt;Valid `color` values: `gray`, `blue`, `purple`, `green`, `yellow`, `red`.&lt;br /&gt;Valid `type` values: `pointInTime` (marks a single moment) or `timeRegion` (spans a range and requires `end_time`).</td>
+    <td>Creates a new annotation on a dashboard or notebook page.<br />Valid `color` values: `gray`, `blue`, `purple`, `green`, `yellow`, `red`.<br />Valid `type` values: `pointInTime` (marks a single moment) or `timeRegion` (spans a range and requires `end_time`).</td>
 </tr>
 <tr>
     <td><a href="#update_annotation"><CopyableCode code="update_annotation" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-annotation_id"><code>annotation_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Updates an existing annotation.&lt;br /&gt;Valid `color` values: `gray`, `blue`, `purple`, `green`, `yellow`, `red`.&lt;br /&gt;Valid `type` values: `pointInTime` (marks a single moment) or `timeRegion` (spans a range and requires `end_time`).</td>
+    <td>Updates an existing annotation.<br />Valid `color` values: `gray`, `blue`, `purple`, `green`, `yellow`, `red`.<br />Valid `type` values: `pointInTime` (marks a single moment) or `timeRegion` (spans a range and requires `end_time`).</td>
 </tr>
 <tr>
     <td><a href="#delete_annotation"><CopyableCode code="delete_annotation" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-annotation_id"><code>annotation_id</code></a></td>
     <td></td>
-    <td>Deletes an existing annotation by ID.&lt;br /&gt;Returns `204 No Content` if the annotation does not exist (idempotent).</td>
+    <td>Deletes an existing annotation by ID.<br />Returns `204 No Content` if the annotation does not exist (idempotent).</td>
 </tr>
 </tbody>
 </table>
@@ -200,7 +200,7 @@ AND widget_id = '{{ widget_id }}'
 >
 <TabItem value="create_annotation">
 
-Creates a new annotation on a dashboard or notebook page.&lt;br /&gt;Valid `color` values: `gray`, `blue`, `purple`, `green`, `yellow`, `red`.&lt;br /&gt;Valid `type` values: `pointInTime` (marks a single moment) or `timeRegion` (spans a range and requires `end_time`).
+Creates a new annotation on a dashboard or notebook page.<br />Valid `color` values: `gray`, `blue`, `purple`, `green`, `yellow`, `red`.<br />Valid `type` values: `pointInTime` (marks a single moment) or `timeRegion` (spans a range and requires `end_time`).
 
 ```sql
 INSERT INTO datadog.dashboards.annotations (
@@ -248,7 +248,7 @@ data
 >
 <TabItem value="update_annotation">
 
-Updates an existing annotation.&lt;br /&gt;Valid `color` values: `gray`, `blue`, `purple`, `green`, `yellow`, `red`.&lt;br /&gt;Valid `type` values: `pointInTime` (marks a single moment) or `timeRegion` (spans a range and requires `end_time`).
+Updates an existing annotation.<br />Valid `color` values: `gray`, `blue`, `purple`, `green`, `yellow`, `red`.<br />Valid `type` values: `pointInTime` (marks a single moment) or `timeRegion` (spans a range and requires `end_time`).
 
 ```sql
 REPLACE datadog.dashboards.annotations
@@ -274,7 +274,7 @@ data;
 >
 <TabItem value="delete_annotation">
 
-Deletes an existing annotation by ID.&lt;br /&gt;Returns `204 No Content` if the annotation does not exist (idempotent).
+Deletes an existing annotation by ID.<br />Returns `204 No Content` if the annotation does not exist (idempotent).
 
 ```sql
 DELETE FROM datadog.dashboards.annotations

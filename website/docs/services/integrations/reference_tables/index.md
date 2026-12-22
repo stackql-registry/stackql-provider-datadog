@@ -133,7 +133,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td></td>
     <td></td>
-    <td>Creates a reference table. You can provide data in two ways:&lt;br /&gt;1. Call POST /api/v2/reference-tables/upload to get an upload ID. Then, PUT the CSV data&lt;br /&gt;   (not the file itself) in chunks to each URL in the request body. Finally, call this&lt;br /&gt;   POST endpoint with `upload_id` in `file_metadata`.&lt;br /&gt;2. Provide `access_details` in `file_metadata` pointing to a CSV file in cloud storage.</td>
+    <td>Creates a reference table. You can provide data in two ways:<br />1. Call POST /api/v2/reference-tables/upload to get an upload ID. Then, PUT the CSV data<br />   (not the file itself) in chunks to each URL in the request body. Finally, call this<br />   POST endpoint with `upload_id` in `file_metadata`.<br />2. Provide `access_details` in `file_metadata` pointing to a CSV file in cloud storage.</td>
 </tr>
 <tr>
     <td><a href="#update_reference_table"><CopyableCode code="update_reference_table" /></a></td>
@@ -264,7 +264,7 @@ AND filter[table_name][contains] = '{{ filter[table_name][contains] }}'
 >
 <TabItem value="create_reference_table">
 
-Creates a reference table. You can provide data in two ways:&lt;br /&gt;1. Call POST /api/v2/reference-tables/upload to get an upload ID. Then, PUT the CSV data&lt;br /&gt;   (not the file itself) in chunks to each URL in the request body. Finally, call this&lt;br /&gt;   POST endpoint with `upload_id` in `file_metadata`.&lt;br /&gt;2. Provide `access_details` in `file_metadata` pointing to a CSV file in cloud storage.
+Creates a reference table. You can provide data in two ways:<br />1. Call POST /api/v2/reference-tables/upload to get an upload ID. Then, PUT the CSV data<br />   (not the file itself) in chunks to each URL in the request body. Finally, call this<br />   POST endpoint with `upload_id` in `file_metadata`.<br />2. Provide `access_details` in `file_metadata` pointing to a CSV file in cloud storage.
 
 ```sql
 INSERT INTO datadog.integrations.reference_tables (

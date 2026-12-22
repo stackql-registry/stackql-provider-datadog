@@ -55,14 +55,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-folder_id"><code>folder_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Add notebooks or nested folders to a notebook folder. Items already filed in another folder return `409`,&lt;br /&gt;and the API validates hierarchy constraints before writing. Existing memberships remain unchanged, and an&lt;br /&gt;empty request is accepted as a no-op.</td>
+    <td>Add notebooks or nested folders to a notebook folder. Items already filed in another folder return `409`,<br />and the API validates hierarchy constraints before writing. Existing memberships remain unchanged, and an<br />empty request is accepted as a no-op.</td>
 </tr>
 <tr>
     <td><a href="#remove_folder_items"><CopyableCode code="remove_folder_items" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-folder_id"><code>folder_id</code></a></td>
     <td></td>
-    <td>Remove memberships from a notebook folder without deleting the underlying notebooks or nested folders.&lt;br /&gt;The API ignores IDs that are not direct members and accepts an empty request as a no-op.</td>
+    <td>Remove memberships from a notebook folder without deleting the underlying notebooks or nested folders.<br />The API ignores IDs that are not direct members and accepts an empty request as a no-op.</td>
 </tr>
 </tbody>
 </table>
@@ -104,7 +104,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="add_folder_items">
 
-Add notebooks or nested folders to a notebook folder. Items already filed in another folder return `409`,&lt;br /&gt;and the API validates hierarchy constraints before writing. Existing memberships remain unchanged, and an&lt;br /&gt;empty request is accepted as a no-op.
+Add notebooks or nested folders to a notebook folder. Items already filed in another folder return `409`,<br />and the API validates hierarchy constraints before writing. Existing memberships remain unchanged, and an<br />empty request is accepted as a no-op.
 
 ```sql
 INSERT INTO datadog.dashboards.notebook_folder_relationship_items (
@@ -150,7 +150,7 @@ included
 >
 <TabItem value="remove_folder_items">
 
-Remove memberships from a notebook folder without deleting the underlying notebooks or nested folders.&lt;br /&gt;The API ignores IDs that are not direct members and accepts an empty request as a no-op.
+Remove memberships from a notebook folder without deleting the underlying notebooks or nested folders.<br />The API ignores IDs that are not direct members and accepts an empty request as a no-op.
 
 ```sql
 DELETE FROM datadog.dashboards.notebook_folder_relationship_items

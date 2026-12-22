@@ -143,14 +143,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new WAF policy. The server generates the policy ID; any `id` sent in the request is ignored.&lt;br /&gt;Set `basedOn` to clone an existing policy.</td>
+    <td>Create a new WAF policy. The server generates the policy ID; any `id` sent in the request is ignored.<br />Set `basedOn` to clone an existing policy.</td>
 </tr>
 <tr>
     <td><a href="#update_application_security_waf_policy"><CopyableCode code="update_application_security_waf_policy" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-policy_id"><code>policy_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a specific WAF policy.&lt;br /&gt;Returns the policy object when the request is successful.</td>
+    <td>Update a specific WAF policy.<br />Returns the policy object when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#delete_application_security_waf_policy"><CopyableCode code="delete_application_security_waf_policy" /></a></td>
@@ -252,7 +252,7 @@ AND filter[service] = '{{ filter[service] }}'
 >
 <TabItem value="create_application_security_waf_policy">
 
-Create a new WAF policy. The server generates the policy ID; any `id` sent in the request is ignored.&lt;br /&gt;Set `basedOn` to clone an existing policy.
+Create a new WAF policy. The server generates the policy ID; any `id` sent in the request is ignored.<br />Set `basedOn` to clone an existing policy.
 
 ```sql
 INSERT INTO datadog.remote_config.waf_policies (
@@ -311,7 +311,7 @@ data
 >
 <TabItem value="update_application_security_waf_policy">
 
-Update a specific WAF policy.&lt;br /&gt;Returns the policy object when the request is successful.
+Update a specific WAF policy.<br />Returns the policy object when the request is successful.
 
 ```sql
 REPLACE datadog.remote_config.waf_policies

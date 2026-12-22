@@ -126,7 +126,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[status]"><code>filter[status]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a></td>
-    <td>List the organization's skills: step-by-step guidance, also called playbooks, that Bits&lt;br /&gt;Security Analyst follows in the investigations their tags match.</td>
+    <td>List the organization's skills: step-by-step guidance, also called playbooks, that Bits<br />Security Analyst follows in the investigations their tags match.</td>
 </tr>
 <tr>
     <td><a href="#create_security_agent_skill"><CopyableCode code="create_security_agent_skill" /></a></td>
@@ -140,7 +140,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-knowledge_id"><code>knowledge_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Replace a skill (also called a playbook). The request replaces the whole skill: send `name`,&lt;br /&gt;`content`, `status`, and the tags to keep, and omit `tags` to clear them. The skill keeps its ID and gets&lt;br /&gt;a new version.</td>
+    <td>Replace a skill (also called a playbook). The request replaces the whole skill: send `name`,<br />`content`, `status`, and the tags to keep, and omit `tags` to clear them. The skill keeps its ID and gets<br />a new version.</td>
 </tr>
 <tr>
     <td><a href="#delete_security_agent_skill"><CopyableCode code="delete_security_agent_skill" /></a></td>
@@ -218,7 +218,7 @@ WHERE knowledge_id = '{{ knowledge_id }}' -- required
 </TabItem>
 <TabItem value="list_security_agent_skills">
 
-List the organization's skills: step-by-step guidance, also called playbooks, that Bits&lt;br /&gt;Security Analyst follows in the investigations their tags match.
+List the organization's skills: step-by-step guidance, also called playbooks, that Bits<br />Security Analyst follows in the investigations their tags match.
 
 ```sql
 SELECT
@@ -291,7 +291,7 @@ data
 >
 <TabItem value="update_security_agent_skill">
 
-Replace a skill (also called a playbook). The request replaces the whole skill: send `name`,&lt;br /&gt;`content`, `status`, and the tags to keep, and omit `tags` to clear them. The skill keeps its ID and gets&lt;br /&gt;a new version.
+Replace a skill (also called a playbook). The request replaces the whole skill: send `name`,<br />`content`, `status`, and the tags to keep, and omit `tags` to clear them. The skill keeps its ID and gets<br />a new version.
 
 ```sql
 REPLACE datadog.security.monitoring_security_agent_skills

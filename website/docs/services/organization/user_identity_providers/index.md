@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-user_id"><code>user_id</code></a></td>
     <td></td>
-    <td>Get the identity provider overrides for a specific user in the organization.&lt;br /&gt;When a user has no overrides set, they use the organization's default identity providers.</td>
+    <td>Get the identity provider overrides for a specific user in the organization.<br />When a user has no overrides set, they use the organization's default identity providers.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_user_identity_providers">
 
-Get the identity provider overrides for a specific user in the organization.&lt;br /&gt;When a user has no overrides set, they use the organization's default identity providers.
+Get the identity provider overrides for a specific user in the organization.<br />When a user has no overrides set, they use the organization's default identity providers.
 
 ```sql
 SELECT

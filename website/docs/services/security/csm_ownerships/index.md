@@ -119,7 +119,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-resource_id"><code>resource_id</code></a>, <a href="#parameter-owner_type"><code>owner_type</code></a></td>
     <td><a href="#parameter-if-_none-_match"><code>if-_none-_match</code></a></td>
-    <td>Get the current ownership inference for a resource for a specific owner type.&lt;br /&gt;&lt;br /&gt;This endpoint supports ETag-based caching. Pass the previously returned `ETag` value in the `If-None-Match` request header to receive a `304 Not Modified` response when the inference has not changed.</td>
+    <td>Get the current ownership inference for a resource for a specific owner type.<br /><br />This endpoint supports ETag-based caching. Pass the previously returned `ETag` value in the `If-None-Match` request header to receive a `304 Not Modified` response when the inference has not changed.</td>
 </tr>
 <tr>
     <td><a href="#list_ownership_inferences"><CopyableCode code="list_ownership_inferences" /></a></td>
@@ -178,7 +178,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_ownership_inference">
 
-Get the current ownership inference for a resource for a specific owner type.&lt;br /&gt;&lt;br /&gt;This endpoint supports ETag-based caching. Pass the previously returned `ETag` value in the `If-None-Match` request header to receive a `304 Not Modified` response when the inference has not changed.
+Get the current ownership inference for a resource for a specific owner type.<br /><br />This endpoint supports ETag-based caching. Pass the previously returned `ETag` value in the `If-None-Match` request header to receive a `304 Not Modified` response when the inference has not changed.
 
 ```sql
 SELECT

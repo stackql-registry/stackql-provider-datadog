@@ -94,7 +94,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-include"><code>include</code></a></td>
-    <td>Get a list of all auth methods configured for the Webhooks integration in&lt;br /&gt;your organization.</td>
+    <td>Get a list of all auth methods configured for the Webhooks integration in<br />your organization.</td>
 </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_all_auth_methods">
 
-Get a list of all auth methods configured for the Webhooks integration in&lt;br /&gt;your organization.
+Get a list of all auth methods configured for the Webhooks integration in<br />your organization.
 
 ```sql
 SELECT

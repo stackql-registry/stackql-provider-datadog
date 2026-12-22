@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-search"><code>search</code></a>, <a href="#parameter-tags"><code>tags</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-to"><code>to</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a></td>
-    <td>Get processes collected by Live Processes for your organization. One request covers a window of&lt;br /&gt;at most 1 hour that starts within the past 36 hours. To cover a longer period, make one request&lt;br /&gt;per hour. Older data is not available from this endpoint.&lt;br /&gt;&lt;br /&gt;When a process includes `identifying_tags`, pass them as `tag_filters` in a `process` data source&lt;br /&gt;query to `/api/v2/query/scalar` or `/api/v2/query/timeseries` to get CPU or memory metrics for that&lt;br /&gt;one process. If absent, don't substitute an empty filter, which would query all processes.</td>
+    <td>Get processes collected by Live Processes for your organization. One request covers a window of<br />at most 1 hour that starts within the past 36 hours. To cover a longer period, make one request<br />per hour. Older data is not available from this endpoint.<br /><br />When a process includes `identifying_tags`, pass them as `tag_filters` in a `process` data source<br />query to `/api/v2/query/scalar` or `/api/v2/query/timeseries` to get CPU or memory metrics for that<br />one process. If absent, don't substitute an empty filter, which would query all processes.</td>
 </tr>
 </tbody>
 </table>
@@ -155,7 +155,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_processes">
 
-Get processes collected by Live Processes for your organization. One request covers a window of&lt;br /&gt;at most 1 hour that starts within the past 36 hours. To cover a longer period, make one request&lt;br /&gt;per hour. Older data is not available from this endpoint.&lt;br /&gt;&lt;br /&gt;When a process includes `identifying_tags`, pass them as `tag_filters` in a `process` data source&lt;br /&gt;query to `/api/v2/query/scalar` or `/api/v2/query/timeseries` to get CPU or memory metrics for that&lt;br /&gt;one process. If absent, don't substitute an empty filter, which would query all processes.
+Get processes collected by Live Processes for your organization. One request covers a window of<br />at most 1 hour that starts within the past 36 hours. To cover a longer period, make one request<br />per hour. Older data is not available from this endpoint.<br /><br />When a process includes `identifying_tags`, pass them as `tag_filters` in a `process` data source<br />query to `/api/v2/query/scalar` or `/api/v2/query/timeseries` to get CPU or memory metrics for that<br />one process. If absent, don't substitute an empty filter, which would query all processes.
 
 ```sql
 SELECT

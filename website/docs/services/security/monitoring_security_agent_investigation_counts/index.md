@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-field"><code>field</code></a></td>
     <td><a href="#parameter-filter[title]"><code>filter[title]</code></a>, <a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a>, <a href="#parameter-filter[verdict]"><code>filter[verdict]</code></a>, <a href="#parameter-filter[rule_id]"><code>filter[rule_id]</code></a>, <a href="#parameter-filter[rule_type]"><code>filter[rule_type]</code></a>, <a href="#parameter-filter[signal_severity]"><code>filter[signal_severity]</code></a>, <a href="#parameter-filter[signal_source]"><code>filter[signal_source]</code></a>, <a href="#parameter-filter[tags]"><code>filter[tags]</code></a>, <a href="#parameter-filter[entity]"><code>filter[entity]</code></a></td>
-    <td>Count completed Bits Security Analyst investigations by the values of one field. Buckets are sorted by&lt;br /&gt;ascending count. With `field=entity` or `field=signal_source`, an investigation counts in the bucket of&lt;br /&gt;each of its entities or sources.</td>
+    <td>Count completed Bits Security Analyst investigations by the values of one field. Buckets are sorted by<br />ascending count. With `field=entity` or `field=signal_source`, an investigation counts in the bucket of<br />each of its entities or sources.</td>
 </tr>
 </tbody>
 </table>
@@ -180,7 +180,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="count_security_agent_investigations">
 
-Count completed Bits Security Analyst investigations by the values of one field. Buckets are sorted by&lt;br /&gt;ascending count. With `field=entity` or `field=signal_source`, an investigation counts in the bucket of&lt;br /&gt;each of its entities or sources.
+Count completed Bits Security Analyst investigations by the values of one field. Buckets are sorted by<br />ascending count. With `field=entity` or `field=signal_source`, an investigation counts in the bucket of<br />each of its entities or sources.
 
 ```sql
 SELECT

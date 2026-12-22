@@ -55,14 +55,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-user_id"><code>user_id</code></a></td>
     <td></td>
-    <td>Add a user as an owner of a Model Lab project. The user must belong to the&lt;br /&gt;project's organization. The project's creator is always an owner, so adding&lt;br /&gt;the creator, or a user who is already an owner, has no effect.&lt;br /&gt;A project can have at most 50 owners besides its creator.</td>
+    <td>Add a user as an owner of a Model Lab project. The user must belong to the<br />project's organization. The project's creator is always an owner, so adding<br />the creator, or a user who is already an owner, has no effect.<br />A project can have at most 50 owners besides its creator.</td>
 </tr>
 <tr>
     <td><a href="#remove_model_lab_project_owner"><CopyableCode code="remove_model_lab_project_owner" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-user_id"><code>user_id</code></a></td>
     <td></td>
-    <td>Remove a user from the owners of a Model Lab project. Removing a user who&lt;br /&gt;isn't an owner has no effect. The project's creator is always an owner and&lt;br /&gt;can't be removed.</td>
+    <td>Remove a user from the owners of a Model Lab project. Removing a user who<br />isn't an owner has no effect. The project's creator is always an owner and<br />can't be removed.</td>
 </tr>
 </tbody>
 </table>
@@ -109,7 +109,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="add_model_lab_project_owner">
 
-Add a user as an owner of a Model Lab project. The user must belong to the&lt;br /&gt;project's organization. The project's creator is always an owner, so adding&lt;br /&gt;the creator, or a user who is already an owner, has no effect.&lt;br /&gt;A project can have at most 50 owners besides its creator.
+Add a user as an owner of a Model Lab project. The user must belong to the<br />project's organization. The project's creator is always an owner, so adding<br />the creator, or a user who is already an owner, has no effect.<br />A project can have at most 50 owners besides its creator.
 
 ```sql
 INSERT INTO datadog.llm_observability.model_lab_project_owners (
@@ -149,7 +149,7 @@ SELECT
 >
 <TabItem value="remove_model_lab_project_owner">
 
-Remove a user from the owners of a Model Lab project. Removing a user who&lt;br /&gt;isn't an owner has no effect. The project's creator is always an owner and&lt;br /&gt;can't be removed.
+Remove a user from the owners of a Model Lab project. Removing a user who<br />isn't an owner has no effect. The project's creator is always an owner and<br />can't be removed.
 
 ```sql
 DELETE FROM datadog.llm_observability.model_lab_project_owners

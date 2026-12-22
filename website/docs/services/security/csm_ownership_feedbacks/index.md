@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-resource_id"><code>resource_id</code></a>, <a href="#parameter-owner_type"><code>owner_type</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Submit feedback on the current ownership inference for a resource and owner type. Valid actions are `confirm`, `reject`, `correct`, and `persist`.&lt;br /&gt;&lt;br /&gt;The request must include the current inference `checksum` in `inference_checksum`. If the checksum does not match the current inference state, the endpoint returns `409 Conflict`.&lt;br /&gt;&lt;br /&gt;When `action` is `correct`, `corrected_owner_handle` and `corrected_owner_type` are required.</td>
+    <td>Submit feedback on the current ownership inference for a resource and owner type. Valid actions are `confirm`, `reject`, `correct`, and `persist`.<br /><br />The request must include the current inference `checksum` in `inference_checksum`. If the checksum does not match the current inference state, the endpoint returns `409 Conflict`.<br /><br />When `action` is `correct`, `corrected_owner_handle` and `corrected_owner_type` are required.</td>
 </tr>
 </tbody>
 </table>
@@ -102,7 +102,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create_ownership_feedback">
 
-Submit feedback on the current ownership inference for a resource and owner type. Valid actions are `confirm`, `reject`, `correct`, and `persist`.&lt;br /&gt;&lt;br /&gt;The request must include the current inference `checksum` in `inference_checksum`. If the checksum does not match the current inference state, the endpoint returns `409 Conflict`.&lt;br /&gt;&lt;br /&gt;When `action` is `correct`, `corrected_owner_handle` and `corrected_owner_type` are required.
+Submit feedback on the current ownership inference for a resource and owner type. Valid actions are `confirm`, `reject`, `correct`, and `persist`.<br /><br />The request must include the current inference `checksum` in `inference_checksum`. If the checksum does not match the current inference state, the endpoint returns `409 Conflict`.<br /><br />When `action` is `correct`, `corrected_owner_handle` and `corrected_owner_type` are required.
 
 ```sql
 INSERT INTO datadog.security.csm_ownership_feedbacks (

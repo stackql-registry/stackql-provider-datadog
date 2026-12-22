@@ -126,7 +126,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[status]"><code>filter[status]</code></a>, <a href="#parameter-filter[id]"><code>filter[id]</code></a>, <a href="#parameter-filter[author_uuid]"><code>filter[author_uuid]</code></a>, <a href="#parameter-filter[expires_before]"><code>filter[expires_before]</code></a>, <a href="#parameter-filter[expires_after]"><code>filter[expires_after]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a></td>
-    <td>List the organization's situational knowledge (context entries, shown as Situational Context in Datadog):&lt;br /&gt;short notes Bits Security Analyst reads when they apply to an investigation.</td>
+    <td>List the organization's situational knowledge (context entries, shown as Situational Context in Datadog):<br />short notes Bits Security Analyst reads when they apply to an investigation.</td>
 </tr>
 <tr>
     <td><a href="#create_security_agent_situational_knowledge"><CopyableCode code="create_security_agent_situational_knowledge" /></a></td>
@@ -140,7 +140,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-knowledge_id"><code>knowledge_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Replace a situational knowledge entry (a context entry, shown as Situational Context in Datadog). The request&lt;br /&gt;replaces the whole entry: send `content`, `status`, and the optional attributes to keep, and omit the ones&lt;br /&gt;that are unset or that you want to clear. The entry keeps its ID and gets a new version.</td>
+    <td>Replace a situational knowledge entry (a context entry, shown as Situational Context in Datadog). The request<br />replaces the whole entry: send `content`, `status`, and the optional attributes to keep, and omit the ones<br />that are unset or that you want to clear. The entry keeps its ID and gets a new version.</td>
 </tr>
 <tr>
     <td><a href="#delete_security_agent_situational_knowledge"><CopyableCode code="delete_security_agent_situational_knowledge" /></a></td>
@@ -248,7 +248,7 @@ WHERE knowledge_id = '{{ knowledge_id }}' -- required
 </TabItem>
 <TabItem value="list_security_agent_situational_knowledge">
 
-List the organization's situational knowledge (context entries, shown as Situational Context in Datadog):&lt;br /&gt;short notes Bits Security Analyst reads when they apply to an investigation.
+List the organization's situational knowledge (context entries, shown as Situational Context in Datadog):<br />short notes Bits Security Analyst reads when they apply to an investigation.
 
 ```sql
 SELECT
@@ -329,7 +329,7 @@ data
 >
 <TabItem value="update_security_agent_situational_knowledge">
 
-Replace a situational knowledge entry (a context entry, shown as Situational Context in Datadog). The request&lt;br /&gt;replaces the whole entry: send `content`, `status`, and the optional attributes to keep, and omit the ones&lt;br /&gt;that are unset or that you want to clear. The entry keeps its ID and gets a new version.
+Replace a situational knowledge entry (a context entry, shown as Situational Context in Datadog). The request<br />replaces the whole entry: send `content`, `status`, and the optional attributes to keep, and omit the ones<br />that are unset or that you want to clear. The entry keeps its ID and gets a new version.
 
 ```sql
 REPLACE datadog.security.monitoring_security_agent_situational_knowledges

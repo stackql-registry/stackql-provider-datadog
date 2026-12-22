@@ -129,14 +129,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a>, <a href="#parameter-result_id"><code>result_id</code></a></td>
     <td><a href="#parameter-event_id"><code>event_id</code></a>, <a href="#parameter-timestamp"><code>timestamp</code></a></td>
-    <td>Get the full result of a Synthetic browser test.&lt;br /&gt;For browser tests, `GetSyntheticsTestResult` returns the same result.</td>
+    <td>Get the full result of a Synthetic browser test.<br />For browser tests, `GetSyntheticsTestResult` returns the same result.</td>
 </tr>
 <tr>
     <td><a href="#list_synthetics_browser_test_latest_results"><CopyableCode code="list_synthetics_browser_test_latest_results" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a></td>
     <td><a href="#parameter-from_ts"><code>from_ts</code></a>, <a href="#parameter-to_ts"><code>to_ts</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-run_type"><code>run_type</code></a>, <a href="#parameter-probe_dc"><code>probe_dc</code></a>, <a href="#parameter-device_id"><code>device_id</code></a></td>
-    <td>Get the latest result summaries for a Synthetic browser test.&lt;br /&gt;For browser tests, `ListSyntheticsTestLatestResults` returns the same summaries.&lt;br /&gt;&lt;br /&gt;The response includes up to 150 of the most recent matching result summaries. If it contains 150 summaries,&lt;br /&gt;more runs may match even when you specify `from_ts` and `to_ts`. This endpoint doesn't support pagination.&lt;br /&gt;To retrieve all matching summaries, query smaller, non-overlapping time windows.&lt;br /&gt;&lt;br /&gt;To filter tests across your organization by monitor status, state, or tags, use&lt;br /&gt;the Search Synthetic tests with filters endpoint.</td>
+    <td>Get the latest result summaries for a Synthetic browser test.<br />For browser tests, `ListSyntheticsTestLatestResults` returns the same summaries.<br /><br />The response includes up to 150 of the most recent matching result summaries. If it contains 150 summaries,<br />more runs may match even when you specify `from_ts` and `to_ts`. This endpoint doesn't support pagination.<br />To retrieve all matching summaries, query smaller, non-overlapping time windows.<br /><br />To filter tests across your organization by monitor status, state, or tags, use<br />the Search Synthetic tests with filters endpoint.</td>
 </tr>
 </tbody>
 </table>
@@ -223,7 +223,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_synthetics_browser_test_result">
 
-Get the full result of a Synthetic browser test.&lt;br /&gt;For browser tests, `GetSyntheticsTestResult` returns the same result.
+Get the full result of a Synthetic browser test.<br />For browser tests, `GetSyntheticsTestResult` returns the same result.
 
 ```sql
 SELECT
@@ -241,7 +241,7 @@ AND timestamp = '{{ timestamp }}'
 </TabItem>
 <TabItem value="list_synthetics_browser_test_latest_results">
 
-Get the latest result summaries for a Synthetic browser test.&lt;br /&gt;For browser tests, `ListSyntheticsTestLatestResults` returns the same summaries.&lt;br /&gt;&lt;br /&gt;The response includes up to 150 of the most recent matching result summaries. If it contains 150 summaries,&lt;br /&gt;more runs may match even when you specify `from_ts` and `to_ts`. This endpoint doesn't support pagination.&lt;br /&gt;To retrieve all matching summaries, query smaller, non-overlapping time windows.&lt;br /&gt;&lt;br /&gt;To filter tests across your organization by monitor status, state, or tags, use&lt;br /&gt;the Search Synthetic tests with filters endpoint.
+Get the latest result summaries for a Synthetic browser test.<br />For browser tests, `ListSyntheticsTestLatestResults` returns the same summaries.<br /><br />The response includes up to 150 of the most recent matching result summaries. If it contains 150 summaries,<br />more runs may match even when you specify `from_ts` and `to_ts`. This endpoint doesn't support pagination.<br />To retrieve all matching summaries, query smaller, non-overlapping time windows.<br /><br />To filter tests across your organization by monitor status, state, or tags, use<br />the Search Synthetic tests with filters endpoint.
 
 ```sql
 SELECT

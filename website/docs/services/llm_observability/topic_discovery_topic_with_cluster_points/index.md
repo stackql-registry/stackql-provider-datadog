@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-config_id"><code>config_id</code></a></td>
     <td><a href="#parameter-run_id"><code>run_id</code></a>, <a href="#parameter-include_metrics"><code>include_metrics</code></a></td>
-    <td>List the topics discovered by a patterns run, with the clustered points attached&lt;br /&gt;inline to each leaf topic. When no run is specified, the most recent completed&lt;br /&gt;run is used.</td>
+    <td>List the topics discovered by a patterns run, with the clustered points attached<br />inline to each leaf topic. When no run is specified, the most recent completed<br />run is used.</td>
 </tr>
 </tbody>
 </table>
@@ -140,7 +140,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_llmobs_patterns_topics_with_clustered_points">
 
-List the topics discovered by a patterns run, with the clustered points attached&lt;br /&gt;inline to each leaf topic. When no run is specified, the most recent completed&lt;br /&gt;run is used.
+List the topics discovered by a patterns run, with the clustered points attached<br />inline to each leaf topic. When no run is specified, the most recent completed<br />run is used.
 
 ```sql
 SELECT

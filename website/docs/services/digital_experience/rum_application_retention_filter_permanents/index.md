@@ -126,14 +126,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-app_id"><code>app_id</code></a></td>
     <td></td>
-    <td>Get the list of permanent RUM retention filters for a RUM application.&lt;br /&gt;Permanent retention filters are predefined filters that cannot be created or deleted.&lt;br /&gt;For each filter, the `editability` block indicates which cross-product fields can be updated.</td>
+    <td>Get the list of permanent RUM retention filters for a RUM application.<br />Permanent retention filters are predefined filters that cannot be created or deleted.<br />For each filter, the `editability` block indicates which cross-product fields can be updated.</td>
 </tr>
 <tr>
     <td><a href="#update_permanent_retention_filter"><CopyableCode code="update_permanent_retention_filter" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-app_id"><code>app_id</code></a>, <a href="#parameter-permanent_rf_id"><code>permanent_rf_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the cross-product sampling configuration of a permanent RUM retention filter for a RUM application.&lt;br /&gt;Only fields marked as editable in the `editability` block of the filter can be updated.&lt;br /&gt;Updating a non-editable field returns a `400` response.</td>
+    <td>Update the cross-product sampling configuration of a permanent RUM retention filter for a RUM application.<br />Only fields marked as editable in the `editability` block of the filter can be updated.<br />Updating a non-editable field returns a `400` response.</td>
 </tr>
 </tbody>
 </table>
@@ -195,7 +195,7 @@ AND permanent_rf_id = '{{ permanent_rf_id }}' -- required
 </TabItem>
 <TabItem value="list_permanent_retention_filters">
 
-Get the list of permanent RUM retention filters for a RUM application.&lt;br /&gt;Permanent retention filters are predefined filters that cannot be created or deleted.&lt;br /&gt;For each filter, the `editability` block indicates which cross-product fields can be updated.
+Get the list of permanent RUM retention filters for a RUM application.<br />Permanent retention filters are predefined filters that cannot be created or deleted.<br />For each filter, the `editability` block indicates which cross-product fields can be updated.
 
 ```sql
 SELECT
@@ -220,7 +220,7 @@ WHERE app_id = '{{ app_id }}' -- required
 >
 <TabItem value="update_permanent_retention_filter">
 
-Update the cross-product sampling configuration of a permanent RUM retention filter for a RUM application.&lt;br /&gt;Only fields marked as editable in the `editability` block of the filter can be updated.&lt;br /&gt;Updating a non-editable field returns a `400` response.
+Update the cross-product sampling configuration of a permanent RUM retention filter for a RUM application.<br />Only fields marked as editable in the `editability` block of the filter can be updated.<br />Updating a non-editable field returns a `400` response.
 
 ```sql
 UPDATE datadog.digital_experience.rum_application_retention_filter_permanents

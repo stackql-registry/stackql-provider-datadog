@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-page_number"><code>page_number</code></a>, <a href="#parameter-page_size"><code>page_size</code></a>, <a href="#parameter-sort_attribute"><code>sort_attribute</code></a>, <a href="#parameter-sort_descending"><code>sort_descending</code></a>, <a href="#parameter-filter"><code>filter</code></a></td>
-    <td>Retrieve a paginated list of all fleet tracers.&lt;br /&gt;&lt;br /&gt;This endpoint returns telemetry-derived service names from the SDK telemetry pipeline.&lt;br /&gt;These names may differ from span-derived names in APM and are useful for querying&lt;br /&gt;service library configurations.&lt;br /&gt;Use the `page_number` and `page_size` query parameters to paginate through results.</td>
+    <td>Retrieve a paginated list of all fleet tracers.<br /><br />This endpoint returns telemetry-derived service names from the SDK telemetry pipeline.<br />These names may differ from span-derived names in APM and are useful for querying<br />service library configurations.<br />Use the `page_number` and `page_size` query parameters to paginate through results.</td>
 </tr>
 </tbody>
 </table>
@@ -150,7 +150,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_fleet_tracers">
 
-Retrieve a paginated list of all fleet tracers.&lt;br /&gt;&lt;br /&gt;This endpoint returns telemetry-derived service names from the SDK telemetry pipeline.&lt;br /&gt;These names may differ from span-derived names in APM and are useful for querying&lt;br /&gt;service library configurations.&lt;br /&gt;Use the `page_number` and `page_size` query parameters to paginate through results.
+Retrieve a paginated list of all fleet tracers.<br /><br />This endpoint returns telemetry-derived service names from the SDK telemetry pipeline.<br />These names may differ from span-derived names in APM and are useful for querying<br />service library configurations.<br />Use the `page_number` and `page_size` query parameters to paginate through results.
 
 ```sql
 SELECT
