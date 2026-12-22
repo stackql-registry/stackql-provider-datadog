@@ -268,6 +268,7 @@ group_id = '{{ group_id }}' --required
 AND data = '{{ data }}' --required
 AND meta = '{{ meta }}' --required
 RETURNING
+data,
 meta;
 ```
 </TabItem>

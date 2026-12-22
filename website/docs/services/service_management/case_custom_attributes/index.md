@@ -55,14 +55,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-custom_attribute_key"><code>custom_attribute_key</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update case custom attribute</td>
+    <td>Update work item custom attribute</td>
 </tr>
 <tr>
     <td><a href="#delete_case_custom_attribute"><CopyableCode code="delete_case_custom_attribute" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-custom_attribute_key"><code>custom_attribute_key</code></a></td>
     <td></td>
-    <td>Delete custom attribute from case</td>
+    <td>Delete custom attribute from work item</td>
 </tr>
 </tbody>
 </table>
@@ -83,12 +83,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-case_id">
     <td><CopyableCode code="case_id" /></td>
     <td><code>string</code></td>
-    <td>Case's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
+    <td>Work item's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
 </tr>
 <tr id="parameter-custom_attribute_key">
     <td><CopyableCode code="custom_attribute_key" /></td>
     <td><code>string</code></td>
-    <td>Case Custom attribute's key (example: aws_region)</td>
+    <td>Work item custom attribute's key. (example: aws_region)</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -109,7 +109,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="update_case_custom_attribute">
 
-Update case custom attribute
+Update work item custom attribute
 
 ```sql
 INSERT INTO datadog.service_management.case_custom_attributes (
@@ -122,7 +122,8 @@ SELECT
 '{{ case_id }}',
 '{{ custom_attribute_key }}'
 RETURNING
-data
+data,
+included
 ;
 ```
 </TabItem>
@@ -139,7 +140,7 @@ data
       description: Required parameter for the case_custom_attributes resource.
     - name: data
       description: |
-        Case update custom attribute
+        Work item update custom attribute
       value:
         attributes:
           is_multi: {{ is_multi }}
@@ -162,7 +163,7 @@ data
 >
 <TabItem value="delete_case_custom_attribute">
 
-Delete custom attribute from case
+Delete custom attribute from work item
 
 ```sql
 DELETE FROM datadog.service_management.case_custom_attributes

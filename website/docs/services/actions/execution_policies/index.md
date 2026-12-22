@@ -306,6 +306,12 @@ data
           effect: "{{ effect }}"
           name: "{{ name }}"
           scope:
+            aws:
+              rules:
+                - target_regions: "{{ target_regions }}"
+            azure:
+              rules:
+                - target_subscriptions: "{{ target_subscriptions }}"
             kubernetes:
               rules:
                 - target_namespaces: "{{ target_namespaces }}"
@@ -316,6 +322,9 @@ data
             scripts:
               rules:
                 - target_script_names: "{{ target_script_names }}"
+            slack:
+              rules:
+                - channel_name_selectors: "{{ channel_name_selectors }}"
           targets:
             - agent_tags: "{{ agent_tags }}"
               name: "{{ name }}"

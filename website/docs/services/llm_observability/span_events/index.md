@@ -89,14 +89,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a>, <a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[span_id]"><code>filter[span_id]</code></a>, <a href="#parameter-filter[trace_id]"><code>filter[trace_id]</code></a>, <a href="#parameter-filter[span_kind]"><code>filter[span_kind]</code></a>, <a href="#parameter-filter[span_name]"><code>filter[span_name]</code></a>, <a href="#parameter-filter[ml_app]"><code>filter[ml_app]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-include_attachments"><code>include_attachments</code></a></td>
-    <td>List Agent Observability spans matching the specified filters.</td>
+    <td>List Agent Observability spans matching the specified filters. To count, sum, rank, or join spans across many traces, avoid paging through this list when possible: use DDSQL (`ExecuteDdsqlTabularQuery` with the `dd.llm_observability` table function; a scoped application key needs `timeseries_query`) for counts, sums, joins, order within a trace, and time buckets.</td>
 </tr>
 <tr>
     <td><a href="#search_llmobs_spans"><CopyableCode code="search_llmobs_spans" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Search Agent Observability spans using structured filters in the request body.</td>
+    <td>Search Agent Observability spans using structured filters in the request body. Use it to read specific spans or traces. To count, sum, rank, or join spans across many traces (for example, conversations with a failed tool call and what they cost), avoid paging through results when possible: use DDSQL (`ExecuteDdsqlTabularQuery` with the `dd.llm_observability` table function; a scoped application key needs `timeseries_query`) for counts, sums, joins, order within a trace, and time buckets. Queryable text fields, including those DDSQL reads, are truncated at 25,600 characters; this endpoint returns the full input and output.</td>
 </tr>
 </tbody>
 </table>
@@ -192,7 +192,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_llmobs_spans">
 
-List Agent Observability spans matching the specified filters.
+List Agent Observability spans matching the specified filters. To count, sum, rank, or join spans across many traces, avoid paging through this list when possible: use DDSQL (`ExecuteDdsqlTabularQuery` with the `dd.llm_observability` table function; a scoped application key needs `timeseries_query`) for counts, sums, joins, order within a trace, and time buckets.
 
 ```sql
 SELECT
@@ -230,7 +230,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="search_llmobs_spans">
 
-Search Agent Observability spans using structured filters in the request body.
+Search Agent Observability spans using structured filters in the request body. Use it to read specific spans or traces. To count, sum, rank, or join spans across many traces (for example, conversations with a failed tool call and what they cost), avoid paging through results when possible: use DDSQL (`ExecuteDdsqlTabularQuery` with the `dd.llm_observability` table function; a scoped application key needs `timeseries_query`) for counts, sums, joins, order within a trace, and time buckets. Queryable text fields, including those DDSQL reads, are truncated at 25,600 characters; this endpoint returns the full input and output.
 
 ```sql
 EXEC datadog.llm_observability.span_events.search_llmobs_spans 

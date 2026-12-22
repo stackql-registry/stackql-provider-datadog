@@ -35,12 +35,12 @@
 //    and SELECT / DESCRIBE present snake aliases. Names already containing
 //    an underscore are unchanged. The aws / azure / clickhouse precedent.
 //
-// 4. Path-level servers. Nine operations address a different host than the
-//    API: the log, event and product-analytics intake endpoints
+// 4. Path-level servers. Twelve operations address a different host than
+//    the API: the log, CI log, event and product-analytics intake endpoints
 //    (http-intake.logs.<site>, event-management-intake.<site>,
 //    browser-intake-<site>), the On-Call paging endpoints
-//    (navy.oncall.datadoghq.com) and the IP ranges document
-//    (ip-ranges.<site>). merge_specs.mjs recorded the vendor's
+//    (navy.oncall.datadoghq.com), the IP ranges document
+//    (ip-ranges.<site>) and the OIDC discovery document (app.<site>). merge_specs.mjs recorded the vendor's
 //    operation-level servers as x-stackql-servers (the normalize step strips
 //    non-root servers); here they are reinstated as path-level servers with
 //    the `site` variable carrying x-stackQL-envVar: DD_SITE like the

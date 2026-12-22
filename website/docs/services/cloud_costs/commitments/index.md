@@ -49,111 +49,6 @@ The following fields are returned by `SELECT` queries:
     </tr>
 </thead>
 <tbody>
-<tr>
-    <td><CopyableCode code="commitment_id" /></td>
-    <td><code>string</code></td>
-    <td>The unique identifier of the Reserved Instance. (example: ri-0123456789abcdef0)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="benefit_name" /></td>
-    <td><code>string</code></td>
-    <td>The display name of the Azure reservation. (example: my-vm-reservation)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="availability_zone" /></td>
-    <td><code>string</code></td>
-    <td>The availability zone of the reservation. (example: us-east-1a)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="cache_engine" /></td>
-    <td><code>string</code></td>
-    <td>The cache engine type of the Reserved Instance. (example: Redis)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="committed_spend_per_hour" /></td>
-    <td><code>number (double)</code></td>
-    <td>The hourly committed spend for the Savings Plan.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="database_engine" /></td>
-    <td><code>string</code></td>
-    <td>The database engine of the Reserved Instance. (example: MySQL)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="expiration_date" /></td>
-    <td><code>string</code></td>
-    <td>The expiration date of the commitment. (example: 2025-12-31T00:00:00Z)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="instance_type" /></td>
-    <td><code>string</code></td>
-    <td>The EC2 instance type. (example: m5.xlarge)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="is_multi_az" /></td>
-    <td><code>boolean</code></td>
-    <td>Whether the Reserved Instance is Multi-AZ.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="meter_sub_category" /></td>
-    <td><code>string</code></td>
-    <td>The Azure meter sub-category for the reservation. (example: D4s v3)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="number_of_nfus" /></td>
-    <td><code>number (double)</code></td>
-    <td>The number of Normalized Capacity Units.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="number_of_reservations" /></td>
-    <td><code>number (double)</code></td>
-    <td>The number of reserved instances.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="offering_class" /></td>
-    <td><code>string</code></td>
-    <td>The offering class of the Reserved Instance. (example: standard)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="operating_system" /></td>
-    <td><code>string</code></td>
-    <td>The operating system of the Reserved Instance. (example: Linux)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="purchase_option" /></td>
-    <td><code>string</code></td>
-    <td>The payment option for the Reserved Instance. (example: All Upfront)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="region" /></td>
-    <td><code>string</code></td>
-    <td>The AWS region of the Reserved Instance. (example: us-east-1)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="savings_plan_type" /></td>
-    <td><code>string</code></td>
-    <td>The Savings Plan type. (example: ComputeSavingsPlans)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="start_date" /></td>
-    <td><code>string</code></td>
-    <td>The start date of the commitment. (example: 2023-01-01T00:00:00Z)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="status" /></td>
-    <td><code>string</code></td>
-    <td>Status of an Azure VM Reserved Instance. (running, expired, cancelled) (example: running)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="term_length" /></td>
-    <td><code>number (double)</code></td>
-    <td>The term length in years.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="utilization" /></td>
-    <td><code>number (double)</code></td>
-    <td>The utilization percentage of the commitment.</td>
-</tr>
 </tbody>
 </table>
 </TabItem>
@@ -210,7 +105,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-provider">
     <td><CopyableCode code="provider" /></td>
     <td><code>string</code></td>
-    <td>Cloud provider for commitment programs (aws or azure).</td>
+    <td>Cloud provider for commitment programs (aws, azure, or gcp).</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -249,27 +144,7 @@ Get a list of individual cloud commitments (Reserved Instances or Savings Plans)
 
 ```sql
 SELECT
-commitment_id,
-benefit_name,
-availability_zone,
-cache_engine,
-committed_spend_per_hour,
-database_engine,
-expiration_date,
-instance_type,
-is_multi_az,
-meter_sub_category,
-number_of_nfus,
-number_of_reservations,
-offering_class,
-operating_system,
-purchase_option,
-region,
-savings_plan_type,
-start_date,
-status,
-term_length,
-utilization
+*
 FROM datadog.cloud_costs.commitments
 WHERE provider = '{{ provider }}' -- required
 AND product = '{{ product }}' -- required

@@ -156,7 +156,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a></td>
     <td><a href="#parameter-from_ts"><code>from_ts</code></a>, <a href="#parameter-to_ts"><code>to_ts</code></a>, <a href="#parameter-probe_dc"><code>probe_dc</code></a></td>
-    <td>Get the last 150 test results summaries for a given Synthetic API test.</td>
+    <td>Get the last 150 test results summaries for a given Synthetic API test.&lt;br /&gt;To filter tests across your organization by monitor status, state, or tags, use&lt;br /&gt;the Search Synthetic tests with filters endpoint.</td>
 </tr>
 </tbody>
 </table>
@@ -237,7 +237,7 @@ AND result_id = '{{ result_id }}' -- required
 </TabItem>
 <TabItem value="get_apitest_latest_results">
 
-Get the last 150 test results summaries for a given Synthetic API test.
+Get the last 150 test results summaries for a given Synthetic API test.&lt;br /&gt;To filter tests across your organization by monitor status, state, or tags, use&lt;br /&gt;the Search Synthetic tests with filters endpoint.
 
 ```sql
 SELECT

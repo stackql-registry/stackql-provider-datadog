@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a></td>
     <td><a href="#parameter-filter[groups]"><code>filter[groups]</code></a>, <a href="#parameter-filter[exclude_tags_mode]"><code>filter[exclude_tags_mode]</code></a>, <a href="#parameter-filter[hours_ago]"><code>filter[hours_ago]</code></a>, <a href="#parameter-filter[num_aggregations]"><code>filter[num_aggregations]</code></a>, <a href="#parameter-filter[pct]"><code>filter[pct]</code></a>, <a href="#parameter-filter[timespan_h]"><code>filter[timespan_h]</code></a></td>
-    <td>Returns the estimated cardinality for a metric with a given tag, percentile and number of aggregations configuration using Metrics without Limits&trade;.</td>
+    <td>Returns the estimated cardinality for a metric with a given tag, percentile and number of aggregations&lt;br /&gt;configuration using Metrics without Limits&trade;.&lt;br /&gt;&lt;br /&gt;To compare current volumes across many metrics, use `GET /api/v2/metrics` with `include=metric_volumes`&lt;br /&gt;instead of calling this endpoint for each metric.&lt;br /&gt;&lt;br /&gt;A `404 Not Found` response means that no metric with this name exists in your organization. A&lt;br /&gt;`400 Bad Request` response means that a query parameter is invalid, or that the metric has no data in the&lt;br /&gt;queried window. For no data, the error message says so and names the window that was queried, which can&lt;br /&gt;differ from the requested one.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-filter[hours_ago]">
     <td><CopyableCode code="filter[hours_ago]" /></td>
     <td><code>integer (int32)</code></td>
-    <td>The number of hours of look back (from now) to estimate cardinality with. If unspecified, it defaults to 0 hours. (example: 49)</td>
+    <td>The number of hours of look back (from now) to estimate cardinality with. If unspecified, it defaults to 0 hours (the most recent data). Values below 0 return `400 Bad Request`. (example: 0)</td>
 </tr>
 <tr id="parameter-filter[num_aggregations]">
     <td><CopyableCode code="filter[num_aggregations]" /></td>
@@ -145,7 +145,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-filter[timespan_h]">
     <td><CopyableCode code="filter[timespan_h]" /></td>
     <td><code>integer (int32)</code></td>
-    <td>A window, in hours, from the look back to estimate cardinality with. The minimum and default is 1 hour. (example: 6)</td>
+    <td>A window, in hours, from the look back to estimate cardinality with. The minimum and default is 1 hour. Smaller values return `400 Bad Request`. (example: 6)</td>
 </tr>
 </tbody>
 </table>
@@ -160,7 +160,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="estimate_metrics_output_series">
 
-Returns the estimated cardinality for a metric with a given tag, percentile and number of aggregations configuration using Metrics without Limits&trade;.
+Returns the estimated cardinality for a metric with a given tag, percentile and number of aggregations&lt;br /&gt;configuration using Metrics without Limits&trade;.&lt;br /&gt;&lt;br /&gt;To compare current volumes across many metrics, use `GET /api/v2/metrics` with `include=metric_volumes`&lt;br /&gt;instead of calling this endpoint for each metric.&lt;br /&gt;&lt;br /&gt;A `404 Not Found` response means that no metric with this name exists in your organization. A&lt;br /&gt;`400 Bad Request` response means that a query parameter is invalid, or that the metric has no data in the&lt;br /&gt;queried window. For no data, the error message says so and names the window that was queried, which can&lt;br /&gt;differ from the requested one.
 
 ```sql
 SELECT

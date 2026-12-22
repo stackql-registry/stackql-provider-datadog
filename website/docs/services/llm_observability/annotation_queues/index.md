@@ -96,14 +96,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create an annotation queue. The `name` and `project_id` fields are required.&lt;br /&gt;An optional `annotation_schema` can be provided to define the labels for the queue.&lt;br /&gt;Fields such as `created_by`, `owned_by`, `created_at`, `modified_by`,&lt;br /&gt;and `modified_at` are inferred by the backend.</td>
+    <td>Create an annotation queue. The `name` and `project_id` fields are required.&lt;br /&gt;An optional `annotation_schema` can be provided to define the labels for the queue.&lt;br /&gt;Optional access-control fields can restrict annotation access to reviewers or assignees.&lt;br /&gt;Fields such as `created_by`, `owned_by`, `created_at`, `modified_by`,&lt;br /&gt;and `modified_at` are inferred by the backend.</td>
 </tr>
 <tr>
     <td><a href="#update_llmobs_annotation_queue"><CopyableCode code="update_llmobs_annotation_queue" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-queue_id"><code>queue_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Partially update an annotation queue. The `name`, `description`, and `annotation_schema` fields can be updated.</td>
+    <td>Partially update an annotation queue. The `name`, `description`,&lt;br /&gt;`annotation_schema`, `reviewer_emails`, `restrict_to_reviewers`, and&lt;br /&gt;`restrict_to_assignees` fields can be updated.</td>
 </tr>
 <tr>
     <td><a href="#delete_llmobs_annotation_queue"><CopyableCode code="delete_llmobs_annotation_queue" /></a></td>
@@ -188,7 +188,7 @@ AND queue_ids = '{{ queue_ids }}'
 >
 <TabItem value="create_llmobs_annotation_queue">
 
-Create an annotation queue. The `name` and `project_id` fields are required.&lt;br /&gt;An optional `annotation_schema` can be provided to define the labels for the queue.&lt;br /&gt;Fields such as `created_by`, `owned_by`, `created_at`, `modified_by`,&lt;br /&gt;and `modified_at` are inferred by the backend.
+Create an annotation queue. The `name` and `project_id` fields are required.&lt;br /&gt;An optional `annotation_schema` can be provided to define the labels for the queue.&lt;br /&gt;Optional access-control fields can restrict annotation access to reviewers or assignees.&lt;br /&gt;Fields such as `created_by`, `owned_by`, `created_at`, `modified_by`,&lt;br /&gt;and `modified_at` are inferred by the backend.
 
 ```sql
 INSERT INTO datadog.llm_observability.annotation_queues (
@@ -228,6 +228,10 @@ data
           description: "{{ description }}"
           name: "{{ name }}"
           project_id: "{{ project_id }}"
+          restrict_to_assignees: {{ restrict_to_assignees }}
+          restrict_to_reviewers: {{ restrict_to_reviewers }}
+          reviewer_emails:
+            - "{{ reviewer_emails }}"
         type: "{{ type }}"
 `}</CodeBlock>
 
@@ -245,7 +249,7 @@ data
 >
 <TabItem value="update_llmobs_annotation_queue">
 
-Partially update an annotation queue. The `name`, `description`, and `annotation_schema` fields can be updated.
+Partially update an annotation queue. The `name`, `description`,&lt;br /&gt;`annotation_schema`, `reviewer_emails`, `restrict_to_reviewers`, and&lt;br /&gt;`restrict_to_assignees` fields can be updated.
 
 ```sql
 UPDATE datadog.llm_observability.annotation_queues

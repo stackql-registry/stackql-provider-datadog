@@ -119,35 +119,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-policy_id"><code>policy_id</code></a></td>
     <td></td>
-    <td>Get the details of a specific Workload Protection policy.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.</td>
+    <td>Get the details of a specific Workload Protection policy.</td>
 </tr>
 <tr>
     <td><a href="#list_csmthreats_agent_policies"><CopyableCode code="list_csmthreats_agent_policies" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the list of Workload Protection policies.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.</td>
+    <td>Get the list of Workload Protection policies.</td>
 </tr>
 <tr>
     <td><a href="#create_csmthreats_agent_policy"><CopyableCode code="create_csmthreats_agent_policy" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new Workload Protection policy with the given parameters.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.</td>
+    <td>Create a new Workload Protection policy with the given parameters.</td>
 </tr>
 <tr>
     <td><a href="#update_csmthreats_agent_policy"><CopyableCode code="update_csmthreats_agent_policy" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-policy_id"><code>policy_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a specific Workload Protection policy.&lt;br /&gt;Returns the policy object when the request is successful.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.</td>
+    <td>Update a specific Workload Protection policy.&lt;br /&gt;Returns the policy object when the request is successful.</td>
 </tr>
 <tr>
     <td><a href="#delete_csmthreats_agent_policy"><CopyableCode code="delete_csmthreats_agent_policy" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-policy_id"><code>policy_id</code></a></td>
     <td></td>
-    <td>Delete a specific Workload Protection policy.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.</td>
+    <td>Delete a specific Workload Protection policy.&lt;br /&gt;&lt;br /&gt;Datadog-managed policies cannot be deleted. This action cannot be undone.</td>
 </tr>
 </tbody>
 </table>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_csmthreats_agent_policy">
 
-Get the details of a specific Workload Protection policy.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.
+Get the details of a specific Workload Protection policy.
 
 ```sql
 SELECT
@@ -203,7 +203,7 @@ WHERE policy_id = '{{ policy_id }}' -- required
 </TabItem>
 <TabItem value="list_csmthreats_agent_policies">
 
-Get the list of Workload Protection policies.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.
+Get the list of Workload Protection policies.
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ FROM datadog.remote_config.csm_threats_agent_policies
 >
 <TabItem value="create_csmthreats_agent_policy">
 
-Create a new Workload Protection policy with the given parameters.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.
+Create a new Workload Protection policy with the given parameters.
 
 ```sql
 INSERT INTO datadog.remote_config.csm_threats_agent_policies (
@@ -275,7 +275,7 @@ data
 >
 <TabItem value="update_csmthreats_agent_policy">
 
-Update a specific Workload Protection policy.&lt;br /&gt;Returns the policy object when the request is successful.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.
+Update a specific Workload Protection policy.&lt;br /&gt;Returns the policy object when the request is successful.
 
 ```sql
 UPDATE datadog.remote_config.csm_threats_agent_policies
@@ -301,7 +301,7 @@ data;
 >
 <TabItem value="delete_csmthreats_agent_policy">
 
-Delete a specific Workload Protection policy.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.
+Delete a specific Workload Protection policy.&lt;br /&gt;&lt;br /&gt;Datadog-managed policies cannot be deleted. This action cannot be undone.
 
 ```sql
 DELETE FROM datadog.remote_config.csm_threats_agent_policies

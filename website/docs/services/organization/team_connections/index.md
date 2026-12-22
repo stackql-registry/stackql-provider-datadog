@@ -144,7 +144,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-filter[sources]">
     <td><CopyableCode code="filter[sources]" /></td>
     <td><code>array</code></td>
-    <td>Filter team connections by external source systems.</td>
+    <td>Filter team connections by external source systems, such as `github` or `servicenow`.</td>
 </tr>
 <tr id="parameter-filter[team_ids]">
     <td><CopyableCode code="filter[team_ids]" /></td>

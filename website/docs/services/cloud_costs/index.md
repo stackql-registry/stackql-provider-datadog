@@ -18,7 +18,7 @@ cloud_costs service documentation.
 
 :::info[Service Summary]
 
-total resources: __37__  
+total resources: __39__  
 
 :::
 
@@ -37,6 +37,7 @@ total resources: __37__
 <a href="/services/cloud_costs/budget_csvs/">budget_csvs</a><br />
 <a href="/services/cloud_costs/budget_custom_forecasts/">budget_custom_forecasts</a><br />
 <a href="/services/cloud_costs/budgets/">budgets</a><br />
+<a href="/services/cloud_costs/cloud_accounts/">cloud_accounts</a><br />
 <a href="/services/cloud_costs/commitment_coverage_scalar/">commitment_coverage_scalar</a><br />
 <a href="/services/cloud_costs/commitment_coverage_timeseries/">commitment_coverage_timeseries</a><br />
 <a href="/services/cloud_costs/commitment_on_demand_hot_spot_scalar/">commitment_on_demand_hot_spot_scalar</a><br />
@@ -48,10 +49,10 @@ total resources: __37__
 <div class="providerDocColumn">
 <a href="/services/cloud_costs/commitments/">commitments</a><br />
 <a href="/services/cloud_costs/costs_files/">costs_files</a><br />
+<a href="/services/cloud_costs/custom_costs/">custom_costs</a><br />
 <a href="/services/cloud_costs/gcp_configs/">gcp_configs</a><br />
 <a href="/services/cloud_costs/gcp_uc_configs/">gcp_uc_configs</a><br />
 <a href="/services/cloud_costs/monthly_cost_attribution/">monthly_cost_attribution</a><br />
-<a href="/services/cloud_costs/oci_configs/">oci_configs</a><br />
 <a href="/services/cloud_costs/recommendations/">recommendations</a><br />
 <a href="/services/cloud_costs/tag_descriptions/">tag_descriptions</a><br />
 <a href="/services/cloud_costs/tag_keys/">tag_keys</a><br />
@@ -63,6 +64,7 @@ total resources: __37__
 <a href="/services/cloud_costs/tag_metadatum_tag_sources/">tag_metadatum_tag_sources</a><br />
 <a href="/services/cloud_costs/tag_pipeline_ruleset_statuses/">tag_pipeline_ruleset_statuses</a><br />
 <a href="/services/cloud_costs/tag_pipeline_rulesets/">tag_pipeline_rulesets</a><br />
-<a href="/services/cloud_costs/tags/">tags</a>
+<a href="/services/cloud_costs/tags/">tags</a><br />
+<a href="/services/cloud_costs/unit_costs/">unit_costs</a>
 </div>
 </div>

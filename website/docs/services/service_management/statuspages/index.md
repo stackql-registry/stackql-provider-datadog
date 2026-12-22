@@ -135,7 +135,7 @@ The following methods are available for this resource:
     <td><a href="#list_status_pages"><CopyableCode code="list_status_pages" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-page[offset]"><code>page[offset]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-filter[domain_prefix]"><code>filter[domain_prefix]</code></a>, <a href="#parameter-include"><code>include</code></a></td>
+    <td><a href="#parameter-page[offset]"><code>page[offset]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-filter[domain_prefix]"><code>filter[domain_prefix]</code></a>, <a href="#parameter-filter[name]"><code>filter[name]</code></a>, <a href="#parameter-include"><code>include</code></a></td>
     <td>Lists all status pages for the organization.</td>
 </tr>
 <tr>
@@ -164,14 +164,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-page_id"><code>page_id</code></a></td>
     <td></td>
-    <td>Publishes a status page. For pages of type `public`, makes the status page available on the public internet and requires the `status_pages_public_page_publish` permission. For pages of type `internal`, makes the status page available under the `status-pages/$domain_prefix/view` route within the Datadog organization and requires the `status_pages_internal_page_publish` permission.</td>
+    <td>Publishes a status page. For pages of type `public`, makes the status page available on the public internet and requires the `status_pages_public_page_publish` permission. For pages of type `internal`, makes the status page available under the `status-pages/$domain_prefix/view` route within the Datadog organization and requires the `status_pages_internal_page_publish` permission. For pages of type `private`, makes the status page available to users authorized by its email access policies and requires the `status_pages_private_page_publish` permission. A private status page must have at least one email access policy before it can be published.</td>
 </tr>
 <tr>
     <td><a href="#unpublish_status_page"><CopyableCode code="unpublish_status_page" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-page_id"><code>page_id</code></a></td>
     <td></td>
-    <td>Unpublishes a status page. For pages of type `public`, removes the status page from the public internet and requires the `status_pages_public_page_publish` permission. For pages of type `internal`, removes the `status-pages/$domain_prefix/view` route from the Datadog organization and requires the `status_pages_internal_page_publish` permission.</td>
+    <td>Unpublishes a status page. For pages of type `public`, removes the status page from the public internet and requires the `status_pages_public_page_publish` permission. For pages of type `internal`, removes the `status-pages/$domain_prefix/view` route from the Datadog organization and requires the `status_pages_internal_page_publish` permission. For pages of type `private`, removes access to the private status page and requires the `status_pages_private_page_publish` permission.</td>
 </tr>
 </tbody>
 </table>
@@ -208,6 +208,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="filter[domain_prefix]" /></td>
     <td><code>string</code></td>
     <td>Filter status pages by exact domain prefix match. Returns at most one result.</td>
+</tr>
+<tr id="parameter-filter[name]">
+    <td><CopyableCode code="filter[name]" /></td>
+    <td><code>string</code></td>
+    <td>Filter status pages by name with case-insensitive substring matching.</td>
 </tr>
 <tr id="parameter-include">
     <td><CopyableCode code="include" /></td>
@@ -266,6 +271,7 @@ FROM datadog.service_management.statuspages
 WHERE page[offset] = '{{ page[offset] }}'
 AND page[limit] = '{{ page[limit] }}'
 AND filter[domain_prefix] = '{{ filter[domain_prefix] }}'
+AND filter[name] = '{{ filter[name] }}'
 AND include = '{{ include }}'
 ;
 ```
@@ -320,12 +326,16 @@ included
               type: "{{ type }}"
           domain_prefix: "{{ domain_prefix }}"
           email_header_image: "{{ email_header_image }}"
+          email_notifications_enabled: {{ email_notifications_enabled }}
           favicon: "{{ favicon }}"
+          ms_teams_subscriptions_enabled: {{ ms_teams_subscriptions_enabled }}
           name: "{{ name }}"
+          rss_feed_enabled: {{ rss_feed_enabled }}
           slack_app_icon: "{{ slack_app_icon }}"
           slack_subscriptions_enabled: {{ slack_subscriptions_enabled }}
           subscriptions_enabled: {{ subscriptions_enabled }}
           type: "{{ type }}"
+          visualization_layout: "{{ visualization_layout }}"
           visualization_type: "{{ visualization_type }}"
         type: "{{ type }}"
     - name: include
@@ -400,7 +410,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="publish_status_page">
 
-Publishes a status page. For pages of type `public`, makes the status page available on the public internet and requires the `status_pages_public_page_publish` permission. For pages of type `internal`, makes the status page available under the `status-pages/$domain_prefix/view` route within the Datadog organization and requires the `status_pages_internal_page_publish` permission.
+Publishes a status page. For pages of type `public`, makes the status page available on the public internet and requires the `status_pages_public_page_publish` permission. For pages of type `internal`, makes the status page available under the `status-pages/$domain_prefix/view` route within the Datadog organization and requires the `status_pages_internal_page_publish` permission. For pages of type `private`, makes the status page available to users authorized by its email access policies and requires the `status_pages_private_page_publish` permission. A private status page must have at least one email access policy before it can be published.
 
 ```sql
 EXEC datadog.service_management.statuspages.publish_status_page 
@@ -410,7 +420,7 @@ EXEC datadog.service_management.statuspages.publish_status_page
 </TabItem>
 <TabItem value="unpublish_status_page">
 
-Unpublishes a status page. For pages of type `public`, removes the status page from the public internet and requires the `status_pages_public_page_publish` permission. For pages of type `internal`, removes the `status-pages/$domain_prefix/view` route from the Datadog organization and requires the `status_pages_internal_page_publish` permission.
+Unpublishes a status page. For pages of type `public`, removes the status page from the public internet and requires the `status_pages_public_page_publish` permission. For pages of type `internal`, removes the `status-pages/$domain_prefix/view` route from the Datadog organization and requires the `status_pages_internal_page_publish` permission. For pages of type `private`, removes access to the private status page and requires the `status_pages_private_page_publish` permission.
 
 ```sql
 EXEC datadog.service_management.statuspages.unpublish_status_page 

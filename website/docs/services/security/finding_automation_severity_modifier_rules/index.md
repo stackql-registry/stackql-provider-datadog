@@ -130,35 +130,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a></td>
-    <td>Get all severity modifier rules for the current organization.</td>
+    <td>Get all severity modifier rules for the current organization.&lt;br /&gt;A severity modifier rule changes the severity of the findings that match its `rule`: it either&lt;br /&gt;sets a fixed severity or shifts it up or down by one rank. Severity modifier rules run before&lt;br /&gt;mute, due date, inbox, and ticket creation rules, so those rules see the modified severity.&lt;br /&gt;To override the severity of specific findings by ID, use `UpdateFindingsSeverity` instead.&lt;br /&gt;The response lists rules in evaluation order: Datadog checks each finding against the severity modifier&lt;br /&gt;rules in this order and applies the first one that would change the severity of the finding.&lt;br /&gt;To change the order, use&lt;br /&gt;`ReorderSecurityFindingsAutomationSeverityModifierRules`.</td>
 </tr>
 <tr>
     <td><a href="#create_security_findings_automation_severity_modifier_rule"><CopyableCode code="create_security_findings_automation_severity_modifier_rule" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new severity modifier rule for the current organization.</td>
+    <td>Create a severity modifier rule for the current organization.&lt;br /&gt;The rule changes the severity of every finding that matches `rule.finding_types` and&lt;br /&gt;`rule.query`. It applies immediately to new findings; existing findings can&lt;br /&gt;take up to two hours to update. Use a rule to continuously adjust the severity of a class of findings,&lt;br /&gt;such as all findings in a development environment. To override the severity of specific&lt;br /&gt;findings by ID as a one-time action, use `UpdateFindingsSeverity` instead. `UpdateFindingsSeverity` can't&lt;br /&gt;override or clear a severity set by a rule.&lt;br /&gt;Datadog adds the new rule to the end of the evaluation order. To move it, use&lt;br /&gt;`ReorderSecurityFindingsAutomationSeverityModifierRules`. An organization can have at most 1,000 severity modifier rules;&lt;br /&gt;creating more fails with a `422` error.</td>
 </tr>
 <tr>
     <td><a href="#update_security_findings_automation_severity_modifier_rule"><CopyableCode code="update_security_findings_automation_severity_modifier_rule" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update an existing severity modifier rule by ID.</td>
+    <td>Update a severity modifier rule by ID.&lt;br /&gt;This request replaces the whole rule. Send every attribute you want to keep, because the API clears&lt;br /&gt;optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and&lt;br /&gt;its position in the evaluation order.</td>
 </tr>
 <tr>
     <td><a href="#delete_security_findings_automation_severity_modifier_rule"><CopyableCode code="delete_security_findings_automation_severity_modifier_rule" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Delete an existing severity modifier rule by ID.</td>
+    <td>Delete a severity modifier rule by ID.&lt;br /&gt;Unresolved findings whose severity the rule changed go back to their Datadog severity, unless&lt;br /&gt;another severity modifier rule matches them. Resolved findings keep the severity they had.&lt;br /&gt;Existing findings can take up to two hours to update.&lt;br /&gt;You can't restore a deleted rule. To stop a rule temporarily, update it with `enabled: false`&lt;br /&gt;instead.</td>
 </tr>
 <tr>
     <td><a href="#reorder_security_findings_automation_severity_modifier_rules"><CopyableCode code="reorder_security_findings_automation_severity_modifier_rules" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Reorder the list of severity modifier rules for the current organization.</td>
+    <td>Set the order in which severity modifier rules are evaluated for the current organization.&lt;br /&gt;Datadog checks each finding against the severity modifier rules in this order and applies only&lt;br /&gt;the first rule that would change the severity of the finding.&lt;br /&gt;The first item in `data` is evaluated first.&lt;br /&gt;`data` must list every severity modifier rule exactly once, using the IDs that&lt;br /&gt;`ListSecurityFindingsAutomationSeverityModifierRules` returns. If a rule is missing, unknown, or listed twice, the&lt;br /&gt;request fails with a `422` error and the order doesn't change. Datadog adds rules created later&lt;br /&gt;to the end of the order.</td>
 </tr>
 </tbody>
 </table>
@@ -179,7 +179,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-rule_id">
     <td><CopyableCode code="rule_id" /></td>
     <td><code>string (uuid)</code></td>
-    <td>The ID of the severity modifier rule.</td>
+    <td>The ID of the severity modifier rule, as returned by `ListSecurityFindingsAutomationSeverityModifierRules` or `CreateSecurityFindingsAutomationSeverityModifierRule`.</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -189,12 +189,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-page[number]">
     <td><CopyableCode code="page[number]" /></td>
     <td><code>integer (int64)</code></td>
-    <td>The page number to return.</td>
+    <td>The page number to return, starting at 0.</td>
 </tr>
 <tr id="parameter-page[size]">
     <td><CopyableCode code="page[size]" /></td>
     <td><code>integer (int64)</code></td>
-    <td>The number of rules per page. Maximum is 1000.</td>
+    <td>The number of rules per page. Maximum is 1,000.</td>
 </tr>
 </tbody>
 </table>
@@ -224,7 +224,7 @@ WHERE rule_id = '{{ rule_id }}' -- required
 </TabItem>
 <TabItem value="list_security_findings_automation_severity_modifier_rules">
 
-Get all severity modifier rules for the current organization.
+Get all severity modifier rules for the current organization.&lt;br /&gt;A severity modifier rule changes the severity of the findings that match its `rule`: it either&lt;br /&gt;sets a fixed severity or shifts it up or down by one rank. Severity modifier rules run before&lt;br /&gt;mute, due date, inbox, and ticket creation rules, so those rules see the modified severity.&lt;br /&gt;To override the severity of specific findings by ID, use `UpdateFindingsSeverity` instead.&lt;br /&gt;The response lists rules in evaluation order: Datadog checks each finding against the severity modifier&lt;br /&gt;rules in this order and applies the first one that would change the severity of the finding.&lt;br /&gt;To change the order, use&lt;br /&gt;`ReorderSecurityFindingsAutomationSeverityModifierRules`.
 
 ```sql
 SELECT
@@ -251,7 +251,7 @@ AND page[number] = '{{ page[number] }}'
 >
 <TabItem value="create_security_findings_automation_severity_modifier_rule">
 
-Create a new severity modifier rule for the current organization.
+Create a severity modifier rule for the current organization.&lt;br /&gt;The rule changes the severity of every finding that matches `rule.finding_types` and&lt;br /&gt;`rule.query`. It applies immediately to new findings; existing findings can&lt;br /&gt;take up to two hours to update. Use a rule to continuously adjust the severity of a class of findings,&lt;br /&gt;such as all findings in a development environment. To override the severity of specific&lt;br /&gt;findings by ID as a one-time action, use `UpdateFindingsSeverity` instead. `UpdateFindingsSeverity` can't&lt;br /&gt;override or clear a severity set by a rule.&lt;br /&gt;Datadog adds the new rule to the end of the evaluation order. To move it, use&lt;br /&gt;`ReorderSecurityFindingsAutomationSeverityModifierRules`. An organization can have at most 1,000 severity modifier rules;&lt;br /&gt;creating more fails with a `422` error.
 
 ```sql
 INSERT INTO datadog.security.finding_automation_severity_modifier_rules (
@@ -271,7 +271,7 @@ data
   props:
     - name: data
       description: |
-        The data object for a severity modifier rule create or update request.
+        The data object for a severity modifier rule create request.
       value:
         attributes:
           action:
@@ -302,7 +302,7 @@ data
 >
 <TabItem value="update_security_findings_automation_severity_modifier_rule">
 
-Update an existing severity modifier rule by ID.
+Update a severity modifier rule by ID.&lt;br /&gt;This request replaces the whole rule. Send every attribute you want to keep, because the API clears&lt;br /&gt;optional fields you omit and saves an omitted `enabled` as `false`. The rule keeps its ID and&lt;br /&gt;its position in the evaluation order.
 
 ```sql
 REPLACE datadog.security.finding_automation_severity_modifier_rules
@@ -328,7 +328,7 @@ data;
 >
 <TabItem value="delete_security_findings_automation_severity_modifier_rule">
 
-Delete an existing severity modifier rule by ID.
+Delete a severity modifier rule by ID.&lt;br /&gt;Unresolved findings whose severity the rule changed go back to their Datadog severity, unless&lt;br /&gt;another severity modifier rule matches them. Resolved findings keep the severity they had.&lt;br /&gt;Existing findings can take up to two hours to update.&lt;br /&gt;You can't restore a deleted rule. To stop a rule temporarily, update it with `enabled: false`&lt;br /&gt;instead.
 
 ```sql
 DELETE FROM datadog.security.finding_automation_severity_modifier_rules
@@ -351,7 +351,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="reorder_security_findings_automation_severity_modifier_rules">
 
-Reorder the list of severity modifier rules for the current organization.
+Set the order in which severity modifier rules are evaluated for the current organization.&lt;br /&gt;Datadog checks each finding against the severity modifier rules in this order and applies only&lt;br /&gt;the first rule that would change the severity of the finding.&lt;br /&gt;The first item in `data` is evaluated first.&lt;br /&gt;`data` must list every severity modifier rule exactly once, using the IDs that&lt;br /&gt;`ListSecurityFindingsAutomationSeverityModifierRules` returns. If a rule is missing, unknown, or listed twice, the&lt;br /&gt;request fails with a `422` error and the order doesn't change. Datadog adds rules created later&lt;br /&gt;to the end of the order.
 
 ```sql
 EXEC datadog.security.finding_automation_severity_modifier_rules.reorder_security_findings_automation_severity_modifier_rules 

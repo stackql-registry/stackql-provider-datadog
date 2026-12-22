@@ -136,8 +136,6 @@ data
       value:
         attributes:
           action: "{{ action }}"
-          actor_handle: "{{ actor_handle }}"
-          actor_type: "{{ actor_type }}"
           corrected_owner_handle: "{{ corrected_owner_handle }}"
           corrected_owner_type: "{{ corrected_owner_type }}"
           inference_checksum: "{{ inference_checksum }}"

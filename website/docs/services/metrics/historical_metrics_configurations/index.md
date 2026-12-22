@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Enable historical metrics ingestion (late data ingestion) for a metric. Idempotent:&lt;br /&gt;enabling an already-enabled metric returns 200 instead of 201. Not supported for&lt;br /&gt;distribution metrics, metrics with an existing tag configuration, or most standard&lt;br /&gt;(non-custom) metrics.</td>
+    <td>Enable historical metrics ingestion for a metric. Idempotent:&lt;br /&gt;enabling an already-enabled metric returns 200 instead of 201. Not supported for&lt;br /&gt;distribution metrics, metrics with an existing tag configuration, or most standard&lt;br /&gt;(non-custom) metrics.</td>
 </tr>
 <tr>
     <td><a href="#delete_historical_metrics_configuration"><CopyableCode code="delete_historical_metrics_configuration" /></a></td>
@@ -170,7 +170,7 @@ WHERE metric_name = '{{ metric_name }}' -- required
 >
 <TabItem value="create_historical_metrics_configuration">
 
-Enable historical metrics ingestion (late data ingestion) for a metric. Idempotent:&lt;br /&gt;enabling an already-enabled metric returns 200 instead of 201. Not supported for&lt;br /&gt;distribution metrics, metrics with an existing tag configuration, or most standard&lt;br /&gt;(non-custom) metrics.
+Enable historical metrics ingestion for a metric. Idempotent:&lt;br /&gt;enabling an already-enabled metric returns 200 instead of 201. Not supported for&lt;br /&gt;distribution metrics, metrics with an existing tag configuration, or most standard&lt;br /&gt;(non-custom) metrics.
 
 ```sql
 INSERT INTO datadog.metrics.historical_metrics_configurations (

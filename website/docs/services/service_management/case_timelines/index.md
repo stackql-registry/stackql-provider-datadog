@@ -57,7 +57,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Attributes of a timeline cell, representing a single event in a case's chronological activity log (for example, a comment, status change, or assignment update).</td>
+    <td>Attributes of a timeline cell, representing a single event in a work item's chronological activity log (for example, a comment, status change, or assignment update).</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -88,8 +88,8 @@ The following methods are available for this resource:
     <td><a href="#list_case_timeline"><CopyableCode code="list_case_timeline" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a></td>
-    <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-sort[ascending]"><code>sort[ascending]</code></a></td>
-    <td>Returns the timeline of events for a case, including comments, status changes, and other activity. Supports pagination and sort order.</td>
+    <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-sort[ascending]"><code>sort[ascending]</code></a>, <a href="#parameter-parent_cell_id"><code>parent_cell_id</code></a></td>
+    <td>Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination, sort order, and listing direct replies to a root timeline cell with `parent_cell_id`.</td>
 </tr>
 </tbody>
 </table>
@@ -110,7 +110,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-case_id">
     <td><CopyableCode code="case_id" /></td>
     <td><code>string</code></td>
-    <td>Case's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
+    <td>Work item's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -126,6 +126,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="page[size]" /></td>
     <td><code>integer (int64)</code></td>
     <td>Number of timeline cells to return per page.</td>
+</tr>
+<tr id="parameter-parent_cell_id">
+    <td><CopyableCode code="parent_cell_id" /></td>
+    <td><code>string</code></td>
+    <td>UUID of a root timeline cell to list active direct replies for. When omitted, only root timeline cells are returned.</td>
 </tr>
 <tr id="parameter-sort[ascending]">
     <td><CopyableCode code="sort[ascending]" /></td>
@@ -145,7 +150,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_case_timeline">
 
-Returns the timeline of events for a case, including comments, status changes, and other activity. Supports pagination and sort order.
+Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination, sort order, and listing direct replies to a root timeline cell with `parent_cell_id`.
 
 ```sql
 SELECT
@@ -157,6 +162,7 @@ WHERE case_id = '{{ case_id }}' -- required
 AND page[size] = '{{ page[size] }}'
 AND page[number] = '{{ page[number] }}'
 AND sort[ascending] = '{{ sort[ascending] }}'
+AND parent_cell_id = '{{ parent_cell_id }}'
 ;
 ```
 </TabItem>

@@ -58,7 +58,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Team link attributes</td>
+    <td>Team link attributes. A team can have at most 15 links.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -87,7 +87,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Team link attributes</td>
+    <td>Team link attributes. A team can have at most 15 links.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>

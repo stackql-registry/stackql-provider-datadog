@@ -139,13 +139,6 @@ The following methods are available for this resource:
     <td>List all application keys available for your org</td>
 </tr>
 <tr>
-    <td><a href="#create_application_key_v1"><CopyableCode code="create_application_key_v1" /></a></td>
-    <td><CopyableCode code="insert" /></td>
-    <td></td>
-    <td></td>
-    <td>Create an application key with a given name.&lt;br /&gt;This endpoint is disabled for organizations in &#91;One-Time Read mode&#93;(https:​//docs.datadoghq.com/account_management/api-app-keys/#one-time-read-mode).&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is disabled for the Government sites (US1-FED and US2-FED). Use the &#91;V2 Key Management&#93;(https:​//docs.datadoghq.com/api/latest/key-management/) endpoints instead.</td>
-</tr>
-<tr>
     <td><a href="#update_application_key"><CopyableCode code="update_application_key" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-app_key_id"><code>app_key_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
@@ -274,45 +267,6 @@ AND filter[owned_by] = '{{ filter[owned_by] }}'
 AND include = '{{ include }}'
 ;
 ```
-</TabItem>
-</Tabs>
-
-
-## `INSERT` examples
-
-<Tabs
-    defaultValue="create_application_key_v1"
-    values={[
-        { label: 'create_application_key_v1', value: 'create_application_key_v1' },
-        { label: 'Manifest', value: 'manifest' }
-    ]}
->
-<TabItem value="create_application_key_v1">
-
-Create an application key with a given name.&lt;br /&gt;This endpoint is disabled for organizations in &#91;One-Time Read mode&#93;(https:​//docs.datadoghq.com/account_management/api-app-keys/#one-time-read-mode).&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is disabled for the Government sites (US1-FED and US2-FED). Use the &#91;V2 Key Management&#93;(https:​//docs.datadoghq.com/api/latest/key-management/) endpoints instead.
-
-```sql
-INSERT INTO datadog.organization.application_keys (
-name
-)
-SELECT 
-'{{ name }}'
-RETURNING
-application_key
-;
-```
-</TabItem>
-<TabItem value="manifest">
-
-<CodeBlock language="yaml">{`# Description fields are for documentation purposes
-- name: application_keys
-  props:
-    - name: name
-      value: "{{ name }}"
-      description: |
-        Name of an application key.
-`}</CodeBlock>
-
 </TabItem>
 </Tabs>
 

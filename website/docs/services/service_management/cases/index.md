@@ -52,22 +52,22 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="id" /></td>
     <td><code>string</code></td>
-    <td>Case's identifier (example: aeadc05e-98a8-11ec-ac2c-da7ad0900001)</td>
+    <td>Work item's identifier (example: aeadc05e-98a8-11ec-ac2c-da7ad0900001)</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Case resource attributes</td>
+    <td>Work item resource attributes</td>
 </tr>
 <tr>
     <td><CopyableCode code="relationships" /></td>
     <td><code>object</code></td>
-    <td>Resources related to a case</td>
+    <td>Resources related to a work item</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>JSON:API resource type for cases. (case) (default: case, example: case)</td>
+    <td>JSON:API resource type for work items. (case) (default: case, example: case)</td>
 </tr>
 </tbody>
 </table>
@@ -94,126 +94,126 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a></td>
     <td></td>
-    <td>Get the details of case by `case_id`</td>
+    <td>Get the details of a work item by `case_id`.</td>
 </tr>
 <tr>
     <td><a href="#create_case"><CopyableCode code="create_case" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a Case</td>
+    <td>Create a work item</td>
 </tr>
 <tr>
     <td><a href="#delete_case_link"><CopyableCode code="delete_case_link" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-link_id"><code>link_id</code></a></td>
     <td></td>
-    <td>Deletes an existing link between cases by link ID.</td>
+    <td>Deletes an existing link between work items by link ID.</td>
 </tr>
 <tr>
     <td><a href="#search_cases"><CopyableCode code="search_cases" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-sort[field]"><code>sort[field]</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-sort[asc]"><code>sort[asc]</code></a></td>
-    <td>Search cases.</td>
+    <td>Search work items.</td>
 </tr>
 <tr>
     <td><a href="#aggregate_cases"><CopyableCode code="aggregate_cases" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
-    <td></td>
-    <td>Performs an aggregation query over cases, grouping results by specified fields and returning counts per group along with a total. Useful for dashboards and analytics.</td>
+    <td><a href="#parameter-from"><code>from</code></a>, <a href="#parameter-to"><code>to</code></a></td>
+    <td>Performs an aggregation query over work items, grouping results by specified fields and returning counts per group along with a total. Useful for dashboards and analytics.</td>
 </tr>
 <tr>
     <td><a href="#bulk_update_cases"><CopyableCode code="bulk_update_cases" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Applies a single action (such as changing priority, status, assignment, or archiving) to multiple cases at once. The list of case IDs and the action type with its payload are specified in the request body.</td>
+    <td>Applies a single action (such as changing priority, status, assignment, or archiving) to multiple work items at once. The list of work item IDs and the action type with its payload are specified in the request body.</td>
 </tr>
 <tr>
     <td><a href="#create_case_link"><CopyableCode code="create_case_link" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Creates a directional link between two cases (for example, case A blocks case B). The parent and child cases and their relationship type must be specified.</td>
+    <td>Creates a directional link between two work items (for example, work item A blocks work item B). The parent and child work items and their relationship type must be specified.</td>
 </tr>
 <tr>
     <td><a href="#archive_case"><CopyableCode code="archive_case" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Archive case</td>
+    <td>Archive work item</td>
 </tr>
 <tr>
     <td><a href="#assign_case"><CopyableCode code="assign_case" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Assign case to a user</td>
+    <td>Assign work item to a user</td>
 </tr>
 <tr>
     <td><a href="#update_attributes"><CopyableCode code="update_attributes" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update case attributes</td>
+    <td>Replace the attributes of a work item. Keys that are not in the request are removed. To change one key, get the current `attributes` with the "Get the details of a work item" endpoint and send the full map.</td>
 </tr>
 <tr>
     <td><a href="#update_case_description"><CopyableCode code="update_case_description" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update case description</td>
+    <td>Replace the description of a work item. To add text, get the current description with the "Get the details of a work item" endpoint and send the old and new text together. To post running updates, use the "Add a comment to a work item" endpoint.</td>
 </tr>
 <tr>
     <td><a href="#update_case_due_date"><CopyableCode code="update_case_due_date" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Sets or updates the due date for a case. The due date is a calendar date (without a time component) indicating when the case should be resolved.</td>
+    <td>Sets or updates the due date for a work item. The due date is a calendar date (without a time component) indicating when the work item should be resolved.</td>
 </tr>
 <tr>
     <td><a href="#update_priority"><CopyableCode code="update_priority" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update case priority</td>
+    <td>Update work item priority</td>
 </tr>
 <tr>
     <td><a href="#update_case_resolved_reason"><CopyableCode code="update_case_resolved_reason" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Sets the resolved reason for a security case (for example, FALSE_POSITIVE, TRUE_POSITIVE). Applicable to security-type cases.</td>
+    <td>Sets the resolved reason for a security work item (for example, FALSE_POSITIVE, TRUE_POSITIVE). Applicable to security-type work items.</td>
 </tr>
 <tr>
     <td><a href="#update_status"><CopyableCode code="update_status" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update case status</td>
+    <td>Update work item status</td>
 </tr>
 <tr>
     <td><a href="#update_case_title"><CopyableCode code="update_case_title" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update case title</td>
+    <td>Update work item title</td>
 </tr>
 <tr>
     <td><a href="#unarchive_case"><CopyableCode code="unarchive_case" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Unarchive case</td>
+    <td>Unarchive work item</td>
 </tr>
 <tr>
     <td><a href="#unassign_case"><CopyableCode code="unassign_case" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Unassign case</td>
+    <td>Unassign work item</td>
 </tr>
 </tbody>
 </table>
@@ -234,12 +234,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-case_id">
     <td><CopyableCode code="case_id" /></td>
     <td><code>string</code></td>
-    <td>Case's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
+    <td>Work item's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
 </tr>
 <tr id="parameter-link_id">
     <td><CopyableCode code="link_id" /></td>
     <td><code>string</code></td>
-    <td>The UUID of the case link.</td>
+    <td>The UUID of the work item link.</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -249,7 +249,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
-    <td>Search query</td>
+    <td>Search query, in the syntax of the Work Management search bar. Insight filters match work items of any type that hold a given resource, for example `security_signal_id:&lt;signal_id&gt;` or `error_tracking_issue_id:&lt;issue_id&gt;`.</td>
+</tr>
+<tr id="parameter-from">
+    <td><CopyableCode code="from" /></td>
+    <td><code>integer (int64)</code></td>
+    <td>Start of the aggregation time range in Unix milliseconds. Both `from` and `to` must be positive integers with `to` at least 1 second (`1000` milliseconds) after `from`. Omitting either parameter returns a `400` error. (example: 1705315800000)</td>
 </tr>
 <tr id="parameter-page[number]">
     <td><CopyableCode code="page[number]" /></td>
@@ -271,6 +276,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>Specify which field to sort</td>
 </tr>
+<tr id="parameter-to">
+    <td><CopyableCode code="to" /></td>
+    <td><code>integer (int64)</code></td>
+    <td>End of the aggregation time range in Unix milliseconds. Both `from` and `to` must be positive integers with `to` at least 1 second (`1000` milliseconds) after `from`. Omitting either parameter returns a `400` error. (example: 1705402200000)</td>
+</tr>
 </tbody>
 </table>
 
@@ -284,7 +294,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_case">
 
-Get the details of case by `case_id`
+Get the details of a work item by `case_id`.
 
 ```sql
 SELECT
@@ -311,7 +321,7 @@ WHERE case_id = '{{ case_id }}' -- required
 >
 <TabItem value="create_case">
 
-Create a Case
+Create a work item
 
 ```sql
 INSERT INTO datadog.service_management.cases (
@@ -320,7 +330,8 @@ data
 SELECT 
 '{{ data }}' /* required */
 RETURNING
-data
+data,
+included
 ;
 ```
 </TabItem>
@@ -331,11 +342,16 @@ data
   props:
     - name: data
       description: |
-        Case creation data
+        Work item creation data
       value:
         attributes:
+          attributes: "{{ attributes }}"
           custom_attributes: "{{ custom_attributes }}"
           description: "{{ description }}"
+          insights:
+            - ref: "{{ ref }}"
+              resource_id: "{{ resource_id }}"
+              type: "{{ type }}"
           priority: "{{ priority }}"
           status_name: "{{ status_name }}"
           title: "{{ title }}"
@@ -366,7 +382,7 @@ data
 >
 <TabItem value="delete_case_link">
 
-Deletes an existing link between cases by link ID.
+Deletes an existing link between work items by link ID.
 
 ```sql
 DELETE FROM datadog.service_management.cases
@@ -403,7 +419,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="search_cases">
 
-Search cases.
+Search work items.
 
 ```sql
 EXEC datadog.service_management.cases.search_cases 
@@ -417,10 +433,12 @@ EXEC datadog.service_management.cases.search_cases
 </TabItem>
 <TabItem value="aggregate_cases">
 
-Performs an aggregation query over cases, grouping results by specified fields and returning counts per group along with a total. Useful for dashboards and analytics.
+Performs an aggregation query over work items, grouping results by specified fields and returning counts per group along with a total. Useful for dashboards and analytics.
 
 ```sql
 EXEC datadog.service_management.cases.aggregate_cases 
+@from='{{ from }}', 
+@to='{{ to }}' 
 @@json=
 '{
 "data": "{{ data }}"
@@ -430,7 +448,7 @@ EXEC datadog.service_management.cases.aggregate_cases
 </TabItem>
 <TabItem value="bulk_update_cases">
 
-Applies a single action (such as changing priority, status, assignment, or archiving) to multiple cases at once. The list of case IDs and the action type with its payload are specified in the request body.
+Applies a single action (such as changing priority, status, assignment, or archiving) to multiple work items at once. The list of work item IDs and the action type with its payload are specified in the request body.
 
 ```sql
 EXEC datadog.service_management.cases.bulk_update_cases 
@@ -443,7 +461,7 @@ EXEC datadog.service_management.cases.bulk_update_cases
 </TabItem>
 <TabItem value="create_case_link">
 
-Creates a directional link between two cases (for example, case A blocks case B). The parent and child cases and their relationship type must be specified.
+Creates a directional link between two work items (for example, work item A blocks work item B). The parent and child work items and their relationship type must be specified.
 
 ```sql
 EXEC datadog.service_management.cases.create_case_link 
@@ -456,7 +474,7 @@ EXEC datadog.service_management.cases.create_case_link
 </TabItem>
 <TabItem value="archive_case">
 
-Archive case
+Archive work item
 
 ```sql
 EXEC datadog.service_management.cases.archive_case 
@@ -470,7 +488,7 @@ EXEC datadog.service_management.cases.archive_case
 </TabItem>
 <TabItem value="assign_case">
 
-Assign case to a user
+Assign work item to a user
 
 ```sql
 EXEC datadog.service_management.cases.assign_case 
@@ -484,7 +502,7 @@ EXEC datadog.service_management.cases.assign_case
 </TabItem>
 <TabItem value="update_attributes">
 
-Update case attributes
+Replace the attributes of a work item. Keys that are not in the request are removed. To change one key, get the current `attributes` with the "Get the details of a work item" endpoint and send the full map.
 
 ```sql
 EXEC datadog.service_management.cases.update_attributes 
@@ -498,7 +516,7 @@ EXEC datadog.service_management.cases.update_attributes
 </TabItem>
 <TabItem value="update_case_description">
 
-Update case description
+Replace the description of a work item. To add text, get the current description with the "Get the details of a work item" endpoint and send the old and new text together. To post running updates, use the "Add a comment to a work item" endpoint.
 
 ```sql
 EXEC datadog.service_management.cases.update_case_description 
@@ -512,7 +530,7 @@ EXEC datadog.service_management.cases.update_case_description
 </TabItem>
 <TabItem value="update_case_due_date">
 
-Sets or updates the due date for a case. The due date is a calendar date (without a time component) indicating when the case should be resolved.
+Sets or updates the due date for a work item. The due date is a calendar date (without a time component) indicating when the work item should be resolved.
 
 ```sql
 EXEC datadog.service_management.cases.update_case_due_date 
@@ -526,7 +544,7 @@ EXEC datadog.service_management.cases.update_case_due_date
 </TabItem>
 <TabItem value="update_priority">
 
-Update case priority
+Update work item priority
 
 ```sql
 EXEC datadog.service_management.cases.update_priority 
@@ -540,7 +558,7 @@ EXEC datadog.service_management.cases.update_priority
 </TabItem>
 <TabItem value="update_case_resolved_reason">
 
-Sets the resolved reason for a security case (for example, FALSE_POSITIVE, TRUE_POSITIVE). Applicable to security-type cases.
+Sets the resolved reason for a security work item (for example, FALSE_POSITIVE, TRUE_POSITIVE). Applicable to security-type work items.
 
 ```sql
 EXEC datadog.service_management.cases.update_case_resolved_reason 
@@ -554,7 +572,7 @@ EXEC datadog.service_management.cases.update_case_resolved_reason
 </TabItem>
 <TabItem value="update_status">
 
-Update case status
+Update work item status
 
 ```sql
 EXEC datadog.service_management.cases.update_status 
@@ -568,7 +586,7 @@ EXEC datadog.service_management.cases.update_status
 </TabItem>
 <TabItem value="update_case_title">
 
-Update case title
+Update work item title
 
 ```sql
 EXEC datadog.service_management.cases.update_case_title 
@@ -582,7 +600,7 @@ EXEC datadog.service_management.cases.update_case_title
 </TabItem>
 <TabItem value="unarchive_case">
 
-Unarchive case
+Unarchive work item
 
 ```sql
 EXEC datadog.service_management.cases.unarchive_case 
@@ -596,7 +614,7 @@ EXEC datadog.service_management.cases.unarchive_case
 </TabItem>
 <TabItem value="unassign_case">
 
-Unassign case
+Unassign work item
 
 ```sql
 EXEC datadog.service_management.cases.unassign_case 

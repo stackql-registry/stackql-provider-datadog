@@ -52,17 +52,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="id" /></td>
     <td><code>string</code></td>
-    <td>The primary identifier of the case watcher. (example: 8146583c-0b5f-11ec-abf8-da7ad0900001)</td>
+    <td>The primary identifier of the work item watcher. (example: 8146583c-0b5f-11ec-abf8-da7ad0900001)</td>
 </tr>
 <tr>
     <td><CopyableCode code="relationships" /></td>
     <td><code>object</code></td>
-    <td>Relationships for a case watcher, linking to the underlying user resource.</td>
+    <td>Relationships for a work item watcher, linking to the underlying user resource.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>JSON:API resource type for case watchers. (watcher) (default: watcher, example: watcher)</td>
+    <td>JSON:API resource type for work item watchers. (watcher) (default: watcher, example: watcher)</td>
 </tr>
 </tbody>
 </table>
@@ -89,21 +89,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a></td>
     <td></td>
-    <td>Returns the list of users who are watching a case. Watchers receive notifications about updates to the case.</td>
+    <td>Returns the list of users who are watching a work item. Watchers receive notifications about updates to the work item.</td>
 </tr>
 <tr>
     <td><a href="#watch_case"><CopyableCode code="watch_case" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-user_uuid"><code>user_uuid</code></a></td>
     <td></td>
-    <td>Adds a user (identified by their UUID) as a watcher of a case. The user receives notifications about subsequent updates to the case.</td>
+    <td>Adds a user (identified by their UUID) as a watcher of a work item. The user receives notifications about subsequent updates to the work item.</td>
 </tr>
 <tr>
     <td><a href="#unwatch_case"><CopyableCode code="unwatch_case" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-user_uuid"><code>user_uuid</code></a></td>
     <td></td>
-    <td>Removes a user from the watchers list of a case. The user no longer receives notifications about updates to the case.</td>
+    <td>Removes a user from the watchers list of a work item. The user no longer receives notifications about updates to the work item.</td>
 </tr>
 </tbody>
 </table>
@@ -124,7 +124,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-case_id">
     <td><CopyableCode code="case_id" /></td>
     <td><code>string</code></td>
-    <td>Case's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
+    <td>Work item's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -149,7 +149,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_case_watchers">
 
-Returns the list of users who are watching a case. Watchers receive notifications about updates to the case.
+Returns the list of users who are watching a work item. Watchers receive notifications about updates to the work item.
 
 ```sql
 SELECT
@@ -175,7 +175,7 @@ WHERE case_id = '{{ case_id }}' -- required
 >
 <TabItem value="watch_case">
 
-Adds a user (identified by their UUID) as a watcher of a case. The user receives notifications about subsequent updates to the case.
+Adds a user (identified by their UUID) as a watcher of a work item. The user receives notifications about subsequent updates to the work item.
 
 ```sql
 INSERT INTO datadog.service_management.case_watchers (
@@ -215,7 +215,7 @@ SELECT
 >
 <TabItem value="unwatch_case">
 
-Removes a user from the watchers list of a case. The user no longer receives notifications about updates to the case.
+Removes a user from the watchers list of a work item. The user no longer receives notifications about updates to the work item.
 
 ```sql
 DELETE FROM datadog.service_management.case_watchers

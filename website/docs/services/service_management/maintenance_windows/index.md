@@ -57,7 +57,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Attributes of a maintenance window, including its schedule and the query that determines which cases are affected.</td>
+    <td>Attributes of a maintenance window, including its schedule and the query that determines which work items are affected.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -89,14 +89,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Returns all configured maintenance windows for event management cases. Maintenance windows define time periods during which case notifications and automation rules are suppressed for cases matching a given query.</td>
+    <td>Returns all configured maintenance windows for event management work items. Maintenance windows define time periods during which work item notifications and automation rules are suppressed for work items matching a given query.</td>
 </tr>
 <tr>
     <td><a href="#create_maintenance_window"><CopyableCode code="create_maintenance_window" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Creates a maintenance window for event management cases with a name, case filter query, and time range (start and end).</td>
+    <td>Creates a maintenance window for event management work items with a name, work item filter query, and time range (start and end).</td>
 </tr>
 <tr>
     <td><a href="#update_maintenance_window"><CopyableCode code="update_maintenance_window" /></a></td>
@@ -151,7 +151,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_maintenance_windows">
 
-Returns all configured maintenance windows for event management cases. Maintenance windows define time periods during which case notifications and automation rules are suppressed for cases matching a given query.
+Returns all configured maintenance windows for event management work items. Maintenance windows define time periods during which work item notifications and automation rules are suppressed for work items matching a given query.
 
 ```sql
 SELECT
@@ -176,7 +176,7 @@ FROM datadog.service_management.maintenance_windows
 >
 <TabItem value="create_maintenance_window">
 
-Creates a maintenance window for event management cases with a name, case filter query, and time range (start and end).
+Creates a maintenance window for event management work items with a name, work item filter query, and time range (start and end).
 
 ```sql
 INSERT INTO datadog.service_management.maintenance_windows (

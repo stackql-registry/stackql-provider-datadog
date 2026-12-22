@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Get aggregated network resource waterfall data for a RUM view, sampled across multiple view instances.</td>
+    <td>Get aggregated network resource waterfall data for a RUM view, sampled across multiple view&lt;br /&gt;instances.</td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="query_aggregated_waterfall">
 
-Get aggregated network resource waterfall data for a RUM view, sampled across multiple view instances.
+Get aggregated network resource waterfall data for a RUM view, sampled across multiple view&lt;br /&gt;instances.
 
 ```sql
 INSERT INTO datadog.digital_experience.rum_query_insight_aggregated_waterfalls (

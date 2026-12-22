@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the project associated with a case</td>
+    <td>Update the project associated with a work item</td>
 </tr>
 </tbody>
 </table>
@@ -76,7 +76,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-case_id">
     <td><CopyableCode code="case_id" /></td>
     <td><code>string</code></td>
-    <td>Case's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
+    <td>Work item's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -96,7 +96,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="move_case_to_project">
 
-Update the project associated with a case
+Update the project associated with a work item
 
 ```sql
 UPDATE datadog.service_management.case_relationship_projects
@@ -106,7 +106,8 @@ WHERE
 case_id = '{{ case_id }}' --required
 AND data = '{{ data }}' --required
 RETURNING
-data;
+data,
+included;
 ```
 </TabItem>
 </Tabs>

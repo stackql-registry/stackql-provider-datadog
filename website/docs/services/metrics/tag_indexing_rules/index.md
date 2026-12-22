@@ -170,14 +170,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a tag indexing rule for the org. `rule_order` is assigned server-side as max+1&lt;br /&gt;among existing rules; use the reorder endpoint to change the evaluation order.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.</td>
+    <td>Create a tag indexing rule for the org. `rule_order` is assigned server-side as max+1&lt;br /&gt;among existing rules; use the reorder endpoint to change the evaluation order.&lt;br /&gt;Every rule that matches a metric applies, in `rule_order`; a rule with&lt;br /&gt;`override_previous_rules` set to `false` (merge) adds to the tags configured by earlier&lt;br /&gt;rules, and a rule with `override_previous_rules` set to `true` replaces them.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.&lt;br /&gt;&lt;br /&gt;Limits:&lt;br /&gt;- An org can have at most 1,000 active tag indexing rules. Creating a rule when the org&lt;br /&gt;  already has 1,000 active rules returns a 403 error with the title&lt;br /&gt;  `Tag indexing rule limit reached`.&lt;br /&gt;- Tag indexing rules are unavailable for orgs with more than 700,000 custom metrics;&lt;br /&gt;  requests from those orgs return a 403 error with the title `Tag indexing rules unavailable`.&lt;br /&gt;- `name` can be at most 200 characters, and `metric_name_matches` can contain at most&lt;br /&gt;  50 patterns of at most 200 characters each. Requests that exceed these limits return a&lt;br /&gt;  400 error.</td>
 </tr>
 <tr>
     <td><a href="#update_tag_indexing_rule"><CopyableCode code="update_tag_indexing_rule" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Partially update a tag indexing rule. Fields omitted from the request body are left unchanged.&lt;br /&gt;Setting `rule_order` to a value already used by another rule returns 409; use the&lt;br /&gt;reorder endpoint for atomic re-sequencing. Requires the `Manage Tags for Metrics` permission.</td>
+    <td>Partially update a tag indexing rule. Fields omitted from the request body are left unchanged.&lt;br /&gt;Setting `rule_order` to a value already used by another rule returns 409; use the&lt;br /&gt;reorder endpoint for atomic re-sequencing. `name` can be at most 200 characters, and&lt;br /&gt;`metric_name_matches` can contain at most 50 patterns of at most 200 characters each;&lt;br /&gt;requests that exceed these limits return a 400 error.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.</td>
 </tr>
 <tr>
     <td><a href="#delete_tag_indexing_rule"><CopyableCode code="delete_tag_indexing_rule" /></a></td>
@@ -191,7 +191,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Atomically re-sequence the tag indexing rules for an org to match the supplied list of rule UUIDs.&lt;br /&gt;The server assigns `rule_order` 1, 2, … matching each rule UUID by position in the list.&lt;br /&gt;The UUIDs of all active rules must be provided; omitting any active rule UUID returns a 400 error.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.</td>
+    <td>Atomically re-sequence the tag indexing rules for an org to match the supplied list of rule UUIDs.&lt;br /&gt;The server assigns `rule_order` 1, 2, … matching each rule UUID by position in the list.&lt;br /&gt;The UUIDs of all active rules (at most 1,000) must be provided; omitting any active rule UUID&lt;br /&gt;returns a 400 error.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.</td>
 </tr>
 </tbody>
 </table>
@@ -310,7 +310,7 @@ AND search = '{{ search }}'
 >
 <TabItem value="create_tag_indexing_rule">
 
-Create a tag indexing rule for the org. `rule_order` is assigned server-side as max+1&lt;br /&gt;among existing rules; use the reorder endpoint to change the evaluation order.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.
+Create a tag indexing rule for the org. `rule_order` is assigned server-side as max+1&lt;br /&gt;among existing rules; use the reorder endpoint to change the evaluation order.&lt;br /&gt;Every rule that matches a metric applies, in `rule_order`; a rule with&lt;br /&gt;`override_previous_rules` set to `false` (merge) adds to the tags configured by earlier&lt;br /&gt;rules, and a rule with `override_previous_rules` set to `true` replaces them.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.&lt;br /&gt;&lt;br /&gt;Limits:&lt;br /&gt;- An org can have at most 1,000 active tag indexing rules. Creating a rule when the org&lt;br /&gt;  already has 1,000 active rules returns a 403 error with the title&lt;br /&gt;  `Tag indexing rule limit reached`.&lt;br /&gt;- Tag indexing rules are unavailable for orgs with more than 700,000 custom metrics;&lt;br /&gt;  requests from those orgs return a 403 error with the title `Tag indexing rules unavailable`.&lt;br /&gt;- `name` can be at most 200 characters, and `metric_name_matches` can contain at most&lt;br /&gt;  50 patterns of at most 200 characters each. Requests that exceed these limits return a&lt;br /&gt;  400 error.
 
 ```sql
 INSERT INTO datadog.metrics.tag_indexing_rules (
@@ -344,8 +344,6 @@ data
               dynamic_tags:
                 exclude_not_queried_window_seconds: {{ exclude_not_queried_window_seconds }}
                 exclude_not_used_in_assets: {{ exclude_not_used_in_assets }}
-                queried_tags_window_seconds: {{ queried_tags_window_seconds }}
-                related_asset_tags: {{ related_asset_tags }}
               manage_preexisting_metrics: {{ manage_preexisting_metrics }}
               metric_match:
                 is_queried: {{ is_queried }}
@@ -374,7 +372,7 @@ data
 >
 <TabItem value="update_tag_indexing_rule">
 
-Partially update a tag indexing rule. Fields omitted from the request body are left unchanged.&lt;br /&gt;Setting `rule_order` to a value already used by another rule returns 409; use the&lt;br /&gt;reorder endpoint for atomic re-sequencing. Requires the `Manage Tags for Metrics` permission.
+Partially update a tag indexing rule. Fields omitted from the request body are left unchanged.&lt;br /&gt;Setting `rule_order` to a value already used by another rule returns 409; use the&lt;br /&gt;reorder endpoint for atomic re-sequencing. `name` can be at most 200 characters, and&lt;br /&gt;`metric_name_matches` can contain at most 50 patterns of at most 200 characters each;&lt;br /&gt;requests that exceed these limits return a 400 error.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.
 
 ```sql
 REPLACE datadog.metrics.tag_indexing_rules
@@ -423,7 +421,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="reorder_tag_indexing_rules">
 
-Atomically re-sequence the tag indexing rules for an org to match the supplied list of rule UUIDs.&lt;br /&gt;The server assigns `rule_order` 1, 2, … matching each rule UUID by position in the list.&lt;br /&gt;The UUIDs of all active rules must be provided; omitting any active rule UUID returns a 400 error.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.
+Atomically re-sequence the tag indexing rules for an org to match the supplied list of rule UUIDs.&lt;br /&gt;The server assigns `rule_order` 1, 2, … matching each rule UUID by position in the list.&lt;br /&gt;The UUIDs of all active rules (at most 1,000) must be provided; omitting any active rule UUID&lt;br /&gt;returns a 400 error.&lt;br /&gt;Requires the `Manage Tags for Metrics` permission.
 
 ```sql
 EXEC datadog.metrics.tag_indexing_rules.reorder_tag_indexing_rules 

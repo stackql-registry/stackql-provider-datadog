@@ -52,7 +52,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="id" /></td>
     <td><code>string</code></td>
-    <td>Container Image ID.</td>
+    <td>Opaque Container Image ID. Often contains a registry, repository, and digest, but the format varies by collection source. Preserve the returned value rather than constructing an ID.</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributes" /></td>
@@ -94,7 +94,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[tags]"><code>filter[tags]</code></a>, <a href="#parameter-group_by"><code>group_by</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a></td>
-    <td>Get all Container Images for your organization.&lt;br /&gt;**Note**: To enrich the data returned by this endpoint with security scans, see the new &#91;api/v2/security/scanned-assets-metadata&#93;(https:​//docs.datadoghq.com/api/latest/security-monitoring/#list-scanned-assets-metadata) endpoint.</td>
+    <td>Get all container images for your organization. This endpoint queries current&lt;br /&gt;inventory and does not support time-range parameters.&lt;br /&gt;&lt;br /&gt;Use `group_by` to return image groups with counts. Grouped results are limited&lt;br /&gt;by `page&#91;size&#93;`, may be incomplete, and do not support pagination.&lt;br /&gt;&lt;br /&gt;**Note**: To enrich the data returned by this endpoint with security scans, see the new &#91;api/v2/security/scanned-assets-metadata&#93;(https:​//docs.datadoghq.com/api/latest/security-monitoring/#list-scanned-assets-metadata) endpoint.</td>
 </tr>
 </tbody>
 </table>
@@ -120,27 +120,27 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-filter[tags]">
     <td><CopyableCode code="filter[tags]" /></td>
     <td><code>string</code></td>
-    <td>Comma-separated list of tags to filter Container Images by. (example: short_image:redis,status:running)</td>
+    <td>Comma-separated `key:value` tags. An image must match every tag. Use keys such as `short_image`, `image_tag`, `image_registry`, and `image_repository`. Each tag starts with a letter and contains only letters, digits, `_`, `-`, `.`, `/`, `@`, and `:`. Values match exactly and are case-sensitive (`short_image:Redis` matches nothing if the image is `redis`). In a value, `*` matches any run of characters, including none. It can appear anywhere in the value and more than once, and it can't be escaped. For example, `short_image:redis*` matches `redis` and `redis-stack`, and `image_tag:v1.*` matches `v1.2.0`. These return `400 Bad Request`, with the reason in `errors&#91;0&#93;.detail`: a `*` in a key or in a tag without `:` (`image_*:latest`, `*:latest`, `redis*`), a `?`, a leading `-` (negation), spaces (so `OR` and `IN (...)` can't be used), an empty value (`image_tag:`), and more than 1024 characters in total. A `*` in the value of the numeric and date keys `size`, `container_count`, `built_at`, `published_at`, and `vulnerability_scan_at` also returns 400, but its `detail` is only `Bad Request`. To match unrelated values of one key, make one request per value. (example: short_image:redis*,status:running)</td>
 </tr>
 <tr id="parameter-group_by">
     <td><CopyableCode code="group_by" /></td>
     <td><code>string</code></td>
-    <td>Comma-separated list of tags to group Container Images by. (example: registry,image_tags)</td>
+    <td>Comma-separated list of up to three tag keys, such as `image_registry,image_tag`. Returns `container_image_group` objects with counts and tags. Grouped results ignore `sort` and do not support pagination. Images missing a grouping key are excluded. An image with multiple values for a grouping tag can appear in multiple groups. Grouped results may be incomplete. Compare counts only within the returned groups; they do not establish the most common tags or proportions across the inventory. For inventory-wide comparisons, omit `group_by`, keep the same filters, paginate all results, and deduplicate by returned image ID. For an inventory total, use `meta.pagination.total` from a query without grouping. (example: image_registry,image_tag)</td>
 </tr>
 <tr id="parameter-page[cursor]">
     <td><CopyableCode code="page[cursor]" /></td>
     <td><code>string</code></td>
-    <td>String to query the next page of results. This key is provided with each valid response from the API in `meta.pagination.next_cursor`.</td>
+    <td>Opaque cursor from `meta.pagination.next_cursor` for individual images. Keep the same filters and sort order. Stop when absent or empty. Grouped queries do not support pagination.</td>
 </tr>
 <tr id="parameter-page[size]">
     <td><CopyableCode code="page[size]" /></td>
     <td><code>integer (int32)</code></td>
-    <td>Maximum number of results returned.</td>
+    <td>Maximum number of results returned. Grouped queries default to `100`, with a maximum of `1000` groups. Without grouping, queries default to `1000`, with a maximum of `10000` images. Minimum is `1`.</td>
 </tr>
 <tr id="parameter-sort">
     <td><CopyableCode code="sort" /></td>
     <td><code>string</code></td>
-    <td>Attribute to sort Container Images by. (example: container_count)</td>
+    <td>Attribute to sort individual images by, such as `size` or `container_count`. Defaults to `image_name` in ascending order. Prefix the attribute with `-` for descending order, such as `-size`. Ignored when `group_by` is specified. (example: -container_count)</td>
 </tr>
 </tbody>
 </table>
@@ -155,7 +155,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_container_images">
 
-Get all Container Images for your organization.&lt;br /&gt;**Note**: To enrich the data returned by this endpoint with security scans, see the new &#91;api/v2/security/scanned-assets-metadata&#93;(https:​//docs.datadoghq.com/api/latest/security-monitoring/#list-scanned-assets-metadata) endpoint.
+Get all container images for your organization. This endpoint queries current&lt;br /&gt;inventory and does not support time-range parameters.&lt;br /&gt;&lt;br /&gt;Use `group_by` to return image groups with counts. Grouped results are limited&lt;br /&gt;by `page&#91;size&#93;`, may be incomplete, and do not support pagination.&lt;br /&gt;&lt;br /&gt;**Note**: To enrich the data returned by this endpoint with security scans, see the new &#91;api/v2/security/scanned-assets-metadata&#93;(https:​//docs.datadoghq.com/api/latest/security-monitoring/#list-scanned-assets-metadata) endpoint.
 
 ```sql
 SELECT

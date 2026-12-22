@@ -133,14 +133,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new WAF custom rule with the given parameters.</td>
+    <td>Create a new WAF custom rule with the given parameters.&lt;br /&gt;The server generates the rule ID; any `id` sent in the request is ignored.&lt;br /&gt;If another rule has the same name, the new rule is renamed to `&lt;name&gt; - N`.&lt;br /&gt;Making a `business_logic` rule blocking returns a 403.</td>
 </tr>
 <tr>
     <td><a href="#update_application_security_waf_custom_rule"><CopyableCode code="update_application_security_waf_custom_rule" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-custom_rule_id"><code>custom_rule_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a specific WAF custom Rule.&lt;br /&gt;Returns the Custom Rule object when the request is successful.</td>
+    <td>Update a specific WAF custom Rule.&lt;br /&gt;Returns the Custom Rule object when the request is successful.&lt;br /&gt;If no custom rule has the given ID, the rule is created with that ID.&lt;br /&gt;Creating it this way with an unknown policy identifier returns a 404.&lt;br /&gt;Making a `business_logic` rule blocking returns a 403.</td>
 </tr>
 <tr>
     <td><a href="#delete_application_security_waf_custom_rule"><CopyableCode code="delete_application_security_waf_custom_rule" /></a></td>
@@ -228,7 +228,7 @@ FROM datadog.remote_config.waf_custom_rules
 >
 <TabItem value="create_application_security_waf_custom_rule">
 
-Create a new WAF custom rule with the given parameters.
+Create a new WAF custom rule with the given parameters.&lt;br /&gt;The server generates the rule ID; any `id` sent in the request is ignored.&lt;br /&gt;If another rule has the same name, the new rule is renamed to `&lt;name&gt; - N`.&lt;br /&gt;Making a `business_logic` rule blocking returns a 403.
 
 ```sql
 INSERT INTO datadog.remote_config.waf_custom_rules (
@@ -254,8 +254,10 @@ data
           action:
             action: "{{ action }}"
             parameters:
+              grpc_status_code: {{ grpc_status_code }}
               location: "{{ location }}"
               status_code: {{ status_code }}
+              type: "{{ type }}"
           blocking: {{ blocking }}
           conditions:
             - operator: "{{ operator }}"
@@ -273,14 +275,30 @@ data
                 type: "{{ type }}"
                 value: "{{ value }}"
           enabled: {{ enabled }}
+          expire_at_seconds: {{ expire_at_seconds }}
           name: "{{ name }}"
+          output:
+            attributes:
+              - address: "{{ address }}"
+                key_path: "{{ key_path }}"
+                path: "{{ path }}"
+                transformers: "{{ transformers }}"
+                value: "{{ value }}"
+            event: {{ event }}
+            keep: {{ keep }}
           path_glob: "{{ path_glob }}"
+          policies:
+            - blocking: {{ blocking }}
+              enabled: {{ enabled }}
+              policy_id: "{{ policy_id }}"
           scope:
             - env: "{{ env }}"
               service: "{{ service }}"
           tags:
             category: "{{ category }}"
             type: "{{ type }}"
+          transformers:
+            - "{{ transformers }}"
         type: "{{ type }}"
 `}</CodeBlock>
 
@@ -298,7 +316,7 @@ data
 >
 <TabItem value="update_application_security_waf_custom_rule">
 
-Update a specific WAF custom Rule.&lt;br /&gt;Returns the Custom Rule object when the request is successful.
+Update a specific WAF custom Rule.&lt;br /&gt;Returns the Custom Rule object when the request is successful.&lt;br /&gt;If no custom rule has the given ID, the rule is created with that ID.&lt;br /&gt;Creating it this way with an unknown policy identifier returns a 404.&lt;br /&gt;Making a `business_logic` rule blocking returns a 403.
 
 ```sql
 REPLACE datadog.remote_config.waf_custom_rules

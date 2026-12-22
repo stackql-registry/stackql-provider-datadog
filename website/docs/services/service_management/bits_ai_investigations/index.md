@@ -133,7 +133,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Trigger a new Bits AI investigation based on a monitor alert.</td>
+    <td>Trigger a Bits AI investigation from a monitor alert or a general investigation.&lt;br /&gt;This endpoint requires the `bits_investigations_write` permission. When the trigger type is&lt;br /&gt;`monitor_alert_trigger`, the `monitors_read` permission is also required.</td>
 </tr>
 </tbody>
 </table>
@@ -232,7 +232,7 @@ AND filter[monitor_id] = '{{ filter[monitor_id] }}'
 >
 <TabItem value="trigger_investigation">
 
-Trigger a new Bits AI investigation based on a monitor alert.
+Trigger a Bits AI investigation from a monitor alert or a general investigation.&lt;br /&gt;This endpoint requires the `bits_investigations_write` permission. When the trigger type is&lt;br /&gt;`monitor_alert_trigger`, the `monitors_read` permission is also required.
 
 ```sql
 INSERT INTO datadog.service_management.bits_ai_investigations (
@@ -261,6 +261,12 @@ data
               event_ts: {{ event_ts }}
               monitor_id: {{ monitor_id }}
             type: "{{ type }}"
+            general_investigation:
+              description: "{{ description }}"
+              tags:
+                - "{{ tags }}"
+              end_time: {{ end_time }}
+              start_time: {{ start_time }}
         type: "{{ type }}"
 `}</CodeBlock>
 

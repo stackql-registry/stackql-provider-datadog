@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>List the individual users or accounts counted in one cell of the retention grid.&lt;br /&gt;Set `computation_scope` to the cohort and return period you want to examine.</td>
+    <td>List the individual users or accounts counted in one cell of the retention grid.&lt;br /&gt;Set `computation_scope` to the cohort and return period you want to examine.&lt;br /&gt;Indexes are zero-based, and the cohort index plus the return period index must be lower than the number of&lt;br /&gt;cohorts between `from` and `to`. Make the window long enough to contain the return period you ask for.</td>
 </tr>
 <tr>
     <td><a href="#query_product_analytics_retention_scalar"><CopyableCode code="query_product_analytics_retention_scalar" /></a></td>
@@ -109,7 +109,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="query_product_analytics_retention_list">
 
-List the individual users or accounts counted in one cell of the retention grid.&lt;br /&gt;Set `computation_scope` to the cohort and return period you want to examine.
+List the individual users or accounts counted in one cell of the retention grid.&lt;br /&gt;Set `computation_scope` to the cohort and return period you want to examine.&lt;br /&gt;Indexes are zero-based, and the cohort index plus the return period index must be lower than the number of&lt;br /&gt;cohorts between `from` and `to`. Make the window long enough to contain the return period you ask for.
 
 ```sql
 EXEC datadog.digital_experience.product_analytics_retentions.query_product_analytics_retention_list 

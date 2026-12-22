@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td></td>
+    <td>Retrieve a test editor preview result using the `fast_check_id` UUID&lt;br /&gt;returned when the preview starts. If no result is available by the end of&lt;br /&gt;the lookup, the response body is `null`. To run a saved Synthetic test by&lt;br /&gt;public ID, use the Trigger Synthetic tests endpoint.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_synthetics_fast_test_result">
 
-OK
+Retrieve a test editor preview result using the `fast_check_id` UUID&lt;br /&gt;returned when the preview starts. If no result is available by the end of&lt;br /&gt;the lookup, the response body is `null`. To run a saved Synthetic test by&lt;br /&gt;public ID, use the Trigger Synthetic tests endpoint.
 
 ```sql
 SELECT

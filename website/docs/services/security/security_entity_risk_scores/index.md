@@ -162,7 +162,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-filter[query]">
     <td><CopyableCode code="filter[query]" /></td>
     <td><code>string</code></td>
-    <td>Supports filtering by entity attributes, risk scores, severity, and more. Example: `severity:critical AND entityType:aws_iam_user`</td>
+    <td>Supports filtering by entity attributes, risk scores, severity, and more. Terms take the form `field:value` and can be combined with the boolean operators `AND` and `OR`. Example: `severity:critical AND entityType:aws_iam_user`</td>
 </tr>
 <tr id="parameter-filter[sort]">
     <td><CopyableCode code="filter[sort]" /></td>

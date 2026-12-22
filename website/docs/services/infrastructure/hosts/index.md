@@ -194,7 +194,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-filter">
     <td><CopyableCode code="filter" /></td>
     <td><code>string</code></td>
-    <td>String to filter search results.</td>
+    <td>String to filter search results. A filter is one or more terms separated by spaces or commas. A host must match every term. Prefix a term with `!` to exclude matching hosts.  Term types: - <code>&lt;text&gt;</code>: Partial, case-insensitive match against host name, alias, AWS ID and name, tags, apps, and   agent metadata. Text of fewer than 3 characters only matches a field whose value is exactly that text. - `tag:&lt;key&gt;:&lt;value&gt;`: Exact match on a tag, for example `tag:env:prod`. - `field:apps:&lt;app&gt;`: Exact match on an app name, for example `field:apps:nginx`. - `field:metadata_agent_version:&lt;value&gt;`, `field:metadata_machine:&lt;value&gt;`,   `field:metadata_platform:&lt;value&gt;`, `field:metadata_processor:&lt;value&gt;`: Exact match on that metadata field. - `exists:tag:&lt;key&gt;` or `exists:field:&lt;field&gt;`: Match hosts that have the tag key or a non-empty value   for the field, for example `exists:tag:env` or `exists:field:metadata_platform`. - `exact:&lt;value&gt;`: Whole-value, case-sensitive match.  Boolean operators (`AND`, `OR`, `NOT`) and `*` wildcards are not supported.</td>
 </tr>
 <tr id="parameter-from">
     <td><CopyableCode code="from" /></td>
@@ -219,7 +219,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-sort_field">
     <td><CopyableCode code="sort_field" /></td>
     <td><code>string</code></td>
-    <td>Sort hosts by this field.</td>
+    <td>Sort hosts by this field. Options include `name`, `aws_id`, `aws_name`, `up`, `apps`, `cpu`, `iowait`, and `load`. Unrecognized values default to `cpu`..</td>
 </tr>
 <tr id="parameter-start">
     <td><CopyableCode code="start" /></td>

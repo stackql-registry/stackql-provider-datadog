@@ -18,18 +18,21 @@ fleet service documentation.
 
 :::info[Service Summary]
 
-total resources: __6__  
+total resources: __9__  
 
 :::
 
 ## Resources
 <div class="row">
 <div class="providerDocColumn">
+<a href="/services/fleet/agent_health_host_issues/">agent_health_host_issues</a><br />
+<a href="/services/fleet/agent_health_issues/">agent_health_issues</a><br />
 <a href="/services/fleet/agent_tracers/">agent_tracers</a><br />
 <a href="/services/fleet/agent_versions/">agent_versions</a><br />
 <a href="/services/fleet/agents/">agents</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/fleet/config_policies/">config_policies</a><br />
 <a href="/services/fleet/deployments/">deployments</a><br />
 <a href="/services/fleet/schedules/">schedules</a><br />
 <a href="/services/fleet/tracers/">tracers</a>

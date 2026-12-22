@@ -128,14 +128,14 @@ The following methods are available for this resource:
     <td><a href="#get_service_account_access_token"><CopyableCode code="get_service_account_access_token" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_account_id"><code>service_account_id</code></a>, <a href="#parameter-token_id"><code>token_id</code></a></td>
-    <td></td>
+    <td><a href="#parameter-include"><code>include</code></a></td>
     <td>Get a specific access token for a service account by its ID.</td>
 </tr>
 <tr>
     <td><a href="#list_service_account_access_tokens"><CopyableCode code="list_service_account_access_tokens" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-service_account_id"><code>service_account_id</code></a></td>
-    <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-filter"><code>filter</code></a></td>
+    <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-filter[leaked]"><code>filter[leaked]</code></a>, <a href="#parameter-include"><code>include</code></a></td>
     <td>List all access tokens for a specific service account.</td>
 </tr>
 <tr>
@@ -195,6 +195,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>Filter access tokens by the specified string.</td>
 </tr>
+<tr id="parameter-filter[leaked]">
+    <td><CopyableCode code="filter[leaked]" /></td>
+    <td><code>boolean</code></td>
+    <td>When true, only return access tokens that have been detected as leaked. Has no effect when false.</td>
+</tr>
+<tr id="parameter-include">
+    <td><CopyableCode code="include" /></td>
+    <td><code>array</code></td>
+    <td>Comma-separated list of relationship objects that should be included in the response.</td>
+</tr>
 <tr id="parameter-page[number]">
     <td><CopyableCode code="page[number]" /></td>
     <td><code>integer (int64)</code></td>
@@ -235,6 +245,7 @@ type
 FROM datadog.organization.service_account_access_tokens
 WHERE service_account_id = '{{ service_account_id }}' -- required
 AND token_id = '{{ token_id }}' -- required
+AND include = '{{ include }}'
 ;
 ```
 </TabItem>
@@ -254,6 +265,8 @@ AND page[size] = '{{ page[size] }}'
 AND page[number] = '{{ page[number] }}'
 AND sort = '{{ sort }}'
 AND filter = '{{ filter }}'
+AND filter[leaked] = '{{ filter[leaked] }}'
+AND include = '{{ include }}'
 ;
 ```
 </TabItem>

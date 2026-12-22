@@ -58,7 +58,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Basic information about a deployment gate.</td>
+    <td>Basic information about a deployment gate. The environment is `*` for a gate that applies to all environments.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -87,7 +87,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Basic information about a deployment gate.</td>
+    <td>Basic information about a deployment gate. The environment is `*` for a gate that applies to all environments.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -125,7 +125,7 @@ The following methods are available for this resource:
     <td><a href="#list_deployment_gates"><CopyableCode code="list_deployment_gates" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-page[cursor]"><code>page[cursor]</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a></td>
+    <td><a href="#parameter-filter[service]"><code>filter[service]</code></a>, <a href="#parameter-filter[env]"><code>filter[env]</code></a>, <a href="#parameter-filter[identifier]"><code>filter[identifier]</code></a>, <a href="#parameter-filter[dry_run]"><code>filter[dry_run]</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a></td>
     <td>Returns a paginated list of all deployment gates for the organization.&lt;br /&gt;Use `page&#91;cursor&#93;` and `page&#91;size&#93;` query parameters to paginate through results.</td>
 </tr>
 <tr>
@@ -133,7 +133,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Endpoint to create a deployment gate.</td>
+    <td>Create a deployment gate for a specific environment or for all environments using `*`.&lt;br /&gt;A gate for all environments and a gate for a specific environment cannot coexist for the&lt;br /&gt;same organization, service, and identifier. A conflicting creation returns 400 Bad Request.</td>
 </tr>
 <tr>
     <td><a href="#update_deployment_gate"><CopyableCode code="update_deployment_gate" /></a></td>
@@ -175,10 +175,30 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The Datadog site (region) for your organization, for example datadoghq.com, us3.datadoghq.com, us5.datadoghq.com, ap1.datadoghq.com, ap2.datadoghq.com, datadoghq.eu, ddog-gov.com. Resolved from the DD_SITE environment variable when set. Optional: defaults to datadoghq.com, or the value of the DD_SITE environment variable when set; a WHERE value overrides both.</td>
 </tr>
+<tr id="parameter-filter[dry_run]">
+    <td><CopyableCode code="filter[dry_run]" /></td>
+    <td><code>boolean</code></td>
+    <td>Dry-run state.</td>
+</tr>
+<tr id="parameter-filter[env]">
+    <td><CopyableCode code="filter[env]" /></td>
+    <td><code>string</code></td>
+    <td>Environment name.</td>
+</tr>
+<tr id="parameter-filter[identifier]">
+    <td><CopyableCode code="filter[identifier]" /></td>
+    <td><code>string</code></td>
+    <td>Gate identifier.</td>
+</tr>
+<tr id="parameter-filter[service]">
+    <td><CopyableCode code="filter[service]" /></td>
+    <td><code>string</code></td>
+    <td>Service name.</td>
+</tr>
 <tr id="parameter-page[cursor]">
     <td><CopyableCode code="page[cursor]" /></td>
     <td><code>string</code></td>
-    <td>Cursor for pagination. Use the `meta.page.next_cursor` value from the previous response.</td>
+    <td>Cursor for pagination. Use the `meta.page.next_cursor` value from the previous response. Invalid cursors return 400.</td>
 </tr>
 <tr id="parameter-page[size]">
     <td><CopyableCode code="page[size]" /></td>
@@ -221,7 +241,11 @@ id,
 attributes,
 type
 FROM datadog.software_delivery.deployment_gates
-WHERE page[cursor] = '{{ page[cursor] }}'
+WHERE filter[service] = '{{ filter[service] }}'
+AND filter[env] = '{{ filter[env] }}'
+AND filter[identifier] = '{{ filter[identifier] }}'
+AND filter[dry_run] = '{{ filter[dry_run] }}'
+AND page[cursor] = '{{ page[cursor] }}'
 AND page[size] = '{{ page[size] }}'
 ;
 ```
@@ -240,7 +264,7 @@ AND page[size] = '{{ page[size] }}'
 >
 <TabItem value="create_deployment_gate">
 
-Endpoint to create a deployment gate.
+Create a deployment gate for a specific environment or for all environments using `*`.&lt;br /&gt;A gate for all environments and a gate for a specific environment cannot coexist for the&lt;br /&gt;same organization, service, and identifier. A conflicting creation returns 400 Bad Request.
 
 ```sql
 INSERT INTO datadog.software_delivery.deployment_gates (

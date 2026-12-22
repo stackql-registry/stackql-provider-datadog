@@ -63,7 +63,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>Rum replay playlist resource type. (rum_replay_playlist) (default: rum_replay_playlist, example: rum_replay_playlist)</td>
+    <td>RUM replay playlist resource type. (rum_replay_playlist) (default: rum_replay_playlist, example: rum_replay_playlist)</td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>Rum replay playlist resource type. (rum_replay_playlist) (default: rum_replay_playlist, example: rum_replay_playlist)</td>
+    <td>RUM replay playlist resource type. (rum_replay_playlist) (default: rum_replay_playlist, example: rum_replay_playlist)</td>
 </tr>
 </tbody>
 </table>

@@ -50,24 +50,9 @@ The following fields are returned by `SELECT` queries:
 </thead>
 <tbody>
 <tr>
-    <td><CopyableCode code="actual_cost" /></td>
+    <td><CopyableCode code="data" /></td>
     <td><code>object</code></td>
-    <td>A timeseries metric containing timestamps, series values, and optional unit metadata.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="effective_savings_rate" /></td>
-    <td><code>object</code></td>
-    <td>A timeseries metric containing timestamps, series values, and optional unit metadata.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="on_demand_equivalent_cost" /></td>
-    <td><code>object</code></td>
-    <td>A timeseries metric containing timestamps, series values, and optional unit metadata.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="realized_savings" /></td>
-    <td><code>object</code></td>
-    <td>A timeseries metric containing timestamps, series values, and optional unit metadata.</td>
+    <td>The timeseries savings resource.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +110,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-provider">
     <td><CopyableCode code="provider" /></td>
     <td><code>string</code></td>
-    <td>Cloud provider for commitment programs (aws or azure).</td>
+    <td>Cloud provider for commitment programs (aws, azure, or gcp).</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -159,10 +144,7 @@ Get timeseries savings metrics for cloud commitment programs, including actual c
 
 ```sql
 SELECT
-actual_cost,
-effective_savings_rate,
-on_demand_equivalent_cost,
-realized_savings
+data
 FROM datadog.cloud_costs.commitment_saving_timeseries
 WHERE provider = '{{ provider }}' -- required
 AND product = '{{ product }}' -- required

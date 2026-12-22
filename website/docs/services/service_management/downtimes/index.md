@@ -128,7 +128,7 @@ The following methods are available for this resource:
     <td><a href="#get_downtime"><CopyableCode code="get_downtime" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-downtime_id"><code>downtime_id</code></a></td>
-    <td><a href="#parameter-include"><code>include</code></a></td>
+    <td><a href="#parameter-include"><code>include</code></a>, <a href="#parameter-with_run_as"><code>with_run_as</code></a></td>
     <td>Get downtime detail by `downtime_id`.</td>
 </tr>
 <tr>
@@ -205,6 +205,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>integer (int64)</code></td>
     <td>Specific offset to use as the beginning of the returned page.</td>
 </tr>
+<tr id="parameter-with_run_as">
+    <td><CopyableCode code="with_run_as" /></td>
+    <td><code>boolean</code></td>
+    <td>If `true`, include the `run_as` attribute in the response, which lists the user the downtime runs as.  **Note**: This feature is currently in Preview and may not be available for all organizations.</td>
+</tr>
 </tbody>
 </table>
 
@@ -230,6 +235,7 @@ type
 FROM datadog.service_management.downtimes
 WHERE downtime_id = '{{ downtime_id }}' -- required
 AND include = '{{ include }}'
+AND with_run_as = '{{ with_run_as }}'
 ;
 ```
 </TabItem>
@@ -300,6 +306,8 @@ included
             - "{{ notify_end_states }}"
           notify_end_types:
             - "{{ notify_end_types }}"
+          run_as:
+            - principals: "{{ principals }}"
           schedule:
             recurrences:
               - duration: "{{ duration }}"

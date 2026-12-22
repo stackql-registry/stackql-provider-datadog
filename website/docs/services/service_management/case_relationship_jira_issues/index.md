@@ -55,21 +55,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new Jira issue and link it to a case</td>
+    <td>Create a new Jira issue and link it to a work item. Set `template_id` to create the issue from a Jira integration template instead of passing the Jira account, project, and issue type. A creation from a template returns `409` when the work item already syncs with another ticket, or when a ticket is still being created for it.</td>
 </tr>
 <tr>
     <td><a href="#link_jira_issue_to_case"><CopyableCode code="link_jira_issue_to_case" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Link an existing Jira issue to a case</td>
+    <td>Link an existing Jira issue to a work item</td>
 </tr>
 <tr>
     <td><a href="#unlink_jira_issue"><CopyableCode code="unlink_jira_issue" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a></td>
     <td></td>
-    <td>Remove the link between a Jira issue and a case</td>
+    <td>Remove the link between a Jira issue and a work item</td>
 </tr>
 </tbody>
 </table>
@@ -90,7 +90,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-case_id">
     <td><CopyableCode code="case_id" /></td>
     <td><code>string</code></td>
-    <td>Case's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
+    <td>Work item's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -111,7 +111,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create_case_jira_issue">
 
-Create a new Jira issue and link it to a case
+Create a new Jira issue and link it to a work item. Set `template_id` to create the issue from a Jira integration template instead of passing the Jira account, project, and issue type. A creation from a template returns `409` when the work item already syncs with another ticket, or when a ticket is still being created for it.
 
 ```sql
 INSERT INTO datadog.service_management.case_relationship_jira_issues (
@@ -141,6 +141,7 @@ SELECT
           issue_type_id: "{{ issue_type_id }}"
           jira_account_id: "{{ jira_account_id }}"
           project_id: "{{ project_id }}"
+          template_id: "{{ template_id }}"
         type: "{{ type }}"
 `}</CodeBlock>
 
@@ -158,7 +159,7 @@ SELECT
 >
 <TabItem value="link_jira_issue_to_case">
 
-Link an existing Jira issue to a case
+Link an existing Jira issue to a work item
 
 ```sql
 UPDATE datadog.service_management.case_relationship_jira_issues
@@ -182,7 +183,7 @@ AND data = '{{ data }}' --required;
 >
 <TabItem value="unlink_jira_issue">
 
-Remove the link between a Jira issue and a case
+Remove the link between a Jira issue and a work item
 
 ```sql
 DELETE FROM datadog.service_management.case_relationship_jira_issues

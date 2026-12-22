@@ -135,7 +135,7 @@ The following methods are available for this resource:
     <td><a href="#list_org_group_policies"><CopyableCode code="list_org_group_policies" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-filter[org_group_id]"><code>filter[org_group_id]</code></a></td>
-    <td><a href="#parameter-filter[policy_name]"><code>filter[policy_name]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-sort"><code>sort</code></a></td>
+    <td><a href="#parameter-filter[policy_name]"><code>filter[policy_name]</code></a>, <a href="#parameter-filter[policy_type]"><code>filter[policy_type]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-sort"><code>sort</code></a></td>
     <td>List policies for an organization group. Requires a filter on org group ID.</td>
 </tr>
 <tr>
@@ -195,6 +195,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>Filter policies by policy name.</td>
 </tr>
+<tr id="parameter-filter[policy_type]">
+    <td><CopyableCode code="filter[policy_type]" /></td>
+    <td><code>string</code></td>
+    <td>Filter policies by policy type. Supported values are `org_config` and `role`.</td>
+</tr>
 <tr id="parameter-page[number]">
     <td><CopyableCode code="page[number]" /></td>
     <td><code>integer (int64)</code></td>
@@ -250,6 +255,7 @@ type
 FROM datadog.organization.org_group_policies
 WHERE filter[org_group_id] = '{{ filter[org_group_id] }}' -- required
 AND filter[policy_name] = '{{ filter[policy_name] }}'
+AND filter[policy_type] = '{{ filter[policy_type] }}'
 AND page[number] = '{{ page[number] }}'
 AND page[size] = '{{ page[size] }}'
 AND sort = '{{ sort }}'

@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-filter[source]"><code>filter[source]</code></a></td>
     <td></td>
-    <td>Get all team synchronization configurations.&lt;br /&gt;Returns a list of configurations used for linking or provisioning teams with external sources like GitHub.</td>
+    <td>Get all team synchronization configurations.&lt;br /&gt;Returns a list of configurations used for linking or provisioning teams with external sources like GitHub or ServiceNow.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_team_sync">
 
-Get all team synchronization configurations.&lt;br /&gt;Returns a list of configurations used for linking or provisioning teams with external sources like GitHub.
+Get all team synchronization configurations.&lt;br /&gt;Returns a list of configurations used for linking or provisioning teams with external sources like GitHub or ServiceNow.
 
 ```sql
 SELECT

@@ -62,7 +62,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>Rum replay session resource type. (rum_replay_session) (default: rum_replay_session, example: rum_replay_session)</td>
+    <td>RUM replay session resource type. (rum_replay_session) (default: rum_replay_session, example: rum_replay_session)</td>
 </tr>
 </tbody>
 </table>

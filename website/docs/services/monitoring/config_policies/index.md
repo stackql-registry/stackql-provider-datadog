@@ -256,6 +256,7 @@ data
             tag_key_required: {{ tag_key_required }}
             valid_tag_values:
               - "{{ valid_tag_values }}"
+            max_duration_ms: {{ max_duration_ms }}
           policy_type: "{{ policy_type }}"
         type: "{{ type }}"
 `}</CodeBlock>

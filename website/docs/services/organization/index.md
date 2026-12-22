@@ -18,7 +18,7 @@ organization service documentation.
 
 :::info[Service Summary]
 
-total resources: __85__  
+total resources: __96__  
 
 :::
 
@@ -48,6 +48,8 @@ total resources: __85__
 <a href="/services/organization/governance_notification_settings/">governance_notification_settings</a><br />
 <a href="/services/organization/governance_tag_rule_scores/">governance_tag_rule_scores</a><br />
 <a href="/services/organization/governance_tag_rules/">governance_tag_rules</a><br />
+<a href="/services/organization/governance_telemetry_quotas/">governance_telemetry_quotas</a><br />
+<a href="/services/organization/governances/">governances</a><br />
 <a href="/services/organization/hamr_connections/">hamr_connections</a><br />
 <a href="/services/organization/historical_cost_by_org/">historical_cost_by_org</a><br />
 <a href="/services/organization/hourly_usage/">hourly_usage</a><br />
@@ -60,6 +62,7 @@ total resources: __85__
 <a href="/services/organization/login_configs/">login_configs</a><br />
 <a href="/services/organization/oauth2_client_scopes_restrictions/">oauth2_client_scopes_restrictions</a><br />
 <a href="/services/organization/oauth2_clients/">oauth2_clients</a><br />
+<a href="/services/organization/oauth2_openid_configurations/">oauth2_openid_configurations</a><br />
 <a href="/services/organization/oauth2_well_known_sites/">oauth2_well_known_sites</a><br />
 <a href="/services/organization/org_authorized_client_user_authorized_clients/">org_authorized_client_user_authorized_clients</a><br />
 <a href="/services/organization/org_authorized_client_users/">org_authorized_client_users</a><br />
@@ -67,15 +70,16 @@ total resources: __85__
 <a href="/services/organization/org_group_memberships/">org_group_memberships</a><br />
 <a href="/services/organization/org_group_policies/">org_group_policies</a><br />
 <a href="/services/organization/org_group_policy_configs/">org_group_policy_configs</a><br />
-<a href="/services/organization/org_group_policy_overrides/">org_group_policy_overrides</a>
+<a href="/services/organization/org_group_policy_overrides/">org_group_policy_overrides</a><br />
+<a href="/services/organization/org_group_policy_suggestions/">org_group_policy_suggestions</a><br />
+<a href="/services/organization/org_groups/">org_groups</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/organization/org_group_policy_suggestions/">org_group_policy_suggestions</a><br />
-<a href="/services/organization/org_groups/">org_groups</a><br />
 <a href="/services/organization/org_saml_configurations/">org_saml_configurations</a><br />
 <a href="/services/organization/orgs/">orgs</a><br />
 <a href="/services/organization/permissions/">permissions</a><br />
 <a href="/services/organization/personal_access_tokens/">personal_access_tokens</a><br />
+<a href="/services/organization/product_catalog_skus/">product_catalog_skus</a><br />
 <a href="/services/organization/projected_cost/">projected_cost</a><br />
 <a href="/services/organization/restriction_policies/">restriction_policies</a><br />
 <a href="/services/organization/role_permissions/">role_permissions</a><br />
@@ -90,17 +94,24 @@ total resources: __85__
 <a href="/services/organization/team_connections/">team_connections</a><br />
 <a href="/services/organization/team_hierarchy_links/">team_hierarchy_links</a><br />
 <a href="/services/organization/team_links/">team_links</a><br />
+<a href="/services/organization/team_members/">team_members</a><br />
 <a href="/services/organization/team_memberships/">team_memberships</a><br />
 <a href="/services/organization/team_notification_rules/">team_notification_rules</a><br />
 <a href="/services/organization/team_permission_settings/">team_permission_settings</a><br />
 <a href="/services/organization/team_syncs/">team_syncs</a><br />
 <a href="/services/organization/teams/">teams</a><br />
+<a href="/services/organization/usage_admin_temporary_grant_request_grants/">usage_admin_temporary_grant_request_grants</a><br />
+<a href="/services/organization/usage_admin_temporary_grant_requests/">usage_admin_temporary_grant_requests</a><br />
 <a href="/services/organization/usage_billable_summary/">usage_billable_summary</a><br />
 <a href="/services/organization/usage_hourly_attribution/">usage_hourly_attribution</a><br />
 <a href="/services/organization/usage_logs_by_index/">usage_logs_by_index</a><br />
 <a href="/services/organization/usage_monthly_attribution/">usage_monthly_attribution</a><br />
+<a href="/services/organization/usage_monthly_resources/">usage_monthly_resources</a><br />
+<a href="/services/organization/usage_quota_pendings/">usage_quota_pendings</a><br />
+<a href="/services/organization/usage_quotas/">usage_quotas</a><br />
 <a href="/services/organization/usage_summary/">usage_summary</a><br />
 <a href="/services/organization/usage_summary_available_fields/">usage_summary_available_fields</a><br />
+<a href="/services/organization/usage_temporary_grant_requests/">usage_temporary_grant_requests</a><br />
 <a href="/services/organization/usage_top_avg_metrics/">usage_top_avg_metrics</a><br />
 <a href="/services/organization/usage_usage_attribution_types/">usage_usage_attribution_types</a><br />
 <a href="/services/organization/user_authorized_client_clients/">user_authorized_client_clients</a><br />

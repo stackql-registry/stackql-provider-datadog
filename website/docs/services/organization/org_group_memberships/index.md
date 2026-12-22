@@ -139,6 +139,13 @@ The following methods are available for this resource:
     <td>List organization group memberships. Filter by org group ID or org UUID. At least one of `filter&#91;org_group_id&#93;` or `filter&#91;org_uuid&#93;` must be provided. When filtering by org UUID, returns a single-item list with the membership for that org.</td>
 </tr>
 <tr>
+    <td><a href="#create_org_group_memberships"><CopyableCode code="create_org_group_memberships" /></a></td>
+    <td><CopyableCode code="insert" /></td>
+    <td><a href="#parameter-data"><code>data</code></a></td>
+    <td></td>
+    <td>Add a batch of organizations to an existing organization group. This operation is not supported for organization groups with `group_type` set to `config_management`. This is an atomic operation: either all organizations are added or none are. Each request must include between 1 and 100 organizations. Each organization must be identified by a unique `org_uuid` and `org_site` pair, and must be in the same site as the requesting organization. The requesting organization must own the organization group.</td>
+</tr>
+<tr>
     <td><a href="#update_org_group_membership"><CopyableCode code="update_org_group_membership" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-org_group_membership_id"><code>org_group_membership_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
@@ -146,11 +153,25 @@ The following methods are available for this resource:
     <td>Move an organization to a different org group by updating its membership.</td>
 </tr>
 <tr>
+    <td><a href="#delete_org_group_membership"><CopyableCode code="delete_org_group_membership" /></a></td>
+    <td><CopyableCode code="delete" /></td>
+    <td><a href="#parameter-org_group_membership_id"><code>org_group_membership_id</code></a>, <a href="#parameter-filter[org_group_id]"><code>filter[org_group_id]</code></a></td>
+    <td></td>
+    <td>Remove an organization from an organization group by deleting its membership. This operation is not supported for organization groups with `group_type` set to `config_management`. The organization group that the membership belongs to must be specified using `filter&#91;org_group_id&#93;`, and the requesting organization must own that organization group. Returns `404` if the membership does not exist, was already removed, or does not belong to the organization group.</td>
+</tr>
+<tr>
     <td><a href="#bulk_update_org_group_memberships"><CopyableCode code="bulk_update_org_group_memberships" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Move a batch of organizations from one org group to another. This is an atomic operation. Maximum 100 orgs per request.</td>
+    <td>Move a batch of organizations from one organization group to another. This is an atomic operation. Each request must include between 1 and 100 organizations. Each organization must be identified by a unique `org_uuid` and `org_site` pair, and must be in the same site as the requesting organization.</td>
+</tr>
+<tr>
+    <td><a href="#delete_org_group_memberships"><CopyableCode code="delete_org_group_memberships" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-filter[org_group_id]"><code>filter[org_group_id]</code></a>, <a href="#parameter-data"><code>data</code></a></td>
+    <td></td>
+    <td>Delete a batch of memberships from an organization group. This operation is not supported for organization groups with `group_type` set to `config_management`. The memberships to delete are provided as membership resource identifiers, and the organization group they belong to must be specified using `filter&#91;org_group_id&#93;`. Each request must include between 1 and 100 unique membership IDs, and the requesting organization must own the organization group. The request does not fail if a membership ID refers to a membership that has already been deleted, does not exist, or does not belong to the organization group.</td>
 </tr>
 </tbody>
 </table>
@@ -168,6 +189,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
+<tr id="parameter-filter[org_group_id]">
+    <td><CopyableCode code="filter[org_group_id]" /></td>
+    <td><code>string (uuid)</code></td>
+    <td>The ID of the organization group that the memberships belong to.</td>
+</tr>
 <tr id="parameter-org_group_membership_id">
     <td><CopyableCode code="org_group_membership_id" /></td>
     <td><code>string (uuid)</code></td>
@@ -252,6 +278,53 @@ AND sort = '{{ sort }}'
 </Tabs>
 
 
+## `INSERT` examples
+
+<Tabs
+    defaultValue="create_org_group_memberships"
+    values={[
+        { label: 'create_org_group_memberships', value: 'create_org_group_memberships' },
+        { label: 'Manifest', value: 'manifest' }
+    ]}
+>
+<TabItem value="create_org_group_memberships">
+
+Add a batch of organizations to an existing organization group. This operation is not supported for organization groups with `group_type` set to `config_management`. This is an atomic operation: either all organizations are added or none are. Each request must include between 1 and 100 organizations. Each organization must be identified by a unique `org_uuid` and `org_site` pair, and must be in the same site as the requesting organization. The requesting organization must own the organization group.
+
+```sql
+INSERT INTO datadog.organization.org_group_memberships (
+data
+)
+SELECT 
+'{{ data }}' /* required */
+;
+```
+</TabItem>
+<TabItem value="manifest">
+
+<CodeBlock language="yaml">{`# Description fields are for documentation purposes
+- name: org_group_memberships
+  props:
+    - name: data
+      description: |
+        Data for adding organizations to an org group.
+      value:
+        attributes:
+          orgs:
+            - org_site: "{{ org_site }}"
+              org_uuid: "{{ org_uuid }}"
+        relationships:
+          org_group:
+            data:
+              id: "{{ id }}"
+              type: "{{ type }}"
+        type: "{{ type }}"
+`}</CodeBlock>
+
+</TabItem>
+</Tabs>
+
+
 ## `UPDATE` examples
 
 <Tabs
@@ -278,6 +351,28 @@ data;
 </Tabs>
 
 
+## `DELETE` examples
+
+<Tabs
+    defaultValue="delete_org_group_membership"
+    values={[
+        { label: 'delete_org_group_membership', value: 'delete_org_group_membership' }
+    ]}
+>
+<TabItem value="delete_org_group_membership">
+
+Remove an organization from an organization group by deleting its membership. This operation is not supported for organization groups with `group_type` set to `config_management`. The organization group that the membership belongs to must be specified using `filter[org_group_id]`, and the requesting organization must own that organization group. Returns `404` if the membership does not exist, was already removed, or does not belong to the organization group.
+
+```sql
+DELETE FROM datadog.organization.org_group_memberships
+WHERE org_group_membership_id = '{{ org_group_membership_id }}' --required
+AND filter[org_group_id] = '{{ filter[org_group_id] }}' --required
+;
+```
+</TabItem>
+</Tabs>
+
+
 ## Lifecycle Methods
 
 EXEC variables use wire (API) names.
@@ -285,15 +380,30 @@ EXEC variables use wire (API) names.
 <Tabs
     defaultValue="bulk_update_org_group_memberships"
     values={[
-        { label: 'bulk_update_org_group_memberships', value: 'bulk_update_org_group_memberships' }
+        { label: 'bulk_update_org_group_memberships', value: 'bulk_update_org_group_memberships' },
+        { label: 'delete_org_group_memberships', value: 'delete_org_group_memberships' }
     ]}
 >
 <TabItem value="bulk_update_org_group_memberships">
 
-Move a batch of organizations from one org group to another. This is an atomic operation. Maximum 100 orgs per request.
+Move a batch of organizations from one organization group to another. This is an atomic operation. Each request must include between 1 and 100 organizations. Each organization must be identified by a unique `org_uuid` and `org_site` pair, and must be in the same site as the requesting organization.
 
 ```sql
 EXEC datadog.organization.org_group_memberships.bulk_update_org_group_memberships 
+@@json=
+'{
+"data": "{{ data }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="delete_org_group_memberships">
+
+Delete a batch of memberships from an organization group. This operation is not supported for organization groups with `group_type` set to `config_management`. The memberships to delete are provided as membership resource identifiers, and the organization group they belong to must be specified using `filter[org_group_id]`. Each request must include between 1 and 100 unique membership IDs, and the requesting organization must own the organization group. The request does not fail if a membership ID refers to a membership that has already been deleted, does not exist, or does not belong to the organization group.
+
+```sql
+EXEC datadog.organization.org_group_memberships.delete_org_group_memberships 
+@filter[org_group_id]='{{ filter[org_group_id] }}' --required, 
 @@json=
 '{
 "data": "{{ data }}"

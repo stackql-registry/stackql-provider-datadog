@@ -135,7 +135,7 @@ The following methods are available for this resource:
     <td><a href="#list_application_security_wafpolicies"><CopyableCode code="list_application_security_wafpolicies" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td></td>
+    <td><a href="#parameter-filter[env]"><code>filter[env]</code></a>, <a href="#parameter-filter[service]"><code>filter[service]</code></a></td>
     <td>Retrieve a list of WAF policies.</td>
 </tr>
 <tr>
@@ -143,7 +143,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new WAF policy.</td>
+    <td>Create a new WAF policy. The server generates the policy ID; any `id` sent in the request is ignored.&lt;br /&gt;Set `basedOn` to clone an existing policy.</td>
 </tr>
 <tr>
     <td><a href="#update_application_security_waf_policy"><CopyableCode code="update_application_security_waf_policy" /></a></td>
@@ -185,6 +185,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The Datadog site (region) for your organization, for example datadoghq.com, us3.datadoghq.com, us5.datadoghq.com, ap1.datadoghq.com, ap2.datadoghq.com, datadoghq.eu, ddog-gov.com. Resolved from the DD_SITE environment variable when set. Optional: defaults to datadoghq.com, or the value of the DD_SITE environment variable when set; a WHERE value overrides both.</td>
 </tr>
+<tr id="parameter-filter[env]">
+    <td><CopyableCode code="filter[env]" /></td>
+    <td><code>string</code></td>
+    <td>Return only the WAF policy applied to this environment and service. Ignored unless `filter&#91;service&#93;` is also set. (example: prod)</td>
+</tr>
+<tr id="parameter-filter[service]">
+    <td><CopyableCode code="filter[service]" /></td>
+    <td><code>string</code></td>
+    <td>Return only the WAF policy applied to this environment and service. Ignored unless `filter&#91;env&#93;` is also set. (example: billing-service)</td>
+</tr>
 </tbody>
 </table>
 
@@ -223,6 +233,8 @@ attributes,
 meta,
 type
 FROM datadog.remote_config.waf_policies
+WHERE filter[env] = '{{ filter[env] }}'
+AND filter[service] = '{{ filter[service] }}'
 ;
 ```
 </TabItem>
@@ -240,7 +252,7 @@ FROM datadog.remote_config.waf_policies
 >
 <TabItem value="create_application_security_waf_policy">
 
-Create a new WAF policy.
+Create a new WAF policy. The server generates the policy ID; any `id` sent in the request is ignored.&lt;br /&gt;Set `basedOn` to clone an existing policy.
 
 ```sql
 INSERT INTO datadog.remote_config.waf_policies (

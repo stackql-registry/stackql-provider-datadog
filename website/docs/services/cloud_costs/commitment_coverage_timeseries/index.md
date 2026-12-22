@@ -50,14 +50,9 @@ The following fields are returned by `SELECT` queries:
 </thead>
 <tbody>
 <tr>
-    <td><CopyableCode code="cost" /></td>
+    <td><CopyableCode code="data" /></td>
     <td><code>object</code></td>
-    <td>A timeseries metric containing timestamps, series values, and optional unit metadata.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="hours" /></td>
-    <td><code>object</code></td>
-    <td>A timeseries metric containing timestamps, series values, and optional unit metadata.</td>
+    <td>The timeseries coverage resource.</td>
 </tr>
 </tbody>
 </table>
@@ -84,7 +79,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-provider"><code>provider</code></a>, <a href="#parameter-product"><code>product</code></a>, <a href="#parameter-start"><code>start</code></a>, <a href="#parameter-end"><code>end</code></a></td>
     <td><a href="#parameter-filter_by"><code>filter_by</code></a></td>
-    <td>Get timeseries coverage metrics for cloud commitment programs, broken down by coverage type (Reserved Instances, Savings Plans, On-Demand, and Spot) for both hours and cost.</td>
+    <td>Get timeseries coverage metrics for cloud commitment programs, broken down by coverage type for both hours and cost. AWS and Azure report Reserved Instances, Savings Plans, On-Demand, and Spot. GCP reports Flex Committed Use Discounts and On-Demand.</td>
 </tr>
 </tbody>
 </table>
@@ -115,7 +110,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-provider">
     <td><CopyableCode code="provider" /></td>
     <td><code>string</code></td>
-    <td>Cloud provider for commitment programs (aws or azure).</td>
+    <td>Cloud provider for commitment programs (aws, azure, or gcp).</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -145,12 +140,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_commitments_coverage_timeseries">
 
-Get timeseries coverage metrics for cloud commitment programs, broken down by coverage type (Reserved Instances, Savings Plans, On-Demand, and Spot) for both hours and cost.
+Get timeseries coverage metrics for cloud commitment programs, broken down by coverage type for both hours and cost. AWS and Azure report Reserved Instances, Savings Plans, On-Demand, and Spot. GCP reports Flex Committed Use Discounts and On-Demand.
 
 ```sql
 SELECT
-cost,
-hours
+data
 FROM datadog.cloud_costs.commitment_coverage_timeseries
 WHERE provider = '{{ provider }}' -- required
 AND product = '{{ product }}' -- required

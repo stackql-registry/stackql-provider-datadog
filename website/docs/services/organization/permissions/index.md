@@ -88,7 +88,7 @@ The following methods are available for this resource:
     <td><a href="#list_permissions"><CopyableCode code="list_permissions" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td></td>
+    <td><a href="#parameter-include_scopes"><code>include_scopes</code></a></td>
     <td>Returns a list of all permissions, including name, description, and ID.</td>
 </tr>
 </tbody>
@@ -112,6 +112,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The Datadog site (region) for your organization, for example datadoghq.com, us3.datadoghq.com, us5.datadoghq.com, ap1.datadoghq.com, ap2.datadoghq.com, datadoghq.eu, ddog-gov.com. Resolved from the DD_SITE environment variable when set. Optional: defaults to datadoghq.com, or the value of the DD_SITE environment variable when set; a WHERE value overrides both.</td>
 </tr>
+<tr id="parameter-include_scopes">
+    <td><CopyableCode code="include_scopes" /></td>
+    <td><code>boolean</code></td>
+    <td>Set to `true` to return all permissions, including both permissions that can be assigned to user roles and permissions that can only be used as scopes for OAuth clients and scoped credentials. When `false` (default), only permissions that can be assigned to user roles are returned. (example: false)</td>
+</tr>
 </tbody>
 </table>
 
@@ -133,6 +138,7 @@ id,
 attributes,
 type
 FROM datadog.organization.permissions
+WHERE include_scopes = '{{ include_scopes }}'
 ;
 ```
 </TabItem>

@@ -66,6 +66,11 @@ The following fields are returned by `SELECT` queries:
     <td>User ID of the user who created the rule. (wire: creationAuthorId)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="default_rule_id" /></td>
+    <td><code>string</code></td>
+    <td>ID of the default rule this rule is based on. (example: d3f-ru1-e1d) (wire: defaultRuleId)</td>
+</tr>
+<tr>
     <td><CopyableCode code="update_author_id" /></td>
     <td><code>integer (int64)</code></td>
     <td>User ID of the user who updated the rule. (wire: updateAuthorId)</td>
@@ -86,6 +91,11 @@ The following fields are returned by `SELECT` queries:
     <td>Cases for generating signals.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="compatible_version" /></td>
+    <td><code>integer (int64)</code></td>
+    <td>The version of the rule at which its detection logic last changed. Updates that only change the name, message, tags, or notifications do not change this value. (wire: compatibleVersion)</td>
+</tr>
+<tr>
     <td><CopyableCode code="compliance_signal_options" /></td>
     <td><code>object</code></td>
     <td>How to generate compliance signals. Useful for cloud_configuration rules only. (wire: complianceSignalOptions)</td>
@@ -103,7 +113,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="default_tags" /></td>
     <td><code>array</code></td>
-    <td>Default Tags for default rules (included in tags) (wire: defaultTags)</td>
+    <td>Default tags for default rules, also included in `tags`. (wire: defaultTags)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="dependencies" /></td>
+    <td><code>array</code></td>
+    <td>Features or event types the rule depends on to generate signals.</td>
 </tr>
 <tr>
     <td><CopyableCode code="deprecation_date" /></td>
@@ -116,6 +131,11 @@ The following fields are returned by `SELECT` queries:
     <td>Additional queries to filter matched events before they are processed. This field is deprecated for log detection, signal correlation, and workload security rules.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="finding_type" /></td>
+    <td><code>string</code></td>
+    <td>Type of finding that the rule generated. (example: misconfiguration) (wire: findingType)</td>
+</tr>
+<tr>
     <td><CopyableCode code="group_signals_by" /></td>
     <td><code>array</code></td>
     <td>Additional grouping to perform on top of the existing groups in the query section. Must be a subset of the existing groups. (wire: groupSignalsBy)</td>
@@ -124,6 +144,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="has_extended_title" /></td>
     <td><code>boolean</code></td>
     <td>Whether the notifications include the triggering group-by values in their title. (wire: hasExtendedTitle)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="is_bits_security_analyst_enabled" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether Bits AI Security Analyst investigates the signals that the rule generated. (wire: isBitsSecurityAnalystEnabled)</td>
 </tr>
 <tr>
     <td><CopyableCode code="is_default" /></td>
@@ -178,7 +203,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>The rule type. (log_detection, infrastructure_configuration, workload_security, cloud_configuration, application_security, api_security, workload_activity)</td>
+    <td>The rule type. (log_detection, infrastructure_configuration, workload_security, cloud_configuration, application_security, api_security, workload_activity, workload_hardening)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updated_at" /></td>
@@ -220,6 +245,11 @@ The following fields are returned by `SELECT` queries:
     <td>User ID of the user who created the rule. (wire: creationAuthorId)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="default_rule_id" /></td>
+    <td><code>string</code></td>
+    <td>ID of the default rule this rule is based on. (example: d3f-ru1-e1d) (wire: defaultRuleId)</td>
+</tr>
+<tr>
     <td><CopyableCode code="update_author_id" /></td>
     <td><code>integer (int64)</code></td>
     <td>User ID of the user who updated the rule. (wire: updateAuthorId)</td>
@@ -240,6 +270,11 @@ The following fields are returned by `SELECT` queries:
     <td>Cases for generating signals.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="compatible_version" /></td>
+    <td><code>integer (int64)</code></td>
+    <td>The version of the rule at which its detection logic last changed. Updates that only change the name, message, tags, or notifications do not change this value. (wire: compatibleVersion)</td>
+</tr>
+<tr>
     <td><CopyableCode code="compliance_signal_options" /></td>
     <td><code>object</code></td>
     <td>How to generate compliance signals. Useful for cloud_configuration rules only. (wire: complianceSignalOptions)</td>
@@ -257,7 +292,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="default_tags" /></td>
     <td><code>array</code></td>
-    <td>Default Tags for default rules (included in tags) (wire: defaultTags)</td>
+    <td>Default tags for default rules, also included in `tags`. (wire: defaultTags)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="dependencies" /></td>
+    <td><code>array</code></td>
+    <td>Features or event types the rule depends on to generate signals.</td>
 </tr>
 <tr>
     <td><CopyableCode code="deprecation_date" /></td>
@@ -270,6 +310,11 @@ The following fields are returned by `SELECT` queries:
     <td>Additional queries to filter matched events before they are processed. This field is deprecated for log detection, signal correlation, and workload security rules.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="finding_type" /></td>
+    <td><code>string</code></td>
+    <td>Type of finding that the rule generated. (example: misconfiguration) (wire: findingType)</td>
+</tr>
+<tr>
     <td><CopyableCode code="group_signals_by" /></td>
     <td><code>array</code></td>
     <td>Additional grouping to perform on top of the existing groups in the query section. Must be a subset of the existing groups. (wire: groupSignalsBy)</td>
@@ -278,6 +323,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="has_extended_title" /></td>
     <td><code>boolean</code></td>
     <td>Whether the notifications include the triggering group-by values in their title. (wire: hasExtendedTitle)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="is_bits_security_analyst_enabled" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether Bits AI Security Analyst investigates the signals that the rule generated. (wire: isBitsSecurityAnalystEnabled)</td>
 </tr>
 <tr>
     <td><CopyableCode code="is_default" /></td>
@@ -332,7 +382,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>The rule type. (log_detection, infrastructure_configuration, workload_security, cloud_configuration, application_security, api_security, workload_activity)</td>
+    <td>The rule type. (log_detection, infrastructure_configuration, workload_security, cloud_configuration, application_security, api_security, workload_activity, workload_hardening)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updated_at" /></td>
@@ -520,18 +570,23 @@ SELECT
 id,
 name,
 creation_author_id,
+default_rule_id,
 update_author_id,
 custom_name,
 calculated_fields,
 cases,
+compatible_version,
 compliance_signal_options,
 created_at,
 custom_message,
 default_tags,
+dependencies,
 deprecation_date,
 filters,
+finding_type,
 group_signals_by,
 has_extended_title,
+is_bits_security_analyst_enabled,
 is_default,
 is_deleted,
 is_enabled,
@@ -559,18 +614,23 @@ SELECT
 id,
 name,
 creation_author_id,
+default_rule_id,
 update_author_id,
 custom_name,
 calculated_fields,
 cases,
+compatible_version,
 compliance_signal_options,
 created_at,
 custom_message,
 default_tags,
+dependencies,
 deprecation_date,
 filters,
+finding_type,
 group_signals_by,
 has_extended_title,
+is_bits_security_analyst_enabled,
 is_default,
 is_deleted,
 is_enabled,
@@ -648,18 +708,23 @@ RETURNING
 id,
 name,
 creation_author_id,
+default_rule_id,
 update_author_id,
 custom_name,
 calculated_fields,
 cases,
+compatible_version,
 compliance_signal_options,
 created_at,
 custom_message,
 default_tags,
+dependencies,
 deprecation_date,
 filters,
+finding_type,
 group_signals_by,
 has_extended_title,
+is_bits_security_analyst_enabled,
 is_default,
 is_deleted,
 is_enabled,
@@ -693,6 +758,7 @@ version
       value:
         - actions: "{{ actions }}"
           condition: "{{ condition }}"
+          customStatus: "{{ customStatus }}"
           name: "{{ name }}"
           notifications: "{{ notifications }}"
           status: "{{ status }}"
@@ -735,6 +801,13 @@ version
           learningPeriodBaseline: {{ learningPeriodBaseline }}
         complianceRuleOptions:
           complexRule: {{ complexRule }}
+          complianceFrameworks:
+            - control: "{{ control }}"
+              framework: "{{ framework }}"
+              is_default: {{ is_default }}
+              message: "{{ message }}"
+              requirement: "{{ requirement }}"
+              version: "{{ version }}"
           regoRule:
             policy: "{{ policy }}"
             resourceTypes:
@@ -747,14 +820,18 @@ version
         impossibleTravelOptions:
           baselineUserLocations: {{ baselineUserLocations }}
           baselineUserLocationsDuration: {{ baselineUserLocationsDuration }}
+          detectIpTransition: {{ detectIpTransition }}
         keepAlive: {{ keepAlive }}
         maxSignalDuration: {{ maxSignalDuration }}
         newValueOptions:
           forgetAfter: {{ forgetAfter }}
           instantaneousBaseline: {{ instantaneousBaseline }}
+          instantaneousBaselineTimeoutMinutes: {{ instantaneousBaselineTimeoutMinutes }}
           learningDuration: {{ learningDuration }}
           learningMethod: "{{ learningMethod }}"
           learningThreshold: {{ learningThreshold }}
+        relatedSignalsFields:
+          - "{{ relatedSignalsFields }}"
         sequenceDetectionOptions:
           stepTransitions:
             - child: "{{ child }}"
@@ -779,6 +856,8 @@ version
         - aggregation: "{{ aggregation }}"
           customQueryExtension: "{{ customQueryExtension }}"
           dataSource: "{{ dataSource }}"
+          datasetIds: "{{ datasetIds }}"
+          datasetVersions: "{{ datasetVersions }}"
           distinctFields: "{{ distinctFields }}"
           groupByFields: "{{ groupByFields }}"
           hasOptionalGroupByFields: {{ hasOptionalGroupByFields }}
@@ -788,6 +867,7 @@ version
           metrics: "{{ metrics }}"
           name: "{{ name }}"
           query: "{{ query }}"
+          queryLanguage: "{{ queryLanguage }}"
     - name: reference_tables
       description: |
         Reference tables for the rule.
@@ -813,7 +893,8 @@ version
       description: |
         Cases for generating signals from third-party rules. Only available for third-party rules.
       value:
-        - name: "{{ name }}"
+        - customStatus: "{{ customStatus }}"
+          name: "{{ name }}"
           notifications: "{{ notifications }}"
           query: "{{ query }}"
           status: "{{ status }}"
@@ -877,18 +958,23 @@ RETURNING
 id,
 name,
 creation_author_id,
+default_rule_id,
 update_author_id,
 custom_name,
 calculated_fields,
 cases,
+compatible_version,
 compliance_signal_options,
 created_at,
 custom_message,
 default_tags,
+dependencies,
 deprecation_date,
 filters,
+finding_type,
 group_signals_by,
 has_extended_title,
+is_bits_security_analyst_enabled,
 is_default,
 is_deleted,
 is_enabled,

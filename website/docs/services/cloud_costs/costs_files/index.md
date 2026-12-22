@@ -139,7 +139,7 @@ The following methods are available for this resource:
     <td><a href="#upload_custom_costs_file"><CopyableCode code="upload_custom_costs_file" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
-    <td></td>
+    <td><a href="#parameter-ai_provider"><code>ai_provider</code></a></td>
     <td>Upload a Custom Costs file.</td>
 </tr>
 </tbody>
@@ -167,6 +167,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="site" /></td>
     <td><code>string</code></td>
     <td>The Datadog site (region) for your organization, for example datadoghq.com, us3.datadoghq.com, us5.datadoghq.com, ap1.datadoghq.com, ap2.datadoghq.com, datadoghq.eu, ddog-gov.com. Resolved from the DD_SITE environment variable when set. Optional: defaults to datadoghq.com, or the value of the DD_SITE environment variable when set; a WHERE value overrides both.</td>
+</tr>
+<tr id="parameter-ai_provider">
+    <td><CopyableCode code="ai_provider" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether the uploaded file contains the costs of an AI provider.</td>
 </tr>
 <tr id="parameter-filter[name]">
     <td><CopyableCode code="filter[name]" /></td>
@@ -283,6 +288,7 @@ Upload a Custom Costs file.
 
 ```sql
 EXEC datadog.cloud_costs.costs_files.upload_custom_costs_file 
+@ai_provider={{ ai_provider }}
 ;
 ```
 </TabItem>

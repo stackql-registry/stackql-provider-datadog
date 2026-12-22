@@ -62,7 +62,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
-    <td>Determines whether the batch has passed, failed, or is in progress. (passed, skipped, failed)</td>
+    <td>Status of a CI batch or an individual run. A batch status is `in_progress`, `passed`, or `failed`. An individual run status can also be `skipped`. (passed, skipped, failed, in_progress)</td>
 </tr>
 </tbody>
 </table>
@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-batch_id"><code>batch_id</code></a></td>
     <td></td>
-    <td>Get a batch's updated details.</td>
+    <td>Get the status and individual results of a CI batch. Use the `batch_id`&lt;br /&gt;returned by the Trigger tests from CI/CD pipelines endpoint.&lt;br /&gt;&lt;br /&gt;Poll while `data.status` is `in_progress`. The batch has finished when&lt;br /&gt;`data.status` is `passed` or `failed`. Read `data.results` for individual&lt;br /&gt;run statuses.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_synthetics_cibatch">
 
-Get a batch's updated details.
+Get the status and individual results of a CI batch. Use the `batch_id`&lt;br /&gt;returned by the Trigger tests from CI/CD pipelines endpoint.&lt;br /&gt;&lt;br /&gt;Poll while `data.status` is `in_progress`. The batch has finished when&lt;br /&gt;`data.status` is `passed` or `failed`. Read `data.results` for individual&lt;br /&gt;run statuses.
 
 ```sql
 SELECT

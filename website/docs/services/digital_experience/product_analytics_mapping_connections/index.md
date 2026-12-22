@@ -210,6 +210,15 @@ SELECT
         The data object containing the resource type and attributes for creating a new connection.
       value:
         attributes:
+          details:
+            ref_table:
+              table_id: "{{ table_id }}"
+              table_name: "{{ table_name }}"
+            snowflake:
+              account_id: "{{ account_id }}"
+              database_name: "{{ database_name }}"
+              schema: "{{ schema }}"
+              table_name: "{{ table_name }}"
           fields:
             - description: "{{ description }}"
               display_name: "{{ display_name }}"
@@ -220,6 +229,7 @@ SELECT
           join_attribute: "{{ join_attribute }}"
           join_type: "{{ join_type }}"
           metadata: "{{ metadata }}"
+          name: "{{ name }}"
           type: "{{ type }}"
         id: "{{ id }}"
         type: "{{ type }}"

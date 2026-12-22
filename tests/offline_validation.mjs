@@ -150,7 +150,7 @@ for (const f of fs.readdirSync(servicesDir).filter((x) => x.endsWith('.yaml'))) 
 check(`request.nativeCasing: camel on every method (${cased}/${methods})`, methods > 1500 && cased === methods, `${cased}/${methods}`);
 check(`cursor pagination configured on the page[cursor] reads (${cursor} >= 15)`, cursor >= 15, String(cursor));
 check(`LIMIT pushdown (queryParamPushdown.top) on the limit-bearing reads (${top} >= 150)`, top >= 150, String(top));
-check(`path-level servers on the intake / On-Call / ip-ranges operations (${pathServers} == 9)`, pathServers === 9, String(pathServers));
+check(`path-level servers on the intake / On-Call / ip-ranges / OIDC discovery operations (${pathServers} == 12)`, pathServers === 12, String(pathServers));
 check('no x-stackql-* build markers left in the published specs', markers === 0, String(markers));
 
 const failed = results.filter((x) => !x.pass);

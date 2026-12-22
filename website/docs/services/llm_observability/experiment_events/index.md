@@ -129,6 +129,7 @@ SELECT
               categorical_value: "{{ categorical_value }}"
               error:
                 message: "{{ message }}"
+              higher_is_better: {{ higher_is_better }}
               json_value: "{{ json_value }}"
               label: "{{ label }}"
               metadata: "{{ metadata }}"

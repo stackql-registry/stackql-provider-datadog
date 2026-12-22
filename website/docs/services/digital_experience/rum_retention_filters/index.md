@@ -61,6 +61,11 @@ The following fields are returned by `SELECT` queries:
     <td>The object describing attributes of a RUM retention filter.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="meta" /></td>
+    <td><code>object</code></td>
+    <td>Metadata about the retention filter.</td>
+</tr>
+<tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
     <td>The type of the resource. The value should always be retention_filters. (retention_filters) (default: retention_filters, example: retention_filters)</td>
@@ -88,6 +93,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
     <td>The object describing attributes of a RUM retention filter.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="meta" /></td>
+    <td><code>object</code></td>
+    <td>Metadata about the retention filter.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -174,7 +184,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tbody>
 <tr id="parameter-app_id">
     <td><CopyableCode code="app_id" /></td>
-    <td><code>string</code></td>
+    <td><code>string (uuid)</code></td>
     <td>RUM application ID.</td>
 </tr>
 <tr id="parameter-rf_id">
@@ -207,6 +217,7 @@ Get a RUM retention filter for a RUM application.
 SELECT
 id,
 attributes,
+meta,
 type
 FROM datadog.digital_experience.rum_retention_filters
 WHERE app_id = '{{ app_id }}' -- required
@@ -222,6 +233,7 @@ Get the list of RUM retention filters for a RUM application.
 SELECT
 id,
 attributes,
+meta,
 type
 FROM datadog.digital_experience.rum_retention_filters
 WHERE app_id = '{{ app_id }}' -- required

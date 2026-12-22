@@ -129,6 +129,13 @@ The following methods are available for this resource:
     <td>List all Model Lab runs for the current organization.</td>
 </tr>
 <tr>
+    <td><a href="#update_model_lab_run"><CopyableCode code="update_model_lab_run" /></a></td>
+    <td><CopyableCode code="update" /></td>
+    <td><a href="#parameter-run_id"><code>run_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
+    <td></td>
+    <td>Rename a Model Lab run. If the run has an `mlflow.runName` tag, the tag&lt;br /&gt;is updated to the new name.</td>
+</tr>
+<tr>
     <td><a href="#delete_model_lab_run"><CopyableCode code="delete_model_lab_run" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-run_id"><code>run_id</code></a></td>
@@ -282,6 +289,32 @@ AND sort = '{{ sort }}'
 AND page[size] = '{{ page[size] }}'
 AND page[number] = '{{ page[number] }}'
 ;
+```
+</TabItem>
+</Tabs>
+
+
+## `UPDATE` examples
+
+<Tabs
+    defaultValue="update_model_lab_run"
+    values={[
+        { label: 'update_model_lab_run', value: 'update_model_lab_run' }
+    ]}
+>
+<TabItem value="update_model_lab_run">
+
+Rename a Model Lab run. If the run has an `mlflow.runName` tag, the tag&lt;br /&gt;is updated to the new name.
+
+```sql
+UPDATE datadog.llm_observability.model_lab_runs
+SET 
+data = '{{ data }}'
+WHERE 
+run_id = '{{ run_id }}' --required
+AND data = '{{ data }}' --required
+RETURNING
+data;
 ```
 </TabItem>
 </Tabs>

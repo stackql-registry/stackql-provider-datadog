@@ -297,12 +297,19 @@ included
         attributes:
           bundle_config:
             duration: {{ duration }}
+            enabled: {{ enabled }}
           conditional_recipients:
             conditions:
               - recipients: "{{ recipients }}"
                 scope: "{{ scope }}"
             fallback_recipients:
               - "{{ fallback_recipients }}"
+          dynamic_recipients:
+            channel_types:
+              - "{{ channel_types }}"
+            fallback_recipients:
+              - "{{ fallback_recipients }}"
+            type: "{{ type }}"
           filter:
             tags:
               - "{{ tags }}"
@@ -310,6 +317,8 @@ included
           name: "{{ name }}"
           recipients:
             - "{{ recipients }}"
+          rule_options:
+            is_threaded: {{ is_threaded }}
         type: "{{ type }}"
 `}</CodeBlock>
 

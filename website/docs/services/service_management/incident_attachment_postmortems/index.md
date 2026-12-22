@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-incident_id"><code>incident_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a postmortem attachment for an incident.&lt;br /&gt;&lt;br /&gt;The endpoint accepts markdown for notebooks created in Confluence or Google Docs.&lt;br /&gt;Postmortems created from notebooks need to be formatted using frontend notebook cells,&lt;br /&gt;in addition to markdown format.</td>
+    <td>Create a postmortem attachment for an incident.&lt;br /&gt;&lt;br /&gt;For a template stored in Confluence or Google Docs, send the postmortem as Markdown in `content`.&lt;br /&gt;For a template stored in Datadog Notebooks, send the postmortem as `cells`, in the cell format&lt;br /&gt;of the &#91;Notebooks API&#93;(https:​//docs.datadoghq.com/api/latest/notebooks/). This schema models&lt;br /&gt;Markdown cells. `content` is still read to detect AI template variables.</td>
 </tr>
 </tbody>
 </table>
@@ -97,7 +97,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create_incident_postmortem_attachment">
 
-Create a postmortem attachment for an incident.&lt;br /&gt;&lt;br /&gt;The endpoint accepts markdown for notebooks created in Confluence or Google Docs.&lt;br /&gt;Postmortems created from notebooks need to be formatted using frontend notebook cells,&lt;br /&gt;in addition to markdown format.
+Create a postmortem attachment for an incident.&lt;br /&gt;&lt;br /&gt;For a template stored in Confluence or Google Docs, send the postmortem as Markdown in `content`.&lt;br /&gt;For a template stored in Datadog Notebooks, send the postmortem as `cells`, in the cell format&lt;br /&gt;of the &#91;Notebooks API&#93;(https:​//docs.datadoghq.com/api/latest/notebooks/). This schema models&lt;br /&gt;Markdown cells. `content` is still read to detect AI template variables.
 
 ```sql
 INSERT INTO datadog.service_management.incident_attachment_postmortems (
@@ -129,8 +129,8 @@ included
           cells:
             - attributes:
                 definition:
-                  content: "{{ content }}"
-              id: "{{ id }}"
+                  text: "{{ text }}"
+                  type: "{{ type }}"
               type: "{{ type }}"
           content: "{{ content }}"
           postmortem_template_id: "{{ postmortem_template_id }}"

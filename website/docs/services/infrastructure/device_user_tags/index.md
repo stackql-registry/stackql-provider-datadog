@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-device_id"><code>device_id</code></a></td>
     <td></td>
-    <td>Update the tags for a device.</td>
+    <td>Update the tags for a device.&lt;br /&gt;A device supports up to 20 user tags by default. To request a higher limit for your organization, &#91;contact Support&#93;(https:​//docs.datadoghq.com/help/).</td>
 </tr>
 </tbody>
 </table>
@@ -162,7 +162,7 @@ WHERE device_id = '{{ device_id }}' -- required
 >
 <TabItem value="update_device_user_tags">
 
-Update the tags for a device.
+Update the tags for a device.&lt;br /&gt;A device supports up to 20 user tags by default. To request a higher limit for your organization, &#91;contact Support&#93;(https:​//docs.datadoghq.com/help/).
 
 ```sql
 UPDATE datadog.infrastructure.device_user_tags

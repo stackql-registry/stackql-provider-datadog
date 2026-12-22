@@ -129,7 +129,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-product">
     <td><CopyableCode code="product" /></td>
     <td><code>string</code></td>
-    <td>Name of the product to be deleted. Only `logs` is supported.</td>
+    <td>Name of the product to be deleted. Only `logs` is supported. (example: logs)</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>

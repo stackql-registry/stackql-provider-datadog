@@ -68,7 +68,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>JSON:API resource type for a tag rule. (tag_rule) (example: tag_rule)</td>
+    <td>JSON:API resource type for a tag rule. Requests accept `tag_rule` or `tag_policy`; responses use `tag_policy`. (tag_rule, tag_policy) (example: tag_policy)</td>
 </tr>
 </tbody>
 </table>
@@ -102,7 +102,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>JSON:API resource type for a tag rule. (tag_rule) (example: tag_rule)</td>
+    <td>JSON:API resource type for a tag rule. Requests accept `tag_rule` or `tag_policy`; responses use `tag_policy`. (tag_rule, tag_policy) (example: tag_policy)</td>
 </tr>
 </tbody>
 </table>
@@ -150,14 +150,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update one or more attributes of an existing tag rule. Only the fields supplied in the&lt;br /&gt;request body are modified; omitted fields retain their current values. The rule's&lt;br /&gt;`source` cannot be changed after creation.</td>
+    <td>Update one or more attributes of an existing tag rule. Only the fields supplied in the&lt;br /&gt;request body are modified; omitted fields retain their current values. The rule's&lt;br /&gt;`source` cannot be changed after creation.&lt;br /&gt;Promoting a rule from `surfacing` to `blocking` additionally requires the&lt;br /&gt;`telemetry_rules_activate` permission, and your organization must have access to&lt;br /&gt;blocking rules. You can't promote RUM rules to `blocking`.</td>
 </tr>
 <tr>
     <td><a href="#delete_tag_rule"><CopyableCode code="delete_tag_rule" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td><a href="#parameter-hard_delete"><code>hard_delete</code></a></td>
-    <td>Delete a tag rule. By default the rule is soft-deleted so it can be recovered later&lt;br /&gt;and so that historical score data remains queryable. Pass `hard_delete=true` to remove&lt;br /&gt;the rule permanently.</td>
+    <td>Delete a tag rule. By default the rule is soft-deleted so it can be recovered later&lt;br /&gt;and so that historical score data remains queryable. Pass `hard_delete=true` to remove&lt;br /&gt;the rule permanently. Deleting a `blocking` rule additionally requires the&lt;br /&gt;`telemetry_rules_activate` permission.</td>
 </tr>
 </tbody>
 </table>
@@ -218,7 +218,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-ts_start">
     <td><CopyableCode code="ts_start" /></td>
     <td><code>integer (int64)</code></td>
-    <td>Start of the time window used for compliance score computation, as a Unix timestamp in milliseconds. Defaults to a recent window appropriate for the source. (example: 1779315066097)</td>
+    <td>Start of the time window used for compliance score computation, as a Unix timestamp in milliseconds. Defaults to approximately 4 hours before the current time for metrics, or 24 hours before the current time for other sources. The API clamps earlier values to this default, regardless of `ts_end`. (example: 1779315066097)</td>
 </tr>
 </tbody>
 </table>
@@ -335,7 +335,7 @@ included
 >
 <TabItem value="update_tag_rule">
 
-Update one or more attributes of an existing tag rule. Only the fields supplied in the&lt;br /&gt;request body are modified; omitted fields retain their current values. The rule's&lt;br /&gt;`source` cannot be changed after creation.
+Update one or more attributes of an existing tag rule. Only the fields supplied in the&lt;br /&gt;request body are modified; omitted fields retain their current values. The rule's&lt;br /&gt;`source` cannot be changed after creation.&lt;br /&gt;Promoting a rule from `surfacing` to `blocking` additionally requires the&lt;br /&gt;`telemetry_rules_activate` permission, and your organization must have access to&lt;br /&gt;blocking rules. You can't promote RUM rules to `blocking`.
 
 ```sql
 UPDATE datadog.organization.governance_tag_rules
@@ -362,7 +362,7 @@ included;
 >
 <TabItem value="delete_tag_rule">
 
-Delete a tag rule. By default the rule is soft-deleted so it can be recovered later&lt;br /&gt;and so that historical score data remains queryable. Pass `hard_delete=true` to remove&lt;br /&gt;the rule permanently.
+Delete a tag rule. By default the rule is soft-deleted so it can be recovered later&lt;br /&gt;and so that historical score data remains queryable. Pass `hard_delete=true` to remove&lt;br /&gt;the rule permanently. Deleting a `blocking` rule additionally requires the&lt;br /&gt;`telemetry_rules_activate` permission.
 
 ```sql
 DELETE FROM datadog.organization.governance_tag_rules

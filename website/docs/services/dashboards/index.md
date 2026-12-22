@@ -18,7 +18,7 @@ dashboards service documentation.
 
 :::info[Service Summary]
 
-total resources: __16__  
+total resources: __20__  
 
 :::
 
@@ -32,9 +32,13 @@ total resources: __16__
 <a href="/services/dashboards/dashboard_usage/">dashboard_usage</a><br />
 <a href="/services/dashboards/dashboards/">dashboards</a><br />
 <a href="/services/dashboards/graph_snapshots/">graph_snapshots</a><br />
-<a href="/services/dashboards/notebooks/">notebooks</a>
+<a href="/services/dashboards/notebook_folder_item_relationship_parents/">notebook_folder_item_relationship_parents</a><br />
+<a href="/services/dashboards/notebook_folder_items/">notebook_folder_items</a><br />
+<a href="/services/dashboards/notebook_folder_relationship_items/">notebook_folder_relationship_items</a>
 </div>
 <div class="providerDocColumn">
+<a href="/services/dashboards/notebook_folders/">notebook_folders</a><br />
+<a href="/services/dashboards/notebooks/">notebooks</a><br />
 <a href="/services/dashboards/powerpacks/">powerpacks</a><br />
 <a href="/services/dashboards/report_dataset_schedules/">report_dataset_schedules</a><br />
 <a href="/services/dashboards/report_schedules/">report_schedules</a><br />

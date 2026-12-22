@@ -137,7 +137,7 @@ The following methods are available for this resource:
     <td><a href="#list_workflows"><CopyableCode code="list_workflows" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-page"><code>page</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[trigger_ids]"><code>filter[trigger_ids]</code></a>, <a href="#parameter-filter[include_unpublished]"><code>filter[include_unpublished]</code></a>, <a href="#parameter-filter[include_specs]"><code>filter[include_specs]</code></a></td>
+    <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-page"><code>page</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[search]"><code>filter[search]</code></a>, <a href="#parameter-filter[trigger_ids]"><code>filter[trigger_ids]</code></a>, <a href="#parameter-filter[include_unpublished]"><code>filter[include_unpublished]</code></a>, <a href="#parameter-filter[include_specs]"><code>filter[include_specs]</code></a></td>
     <td>List all workflows in your organization. This API requires a &#91;registered application key&#93;(https:​//docs.datadoghq.com/api/latest/action-connection/#register-a-new-app-key). Alternatively, you can configure these permissions &#91;in the UI&#93;(https:​//docs.datadoghq.com/account_management/api-app-keys/#actions-api-access).</td>
 </tr>
 <tr>
@@ -200,7 +200,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-filter[query]">
     <td><CopyableCode code="filter[query]" /></td>
     <td><code>string</code></td>
-    <td>A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, `team:infra`), the query is treated as a `key:value` tag filter. (example: deploy)</td>
+    <td>A search query used to filter the returned workflows. The query performs a case-insensitive substring match against each workflow's name, creator name, and handle. If the query contains a colon (for example, `team:infra`), the query is treated as a `key:value` tag filter. To filter by owner, status, or other fields, or to combine conditions, use `filter&#91;search&#93;` instead. (example: deploy)</td>
+</tr>
+<tr id="parameter-filter[search]">
+    <td><CopyableCode code="filter[search]" /></td>
+    <td><code>string</code></td>
+    <td>A search expression used to filter the returned workflows, using the same syntax as the Workflow Automation search bar. A term without a field, such as `deploy`, matches the workflow name, creator, owner, or handle (same as `text:deploy`). To filter on a field, name it, for example `owner:jane@example.com`, `name:deploy*`, `status:published`, `trigger:monitor`, `tag:env:prod`, `team:infra`, or `createdAt:&gt;2025-01-01`. Adjacent terms are combined with `AND`. Combine terms with `AND`, `OR`, `NOT` (or `-`), and parentheses. `*` and `?` wildcards are supported for text fields. Supported fields are `id`, `name`, `text`, `owner`, `trigger`, `status`, `handle`, `createdAt`, `updatedAt`, `lastExecutedAt`, `hasDraft`, `tag`, `team`, and `service`. Unlike the other filters, workflows of every status are returned unless the expression filters on `status`. Cannot be combined with `filter&#91;query&#93;`, `filter&#91;triggerIds&#93;`, or `filter&#91;includeUnpublished&#93;`. An invalid expression returns a 400 error. (example: owner:jane@example.com AND status:published)</td>
 </tr>
 <tr id="parameter-filter[trigger_ids]">
     <td><CopyableCode code="filter[trigger_ids]" /></td>
@@ -264,6 +269,7 @@ WHERE limit = '{{ limit }}'
 AND page = '{{ page }}'
 AND sort = '{{ sort }}'
 AND filter[query] = '{{ filter[query] }}'
+AND filter[search] = '{{ filter[search] }}'
 AND filter[trigger_ids] = '{{ filter[trigger_ids] }}'
 AND filter[include_unpublished] = '{{ filter[include_unpublished] }}'
 AND filter[include_specs] = '{{ filter[include_specs] }}'
@@ -311,6 +317,11 @@ data
           description: "{{ description }}"
           name: "{{ name }}"
           published: {{ published }}
+          runAs:
+            type: "{{ type }}"
+            id: "{{ id }}"
+          runAsUserMode: "{{ runAsUserMode }}"
+          sensitivePrivileges: {{ sensitivePrivileges }}
           spec:
             annotations:
               - display:
@@ -372,11 +383,42 @@ data
                   formId: "{{ formId }}"
                 githubWebhookTrigger:
                   rateLimit: "{{ rateLimit }}"
+                incidentCreatedTrigger:
+                  incidentType: "{{ incidentType }}"
+                  tagCondition: "{{ tagCondition }}"
+                incidentImpactCreatedTrigger:
+                  executionLimit: "{{ executionLimit }}"
+                  incidentType: "{{ incidentType }}"
+                  tagCondition: "{{ tagCondition }}"
+                incidentImpactUpdatedTrigger:
+                  executionLimit: "{{ executionLimit }}"
+                  incidentType: "{{ incidentType }}"
+                  tagCondition: "{{ tagCondition }}"
+                incidentPostmortemUpdatedTrigger:
+                  executionLimit: "{{ executionLimit }}"
+                  incidentType: "{{ incidentType }}"
+                  tagCondition: "{{ tagCondition }}"
+                incidentResponderCreatedTrigger:
+                  executionLimit: "{{ executionLimit }}"
+                  incidentType: "{{ incidentType }}"
+                  tagCondition: "{{ tagCondition }}"
+                incidentSavedTrigger:
+                  executionLimit: "{{ executionLimit }}"
+                  incidentType: "{{ incidentType }}"
+                  serialExecution: "{{ serialExecution }}"
+                  tagCondition: "{{ tagCondition }}"
+                incidentScheduleTrigger:
+                  incidentType: "{{ incidentType }}"
+                  rrule: "{{ rrule }}"
+                  tagCondition: "{{ tagCondition }}"
                 incidentTrigger:
                   rateLimit: "{{ rateLimit }}"
+                  version: "{{ version }}"
                 monitorTrigger:
                   rateLimit: "{{ rateLimit }}"
                 notebookTrigger: "{{ notebookTrigger }}"
+                onCallShiftChangeTrigger:
+                  rateLimit: "{{ rateLimit }}"
                 onCallTrigger:
                   rateLimit: "{{ rateLimit }}"
                 scheduleTrigger:
@@ -385,7 +427,8 @@ data
                 securityTrigger:
                   rateLimit: "{{ rateLimit }}"
                 selfServiceTrigger: "{{ selfServiceTrigger }}"
-                slackTrigger: "{{ slackTrigger }}"
+                slackTrigger:
+                  reactionTriggers: "{{ reactionTriggers }}"
                 softwareCatalogTrigger: "{{ softwareCatalogTrigger }}"
                 workflowTrigger: "{{ workflowTrigger }}"
           tags:
@@ -399,6 +442,10 @@ data
               id: "{{ id }}"
               type: "{{ type }}"
           owner:
+            data:
+              id: "{{ id }}"
+              type: "{{ type }}"
+          runAs:
             data:
               id: "{{ id }}"
               type: "{{ type }}"

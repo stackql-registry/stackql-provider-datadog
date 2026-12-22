@@ -152,6 +152,7 @@ data
       value:
         - actions: "{{ actions }}"
           condition: "{{ condition }}"
+          customStatus: "{{ customStatus }}"
           name: "{{ name }}"
           notifications: "{{ notifications }}"
           status: "{{ status }}"
@@ -194,6 +195,13 @@ data
           learningPeriodBaseline: {{ learningPeriodBaseline }}
         complianceRuleOptions:
           complexRule: {{ complexRule }}
+          complianceFrameworks:
+            - control: "{{ control }}"
+              framework: "{{ framework }}"
+              is_default: {{ is_default }}
+              message: "{{ message }}"
+              requirement: "{{ requirement }}"
+              version: "{{ version }}"
           regoRule:
             policy: "{{ policy }}"
             resourceTypes:
@@ -206,14 +214,18 @@ data
         impossibleTravelOptions:
           baselineUserLocations: {{ baselineUserLocations }}
           baselineUserLocationsDuration: {{ baselineUserLocationsDuration }}
+          detectIpTransition: {{ detectIpTransition }}
         keepAlive: {{ keepAlive }}
         maxSignalDuration: {{ maxSignalDuration }}
         newValueOptions:
           forgetAfter: {{ forgetAfter }}
           instantaneousBaseline: {{ instantaneousBaseline }}
+          instantaneousBaselineTimeoutMinutes: {{ instantaneousBaselineTimeoutMinutes }}
           learningDuration: {{ learningDuration }}
           learningMethod: "{{ learningMethod }}"
           learningThreshold: {{ learningThreshold }}
+        relatedSignalsFields:
+          - "{{ relatedSignalsFields }}"
         sequenceDetectionOptions:
           stepTransitions:
             - child: "{{ child }}"
@@ -238,6 +250,8 @@ data
         - aggregation: "{{ aggregation }}"
           customQueryExtension: "{{ customQueryExtension }}"
           dataSource: "{{ dataSource }}"
+          datasetIds: "{{ datasetIds }}"
+          datasetVersions: "{{ datasetVersions }}"
           distinctFields: "{{ distinctFields }}"
           groupByFields: "{{ groupByFields }}"
           hasOptionalGroupByFields: {{ hasOptionalGroupByFields }}
@@ -247,6 +261,7 @@ data
           metrics: "{{ metrics }}"
           name: "{{ name }}"
           query: "{{ query }}"
+          queryLanguage: "{{ queryLanguage }}"
     - name: reference_tables
       description: |
         Reference tables for the rule.
@@ -272,7 +287,8 @@ data
       description: |
         Cases for generating signals from third-party rules. Only available for third-party rules.
       value:
-        - name: "{{ name }}"
+        - customStatus: "{{ customStatus }}"
+          name: "{{ name }}"
           notifications: "{{ notifications }}"
           query: "{{ query }}"
           status: "{{ status }}"

@@ -55,6 +55,11 @@ The following fields are returned by `SELECT` queries:
     <td>Specifies the unique identifier of this team routing rules record.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="attributes" /></td>
+    <td><code>object</code></td>
+    <td>Attributes for the team routing-rules entry-point rule.</td>
+</tr>
+<tr>
     <td><CopyableCode code="relationships" /></td>
     <td><code>object</code></td>
     <td>Specifies relationships for team routing rules, including rule references.</td>
@@ -147,6 +152,7 @@ Get a team's On-Call routing rules
 ```sql
 SELECT
 id,
+attributes,
 relationships,
 type
 FROM datadog.service_management.on_call_team_routing_rules

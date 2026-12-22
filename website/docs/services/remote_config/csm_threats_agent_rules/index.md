@@ -119,35 +119,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-agent_rule_id"><code>agent_rule_id</code></a></td>
     <td><a href="#parameter-policy_id"><code>policy_id</code></a></td>
-    <td>Get the details of a specific Workload Protection agent rule.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.</td>
+    <td>Get the details of a specific Workload Protection agent rule.</td>
 </tr>
 <tr>
     <td><a href="#list_csmthreats_agent_rules"><CopyableCode code="list_csmthreats_agent_rules" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-policy_id"><code>policy_id</code></a></td>
-    <td>Get the list of Workload Protection agent rules.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.</td>
+    <td>Get the list of Workload Protection agent rules.&lt;br /&gt;&lt;br /&gt;Set `policy_id` to only return the rules of one policy. Without it, the rules of all policies are returned.</td>
 </tr>
 <tr>
     <td><a href="#create_csmthreats_agent_rule"><CopyableCode code="create_csmthreats_agent_rule" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new Workload Protection agent rule with the given parameters.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.</td>
+    <td>Create a new Workload Protection agent rule with the given parameters.&lt;br /&gt;&lt;br /&gt;The `expression` attribute is written in the Security Agent Expression Language (SECL),&lt;br /&gt;for example `exec.file.name == "sh"`. See &#91;Agent expressions&#93;(https:​//docs.datadoghq.com/security/workload_protection/agent_expressions/)&lt;br /&gt;for the syntax and the list of available event types and fields.&lt;br /&gt;&lt;br /&gt;If `policy_id` is not set, the rule is added to the `CWS_CUSTOM-canary` policy. This policy is created if it does not exist yet.&lt;br /&gt;To add the rule to another policy, set `policy_id` to the ID of that policy, as returned by `ListCSMThreatsAgentPolicies`.&lt;br /&gt;&lt;br /&gt;To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.&lt;br /&gt;Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.</td>
 </tr>
 <tr>
     <td><a href="#update_csmthreats_agent_rule"><CopyableCode code="update_csmthreats_agent_rule" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-agent_rule_id"><code>agent_rule_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td><a href="#parameter-policy_id"><code>policy_id</code></a></td>
-    <td>Update a specific Workload Protection Agent rule.&lt;br /&gt;Returns the agent rule object when the request is successful.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.</td>
+    <td>Update a specific Workload Protection Agent rule.&lt;br /&gt;Returns the agent rule object when the request is successful.&lt;br /&gt;&lt;br /&gt;The `expression` attribute is written in the Security Agent Expression Language (SECL).&lt;br /&gt;See &#91;Agent expressions&#93;(https:​//docs.datadoghq.com/security/workload_protection/agent_expressions/) for the syntax.&lt;br /&gt;&lt;br /&gt;To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.&lt;br /&gt;Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.</td>
 </tr>
 <tr>
     <td><a href="#delete_csmthreats_agent_rule"><CopyableCode code="delete_csmthreats_agent_rule" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-agent_rule_id"><code>agent_rule_id</code></a></td>
     <td><a href="#parameter-policy_id"><code>policy_id</code></a></td>
-    <td>Delete a specific Workload Protection agent rule.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.</td>
+    <td>Delete a specific Workload Protection agent rule.&lt;br /&gt;&lt;br /&gt;The rule is removed from every policy that contains it. Datadog-managed rules cannot be deleted.&lt;br /&gt;This action cannot be undone.</td>
 </tr>
 </tbody>
 </table>
@@ -194,7 +194,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_csmthreats_agent_rule">
 
-Get the details of a specific Workload Protection agent rule.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.
+Get the details of a specific Workload Protection agent rule.
 
 ```sql
 SELECT
@@ -209,7 +209,7 @@ AND policy_id = '{{ policy_id }}'
 </TabItem>
 <TabItem value="list_csmthreats_agent_rules">
 
-Get the list of Workload Protection agent rules.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.
+Get the list of Workload Protection agent rules.&lt;br /&gt;&lt;br /&gt;Set `policy_id` to only return the rules of one policy. Without it, the rules of all policies are returned.
 
 ```sql
 SELECT
@@ -235,7 +235,7 @@ WHERE policy_id = '{{ policy_id }}'
 >
 <TabItem value="create_csmthreats_agent_rule">
 
-Create a new Workload Protection agent rule with the given parameters.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.
+Create a new Workload Protection agent rule with the given parameters.&lt;br /&gt;&lt;br /&gt;The `expression` attribute is written in the Security Agent Expression Language (SECL),&lt;br /&gt;for example `exec.file.name == "sh"`. See &#91;Agent expressions&#93;(https:​//docs.datadoghq.com/security/workload_protection/agent_expressions/)&lt;br /&gt;for the syntax and the list of available event types and fields.&lt;br /&gt;&lt;br /&gt;If `policy_id` is not set, the rule is added to the `CWS_CUSTOM-canary` policy. This policy is created if it does not exist yet.&lt;br /&gt;To add the rule to another policy, set `policy_id` to the ID of that policy, as returned by `ListCSMThreatsAgentPolicies`.&lt;br /&gt;&lt;br /&gt;To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.&lt;br /&gt;Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
 
 ```sql
 INSERT INTO datadog.remote_config.csm_threats_agent_rules (
@@ -259,15 +259,32 @@ data
       value:
         attributes:
           actions:
-            - filter: "{{ filter }}"
+            - coredump:
+                dentry: {{ dentry }}
+                mount: {{ mount }}
+                no_compression: {{ no_compression }}
+                process: {{ process }}
+              disabled: {{ disabled }}
+              filter: "{{ filter }}"
               hash:
                 field: "{{ field }}"
+                max_file_size: {{ max_file_size }}
               kill:
+                disable_container_disarmer: {{ disable_container_disarmer }}
+                disable_executable_disarmer: {{ disable_executable_disarmer }}
+                scope: "{{ scope }}"
                 signal: "{{ signal }}"
+              log:
+                level: "{{ level }}"
+                message: "{{ message }}"
               metadata:
                 image_tag: "{{ image_tag }}"
                 service: "{{ service }}"
                 short_image: "{{ short_image }}"
+              network_filter:
+                filter: "{{ filter }}"
+                policy: "{{ policy }}"
+                scope: "{{ scope }}"
               set:
                 append: {{ append }}
                 default_value: "{{ default_value }}"
@@ -275,13 +292,13 @@ data
                 field: "{{ field }}"
                 inherited: {{ inherited }}
                 name: "{{ name }}"
+                private: {{ private }}
                 scope: "{{ scope }}"
+                scope_field: "{{ scope_field }}"
                 size: {{ size }}
                 ttl: {{ ttl }}
                 value: "{{ value }}"
           agent_version: "{{ agent_version }}"
-          blocking:
-            - "{{ blocking }}"
           description: "{{ description }}"
           disabled:
             - "{{ disabled }}"
@@ -313,7 +330,7 @@ data
 >
 <TabItem value="update_csmthreats_agent_rule">
 
-Update a specific Workload Protection Agent rule.&lt;br /&gt;Returns the agent rule object when the request is successful.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.
+Update a specific Workload Protection Agent rule.&lt;br /&gt;Returns the agent rule object when the request is successful.&lt;br /&gt;&lt;br /&gt;The `expression` attribute is written in the Security Agent Expression Language (SECL).&lt;br /&gt;See &#91;Agent expressions&#93;(https:​//docs.datadoghq.com/security/workload_protection/agent_expressions/) for the syntax.&lt;br /&gt;&lt;br /&gt;To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.&lt;br /&gt;Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
 
 ```sql
 UPDATE datadog.remote_config.csm_threats_agent_rules
@@ -340,7 +357,7 @@ data;
 >
 <TabItem value="delete_csmthreats_agent_rule">
 
-Delete a specific Workload Protection agent rule.&lt;br /&gt;&lt;br /&gt;**Note**: This endpoint is not available for the Government (US1-FED) site. Please reference the (US1-FED) specific resource below.
+Delete a specific Workload Protection agent rule.&lt;br /&gt;&lt;br /&gt;The rule is removed from every policy that contains it. Datadog-managed rules cannot be deleted.&lt;br /&gt;This action cannot be undone.
 
 ```sql
 DELETE FROM datadog.remote_config.csm_threats_agent_rules

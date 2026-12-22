@@ -58,7 +58,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Attributes of a custom attribute configuration, defining an organization-specific metadata field that can be added to cases of a given type.</td>
+    <td>Attributes of a custom attribute configuration, defining an organization-specific metadata field that can be added to work items of a given type.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -87,7 +87,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Attributes of a custom attribute configuration, defining an organization-specific metadata field that can be added to cases of a given type.</td>
+    <td>Attributes of a custom attribute configuration, defining an organization-specific metadata field that can be added to work items of a given type.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -119,7 +119,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-case_type_id"><code>case_type_id</code></a></td>
     <td></td>
-    <td>Get all custom attribute config of case type</td>
+    <td>Get custom attribute configurations for a work item type.</td>
 </tr>
 <tr>
     <td><a href="#get_all_custom_attributes"><CopyableCode code="get_all_custom_attributes" /></a></td>
@@ -133,14 +133,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-case_type_id"><code>case_type_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create custom attribute config for a case type</td>
+    <td>Create a custom attribute configuration for a work item type.</td>
 </tr>
 <tr>
     <td><a href="#update_custom_attribute_config"><CopyableCode code="update_custom_attribute_config" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-case_type_id"><code>case_type_id</code></a>, <a href="#parameter-custom_attribute_id"><code>custom_attribute_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Updates the display name, description, type, or options of an existing custom attribute configuration for a case type.</td>
+    <td>Updates the display name, description, type, or options of an existing custom attribute configuration for a work item type.</td>
 </tr>
 <tr>
     <td><a href="#delete_custom_attribute_config"><CopyableCode code="delete_custom_attribute_config" /></a></td>
@@ -168,12 +168,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-case_type_id">
     <td><CopyableCode code="case_type_id" /></td>
     <td><code>string</code></td>
-    <td>The UUID of the case type. (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de505)</td>
+    <td>The UUID of the work item type. (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de505)</td>
 </tr>
 <tr id="parameter-custom_attribute_id">
     <td><CopyableCode code="custom_attribute_id" /></td>
     <td><code>string</code></td>
-    <td>Case Custom attribute's UUID (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de505)</td>
+    <td>Work item custom attribute's UUID. (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de505)</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -194,7 +194,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_all_custom_attribute_configs_by_case_type">
 
-Get all custom attribute config of case type
+Get custom attribute configurations for a work item type.
 
 ```sql
 SELECT
@@ -233,7 +233,7 @@ FROM datadog.service_management.case_type_custom_attributes
 >
 <TabItem value="create_custom_attribute_config">
 
-Create custom attribute config for a case type
+Create a custom attribute configuration for a work item type.
 
 ```sql
 INSERT INTO datadog.service_management.case_type_custom_attributes (
@@ -283,7 +283,7 @@ data
 >
 <TabItem value="update_custom_attribute_config">
 
-Updates the display name, description, type, or options of an existing custom attribute configuration for a case type.
+Updates the display name, description, type, or options of an existing custom attribute configuration for a work item type.
 
 ```sql
 REPLACE datadog.service_management.case_type_custom_attributes
