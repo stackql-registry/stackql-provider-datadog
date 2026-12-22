@@ -113,7 +113,7 @@ The following methods are available for this resource:
 <tr>
     <td><a href="#delete_global_incident_handle"><CopyableCode code="delete_global_incident_handle" /></a></td>
     <td><CopyableCode code="delete" /></td>
-    <td></td>
+    <td><a href="#parameter-incident_handle_id"><code>incident_handle_id</code></a></td>
     <td></td>
     <td>Delete a global incident handle.</td>
 </tr>
@@ -133,6 +133,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
+<tr id="parameter-incident_handle_id">
+    <td><CopyableCode code="incident_handle_id" /></td>
+    <td><code>string (uuid)</code></td>
+    <td>The ID of the incident handle.</td>
+</tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
     <td><code>string</code></td>
@@ -275,6 +280,7 @@ Delete a global incident handle.
 
 ```sql
 DELETE FROM datadog.service_management.incident_global_incident_handles
+WHERE incident_handle_id = '{{ incident_handle_id }}' --required
 ;
 ```
 </TabItem>

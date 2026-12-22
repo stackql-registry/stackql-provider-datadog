@@ -35,10 +35,45 @@ The following fields are returned by `SELECT` queries:
 <Tabs
     defaultValue="get_on_call_escalation_policy"
     values={[
-        { label: 'get_on_call_escalation_policy', value: 'get_on_call_escalation_policy' }
+        { label: 'get_on_call_escalation_policy', value: 'get_on_call_escalation_policy' },
+        { label: 'list_on_call_escalation_policies', value: 'list_on_call_escalation_policies' }
     ]}
 >
 <TabItem value="get_on_call_escalation_policy">
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="id" /></td>
+    <td><code>string</code></td>
+    <td>Specifies the unique identifier of the escalation policy. (example: ab000000-0000-0000-0000-000000000000)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="attributes" /></td>
+    <td><code>object</code></td>
+    <td>Defines the main attributes of an escalation policy, such as its name and behavior on policy end.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="relationships" /></td>
+    <td><code>object</code></td>
+    <td>Represents the relationships for an escalation policy, including references to steps and teams.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="type" /></td>
+    <td><code>string</code></td>
+    <td>Indicates that the resource is of type `policies`. (policies) (default: policies, example: policies)</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
+<TabItem value="list_on_call_escalation_policies">
 
 <table>
 <thead>
@@ -97,6 +132,13 @@ The following methods are available for this resource:
     <td>Get an On-Call escalation policy</td>
 </tr>
 <tr>
+    <td><a href="#list_on_call_escalation_policies"><CopyableCode code="list_on_call_escalation_policies" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td></td>
+    <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[team_id]"><code>filter[team_id]</code></a>, <a href="#parameter-filter[user_id]"><code>filter[user_id]</code></a>, <a href="#parameter-filter[schedule_id]"><code>filter[schedule_id]</code></a>, <a href="#parameter-filter[tags]"><code>filter[tags]</code></a>, <a href="#parameter-filter[tags_any]"><code>filter[tags_any]</code></a>, <a href="#parameter-include"><code>include</code></a></td>
+    <td>Retrieve a paginated list of On-Call escalation policies, sorted by name.</td>
+</tr>
+<tr>
     <td><a href="#create_on_call_escalation_policy"><CopyableCode code="create_on_call_escalation_policy" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
@@ -143,10 +185,50 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The Datadog site (region) for your organization, for example datadoghq.com, us3.datadoghq.com, us5.datadoghq.com, ap1.datadoghq.com, ap2.datadoghq.com, datadoghq.eu, ddog-gov.com. Resolved from the DD_SITE environment variable when set. Optional: defaults to datadoghq.com, or the value of the DD_SITE environment variable when set; a WHERE value overrides both.</td>
 </tr>
+<tr id="parameter-filter[query]">
+    <td><CopyableCode code="filter[query]" /></td>
+    <td><code>string</code></td>
+    <td>Search query to filter escalation policies. Supports free-text search on the policy name (case-insensitive) and structured filters on `team.id` and `tags`. When set, `filter&#91;team_id&#93;`, `filter&#91;user_id&#93;`, and `filter&#91;schedule_id&#93;` are ignored. Can't be combined with `filter&#91;tags&#93;` or `filter&#91;tags_any&#93;`.</td>
+</tr>
+<tr id="parameter-filter[schedule_id]">
+    <td><CopyableCode code="filter[schedule_id]" /></td>
+    <td><code>string</code></td>
+    <td>Comma-separated list of schedule IDs. Returns escalation policies with a step targeting any of these schedules.</td>
+</tr>
+<tr id="parameter-filter[tags]">
+    <td><CopyableCode code="filter[tags]" /></td>
+    <td><code>string</code></td>
+    <td>Comma-separated list of `key:value` tags. Returns escalation policies that have all of these tags.</td>
+</tr>
+<tr id="parameter-filter[tags_any]">
+    <td><CopyableCode code="filter[tags_any]" /></td>
+    <td><code>string</code></td>
+    <td>Comma-separated list of `key:value` tags. Returns escalation policies that have at least one of these tags.</td>
+</tr>
+<tr id="parameter-filter[team_id]">
+    <td><CopyableCode code="filter[team_id]" /></td>
+    <td><code>string</code></td>
+    <td>Comma-separated list of team IDs. Returns escalation policies that belong to any of these teams or have a step targeting any of them.</td>
+</tr>
+<tr id="parameter-filter[user_id]">
+    <td><CopyableCode code="filter[user_id]" /></td>
+    <td><code>string</code></td>
+    <td>Comma-separated list of user IDs. Returns escalation policies with a step targeting any of these users.</td>
+</tr>
 <tr id="parameter-include">
     <td><CopyableCode code="include" /></td>
     <td><code>string</code></td>
     <td>Comma-separated list of included relationships to be returned. Allowed values: `teams`, `steps`, `steps.targets`.</td>
+</tr>
+<tr id="parameter-page[number]">
+    <td><CopyableCode code="page[number]" /></td>
+    <td><code>integer (int64)</code></td>
+    <td>Specific page number to return.</td>
+</tr>
+<tr id="parameter-page[size]">
+    <td><CopyableCode code="page[size]" /></td>
+    <td><code>integer (int64)</code></td>
+    <td>Number of escalation policies to return per page. The maximum allowed value is 50.</td>
 </tr>
 </tbody>
 </table>
@@ -156,7 +238,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <Tabs
     defaultValue="get_on_call_escalation_policy"
     values={[
-        { label: 'get_on_call_escalation_policy', value: 'get_on_call_escalation_policy' }
+        { label: 'get_on_call_escalation_policy', value: 'get_on_call_escalation_policy' },
+        { label: 'list_on_call_escalation_policies', value: 'list_on_call_escalation_policies' }
     ]}
 >
 <TabItem value="get_on_call_escalation_policy">
@@ -171,6 +254,29 @@ relationships,
 type
 FROM datadog.service_management.on_call_escalation_policies
 WHERE policy_id = '{{ policy_id }}' -- required
+AND include = '{{ include }}'
+;
+```
+</TabItem>
+<TabItem value="list_on_call_escalation_policies">
+
+Retrieve a paginated list of On-Call escalation policies, sorted by name.
+
+```sql
+SELECT
+id,
+attributes,
+relationships,
+type
+FROM datadog.service_management.on_call_escalation_policies
+WHERE page[size] = '{{ page[size] }}'
+AND page[number] = '{{ page[number] }}'
+AND filter[query] = '{{ filter[query] }}'
+AND filter[team_id] = '{{ filter[team_id] }}'
+AND filter[user_id] = '{{ filter[user_id] }}'
+AND filter[schedule_id] = '{{ filter[schedule_id] }}'
+AND filter[tags] = '{{ filter[tags] }}'
+AND filter[tags_any] = '{{ filter[tags_any] }}'
 AND include = '{{ include }}'
 ;
 ```

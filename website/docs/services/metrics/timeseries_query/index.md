@@ -60,6 +60,11 @@ The following fields are returned by `SELECT` queries:
     <td>Aggregation type. (example: avg)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="attributes" /></td>
+    <td><code>object</code></td>
+    <td>Additional read-only attributes returned for the series.</td>
+</tr>
+<tr>
     <td><CopyableCode code="end" /></td>
     <td><code>integer (int64)</code></td>
     <td>End of the time window, milliseconds since Unix epoch.</td>
@@ -196,6 +201,7 @@ Query timeseries points. Datadog recommends using the v2&lt;br /&gt;`/api/v2/que
 SELECT
 display_name,
 aggr,
+attributes,
 end,
 expression,
 interval,

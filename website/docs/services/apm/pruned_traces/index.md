@@ -52,7 +52,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="id" /></td>
     <td><code>string</code></td>
-    <td>The full 128-bit trace ID, encoded as a 32-character hexadecimal string. (example: 0000000000000000abc1230000000000)</td>
+    <td>The trace ID as requested: a decimal ID is returned unchanged, and a hexadecimal ID is lowercased and left-padded with zeros to 32 characters. (example: 0000000000000000abc1230000000000)</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributes" /></td>
@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-trace_id"><code>trace_id</code></a></td>
     <td><a href="#parameter-expand_span_id"><code>expand_span_id</code></a>, <a href="#parameter-time_hint"><code>time_hint</code></a>, <a href="#parameter-force_source"><code>force_source</code></a>, <a href="#parameter-include_path"><code>include_path</code></a>, <a href="#parameter-tag_include"><code>tag_include</code></a>, <a href="#parameter-tag_exclude"><code>tag_exclude</code></a>, <a href="#parameter-only_service_entry_spans"><code>only_service_entry_spans</code></a></td>
-    <td>Retrieve a pruned, hierarchical view of an APM trace by its trace ID.&lt;br /&gt;The trace is summarized as a tree of spans rooted at the trace root and reduced in size&lt;br /&gt;to keep rendering large traces in the UI practical.&lt;br /&gt;This endpoint is rate limited to `60` requests per minute per organization.</td>
+    <td>Retrieve a pruned, hierarchical view of an APM trace by its trace ID.&lt;br /&gt;The trace is summarized as a tree of spans rooted at the trace root and reduced in size&lt;br /&gt;to keep rendering large traces in the UI practical.&lt;br /&gt;A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means&lt;br /&gt;no trace with this ID is available, such as when the trace is outside the retention period.&lt;br /&gt;This endpoint is rate limited to `200` requests per minute per organization.</td>
 </tr>
 </tbody>
 </table>
@@ -115,7 +115,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-trace_id">
     <td><CopyableCode code="trace_id" /></td>
     <td><code>string</code></td>
-    <td>The trace ID. Accepts either a 32-character hexadecimal string (128-bit trace ID) or a decimal string of up to 39 digits. (example: 0000000000000000abc1230000000000)</td>
+    <td>The trace ID. Accepts either a hexadecimal string of up to 32 characters (128-bit trace ID) or a decimal string of up to 39 digits. Hexadecimal IDs are case-insensitive, and shorter values are left-padded with zeros. Values made only of digits are treated as decimal. Use the `trace_id` attribute of a span returned by the Search spans or Get a list of spans endpoints. Values in any other format, such as UUIDs, return `400 Bad Request`. A well-formed ID with no matching trace returns `404 Not Found`. (example: 0000000000000000abc1230000000000)</td>
 </tr>
 <tr id="parameter-expand_span_id">
     <td><CopyableCode code="expand_span_id" /></td>
@@ -165,7 +165,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_pruned_trace_by_id">
 
-Retrieve a pruned, hierarchical view of an APM trace by its trace ID.&lt;br /&gt;The trace is summarized as a tree of spans rooted at the trace root and reduced in size&lt;br /&gt;to keep rendering large traces in the UI practical.&lt;br /&gt;This endpoint is rate limited to `60` requests per minute per organization.
+Retrieve a pruned, hierarchical view of an APM trace by its trace ID.&lt;br /&gt;The trace is summarized as a tree of spans rooted at the trace root and reduced in size&lt;br /&gt;to keep rendering large traces in the UI practical.&lt;br /&gt;A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means&lt;br /&gt;no trace with this ID is available, such as when the trace is outside the retention period.&lt;br /&gt;This endpoint is rate limited to `200` requests per minute per organization.
 
 ```sql
 SELECT

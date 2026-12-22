@@ -89,21 +89,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a></td>
-    <td>List endpoint returns spans that match a span search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest spans.&lt;br /&gt;This endpoint is rate limited to `300` requests per hour.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api</td>
+    <td>List endpoint returns spans that match a span search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest spans.&lt;br /&gt;Omit `page&#91;cursor&#93;` for the first page. For subsequent pages, pass the response&lt;br /&gt;`meta.page.after` as `page&#91;cursor&#93;` with the same filters and sort, until no cursor is returned.&lt;br /&gt;This endpoint is rate limited to `300` requests per minute per organization.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api</td>
 </tr>
 <tr>
     <td><a href="#list_spans"><CopyableCode code="list_spans" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td></td>
     <td></td>
-    <td>List endpoint returns spans that match a span search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex spans filtering and search.&lt;br /&gt;This endpoint is rate limited to `300` requests per hour.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api</td>
+    <td>List endpoint returns spans that match a span search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex spans filtering and search.&lt;br /&gt;Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).&lt;br /&gt;Omit `page.cursor` for the first page. For subsequent pages, pass the response&lt;br /&gt;`meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.&lt;br /&gt;This endpoint is rate limited to `300` requests per minute per organization.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api</td>
 </tr>
 <tr>
     <td><a href="#aggregate_spans"><CopyableCode code="aggregate_spans" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>The API endpoint to aggregate spans into buckets and compute metrics and timeseries.&lt;br /&gt;This endpoint is rate limited to `300` requests per hour.</td>
+    <td>The API endpoint to aggregate spans into buckets and compute metrics and timeseries.&lt;br /&gt;This endpoint is rate limited to `300` requests per minute per organization.&lt;br /&gt;&lt;br /&gt;A request can generate at most 10,000 groups across all `group_by` entries, or 400,000 groups&lt;br /&gt;including time buckets when a `timeseries` compute is used. Set `limit` on each `group_by` entry&lt;br /&gt;to stay within these bounds. Requests over long time ranges or with many groups are more resource-intensive&lt;br /&gt;and can fail. To reduce load, narrow the time range or lower the `limit` on each `group_by` entry.</td>
 </tr>
 </tbody>
 </table>
@@ -129,32 +129,32 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-filter[from]">
     <td><CopyableCode code="filter[from]" /></td>
     <td><code>string</code></td>
-    <td>Minimum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds). (example: 2023-01-02T09:42:36.320Z)</td>
+    <td>Minimum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds). Pass a string, such as `"now-15m"` or an ISO8601 timestamp. In JavaScript, use `startDate.toISOString()` to convert the start `Date` to a string before passing it. (example: now-15m)</td>
 </tr>
 <tr id="parameter-filter[query]">
     <td><CopyableCode code="filter[query]" /></td>
     <td><code>string</code></td>
-    <td>Search query following spans syntax. (example: @datacenter:us @role:db)</td>
+    <td>The search query, following the &#91;span search syntax&#93;(https:​//docs.datadoghq.com/tracing/trace_explorer/query_syntax/). Reserved fields (`service`, `env`, `version`, `resource_name`, `operation_name`, `status`, `span_id`, `trace_id`, `type`) take no `@` prefix, and neither do tags such as `host` or primary tags such as `datacenter`. Span attributes need one, for example `@span.kind:server` or `@http.status_code:500`. Wrap values that contain special characters such as `:`, `&#123;`, `&#125;`, `(`, `)`, or spaces in double quotes, for example `@http.route:"/api/v1/users/&#123;id&#125;"` or `resource_name:"GET /api/v1/users"`. Wildcards do not work inside quotes, so to combine a wildcard with special characters, escape each one with `\` instead, for example `resource_name:Clients\:\:*`. (example: *)</td>
 </tr>
 <tr id="parameter-filter[to]">
     <td><CopyableCode code="filter[to]" /></td>
     <td><code>string</code></td>
-    <td>Maximum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds). (example: 2023-01-03T09:42:36.320Z)</td>
+    <td>Maximum timestamp for requested spans. Supports date-time ISO8601, date math, and regular timestamps (milliseconds). Pass a string, such as `"now"` or an ISO8601 timestamp. In JavaScript, use `endDate.toISOString()` to convert the end `Date` to a string before passing it. (example: now)</td>
 </tr>
 <tr id="parameter-page[cursor]">
     <td><CopyableCode code="page[cursor]" /></td>
     <td><code>string</code></td>
-    <td>List following results with a cursor provided in the previous query. (example: eyJzdGFydEF0IjoiQVFBQUFYS2tMS3pPbm40NGV3QUFBQUJCV0V0clRFdDZVbG8zY3pCRmNsbHJiVmxDWlEifQ==)</td>
+    <td>List following results with a cursor provided in the previous query.</td>
 </tr>
 <tr id="parameter-page[limit]">
     <td><CopyableCode code="page[limit]" /></td>
     <td><code>integer (int32)</code></td>
-    <td>Maximum number of spans in the response. (example: 25)</td>
+    <td>Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value. (example: 25)</td>
 </tr>
 <tr id="parameter-sort">
     <td><CopyableCode code="sort" /></td>
     <td><code>string</code></td>
-    <td>Order of spans in results.</td>
+    <td>Sort by `timestamp` for oldest first or `-timestamp` for newest first. (example: -timestamp)</td>
 </tr>
 </tbody>
 </table>
@@ -169,7 +169,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_spans_get">
 
-List endpoint returns spans that match a span search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest spans.&lt;br /&gt;This endpoint is rate limited to `300` requests per hour.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
+List endpoint returns spans that match a span search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest spans.&lt;br /&gt;Omit `page&#91;cursor&#93;` for the first page. For subsequent pages, pass the response&lt;br /&gt;`meta.page.after` as `page&#91;cursor&#93;` with the same filters and sort, until no cursor is returned.&lt;br /&gt;This endpoint is rate limited to `300` requests per minute per organization.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
 
 ```sql
 SELECT
@@ -200,7 +200,7 @@ AND page[limit] = '{{ page[limit] }}'
 >
 <TabItem value="list_spans">
 
-List endpoint returns spans that match a span search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex spans filtering and search.&lt;br /&gt;This endpoint is rate limited to `300` requests per hour.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
+List endpoint returns spans that match a span search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex spans filtering and search.&lt;br /&gt;Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).&lt;br /&gt;Omit `page.cursor` for the first page. For subsequent pages, pass the response&lt;br /&gt;`meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.&lt;br /&gt;This endpoint is rate limited to `300` requests per minute per organization.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
 
 ```sql
 INSERT INTO datadog.metrics.spans (
@@ -255,7 +255,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="aggregate_spans">
 
-The API endpoint to aggregate spans into buckets and compute metrics and timeseries.&lt;br /&gt;This endpoint is rate limited to `300` requests per hour.
+The API endpoint to aggregate spans into buckets and compute metrics and timeseries.&lt;br /&gt;This endpoint is rate limited to `300` requests per minute per organization.&lt;br /&gt;&lt;br /&gt;A request can generate at most 10,000 groups across all `group_by` entries, or 400,000 groups&lt;br /&gt;including time buckets when a `timeseries` compute is used. Set `limit` on each `group_by` entry&lt;br /&gt;to stay within these bounds. Requests over long time ranges or with many groups are more resource-intensive&lt;br /&gt;and can fail. To reduce load, narrow the time range or lower the `limit` on each `group_by` entry.
 
 ```sql
 EXEC datadog.metrics.spans.aggregate_spans 

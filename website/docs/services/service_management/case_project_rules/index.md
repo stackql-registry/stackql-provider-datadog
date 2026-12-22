@@ -68,7 +68,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>JSON:API resource type for case automation rules. (rule) (default: rule, example: rule)</td>
+    <td>JSON:API resource type for work item automation rules. (rule) (default: rule, example: rule)</td>
 </tr>
 </tbody>
 </table>
@@ -102,7 +102,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>JSON:API resource type for case automation rules. (rule) (default: rule, example: rule)</td>
+    <td>JSON:API resource type for work item automation rules. (rule) (default: rule, example: rule)</td>
 </tr>
 </tbody>
 </table>
@@ -136,14 +136,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns all automation rules configured for a project. Automation rules allow automatic actions to be triggered by case events like creation, status transitions, or attribute changes.</td>
+    <td>Returns all automation rules configured for a project. Automation rules allow automatic actions to be triggered by work item events like creation, status transitions, or attribute changes.</td>
 </tr>
 <tr>
     <td><a href="#create_case_automation_rule"><CopyableCode code="create_case_automation_rule" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Creates an automation rule for a project. The rule defines a trigger event (for example, case created, status transitioned) and an action to execute.</td>
+    <td>Creates an automation rule for a project. The rule defines a trigger event (for example, work item created, status transitioned) and an action to execute.</td>
 </tr>
 <tr>
     <td><a href="#update_case_automation_rule"><CopyableCode code="update_case_automation_rule" /></a></td>
@@ -164,14 +164,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Disables an automation rule so it no longer triggers on case events. The rule configuration is preserved.</td>
+    <td>Disables an automation rule so it no longer triggers on work item events. The rule configuration is preserved.</td>
 </tr>
 <tr>
     <td><a href="#enable_case_automation_rule"><CopyableCode code="enable_case_automation_rule" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a>, <a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Enables a previously disabled automation rule so it triggers on matching case events.</td>
+    <td>Enables a previously disabled automation rule so it triggers on matching work item events.</td>
 </tr>
 </tbody>
 </table>
@@ -234,7 +234,7 @@ AND rule_id = '{{ rule_id }}' -- required
 </TabItem>
 <TabItem value="list_case_automation_rules">
 
-Returns all automation rules configured for a project. Automation rules allow automatic actions to be triggered by case events like creation, status transitions, or attribute changes.
+Returns all automation rules configured for a project. Automation rules allow automatic actions to be triggered by work item events like creation, status transitions, or attribute changes.
 
 ```sql
 SELECT
@@ -261,7 +261,7 @@ WHERE project_id = '{{ project_id }}' -- required
 >
 <TabItem value="create_case_automation_rule">
 
-Creates an automation rule for a project. The rule defines a trigger event (for example, case created, status transitioned) and an action to execute.
+Creates an automation rule for a project. The rule defines a trigger event (for example, work item created, status transitioned) and an action to execute.
 
 ```sql
 INSERT INTO datadog.service_management.case_project_rules (
@@ -294,8 +294,11 @@ data
               agent_type: "{{ agent_type }}"
               assigned_agent_id: "{{ assigned_agent_id }}"
               handle: "{{ handle }}"
+              integration_type: "{{ integration_type }}"
+              template_id: "{{ template_id }}"
             type: "{{ type }}"
           name: "{{ name }}"
+          query: "{{ query }}"
           state: "{{ state }}"
           trigger:
             data:
@@ -374,7 +377,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="disable_case_automation_rule">
 
-Disables an automation rule so it no longer triggers on case events. The rule configuration is preserved.
+Disables an automation rule so it no longer triggers on work item events. The rule configuration is preserved.
 
 ```sql
 EXEC datadog.service_management.case_project_rules.disable_case_automation_rule 
@@ -385,7 +388,7 @@ EXEC datadog.service_management.case_project_rules.disable_case_automation_rule
 </TabItem>
 <TabItem value="enable_case_automation_rule">
 
-Enables a previously disabled automation rule so it triggers on matching case events.
+Enables a previously disabled automation rule so it triggers on matching work item events.
 
 ```sql
 EXEC datadog.service_management.case_project_rules.enable_case_automation_rule 

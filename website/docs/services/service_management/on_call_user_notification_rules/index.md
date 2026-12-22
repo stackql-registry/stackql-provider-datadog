@@ -68,7 +68,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>Indicates that the resource is of type 'notification_rules'. (notification_rules) (default: notification_rules, example: notification_rules)</td>
+    <td>Indicates that the resource is of type `notification_rules`. (notification_rules) (default: notification_rules, example: notification_rules)</td>
 </tr>
 </tbody>
 </table>
@@ -102,7 +102,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>Indicates that the resource is of type 'notification_rules'. (notification_rules) (default: notification_rules, example: notification_rules)</td>
+    <td>Indicates that the resource is of type `notification_rules`. (notification_rules) (default: notification_rules, example: notification_rules)</td>
 </tr>
 </tbody>
 </table>

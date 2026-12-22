@@ -158,6 +158,7 @@ meta
               - "{{ exact_match }}"
             starts_with:
               - "{{ starts_with }}"
+            use_recommended_suppressions: {{ use_recommended_suppressions }}
           tags:
             - "{{ tags }}"
           text_replacement:
@@ -208,6 +209,7 @@ rule_id = '{{ rule_id }}' --required
 AND data = '{{ data }}' --required
 AND meta = '{{ meta }}' --required
 RETURNING
+data,
 meta;
 ```
 </TabItem>

@@ -62,7 +62,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="relationships" /></td>
     <td><code>object</code></td>
-    <td>Relationship between the issue and an assignee, case and/or teams.</td>
+    <td>Resources linked to the issue, such as its assignee, case, teams, pull requests, watches, samples, and Bits AI investigation. The response omits a relationship the issue doesn't have, except `samples`, which is empty when the issue has no curated samples.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -93,15 +93,15 @@ The following methods are available for this resource:
     <td><a href="#get_issue"><CopyableCode code="get_issue" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-issue_id"><code>issue_id</code></a></td>
-    <td><a href="#parameter-include"><code>include</code></a></td>
-    <td>Retrieve the full details for a specific error tracking issue, including attributes and relationships.</td>
+    <td><a href="#parameter-include"><code>include</code></a>, <a href="#parameter-filter[samples.biases]"><code>filter[samples.biases]</code></a></td>
+    <td>Retrieve the full details for a specific error tracking issue, including attributes and relationships.&lt;br /&gt;Returns 403 if the caller lacks the `error_tracking_read` permission or does not have access to the issue's data.</td>
 </tr>
 <tr>
     <td><a href="#search_issues"><CopyableCode code="search_issues" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td><a href="#parameter-include"><code>include</code></a></td>
-    <td>Search issues endpoint allows you to programmatically search for issues within your organization. This endpoint returns a list of issues that match a given search query, following the event search syntax. The search results are limited to a maximum of 100 issues per request.</td>
+    <td>Search issues endpoint allows you to programmatically search for issues within your organization. This endpoint returns a list of issues that match a given search query, following the event search syntax. The search results are limited to a maximum of 100 issues per issue state.&lt;br /&gt;Returns 400 if neither `track` nor `persona` is specified, or if a `team_ids` value does not match an existing team.</td>
 </tr>
 <tr>
     <td><a href="#update_issue_assignee"><CopyableCode code="update_issue_assignee" /></a></td>
@@ -143,10 +143,15 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The Datadog site (region) for your organization, for example datadoghq.com, us3.datadoghq.com, us5.datadoghq.com, ap1.datadoghq.com, ap2.datadoghq.com, datadoghq.eu, ddog-gov.com. Resolved from the DD_SITE environment variable when set. Optional: defaults to datadoghq.com, or the value of the DD_SITE environment variable when set; a WHERE value overrides both.</td>
 </tr>
+<tr id="parameter-filter[samples.biases]">
+    <td><CopyableCode code="filter[samples.biases]" /></td>
+    <td><code>array</code></td>
+    <td>Comma-separated list of biases used to pick the samples returned with `include=samples`. Requires `include=samples`. Defaults to all biases.</td>
+</tr>
 <tr id="parameter-include">
     <td><CopyableCode code="include" /></td>
     <td><code>array</code></td>
-    <td>Comma-separated list of relationship objects that should be included in the response. Possible values are `issue`, `issue.assignee`, `issue.case`, and `issue.team_owners`.</td>
+    <td>Comma-separated list of relationship objects that should be included in the response. Possible values are `issue`, `issue.assignee`, `issue.bits_investigation`, `issue.case`, `issue.impacted_sessions`, `issue.impacted_users`, `issue.pull_requests`, `issue.team_owners`, and `issue.watches`. Search results don't include curated samples.</td>
 </tr>
 </tbody>
 </table>
@@ -161,7 +166,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_issue">
 
-Retrieve the full details for a specific error tracking issue, including attributes and relationships.
+Retrieve the full details for a specific error tracking issue, including attributes and relationships.&lt;br /&gt;Returns 403 if the caller lacks the `error_tracking_read` permission or does not have access to the issue's data.
 
 ```sql
 SELECT
@@ -172,6 +177,7 @@ type
 FROM datadog.service_management.issues
 WHERE issue_id = '{{ issue_id }}' -- required
 AND include = '{{ include }}'
+AND filter[samples.biases] = '{{ filter[samples.biases] }}'
 ;
 ```
 </TabItem>
@@ -189,7 +195,7 @@ AND include = '{{ include }}'
 >
 <TabItem value="search_issues">
 
-Search issues endpoint allows you to programmatically search for issues within your organization. This endpoint returns a list of issues that match a given search query, following the event search syntax. The search results are limited to a maximum of 100 issues per request.
+Search issues endpoint allows you to programmatically search for issues within your organization. This endpoint returns a list of issues that match a given search query, following the event search syntax. The search results are limited to a maximum of 100 issues per issue state.&lt;br /&gt;Returns 400 if neither `track` nor `persona` is specified, or if a `team_ids` value does not match an existing team.
 
 ```sql
 INSERT INTO datadog.service_management.issues (
@@ -230,8 +236,8 @@ included
         type: "{{ type }}"
     - name: include
       value: "{{ include }}"
-      description: Comma-separated list of relationship objects that should be included in the response. Possible values are \`issue\`, \`issue.assignee\`, \`issue.case\`, and \`issue.team_owners\`.
-      description: Comma-separated list of relationship objects that should be included in the response. Possible values are \`issue\`, \`issue.assignee\`, \`issue.case\`, and \`issue.team_owners\`.
+      description: Comma-separated list of relationship objects that should be included in the response. Possible values are \`issue\`, \`issue.assignee\`, \`issue.bits_investigation\`, \`issue.case\`, \`issue.impacted_sessions\`, \`issue.impacted_users\`, \`issue.pull_requests\`, \`issue.team_owners\`, and \`issue.watches\`. Search results don't include curated samples.
+      description: Comma-separated list of relationship objects that should be included in the response. Possible values are \`issue\`, \`issue.assignee\`, \`issue.bits_investigation\`, \`issue.case\`, \`issue.impacted_sessions\`, \`issue.impacted_users\`, \`issue.pull_requests\`, \`issue.team_owners\`, and \`issue.watches\`. Search results don't include curated samples.
 `}</CodeBlock>
 
 </TabItem>

@@ -135,7 +135,7 @@ The following methods are available for this resource:
     <td><a href="#list_incident_responders"><CopyableCode code="list_incident_responders" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-incident_id"><code>incident_id</code></a></td>
-    <td></td>
+    <td><a href="#parameter-include"><code>include</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-page[offset]"><code>page[offset]</code></a></td>
     <td>List all responders for an incident.</td>
 </tr>
 <tr>
@@ -183,6 +183,21 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The Datadog site (region) for your organization, for example datadoghq.com, us3.datadoghq.com, us5.datadoghq.com, ap1.datadoghq.com, ap2.datadoghq.com, datadoghq.eu, ddog-gov.com. Resolved from the DD_SITE environment variable when set. Optional: defaults to datadoghq.com, or the value of the DD_SITE environment variable when set; a WHERE value overrides both.</td>
 </tr>
+<tr id="parameter-include">
+    <td><CopyableCode code="include" /></td>
+    <td><code>array</code></td>
+    <td>Comma-separated related resource types to include. Supported values are `users` and `role_assignments`.</td>
+</tr>
+<tr id="parameter-page[limit]">
+    <td><CopyableCode code="page[limit]" /></td>
+    <td><code>integer (int64)</code></td>
+    <td>Maximum number of responders to return per page.</td>
+</tr>
+<tr id="parameter-page[offset]">
+    <td><CopyableCode code="page[offset]" /></td>
+    <td><code>integer (int64)</code></td>
+    <td>The offset of the first responder to return.</td>
+</tr>
 </tbody>
 </table>
 
@@ -223,6 +238,9 @@ relationships,
 type
 FROM datadog.service_management.incident_responders
 WHERE incident_id = '{{ incident_id }}' -- required
+AND include = '{{ include }}'
+AND page[limit] = '{{ page[limit] }}'
+AND page[offset] = '{{ page[offset] }}'
 ;
 ```
 </TabItem>

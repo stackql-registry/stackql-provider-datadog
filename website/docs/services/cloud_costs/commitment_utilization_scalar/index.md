@@ -50,14 +50,9 @@ The following fields are returned by `SELECT` queries:
 </thead>
 <tbody>
 <tr>
-    <td><CopyableCode code="columns" /></td>
-    <td><code>array</code></td>
-    <td>Array of scalar columns in the response.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="product_breakdown" /></td>
-    <td><code>array</code></td>
-    <td>Array of per-product utilization breakdown entries.</td>
+    <td><CopyableCode code="data" /></td>
+    <td><code>object</code></td>
+    <td>The scalar utilization resource.</td>
 </tr>
 </tbody>
 </table>
@@ -115,7 +110,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-provider">
     <td><CopyableCode code="provider" /></td>
     <td><code>string</code></td>
-    <td>Cloud provider for commitment programs (aws or azure).</td>
+    <td>Cloud provider for commitment programs (aws, azure, or gcp).</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -154,8 +149,7 @@ Get scalar utilization metrics for cloud commitment programs, including utilizat
 
 ```sql
 SELECT
-columns,
-product_breakdown
+data
 FROM datadog.cloud_costs.commitment_utilization_scalar
 WHERE provider = '{{ provider }}' -- required
 AND product = '{{ product }}' -- required

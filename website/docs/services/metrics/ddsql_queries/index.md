@@ -55,14 +55,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Submit a DDSQL statement and return either a `running` state with an opaque `query_id`&lt;br /&gt;for the client to poll, or a `completed` state with the column-major result set inlined&lt;br /&gt;when the query finishes quickly enough to be served synchronously.</td>
+    <td>Submit a DDSQL statement and return either a `running` state with an opaque `query_id`&lt;br /&gt;for the client to poll, or a `completed` state with the column-major result set inlined&lt;br /&gt;when the query finishes quickly enough to be served synchronously.&lt;br /&gt;&lt;br /&gt;For a scoped application key, include `timeseries_query` in its scopes.&lt;br /&gt;A query that does not read a data source, such as `SELECT 1`, requires no additional&lt;br /&gt;data-source permissions. Queries that read data sources also require the user or&lt;br /&gt;service account that owns the application key to have the corresponding data access&lt;br /&gt;permissions through their roles. The `timeseries_query` permission does not grant&lt;br /&gt;access to the underlying data sources.</td>
 </tr>
 <tr>
     <td><a href="#fetch_ddsql_tabular_query"><CopyableCode code="fetch_ddsql_tabular_query" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Poll a previously submitted DDSQL query for results. Pass the opaque `query_id` returned&lt;br /&gt;by a prior `ExecuteDdsqlTabularQuery` (or by a prior `FetchDdsqlTabularQuery` that&lt;br /&gt;returned `state: running`) and the server returns either a `running` state to poll again&lt;br /&gt;or a `completed` state with the column-major result set inlined.</td>
+    <td>Poll a previously submitted DDSQL query for results. Pass the opaque `query_id` returned&lt;br /&gt;by a prior `ExecuteDdsqlTabularQuery` (or by a prior `FetchDdsqlTabularQuery` that&lt;br /&gt;returned `state: running`) and the server returns either a `running` state to poll again&lt;br /&gt;or a `completed` state with the column-major result set inlined.&lt;br /&gt;&lt;br /&gt;For a scoped application key, include `timeseries_query` in its scopes.&lt;br /&gt;Fetch results as the same user and organization that submitted the query.&lt;br /&gt;The user or service account that owns the application key must have the data access&lt;br /&gt;permissions required by the queried data sources through their roles.</td>
 </tr>
 </tbody>
 </table>
@@ -101,7 +101,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="execute_ddsql_tabular_query">
 
-Submit a DDSQL statement and return either a `running` state with an opaque `query_id`&lt;br /&gt;for the client to poll, or a `completed` state with the column-major result set inlined&lt;br /&gt;when the query finishes quickly enough to be served synchronously.
+Submit a DDSQL statement and return either a `running` state with an opaque `query_id`&lt;br /&gt;for the client to poll, or a `completed` state with the column-major result set inlined&lt;br /&gt;when the query finishes quickly enough to be served synchronously.&lt;br /&gt;&lt;br /&gt;For a scoped application key, include `timeseries_query` in its scopes.&lt;br /&gt;A query that does not read a data source, such as `SELECT 1`, requires no additional&lt;br /&gt;data-source permissions. Queries that read data sources also require the user or&lt;br /&gt;service account that owns the application key to have the corresponding data access&lt;br /&gt;permissions through their roles. The `timeseries_query` permission does not grant&lt;br /&gt;access to the underlying data sources.
 
 ```sql
 EXEC datadog.metrics.ddsql_queries.execute_ddsql_tabular_query 
@@ -114,7 +114,7 @@ EXEC datadog.metrics.ddsql_queries.execute_ddsql_tabular_query
 </TabItem>
 <TabItem value="fetch_ddsql_tabular_query">
 
-Poll a previously submitted DDSQL query for results. Pass the opaque `query_id` returned&lt;br /&gt;by a prior `ExecuteDdsqlTabularQuery` (or by a prior `FetchDdsqlTabularQuery` that&lt;br /&gt;returned `state: running`) and the server returns either a `running` state to poll again&lt;br /&gt;or a `completed` state with the column-major result set inlined.
+Poll a previously submitted DDSQL query for results. Pass the opaque `query_id` returned&lt;br /&gt;by a prior `ExecuteDdsqlTabularQuery` (or by a prior `FetchDdsqlTabularQuery` that&lt;br /&gt;returned `state: running`) and the server returns either a `running` state to poll again&lt;br /&gt;or a `completed` state with the column-major result set inlined.&lt;br /&gt;&lt;br /&gt;For a scoped application key, include `timeseries_query` in its scopes.&lt;br /&gt;Fetch results as the same user and organization that submitted the query.&lt;br /&gt;The user or service account that owns the application key must have the data access&lt;br /&gt;permissions required by the queried data sources through their roles.
 
 ```sql
 EXEC datadog.metrics.ddsql_queries.fetch_ddsql_tabular_query 

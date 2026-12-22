@@ -271,6 +271,8 @@ data
       value:
         attributes:
           config:
+            anomaly_detection:
+              enabled: {{ enabled }}
             destinations:
               - api_version: "{{ api_version }}"
                 auth:
@@ -325,16 +327,21 @@ data
                 connection_string_key: "{{ connection_string_key }}"
                 container_name: "{{ container_name }}"
                 batch:
+                  max_bytes: {{ max_bytes }}
                   max_events: {{ max_events }}
                   timeout_secs: {{ timeout_secs }}
+                database: "{{ database }}"
+                ingestion_endpoint_key: "{{ ingestion_endpoint_key }}"
+                ingestion_mode: "{{ ingestion_mode }}"
+                mapping_reference: "{{ mapping_reference }}"
+                table: "{{ table }}"
+                token_scope: "{{ token_scope }}"
                 batch_encoding:
                   allow_nullable_fields: {{ allow_nullable_fields }}
                   codec: "{{ codec }}"
-                database: "{{ database }}"
                 date_time_best_effort: {{ date_time_best_effort }}
                 format: "{{ format }}"
                 skip_unknown_fields: {{ skip_unknown_fields }}
-                table: "{{ table }}"
                 routes: "{{ routes }}"
                 customer_id: "{{ customer_id }}"
                 log_type: "{{ log_type }}"
@@ -368,6 +375,7 @@ data
                   delimiter: "{{ delimiter }}"
                 mode: "{{ mode }}"
                 auto_extract_timestamp: {{ auto_extract_timestamp }}
+                endpoint_target: "{{ endpoint_target }}"
                 index: "{{ index }}"
                 indexed_fields: "{{ indexed_fields }}"
                 sourcetype: "{{ sourcetype }}"
@@ -376,11 +384,14 @@ data
                 header_host_name: "{{ header_host_name }}"
                 header_source_category: "{{ header_source_category }}"
                 header_source_name: "{{ header_source_name }}"
-                ingestion_endpoint_key: "{{ ingestion_endpoint_key }}"
                 table_name: "{{ table_name }}"
                 unity_catalog_endpoint_key: "{{ unity_catalog_endpoint_key }}"
+                default_source_identifier: "{{ default_source_identifier }}"
+                source_identifier_field: "{{ source_identifier_field }}"
                 default_namespace: "{{ default_namespace }}"
                 source: "{{ source }}"
+                http_client_uri_key: "{{ http_client_uri_key }}"
+            end_to_end_acknowledgements: {{ end_to_end_acknowledgements }}
             pipeline_type: "{{ pipeline_type }}"
             processor_groups:
               - display_name: "{{ display_name }}"
@@ -405,6 +416,10 @@ data
                   key_file: "{{ key_file }}"
                   key_pass_key: "{{ key_pass_key }}"
                 type: "{{ type }}"
+                grpc_address_key: "{{ grpc_address_key }}"
+                http:
+                  headers: "{{ headers }}"
+                http_address_key: "{{ http_address_key }}"
                 auth:
                   assume_role: "{{ assume_role }}"
                   external_id: "{{ external_id }}"
@@ -412,6 +427,17 @@ data
                 compression: "{{ compression }}"
                 region: "{{ region }}"
                 url_key: "{{ url_key }}"
+                access_key_id_key: "{{ access_key_id_key }}"
+                client_concurrency: {{ client_concurrency }}
+                max_number_of_messages: {{ max_number_of_messages }}
+                secret_access_key_key: "{{ secret_access_key_key }}"
+                visibility_timeout_secs: {{ visibility_timeout_secs }}
+                engine:
+                  auth: "{{ auth }}"
+                  connection_string_key: "{{ connection_string_key }}"
+                  type: "{{ type }}"
+                max_connections: {{ max_connections }}
+                queries: "{{ queries }}"
                 decoding: "{{ decoding }}"
                 project: "{{ project }}"
                 subscription: "{{ subscription }}"
@@ -423,6 +449,7 @@ data
                 scrape_timeout_secs: {{ scrape_timeout_secs }}
                 token_key: "{{ token_key }}"
                 username_key: "{{ username_key }}"
+                headers: "{{ headers }}"
                 valid_tokens: "{{ valid_tokens }}"
                 bootstrap_servers_key: "{{ bootstrap_servers_key }}"
                 group_id: "{{ group_id }}"
@@ -437,9 +464,10 @@ data
                   method: "{{ method }}"
                   delimiter: "{{ delimiter }}"
                 store_hec_token: {{ store_hec_token }}
+                max_connection_duration_secs: {{ max_connection_duration_secs }}
                 uri_key: "{{ uri_key }}"
-                grpc_address_key: "{{ grpc_address_key }}"
-                http_address_key: "{{ http_address_key }}"
+                path: "{{ path }}"
+            ui_metadata: "{{ ui_metadata }}"
             use_legacy_search_syntax: {{ use_legacy_search_syntax }}
           name: "{{ name }}"
         type: "{{ type }}"

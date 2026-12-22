@@ -226,6 +226,7 @@ included
               restrictions: "{{ restrictions }}"
               rotation_start: "{{ rotation_start }}"
               time_zone: "{{ time_zone }}"
+          max_responders: {{ max_responders }}
           name: "{{ name }}"
           time_zone: "{{ time_zone }}"
         relationships:

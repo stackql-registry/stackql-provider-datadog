@@ -136,7 +136,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-page[size]"><code>page[size]</code></a>, <a href="#parameter-page[number]"><code>page[number]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-resource_type"><code>resource_type</code></a></td>
-    <td>List all AuthN Mappings in the org.</td>
+    <td>List all AuthN Mappings in the organization.</td>
 </tr>
 <tr>
     <td><a href="#create_auth_nmapping"><CopyableCode code="create_auth_nmapping" /></a></td>
@@ -239,7 +239,7 @@ WHERE authn_mapping_id = '{{ authn_mapping_id }}' -- required
 </TabItem>
 <TabItem value="list_auth_nmappings">
 
-List all AuthN Mappings in the org.
+List all AuthN Mappings in the organization.
 
 ```sql
 SELECT

@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Retrieve aggregated code coverage statistics for a specific branch in a repository.&lt;br /&gt;This endpoint provides overall coverage metrics as well as breakdowns by service&lt;br /&gt;and code owner.</td>
+    <td>Retrieve aggregated code coverage statistics for a specific branch in a repository.&lt;br /&gt;This endpoint provides overall coverage metrics as well as breakdowns by service,&lt;br /&gt;code owner, and flag.</td>
 </tr>
 </tbody>
 </table>
@@ -93,7 +93,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="get_code_coverage_branch_summary">
 
-Retrieve aggregated code coverage statistics for a specific branch in a repository.&lt;br /&gt;This endpoint provides overall coverage metrics as well as breakdowns by service&lt;br /&gt;and code owner.
+Retrieve aggregated code coverage statistics for a specific branch in a repository.&lt;br /&gt;This endpoint provides overall coverage metrics as well as breakdowns by service,&lt;br /&gt;code owner, and flag.
 
 ```sql
 EXEC datadog.software_delivery.code_coverage_branch_summaries.get_code_coverage_branch_summary 

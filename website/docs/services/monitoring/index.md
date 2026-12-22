@@ -18,7 +18,7 @@ monitoring service documentation.
 
 :::info[Service Summary]
 
-total resources: __39__  
+total resources: __40__  
 
 :::
 
@@ -65,6 +65,7 @@ total resources: __39__
 <a href="/services/monitoring/synthetics_test_version_histories/">synthetics_test_version_histories</a><br />
 <a href="/services/monitoring/synthetics_tests/">synthetics_tests</a><br />
 <a href="/services/monitoring/synthetics_variable_jsonpatches/">synthetics_variable_jsonpatches</a><br />
+<a href="/services/monitoring/timeseries_anomaly_investigations/">timeseries_anomaly_investigations</a><br />
 <a href="/services/monitoring/user_templates/">user_templates</a>
 </div>
 </div>

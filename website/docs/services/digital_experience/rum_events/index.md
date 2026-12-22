@@ -89,21 +89,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter[query]"><code>filter[query]</code></a>, <a href="#parameter-filter[from]"><code>filter[from]</code></a>, <a href="#parameter-filter[to]"><code>filter[to]</code></a>, <a href="#parameter-sort"><code>sort</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a></td>
-    <td>List endpoint returns events that match a RUM search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest RUM events.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination</td>
+    <td>Returns the RUM events that match a RUM search query within a time range. Use this endpoint to see your latest RUM events with a simple query. For long filters, use `SearchRUMEvents`. To compute counts, percentiles, or timeseries, use `AggregateRUMEvents`.&lt;br /&gt;&lt;br /&gt;The query follows the &#91;RUM search syntax&#93;&#91;2&#93;. Without `filter&#91;from&#93;` and `filter&#91;to&#93;`, the endpoint searches the last 15 minutes.&lt;br /&gt;&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;: `page&#91;limit&#93;` is at most 1000 (default 10). When more results are available, the response contains `meta.page.after` and `links.next`. Request `links.next`, or send `meta.page.after` as `page&#91;cursor&#93;` with the same other parameters, and repeat until they are absent.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination&lt;br /&gt;&#91;2&#93;: https:​//docs.datadoghq.com/real_user_monitoring/explorer/search_syntax/</td>
 </tr>
 <tr>
     <td><a href="#aggregate_rumevents"><CopyableCode code="aggregate_rumevents" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>The API endpoint to aggregate RUM events into buckets of computed metrics and timeseries.</td>
+    <td>Aggregate RUM events into buckets of computed metrics and timeseries. Use this endpoint for counts, percentiles, top-N breakdowns, and timeseries. To read individual events, use `SearchRUMEvents` or `ListRUMEvents`.&lt;br /&gt;&lt;br /&gt;`filter` selects the events with the &#91;RUM search syntax&#93;&#91;1&#93; and a time range (`from` and `to` accept date math such as `now-15m`, ISO 8601 dates, and timestamps in milliseconds). Each `compute` rule produces one value (`type: total`) or one list of time points (`type: timeseries`) per bucket, keyed `c0`, `c1`, and so on, in the response. Each `group_by` rule splits the events into buckets by a facet, returned in `by`. Use `histogram` on a numeric facet to bucket it by ranges.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/real_user_monitoring/explorer/search_syntax/</td>
 </tr>
 <tr>
     <td><a href="#search_rumevents"><CopyableCode code="search_rumevents" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>List endpoint returns RUM events that match a RUM search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex RUM events filtering and search.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination</td>
+    <td>Returns the RUM events that match a RUM search query within a time range, as a list of individual events. Use this endpoint when the filter is too long for a query string, or to set `options`. To compute counts, percentiles, or timeseries instead of reading events, use `AggregateRUMEvents`.&lt;br /&gt;&lt;br /&gt;The query follows the &#91;RUM search syntax&#93;&#91;2&#93;. `filter.from` and `filter.to` accept date math (`now-15m`), ISO 8601 dates, and timestamps in milliseconds.&lt;br /&gt;&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;: `page.limit` is at most 1000 (default 10). When more results are available, the response contains `meta.page.after`. Send it as `page.cursor`, with the same `filter` and `sort`, to get the next page, and repeat until `meta.page.after` is absent.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination&lt;br /&gt;&#91;2&#93;: https:​//docs.datadoghq.com/real_user_monitoring/explorer/search_syntax/</td>
 </tr>
 </tbody>
 </table>
@@ -128,33 +128,33 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tr>
 <tr id="parameter-filter[from]">
     <td><CopyableCode code="filter[from]" /></td>
-    <td><code>string (date-time)</code></td>
-    <td>Minimum timestamp for requested events. (example: 2019-01-02T09:42:36.320Z)</td>
+    <td><code>string</code></td>
+    <td>Minimum time for requested events, inclusive. Accepts date math (for example `now-15m`), an ISO 8601 date, or a timestamp in milliseconds. Defaults to `now-15m`. (example: now-1h)</td>
 </tr>
 <tr id="parameter-filter[query]">
     <td><CopyableCode code="filter[query]" /></td>
     <td><code>string</code></td>
-    <td>Search query following RUM syntax. (example: @type:session @application_id:xxxx)</td>
+    <td>Search query following the &#91;RUM search syntax&#93;(https:​//docs.datadoghq.com/real_user_monitoring/explorer/search_syntax/). Defaults to `*`. (example: @type:session @application.id:abcd1234-0000-0000-abcd-1234abcd5678)</td>
 </tr>
 <tr id="parameter-filter[to]">
     <td><CopyableCode code="filter[to]" /></td>
-    <td><code>string (date-time)</code></td>
-    <td>Maximum timestamp for requested events. (example: 2019-01-03T09:42:36.320Z)</td>
+    <td><code>string</code></td>
+    <td>Maximum time for requested events. Accepts the same formats as `filter&#91;from&#93;`. Defaults to `now`. (example: now)</td>
 </tr>
 <tr id="parameter-page[cursor]">
     <td><CopyableCode code="page[cursor]" /></td>
     <td><code>string</code></td>
-    <td>List following results with a cursor provided in the previous query. (example: eyJzdGFydEF0IjoiQVFBQUFYS2tMS3pPbm40NGV3QUFBQUJCV0V0clRFdDZVbG8zY3pCRmNsbHJiVmxDWlEifQ==)</td>
+    <td>Cursor to get the next page of results, taken from `meta.page.after` or `links.next` of the previous response. Use it with the same other parameters. (example: eyJzdGFydEF0IjoiQVFBQUFYS2tMS3pPbm40NGV3QUFBQUJCV0V0clRFdDZVbG8zY3pCRmNsbHJiVmxDWlEifQ==)</td>
 </tr>
 <tr id="parameter-page[limit]">
     <td><CopyableCode code="page[limit]" /></td>
     <td><code>integer (int32)</code></td>
-    <td>Maximum number of events in the response. (example: 25)</td>
+    <td>Maximum number of events in the response. Between 1 and 1000. (example: 25)</td>
 </tr>
 <tr id="parameter-sort">
     <td><CopyableCode code="sort" /></td>
     <td><code>string</code></td>
-    <td>Order of events in results.</td>
+    <td>Order of events in results, by event timestamp.</td>
 </tr>
 </tbody>
 </table>
@@ -169,7 +169,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_rumevents">
 
-List endpoint returns events that match a RUM search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to see your latest RUM events.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination
+Returns the RUM events that match a RUM search query within a time range. Use this endpoint to see your latest RUM events with a simple query. For long filters, use `SearchRUMEvents`. To compute counts, percentiles, or timeseries, use `AggregateRUMEvents`.&lt;br /&gt;&lt;br /&gt;The query follows the &#91;RUM search syntax&#93;&#91;2&#93;. Without `filter&#91;from&#93;` and `filter&#91;to&#93;`, the endpoint searches the last 15 minutes.&lt;br /&gt;&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;: `page&#91;limit&#93;` is at most 1000 (default 10). When more results are available, the response contains `meta.page.after` and `links.next`. Request `links.next`, or send `meta.page.after` as `page&#91;cursor&#93;` with the same other parameters, and repeat until they are absent.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination&lt;br /&gt;&#91;2&#93;: https:​//docs.datadoghq.com/real_user_monitoring/explorer/search_syntax/
 
 ```sql
 SELECT
@@ -202,7 +202,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="aggregate_rumevents">
 
-The API endpoint to aggregate RUM events into buckets of computed metrics and timeseries.
+Aggregate RUM events into buckets of computed metrics and timeseries. Use this endpoint for counts, percentiles, top-N breakdowns, and timeseries. To read individual events, use `SearchRUMEvents` or `ListRUMEvents`.&lt;br /&gt;&lt;br /&gt;`filter` selects the events with the &#91;RUM search syntax&#93;&#91;1&#93; and a time range (`from` and `to` accept date math such as `now-15m`, ISO 8601 dates, and timestamps in milliseconds). Each `compute` rule produces one value (`type: total`) or one list of time points (`type: timeseries`) per bucket, keyed `c0`, `c1`, and so on, in the response. Each `group_by` rule splits the events into buckets by a facet, returned in `by`. Use `histogram` on a numeric facet to bucket it by ranges.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/real_user_monitoring/explorer/search_syntax/
 
 ```sql
 EXEC datadog.digital_experience.rum_events.aggregate_rumevents 
@@ -219,7 +219,7 @@ EXEC datadog.digital_experience.rum_events.aggregate_rumevents
 </TabItem>
 <TabItem value="search_rumevents">
 
-List endpoint returns RUM events that match a RUM search query.&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;.&lt;br /&gt;&lt;br /&gt;Use this endpoint to build complex RUM events filtering and search.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination
+Returns the RUM events that match a RUM search query within a time range, as a list of individual events. Use this endpoint when the filter is too long for a query string, or to set `options`. To compute counts, percentiles, or timeseries instead of reading events, use `AggregateRUMEvents`.&lt;br /&gt;&lt;br /&gt;The query follows the &#91;RUM search syntax&#93;&#91;2&#93;. `filter.from` and `filter.to` accept date math (`now-15m`), ISO 8601 dates, and timestamps in milliseconds.&lt;br /&gt;&lt;br /&gt;&#91;Results are paginated&#93;&#91;1&#93;: `page.limit` is at most 1000 (default 10). When more results are available, the response contains `meta.page.after`. Send it as `page.cursor`, with the same `filter` and `sort`, to get the next page, and repeat until `meta.page.after` is absent.&lt;br /&gt;&lt;br /&gt;&#91;1&#93;: https:​//docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination&lt;br /&gt;&#91;2&#93;: https:​//docs.datadoghq.com/real_user_monitoring/explorer/search_syntax/
 
 ```sql
 EXEC datadog.digital_experience.rum_events.search_rumevents 

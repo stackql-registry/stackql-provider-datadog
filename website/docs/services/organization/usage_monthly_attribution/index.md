@@ -114,7 +114,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-start_month"><code>start_month</code></a>, <a href="#parameter-fields"><code>fields</code></a></td>
     <td><a href="#parameter-end_month"><code>end_month</code></a>, <a href="#parameter-sort_direction"><code>sort_direction</code></a>, <a href="#parameter-sort_name"><code>sort_name</code></a>, <a href="#parameter-tag_breakdown_keys"><code>tag_breakdown_keys</code></a>, <a href="#parameter-next_record_id"><code>next_record_id</code></a>, <a href="#parameter-include_descendants"><code>include_descendants</code></a></td>
-    <td>Get monthly usage attribution. Multi-region data is available starting March 1, 2023.&lt;br /&gt;&lt;br /&gt;This API endpoint is paginated. To make sure you receive all records, check if the value of `next_record_id` is&lt;br /&gt;set in the response. If it is, make another request and pass `next_record_id` as a parameter.&lt;br /&gt;Pseudo code example:&lt;br /&gt;&lt;br /&gt;```&lt;br /&gt;response := GetMonthlyUsageAttribution(start_month)&lt;br /&gt;cursor := response.metadata.pagination.next_record_id&lt;br /&gt;WHILE cursor != null BEGIN&lt;br /&gt;  sleep(5 seconds)  # Avoid running into rate limit&lt;br /&gt;  response := GetMonthlyUsageAttribution(start_month, next_record_id=cursor)&lt;br /&gt;  cursor := response.metadata.pagination.next_record_id&lt;br /&gt;END&lt;br /&gt;```</td>
+    <td>Get monthly usage attribution. Multi-region data is available starting March 1, 2023.&lt;br /&gt;&lt;br /&gt;**Note**: All `estimated_*` usage types will be deprecated on February 1, 2027.&lt;br /&gt;&lt;br /&gt;Each request returns usage for the month specified by `start_month`. If `end_month` is omitted&lt;br /&gt;or differs from `start_month`, it is treated as equal to `start_month`.&lt;br /&gt;To retrieve multiple months, make a separate request for each month.&lt;br /&gt;&lt;br /&gt;This API endpoint is paginated. To make sure you receive all records, check if the value of `next_record_id` is&lt;br /&gt;set in the response. If it is, make another request and pass `next_record_id` as a parameter.&lt;br /&gt;Pseudo code example:&lt;br /&gt;&lt;br /&gt;```&lt;br /&gt;response := GetMonthlyUsageAttribution(start_month)&lt;br /&gt;cursor := response.metadata.pagination.next_record_id&lt;br /&gt;WHILE cursor != null BEGIN&lt;br /&gt;  sleep(5 seconds)  # Avoid running into rate limit&lt;br /&gt;  response := GetMonthlyUsageAttribution(start_month, next_record_id=cursor)&lt;br /&gt;  cursor := response.metadata.pagination.next_record_id&lt;br /&gt;END&lt;br /&gt;```</td>
 </tr>
 </tbody>
 </table>
@@ -145,12 +145,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-start_month">
     <td><CopyableCode code="start_month" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Datetime in ISO-8601 format, UTC, precise to month: `&#91;YYYY-MM&#93;` for usage beginning in this month. Maximum of 15 months ago.</td>
+    <td>Datetime in ISO-8601 format, UTC, precise to month: `&#91;YYYY-MM&#93;` for the month to retrieve. Maximum of 15 months ago. Only one month is supported per request.</td>
 </tr>
 <tr id="parameter-end_month">
     <td><CopyableCode code="end_month" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Datetime in ISO-8601 format, UTC, precise to month: `&#91;YYYY-MM&#93;` for usage ending this month.</td>
+    <td>Datetime in ISO-8601 format, UTC, precise to month: `&#91;YYYY-MM&#93;`. If omitted or different from `start_month`, it is treated as equal to `start_month`. Only usage for `start_month` is returned; this parameter does not extend the requested range.</td>
 </tr>
 <tr id="parameter-include_descendants">
     <td><CopyableCode code="include_descendants" /></td>
@@ -190,7 +190,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_monthly_usage_attribution">
 
-Get monthly usage attribution. Multi-region data is available starting March 1, 2023.&lt;br /&gt;&lt;br /&gt;This API endpoint is paginated. To make sure you receive all records, check if the value of `next_record_id` is&lt;br /&gt;set in the response. If it is, make another request and pass `next_record_id` as a parameter.&lt;br /&gt;Pseudo code example:&lt;br /&gt;&lt;br /&gt;```&lt;br /&gt;response := GetMonthlyUsageAttribution(start_month)&lt;br /&gt;cursor := response.metadata.pagination.next_record_id&lt;br /&gt;WHILE cursor != null BEGIN&lt;br /&gt;  sleep(5 seconds)  # Avoid running into rate limit&lt;br /&gt;  response := GetMonthlyUsageAttribution(start_month, next_record_id=cursor)&lt;br /&gt;  cursor := response.metadata.pagination.next_record_id&lt;br /&gt;END&lt;br /&gt;```
+Get monthly usage attribution. Multi-region data is available starting March 1, 2023.&lt;br /&gt;&lt;br /&gt;**Note**: All `estimated_*` usage types will be deprecated on February 1, 2027.&lt;br /&gt;&lt;br /&gt;Each request returns usage for the month specified by `start_month`. If `end_month` is omitted&lt;br /&gt;or differs from `start_month`, it is treated as equal to `start_month`.&lt;br /&gt;To retrieve multiple months, make a separate request for each month.&lt;br /&gt;&lt;br /&gt;This API endpoint is paginated. To make sure you receive all records, check if the value of `next_record_id` is&lt;br /&gt;set in the response. If it is, make another request and pass `next_record_id` as a parameter.&lt;br /&gt;Pseudo code example:&lt;br /&gt;&lt;br /&gt;```&lt;br /&gt;response := GetMonthlyUsageAttribution(start_month)&lt;br /&gt;cursor := response.metadata.pagination.next_record_id&lt;br /&gt;WHILE cursor != null BEGIN&lt;br /&gt;  sleep(5 seconds)  # Avoid running into rate limit&lt;br /&gt;  response := GetMonthlyUsageAttribution(start_month, next_record_id=cursor)&lt;br /&gt;  cursor := response.metadata.pagination.next_record_id&lt;br /&gt;END&lt;br /&gt;```
 
 ```sql
 SELECT

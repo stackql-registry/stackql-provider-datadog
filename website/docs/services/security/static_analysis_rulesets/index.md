@@ -179,9 +179,11 @@ Get rules for multiple rulesets in batch.
 
 ```sql
 INSERT INTO datadog.security.static_analysis_rulesets (
+_authentication_token,
 data
 )
 SELECT 
+'{{ _authentication_token }}',
 '{{ data }}'
 RETURNING
 data
@@ -193,6 +195,10 @@ data
 <CodeBlock language="yaml">{`# Description fields are for documentation purposes
 - name: static_analysis_rulesets
   props:
+    - name: _authentication_token
+      value: "{{ _authentication_token }}"
+      description: |
+        CSRF token for security, sent by browser-based clients. Ignored by the API when absent.
     - name: data
       description: |
         The primary data object in the get-multiple-rulesets request, containing request attributes and resource type.

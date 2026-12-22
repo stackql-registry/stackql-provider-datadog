@@ -58,17 +58,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Attributes of a case view, including the filter query and optional notification rule.</td>
+    <td>Attributes of a work item view, including the filter query.</td>
 </tr>
 <tr>
     <td><CopyableCode code="relationships" /></td>
     <td><code>object</code></td>
-    <td>Related resources for the case view, including the creator, last modifier, and associated project.</td>
+    <td>Related resources for the work item view, including the creator, last modifier, and associated project.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>JSON:API resource type for case views. (view) (default: view, example: view)</td>
+    <td>JSON:API resource type for work item views. (view) (default: view, example: view)</td>
 </tr>
 </tbody>
 </table>
@@ -92,17 +92,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Attributes of a case view, including the filter query and optional notification rule.</td>
+    <td>Attributes of a work item view, including the filter query.</td>
 </tr>
 <tr>
     <td><CopyableCode code="relationships" /></td>
     <td><code>object</code></td>
-    <td>Related resources for the case view, including the creator, last modifier, and associated project.</td>
+    <td>Related resources for the work item view, including the creator, last modifier, and associated project.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>JSON:API resource type for case views. (view) (default: view, example: view)</td>
+    <td>JSON:API resource type for work item views. (view) (default: view, example: view)</td>
 </tr>
 </tbody>
 </table>
@@ -129,35 +129,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-view_id"><code>view_id</code></a></td>
     <td></td>
-    <td>Returns a single saved case view identified by its UUID, including its query, associated project, and timestamps.</td>
+    <td>Returns a single saved work item view identified by its UUID, including its query, associated project, and timestamps.</td>
 </tr>
 <tr>
     <td><a href="#list_case_views"><CopyableCode code="list_case_views" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Returns all saved case views for a given project. Views are saved search queries that allow quick access to filtered lists of cases.</td>
+    <td>Returns all saved work item views for a given project. Views are saved search queries that allow quick access to filtered lists of work items.</td>
 </tr>
 <tr>
     <td><a href="#create_case_view"><CopyableCode code="create_case_view" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Creates a new saved case view with a name, filter query, and associated project. Optionally, a notification rule can be linked to the view.</td>
+    <td>Creates a new saved work item view with a name, filter query, and associated project.</td>
 </tr>
 <tr>
     <td><a href="#update_case_view"><CopyableCode code="update_case_view" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-view_id"><code>view_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Updates the name, query, or notification rule of an existing case view.</td>
+    <td>Updates the name or query of an existing work item view.</td>
 </tr>
 <tr>
     <td><a href="#delete_case_view"><CopyableCode code="delete_case_view" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-view_id"><code>view_id</code></a></td>
     <td></td>
-    <td>Permanently deletes a saved case view.</td>
+    <td>Permanently deletes a saved work item view.</td>
 </tr>
 </tbody>
 </table>
@@ -188,7 +188,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-view_id">
     <td><CopyableCode code="view_id" /></td>
     <td><code>string</code></td>
-    <td>The UUID of the case view. (example: a1b2c3d4-e5f6-7890-abcd-ef1234567890)</td>
+    <td>The UUID of the work item view. (example: a1b2c3d4-e5f6-7890-abcd-ef1234567890)</td>
 </tr>
 </tbody>
 </table>
@@ -204,7 +204,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_case_view">
 
-Returns a single saved case view identified by its UUID, including its query, associated project, and timestamps.
+Returns a single saved work item view identified by its UUID, including its query, associated project, and timestamps.
 
 ```sql
 SELECT
@@ -219,7 +219,7 @@ WHERE view_id = '{{ view_id }}' -- required
 </TabItem>
 <TabItem value="list_case_views">
 
-Returns all saved case views for a given project. Views are saved search queries that allow quick access to filtered lists of cases.
+Returns all saved work item views for a given project. Views are saved search queries that allow quick access to filtered lists of work items.
 
 ```sql
 SELECT
@@ -246,7 +246,7 @@ WHERE project_id = '{{ project_id }}' -- required
 >
 <TabItem value="create_case_view">
 
-Creates a new saved case view with a name, filter query, and associated project. Optionally, a notification rule can be linked to the view.
+Creates a new saved work item view with a name, filter query, and associated project.
 
 ```sql
 INSERT INTO datadog.service_management.case_views (
@@ -266,7 +266,7 @@ data
   props:
     - name: data
       description: |
-        Data object for creating a case view.
+        Data object for creating a work item view.
       value:
         attributes:
           name: "{{ name }}"
@@ -290,7 +290,7 @@ data
 >
 <TabItem value="update_case_view">
 
-Updates the name, query, or notification rule of an existing case view.
+Updates the name or query of an existing work item view.
 
 ```sql
 REPLACE datadog.service_management.case_views
@@ -316,7 +316,7 @@ data;
 >
 <TabItem value="delete_case_view">
 
-Permanently deletes a saved case view.
+Permanently deletes a saved work item view.
 
 ```sql
 DELETE FROM datadog.service_management.case_views

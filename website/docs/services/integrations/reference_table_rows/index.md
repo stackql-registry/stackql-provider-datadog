@@ -142,7 +142,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td></td>
     <td></td>
-    <td>Batch query reference table rows by their primary key values.  Returns only found rows in the included array.</td>
+    <td>Batch query reference table rows by their primary key values. Returns only found rows in the included array.</td>
 </tr>
 <tr>
     <td><a href="#upsert_rows"><CopyableCode code="upsert_rows" /></a></td>
@@ -272,7 +272,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="batch_rows_query">
 
-Batch query reference table rows by their primary key values.  Returns only found rows in the included array.
+Batch query reference table rows by their primary key values. Returns only found rows in the included array.
 
 ```sql
 EXEC datadog.integrations.reference_table_rows.batch_rows_query 

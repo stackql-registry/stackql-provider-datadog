@@ -318,7 +318,26 @@ const OVERRIDES = [
   { re: /^\/api\/v2\/remote_config\/products\/cws\/policy\/download$/, resource: 'csm_threats_agent_policies', sqlVerb: 'exec' },
   { re: /^\/api\/v2\/remote_config\/products\/asm\/waf\/custom_rules(\/\{\})?$/, resource: 'waf_custom_rules' },
   { re: /^\/api\/v2\/remote_config\/products\/asm\/waf\/exclusion_filters(\/\{\})?$/, resource: 'waf_exclusion_filters' },
-  { re: /^\/api\/v2\/remote_config\/products\/asm\/waf\/policies(\/\{\})?$/, resource: 'waf_policies' }
+  { re: /^\/api\/v2\/remote_config\/products\/asm\/waf\/policies(\/\{\})?$/, resource: 'waf_policies' },
+  // 2026-12-22 refresh: names the mechanical rule gets wrong
+  // (pluralize: skus -> skuses, databricks -> databrick, schema -> schemata;
+  // a .well-known segment; a trailing /get; archive read as an action)
+  { re: /^\/api\/v2\/rum\/config\/archive\/\{\}$/, resource: 'rum_archives' },
+  { re: /^\/api\/v2\/rum\/recover\/count$/, resource: 'rum_recover_sessions', sqlVerb: 'exec' },
+  { re: /^\/api\/v2\/routing-rules\/get$/, resource: 'ai_gateway_routing_rules' },
+  { re: /^\/api\/v2\/product-catalog\/skus$/, resource: 'product_catalog_skus' },
+  { re: /^\/api\/v2\/integration-interfaces\/databricks\/accounts/, resource: 'databricks_accounts' },
+  { re: /^\/api\/v2\/oauth2\/\.well-known\/openid-configuration$/, resource: 'oauth2_openid_configurations' },
+  { re: /^\/api\/v2\/kubernetes\/autoscaling\/clusters\/\{\}\/recommendations\/periodic$/, resource: 'kubernetes_autoscaling_periodic_recommendations' },
+  { re: /^\/api\/v2\/cloud-integration\/\{\}\/schema$/, resource: 'cloud_integration_account_schemas' },
+  { re: /^\/api\/v2\/security\/threat-intel\/stix$/, resource: 'threat_intel_stix' },
+  { re: /^\/api\/v2\/metrics\/list-tag-indexing-rule-exemptions$/, resource: 'tag_indexing_rule_exemptions' },
+  { re: /^\/api\/v2\/metrics\/metadata$/, resource: 'metric_metadata' },
+  // the AI Gateway by-canonical model and pricing endpoints take the canonical
+  // name as a query parameter (for names containing a slash) and repeat the
+  // signature of the path form: EXEC, so neither is unreachable
+  { re: /^\/api\/v2\/providers\/\{\}\/model$/, resource: 'ai_gateway_provider_models', sqlVerb: 'exec' },
+  { re: /^\/api\/v2\/providers\/\{\}\/model-pricing$/, resource: 'ai_gateway_provider_model_pricings', sqlVerb: 'exec' }
 ];
 
 // Corrections to rows that were already mapped in the published CSV. These
@@ -332,6 +351,10 @@ const CORRECTIONS = {
   ListLogs: { sqlVerb: 'exec' },
   SubmitLog: { sqlVerb: 'exec' },
   SearchEvents: { sqlVerb: 'exec' },
+  // 2026-12-22: every parameter of GET /api/v2/sourcemaps became optional
+  // (debug_id, or filename + service + version), so the single-map read and
+  // list_sourcemaps shared an empty SELECT signature on sourcemaps
+  GetSourcemaps: { resource: 'sourcemap_contents' },
 };
 
 // ---------------------------------------------------------------------------
@@ -587,22 +610,39 @@ for (const required of ['filename', 'path', 'verb', 'operationId', 'formatted_op
 // unmapped row on every run, so an operation can appear twice: keep one row
 // per filename::path::verb, preferring the row that carries a mapping
 const rowByKey = new Map();
+const renamedIds = [];
 let duplicates = 0;
 for (const row of rawRows.slice(1)) {
   const key = `${row[col.filename]}::${row[col.path]}::${row[col.verb]}`;
   const existing = rowByKey.get(key);
   if (!existing) { rowByKey.set(key, row); continue; }
   duplicates++;
+  // the vendor renamed the operationId of an unchanged path + verb
+  // (GetRumConfig -> GetRUMConfig): analyze emits a fresh unmapped row under
+  // the new id beside the mapped row under the old one. Keep the mapping (a
+  // published resource / method must not move or rename) and adopt the new
+  // operationId, so the row is not pruned as stale and the generator finds
+  // the operation.
+  const specId = ops.get(key)?.op.operationId;
+  const [mapped, fresh] = existing[col.stackql_resource_name] ? [existing, row] : [row, existing];
+  if (specId && mapped[col.stackql_resource_name] && !fresh[col.stackql_resource_name] && fresh[col.operationId] === specId && mapped[col.operationId] !== specId) {
+    renamedIds.push(`RENAMED ${key}: operationId ${mapped[col.operationId]} -> ${specId}; mapping kept (${mapped[col.stackql_resource_name]}${mapped[col.stackql_method_name] ? '.' + mapped[col.stackql_method_name] : ''})`);
+    mapped[col.operationId] = specId;
+    mapped[col.formatted_op_id] = fresh[col.formatted_op_id];
+    rowByKey.set(key, mapped);
+    continue;
+  }
   if (!existing[col.stackql_resource_name] && row[col.stackql_resource_name]) rowByKey.set(key, row);
 }
 const rows = [header, ...rowByKey.values()];
 if (duplicates) console.log(`deduplicated ${duplicates} repeated CSV row(s)`);
+if (renamedIds.length) console.log(`kept ${renamedIds.length} mapping(s) whose operationId was renamed upstream (see the report)`);
 
 const errors = [];
 const warnings = [];
 const stats = { existing: 0, corrected: 0, rule: 0, override: 0, skipped: 0, pruned: 0, resynced: 0 };
 const skipsByReason = {};
-const report = [];
+const report = [...renamedIds];
 const kept = [rows[0]];
 const seenKeys = new Set();
 const meta = new Map(); // row -> { mappedBy, skip }

@@ -126,7 +126,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-query"><code>query</code></a>, <a href="#parameter-page[offset]"><code>page[offset]</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-creator"><code>creator</code></a>, <a href="#parameter-team"><code>team</code></a>, <a href="#parameter-feature_id"><code>feature_id</code></a>, <a href="#parameter-application_id"><code>application_id</code></a></td>
-    <td>Search RUM operations for your organization. Supports filtering by query, creator, team, feature, and application.</td>
+    <td>Search RUM operations for your organization. Supports filtering by query, creator, team,&lt;br /&gt;journey, and application.</td>
 </tr>
 <tr>
     <td><a href="#create_rumoperation"><CopyableCode code="create_rumoperation" /></a></td>
@@ -140,7 +140,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-rum_operation_id"><code>rum_operation_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update an existing RUM operation. Fields omitted from the request body keep their existing value,&lt;br /&gt;with the exception of `journey_rum`, which is required and fully replaced on every update.</td>
+    <td>Update an existing RUM operation. The `name`, `tags`, and `journey_rum` fields are required, and&lt;br /&gt;`journey_rum` is fully replaced on every update. When omitted, `display_name`, `category`,&lt;br /&gt;`application_id`, and `feature_ids` keep their existing value, and `description` is cleared.</td>
 </tr>
 <tr>
     <td><a href="#delete_rumoperation"><CopyableCode code="delete_rumoperation" /></a></td>
@@ -188,7 +188,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-feature_id">
     <td><CopyableCode code="feature_id" /></td>
     <td><code>string</code></td>
-    <td>Filter operations by feature ID. Accepts a comma-separated list of feature IDs.</td>
+    <td>Filter operations by journey ID. Accepts a comma-separated list of journey IDs.</td>
 </tr>
 <tr id="parameter-page[limit]">
     <td><CopyableCode code="page[limit]" /></td>
@@ -238,7 +238,7 @@ WHERE rum_operation_id = '{{ rum_operation_id }}' -- required
 </TabItem>
 <TabItem value="list_rumoperations">
 
-Search RUM operations for your organization. Supports filtering by query, creator, team, feature, and application.
+Search RUM operations for your organization. Supports filtering by query, creator, team,&lt;br /&gt;journey, and application.
 
 ```sql
 SELECT
@@ -310,6 +310,7 @@ data
                 nodes: "{{ nodes }}"
                 type: "{{ type }}"
           name: "{{ name }}"
+          paused: {{ paused }}
           tags:
             - "{{ tags }}"
         type: "{{ type }}"
@@ -329,7 +330,7 @@ data
 >
 <TabItem value="update_rumoperation">
 
-Update an existing RUM operation. Fields omitted from the request body keep their existing value,&lt;br /&gt;with the exception of `journey_rum`, which is required and fully replaced on every update.
+Update an existing RUM operation. The `name`, `tags`, and `journey_rum` fields are required, and&lt;br /&gt;`journey_rum` is fully replaced on every update. When omitted, `display_name`, `category`,&lt;br /&gt;`application_id`, and `feature_ids` keep their existing value, and `description` is cleared.
 
 ```sql
 REPLACE datadog.digital_experience.rum_operations

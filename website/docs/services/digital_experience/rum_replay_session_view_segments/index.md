@@ -96,7 +96,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-paging">
     <td><CopyableCode code="paging" /></td>
     <td><code>string</code></td>
-    <td>Paging token for pagination.</td>
+    <td>Token of the next page from the `X-Paging` header of the previous response. Send it without changes, URL-encoded in the query string. Omit it to get the first page.</td>
 </tr>
 <tr id="parameter-source">
     <td><CopyableCode code="source" /></td>

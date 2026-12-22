@@ -58,7 +58,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Attributes of a specific version of an Agent Observability prompt.</td>
+    <td>Attributes of a specific version of an Agent Observability prompt. For a composed version, `authoring_template` contains its pinned include-bearing source; ordinary versions omit that attribute. Empty `config` is omitted when configuration authoring is disabled for the organization. Non-empty saved configuration is always returned.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -119,7 +119,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-prompt_id"><code>prompt_id</code></a>, <a href="#parameter-version"><code>version</code></a></td>
     <td></td>
-    <td>Get the full template of a single, specific version of an Agent Observability prompt.</td>
+    <td>Get the full template and configuration of a single, specific version of an Agent Observability prompt.</td>
 </tr>
 <tr>
     <td><a href="#list_llmobs_prompt_versions"><CopyableCode code="list_llmobs_prompt_versions" /></a></td>
@@ -133,7 +133,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-prompt_id"><code>prompt_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new version of an existing Agent Observability prompt.</td>
+    <td>Create a new version of an existing Agent Observability prompt.&lt;br /&gt;&lt;br /&gt;&gt; **Preview**: Prompt composition is available in Preview. To request access, contact &#91;Datadog Support&#93;(https:​//docs.datadoghq.com/help/) or your Customer Success Manager.</td>
 </tr>
 <tr>
     <td><a href="#update_llmobs_prompt_version"><CopyableCode code="update_llmobs_prompt_version" /></a></td>
@@ -187,7 +187,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_llmobs_prompt_version">
 
-Get the full template of a single, specific version of an Agent Observability prompt.
+Get the full template and configuration of a single, specific version of an Agent Observability prompt.
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ WHERE prompt_id = '{{ prompt_id }}' -- required
 >
 <TabItem value="create_llmobs_prompt_version">
 
-Create a new version of an existing Agent Observability prompt.
+Create a new version of an existing Agent Observability prompt.&lt;br /&gt;&lt;br /&gt;&gt; **Preview**: Prompt composition is available in Preview. To request access, contact &#91;Datadog Support&#93;(https:​//docs.datadoghq.com/help/) or your Customer Success Manager.
 
 ```sql
 INSERT INTO datadog.llm_observability.prompt_versions (
@@ -256,6 +256,7 @@ data
         Data object for creating an Agent Observability prompt version.
       value:
         attributes:
+          config: "{{ config }}"
           description: "{{ description }}"
           env_ids:
             - "{{ env_ids }}"

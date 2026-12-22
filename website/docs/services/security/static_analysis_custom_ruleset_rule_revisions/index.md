@@ -251,6 +251,7 @@ Create a new revision for a custom rule
 ```sql
 REPLACE datadog.security.static_analysis_custom_ruleset_rule_revisions
 SET 
+_authentication_token = '{{ _authentication_token }}',
 data = '{{ data }}'
 WHERE 
 ruleset_name = '{{ ruleset_name }}' --required

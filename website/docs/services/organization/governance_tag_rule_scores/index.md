@@ -62,7 +62,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>JSON:API resource type for a tag rule compliance score. (tag_rule_score) (example: tag_rule_score)</td>
+    <td>JSON:API resource type for a tag rule compliance score. Responses use `tag_policy_score`. (tag_rule_score, tag_policy_score) (example: tag_policy_score)</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-ts_start">
     <td><CopyableCode code="ts_start" /></td>
     <td><code>integer (int64)</code></td>
-    <td>Start of the time window used for compliance score computation, as a Unix timestamp in milliseconds. (example: 1779315066097)</td>
+    <td>Start of the time window used for compliance score computation, as a Unix timestamp in milliseconds. Defaults to approximately 4 hours before the current time for metrics, or 24 hours before the current time for other sources. The API clamps earlier values to this default, regardless of `ts_end`. (example: 1779315066097)</td>
 </tr>
 </tbody>
 </table>

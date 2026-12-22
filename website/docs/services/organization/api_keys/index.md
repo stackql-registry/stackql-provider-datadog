@@ -333,6 +333,7 @@ included
         attributes:
           category: "{{ category }}"
           name: "{{ name }}"
+          private_action_runner_enroll_enabled: {{ private_action_runner_enroll_enabled }}
           remote_config_read_enabled: {{ remote_config_read_enabled }}
         type: "{{ type }}"
 `}</CodeBlock>

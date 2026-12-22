@@ -55,14 +55,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Adds one or more insights to a case. Insights are references to related Datadog resources (such as monitors, security signals, incidents, or error tracking issues) that provide investigative context. Up to 100 insights can be added per request. Each insight requires a type (see `CaseInsightType` for allowed values), a ref (URL path to the resource), and a resource_id.</td>
+    <td>Adds insights to a work item. If the work item already has an insight with the same `type` and `resource_id`,&lt;br /&gt;that insight stays unchanged. Each request can include up to 100 insights, and each work item can hold up&lt;br /&gt;to 500.</td>
 </tr>
 <tr>
     <td><a href="#remove_case_insights"><CopyableCode code="remove_case_insights" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a></td>
     <td></td>
-    <td>Removes one or more previously added insights from a case by specifying their type and resource identifier in the request body.</td>
+    <td>Removes insights from a work item. Each insight in the request matches on its `type` and `resource_id`, and the&lt;br /&gt;server ignores `ref`.</td>
 </tr>
 </tbody>
 </table>
@@ -83,7 +83,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-case_id">
     <td><CopyableCode code="case_id" /></td>
     <td><code>string</code></td>
-    <td>Case's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
+    <td>Work item's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -103,7 +103,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="add_case_insights">
 
-Adds one or more insights to a case. Insights are references to related Datadog resources (such as monitors, security signals, incidents, or error tracking issues) that provide investigative context. Up to 100 insights can be added per request. Each insight requires a type (see `CaseInsightType` for allowed values), a ref (URL path to the resource), and a resource_id.
+Adds insights to a work item. If the work item already has an insight with the same `type` and `resource_id`,&lt;br /&gt;that insight stays unchanged. Each request can include up to 100 insights, and each work item can hold up&lt;br /&gt;to 500.
 
 ```sql
 REPLACE datadog.service_management.case_insights
@@ -113,7 +113,8 @@ WHERE
 case_id = '{{ case_id }}' --required
 AND data = '{{ data }}' --required
 RETURNING
-data;
+data,
+included;
 ```
 </TabItem>
 </Tabs>
@@ -129,7 +130,7 @@ data;
 >
 <TabItem value="remove_case_insights">
 
-Removes one or more previously added insights from a case by specifying their type and resource identifier in the request body.
+Removes insights from a work item. Each insight in the request matches on its `type` and `resource_id`, and the&lt;br /&gt;server ignores `ref`.
 
 ```sql
 DELETE FROM datadog.service_management.case_insights

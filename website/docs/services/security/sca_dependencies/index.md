@@ -136,10 +136,15 @@ SELECT
               language: "{{ language }}"
               locations: "{{ locations }}"
               name: "{{ name }}"
+              opaque: {{ opaque }}
               package_manager: "{{ package_manager }}"
               purl: "{{ purl }}"
               reachable_symbol_properties: "{{ reachable_symbol_properties }}"
+              requires_transitive_enrichment: {{ requires_transitive_enrichment }}
+              target_frameworks: "{{ target_frameworks }}"
               version: "{{ version }}"
+              version_constraint: {{ version_constraint }}
+              version_range: "{{ version_range }}"
           env: "{{ env }}"
           files:
             - name: "{{ name }}"
@@ -149,8 +154,15 @@ SELECT
               ref: "{{ ref }}"
           repository:
             url: "{{ url }}"
+          scan_start_timestamp:
+            nanos: {{ nanos }}
+            seconds: {{ seconds }}
           service: "{{ service }}"
-          tags: "{{ tags }}"
+          tags:
+            tool:
+              generator:
+                name: "{{ name }}"
+                version: "{{ version }}"
           vulnerabilities:
             - affects: "{{ affects }}"
               bom_ref: "{{ bom_ref }}"

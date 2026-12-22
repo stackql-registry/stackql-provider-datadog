@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Link an incident to a case</td>
+    <td>Link an incident to a work item</td>
 </tr>
 </tbody>
 </table>
@@ -76,7 +76,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-case_id">
     <td><CopyableCode code="case_id" /></td>
     <td><code>string</code></td>
-    <td>Case's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
+    <td>Work item's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -97,7 +97,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="link_incident">
 
-Link an incident to a case
+Link an incident to a work item
 
 ```sql
 INSERT INTO datadog.service_management.case_relationship_incidents (
@@ -108,7 +108,8 @@ SELECT
 '{{ data }}' /* required */,
 '{{ case_id }}'
 RETURNING
-data
+data,
+included
 ;
 ```
 </TabItem>

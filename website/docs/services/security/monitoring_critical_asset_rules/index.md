@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Get the list of critical assets that affect a specific existing rule by the rule's ID.</td>
+    <td>Get the list of dynamic severity rules (previously called critical assets) that affect a specific existing rule by the rule's ID.</td>
 </tr>
 </tbody>
 </table>
@@ -130,7 +130,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_critical_assets_affecting_rule">
 
-Get the list of critical assets that affect a specific existing rule by the rule's ID.
+Get the list of dynamic severity rules (previously called critical assets) that affect a specific existing rule by the rule's ID.
 
 ```sql
 SELECT

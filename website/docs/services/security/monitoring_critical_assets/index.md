@@ -119,35 +119,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-critical_asset_id"><code>critical_asset_id</code></a></td>
     <td></td>
-    <td>Get the details of a specific critical asset.</td>
+    <td>Get the details of a specific dynamic severity rule (previously called critical assets).</td>
 </tr>
 <tr>
     <td><a href="#list_security_monitoring_critical_assets"><CopyableCode code="list_security_monitoring_critical_assets" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get the list of all critical assets.</td>
+    <td>Get the list of all dynamic severity rules (previously called critical assets).</td>
 </tr>
 <tr>
     <td><a href="#create_security_monitoring_critical_asset"><CopyableCode code="create_security_monitoring_critical_asset" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new critical asset.</td>
+    <td>Create a new dynamic severity rule (previously called critical assets).</td>
 </tr>
 <tr>
     <td><a href="#update_security_monitoring_critical_asset"><CopyableCode code="update_security_monitoring_critical_asset" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-critical_asset_id"><code>critical_asset_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update a specific critical asset.</td>
+    <td>Update a specific dynamic severity rule (previously called critical assets).</td>
 </tr>
 <tr>
     <td><a href="#delete_security_monitoring_critical_asset"><CopyableCode code="delete_security_monitoring_critical_asset" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-critical_asset_id"><code>critical_asset_id</code></a></td>
     <td></td>
-    <td>Delete a specific critical asset.</td>
+    <td>Delete a specific dynamic severity rule (previously called critical assets).</td>
 </tr>
 </tbody>
 </table>
@@ -189,7 +189,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_security_monitoring_critical_asset">
 
-Get the details of a specific critical asset.
+Get the details of a specific dynamic severity rule (previously called critical assets).
 
 ```sql
 SELECT
@@ -203,7 +203,7 @@ WHERE critical_asset_id = '{{ critical_asset_id }}' -- required
 </TabItem>
 <TabItem value="list_security_monitoring_critical_assets">
 
-Get the list of all critical assets.
+Get the list of all dynamic severity rules (previously called critical assets).
 
 ```sql
 SELECT
@@ -228,7 +228,7 @@ FROM datadog.security.monitoring_critical_assets
 >
 <TabItem value="create_security_monitoring_critical_asset">
 
-Create a new critical asset.
+Create a new dynamic severity rule (previously called critical assets).
 
 ```sql
 INSERT INTO datadog.security.monitoring_critical_assets (
@@ -275,7 +275,7 @@ data
 >
 <TabItem value="update_security_monitoring_critical_asset">
 
-Update a specific critical asset.
+Update a specific dynamic severity rule (previously called critical assets).
 
 ```sql
 UPDATE datadog.security.monitoring_critical_assets
@@ -301,7 +301,7 @@ data;
 >
 <TabItem value="delete_security_monitoring_critical_asset">
 
-Delete a specific critical asset.
+Delete a specific dynamic severity rule (previously called critical assets).
 
 ```sql
 DELETE FROM datadog.security.monitoring_critical_assets

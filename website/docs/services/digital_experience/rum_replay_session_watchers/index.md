@@ -62,7 +62,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>Rum replay watcher resource type. (rum_replay_watcher) (default: rum_replay_watcher, example: rum_replay_watcher)</td>
+    <td>RUM replay watcher resource type. (rum_replay_watcher) (default: rum_replay_watcher, example: rum_replay_watcher)</td>
 </tr>
 </tbody>
 </table>

@@ -18,7 +18,7 @@ security service documentation.
 
 :::info[Service Summary]
 
-total resources: __93__  
+total resources: __120__  
 
 :::
 
@@ -27,10 +27,12 @@ total resources: __93__
 <div class="providerDocColumn">
 <a href="/services/security/agentless_scanning_account_azures/">agentless_scanning_account_azures</a><br />
 <a href="/services/security/agentless_scanning_account_gcp/">agentless_scanning_account_gcp</a><br />
+<a href="/services/security/application_security_data_scanners/">application_security_data_scanners</a><br />
 <a href="/services/security/application_security_services/">application_security_services</a><br />
 <a href="/services/security/aws_on_demand_tasks/">aws_on_demand_tasks</a><br />
 <a href="/services/security/aws_scan_options/">aws_scan_options</a><br />
-<a href="/services/security/cloud_workload_security_agent_rules/">cloud_workload_security_agent_rules</a><br />
+<a href="/services/security/code_security_iac_custom_rule_revisions/">code_security_iac_custom_rule_revisions</a><br />
+<a href="/services/security/code_security_iac_custom_rules/">code_security_iac_custom_rules</a><br />
 <a href="/services/security/csm_agents/">csm_agents</a><br />
 <a href="/services/security/csm_cloud_accounts_coverage_analysis/">csm_cloud_accounts_coverage_analysis</a><br />
 <a href="/services/security/csm_hosts_and_containers_coverage_analysis/">csm_hosts_and_containers_coverage_analysis</a><br />
@@ -50,16 +52,23 @@ total resources: __93__
 <a href="/services/security/csm_setting_hosts/">csm_setting_hosts</a><br />
 <a href="/services/security/custom_frameworks/">custom_frameworks</a><br />
 <a href="/services/security/filters/">filters</a><br />
+<a href="/services/security/finding_automation_default_inbox_rules/">finding_automation_default_inbox_rules</a><br />
 <a href="/services/security/finding_automation_due_date_rules/">finding_automation_due_date_rules</a><br />
+<a href="/services/security/finding_automation_inbox_rules/">finding_automation_inbox_rules</a><br />
 <a href="/services/security/finding_automation_mute_rules/">finding_automation_mute_rules</a><br />
 <a href="/services/security/finding_automation_severity_modifier_rules/">finding_automation_severity_modifier_rules</a><br />
 <a href="/services/security/finding_automation_ticket_creation_rules/">finding_automation_ticket_creation_rules</a><br />
 <a href="/services/security/finding_cases/">finding_cases</a><br />
 <a href="/services/security/finding_jira_issues/">finding_jira_issues</a><br />
 <a href="/services/security/finding_linear_issues/">finding_linear_issues</a><br />
+<a href="/services/security/finding_notification_rules/">finding_notification_rules</a><br />
 <a href="/services/security/finding_servicenow_tickets/">finding_servicenow_tickets</a><br />
+<a href="/services/security/finding_severities/">finding_severities</a><br />
 <a href="/services/security/findings/">findings</a><br />
 <a href="/services/security/historical_jobs/">historical_jobs</a><br />
+<a href="/services/security/monitoring_batch_migration_resources/">monitoring_batch_migration_resources</a><br />
+<a href="/services/security/monitoring_batch_migrations/">monitoring_batch_migrations</a><br />
+<a href="/services/security/monitoring_cloud_workload_security_agent_events/">monitoring_cloud_workload_security_agent_events</a><br />
 <a href="/services/security/monitoring_content_pack_states/">monitoring_content_pack_states</a><br />
 <a href="/services/security/monitoring_content_packs/">monitoring_content_packs</a><br />
 <a href="/services/security/monitoring_critical_asset_rules/">monitoring_critical_asset_rules</a><br />
@@ -68,15 +77,29 @@ total resources: __93__
 <a href="/services/security/monitoring_dataset_version_histories/">monitoring_dataset_version_histories</a><br />
 <a href="/services/security/monitoring_dataset_versions/">monitoring_dataset_versions</a><br />
 <a href="/services/security/monitoring_datasets/">monitoring_datasets</a><br />
+<a href="/services/security/monitoring_entity_context_recently_updateds/">monitoring_entity_context_recently_updateds</a><br />
 <a href="/services/security/monitoring_entity_contexts/">monitoring_entity_contexts</a><br />
 <a href="/services/security/monitoring_entra_id_azure_app_registrations/">monitoring_entra_id_azure_app_registrations</a><br />
+<a href="/services/security/monitoring_event_matching_signals/">monitoring_event_matching_signals</a><br />
 <a href="/services/security/monitoring_hist_signals/">monitoring_hist_signals</a><br />
-<a href="/services/security/monitoring_integration_configs/">monitoring_integration_configs</a>
+<a href="/services/security/monitoring_integration_config_aws_identity_center_aws_accounts/">monitoring_integration_config_aws_identity_center_aws_accounts</a><br />
+<a href="/services/security/monitoring_integration_configs/">monitoring_integration_configs</a><br />
+<a href="/services/security/monitoring_notification_rules/">monitoring_notification_rules</a>
 </div>
 <div class="providerDocColumn">
-<a href="/services/security/monitoring_notification_rules/">monitoring_notification_rules</a><br />
+<a href="/services/security/monitoring_rule_health/">monitoring_rule_health</a><br />
+<a href="/services/security/monitoring_rule_hygiene_actions/">monitoring_rule_hygiene_actions</a><br />
+<a href="/services/security/monitoring_rule_proposals/">monitoring_rule_proposals</a><br />
 <a href="/services/security/monitoring_rules/">monitoring_rules</a><br />
 <a href="/services/security/monitoring_sample_log_generation_subscriptions/">monitoring_sample_log_generation_subscriptions</a><br />
+<a href="/services/security/monitoring_security_agent_global_knowledges/">monitoring_security_agent_global_knowledges</a><br />
+<a href="/services/security/monitoring_security_agent_investigation_counts/">monitoring_security_agent_investigation_counts</a><br />
+<a href="/services/security/monitoring_security_agent_investigations/">monitoring_security_agent_investigations</a><br />
+<a href="/services/security/monitoring_security_agent_outreach_policies/">monitoring_security_agent_outreach_policies</a><br />
+<a href="/services/security/monitoring_security_agent_outreach_policy_allowed_domains/">monitoring_security_agent_outreach_policy_allowed_domains</a><br />
+<a href="/services/security/monitoring_security_agent_outreach_policy_rules/">monitoring_security_agent_outreach_policy_rules</a><br />
+<a href="/services/security/monitoring_security_agent_situational_knowledges/">monitoring_security_agent_situational_knowledges</a><br />
+<a href="/services/security/monitoring_security_agent_skills/">monitoring_security_agent_skills</a><br />
 <a href="/services/security/monitoring_security_filter_versions/">monitoring_security_filter_versions</a><br />
 <a href="/services/security/monitoring_signal_entities/">monitoring_signal_entities</a><br />
 <a href="/services/security/monitoring_signal_investigation_queries/">monitoring_signal_investigation_queries</a><br />
@@ -85,6 +108,7 @@ total resources: __93__
 <a href="/services/security/monitoring_suppression_version_histories/">monitoring_suppression_version_histories</a><br />
 <a href="/services/security/monitoring_suppressions/">monitoring_suppressions</a><br />
 <a href="/services/security/monitoring_terraform_resources/">monitoring_terraform_resources</a><br />
+<a href="/services/security/remediation_groups/">remediation_groups</a><br />
 <a href="/services/security/resource_evaluation_filters/">resource_evaluation_filters</a><br />
 <a href="/services/security/rule_version_history/">rule_version_history</a><br />
 <a href="/services/security/sboms/">sboms</a><br />
@@ -97,6 +121,8 @@ total resources: __93__
 <a href="/services/security/scanning_rules/">scanning_rules</a><br />
 <a href="/services/security/security_entity_risk_scores/">security_entity_risk_scores</a><br />
 <a href="/services/security/security_findings/">security_findings</a><br />
+<a href="/services/security/sensitive_data_scanner_groups/">sensitive_data_scanner_groups</a><br />
+<a href="/services/security/siem_entity_risk_contributors/">siem_entity_risk_contributors</a><br />
 <a href="/services/security/siem_ioc_explorer_indicators/">siem_ioc_explorer_indicators</a><br />
 <a href="/services/security/siem_ioc_explorer_triages/">siem_ioc_explorer_triages</a><br />
 <a href="/services/security/siem_ioc_explorers/">siem_ioc_explorers</a><br />
@@ -117,6 +143,7 @@ total resources: __93__
 <a href="/services/security/static_analysis_server/">static_analysis_server</a><br />
 <a href="/services/security/suppressions_affecting_future_rule/">suppressions_affecting_future_rule</a><br />
 <a href="/services/security/suppressions_affecting_rule/">suppressions_affecting_rule</a><br />
+<a href="/services/security/threat_intel_stix/">threat_intel_stix</a><br />
 <a href="/services/security/vulnerabilities/">vulnerabilities</a><br />
 <a href="/services/security/vulnerability_notification_rules/">vulnerability_notification_rules</a><br />
 <a href="/services/security/vulnerable_assets/">vulnerable_assets</a>

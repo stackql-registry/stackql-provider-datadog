@@ -61,6 +61,11 @@ The following fields are returned by `SELECT` queries:
     <td>Name of the dashboard author. (example: John Doe)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="archived_at" /></td>
+    <td><code>string (date-time)</code></td>
+    <td>Archive date of the dashboard.</td>
+</tr>
+<tr>
     <td><CopyableCode code="author_handle" /></td>
     <td><code>string</code></td>
     <td>Identifier of the dashboard author. (example: test@datadoghq.com)</td>
@@ -79,6 +84,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
     <td>Description of the dashboard.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="experience_type" /></td>
+    <td><code>string</code></td>
+    <td>The experience type of the dashboard. (default, product_analytics) (example: default)</td>
 </tr>
 <tr>
     <td><CopyableCode code="is_read_only" /></td>
@@ -339,10 +349,12 @@ Get a dashboard using the specified ID.
 SELECT
 id,
 author_name,
+archived_at,
 author_handle,
 created_at,
 default_timeframe,
 description,
+experience_type,
 is_read_only,
 layout_type,
 modified_at,
@@ -433,10 +445,12 @@ SELECT
 RETURNING
 id,
 author_name,
+archived_at,
 author_handle,
 created_at,
 default_timeframe,
 description,
+experience_type,
 is_read_only,
 layout_type,
 modified_at,
@@ -766,6 +780,11 @@ widgets
               max: "{{ max }}"
               min: "{{ min }}"
               scale: "{{ scale }}"
+            app_id: "{{ app_id }}"
+            inputs:
+              - name: "{{ name }}"
+                value: "{{ value }}"
+            template_id: "{{ template_id }}"
             event_size: "{{ event_size }}"
             query: "{{ query }}"
             tags_execution: "{{ tags_execution }}"
@@ -901,6 +920,11 @@ widgets
                     max: "{{ max }}"
                     min: "{{ min }}"
                     scale: "{{ scale }}"
+                  app_id: "{{ app_id }}"
+                  inputs:
+                    - name: "{{ name }}"
+                      value: "{{ value }}"
+                  template_id: "{{ template_id }}"
                   event_size: "{{ event_size }}"
                   query: "{{ query }}"
                   tags_execution: "{{ tags_execution }}"
@@ -940,6 +964,9 @@ widgets
                         show_legend: {{ show_legend }}
                         xaxis: "{{ xaxis }}"
                         yaxis: "{{ yaxis }}"
+                        app_id: "{{ app_id }}"
+                        inputs: "{{ inputs }}"
+                        template_id: "{{ template_id }}"
                         event_size: "{{ event_size }}"
                         query: "{{ query }}"
                         tags_execution: "{{ tags_execution }}"
@@ -953,6 +980,9 @@ widgets
                         layout_type: "{{ layout_type }}"
                         show_title: {{ show_title }}
                         widgets: "{{ widgets }}"
+                        label_column: "{{ label_column }}"
+                        legend: "{{ legend }}"
+                        sort: "{{ sort }}"
                         events: "{{ events }}"
                         no_group_hosts: {{ no_group_hosts }}
                         no_metric_hosts: {{ no_metric_hosts }}
@@ -973,7 +1003,6 @@ widgets
                         message_display: "{{ message_display }}"
                         show_date_column: {{ show_date_column }}
                         show_message_column: {{ show_message_column }}
-                        sort: "{{ sort }}"
                         color_preference: "{{ color_preference }}"
                         count: {{ count }}
                         display_format: "{{ display_format }}"
@@ -989,11 +1018,9 @@ widgets
                         tick_pos: "{{ tick_pos }}"
                         powerpack_id: "{{ powerpack_id }}"
                         template_variables: "{{ template_variables }}"
-                        legend: "{{ legend }}"
                         autoscale: {{ autoscale }}
                         custom_unit: "{{ custom_unit }}"
                         timeseries_background: "{{ timeseries_background }}"
-                        inputs: "{{ inputs }}"
                         workflow_id: "{{ workflow_id }}"
                         additional_query_filters: "{{ additional_query_filters }}"
                         global_time_target: "{{ global_time_target }}"
@@ -1003,6 +1030,7 @@ widgets
                         view_mode: "{{ view_mode }}"
                         view_type: "{{ view_type }}"
                         color_by_groups: "{{ color_by_groups }}"
+                        palette: "{{ palette }}"
                         show_other_links: {{ show_other_links }}
                         sort_nodes: {{ sort_nodes }}
                         filters: "{{ filters }}"
@@ -1025,6 +1053,8 @@ widgets
                         legend_columns: "{{ legend_columns }}"
                         legend_layout: "{{ legend_layout }}"
                         right_yaxis: "{{ right_yaxis }}"
+                        data: "{{ data }}"
+                        layout: "{{ layout }}"
                         color_by: "{{ color_by }}"
                         size_by: "{{ size_by }}"
                         specification: "{{ specification }}"
@@ -1035,6 +1065,14 @@ widgets
                         width: {{ width }}
                         x: {{ x }}
                         y: {{ y }}
+                  label_column:
+                    text_formats: "{{ text_formats }}"
+                    width: "{{ width }}"
+                  legend:
+                    show_caption: {{ show_caption }}
+                  sort:
+                    nesting_display: "{{ nesting_display }}"
+                    sort_by: "{{ sort_by }}"
                   events:
                     - q: "{{ q }}"
                       tags_execution: "{{ tags_execution }}"
@@ -1060,9 +1098,6 @@ widgets
                   message_display: "{{ message_display }}"
                   show_date_column: {{ show_date_column }}
                   show_message_column: {{ show_message_column }}
-                  sort:
-                    column: "{{ column }}"
-                    order: "{{ order }}"
                   color_preference: "{{ color_preference }}"
                   count: {{ count }}
                   display_format: "{{ display_format }}"
@@ -1080,16 +1115,11 @@ widgets
                   template_variables:
                     controlled_by_powerpack: "{{ controlled_by_powerpack }}"
                     controlled_externally: "{{ controlled_externally }}"
-                  legend:
-                    type: "{{ type }}"
                   autoscale: {{ autoscale }}
                   custom_unit: "{{ custom_unit }}"
                   timeseries_background:
                     type: "{{ type }}"
                     yaxis: "{{ yaxis }}"
-                  inputs:
-                    - name: "{{ name }}"
-                      value: "{{ value }}"
                   workflow_id: "{{ workflow_id }}"
                   additional_query_filters: "{{ additional_query_filters }}"
                   global_time_target: "{{ global_time_target }}"
@@ -1101,6 +1131,7 @@ widgets
                   view_type: "{{ view_type }}"
                   color_by_groups:
                     - "{{ color_by_groups }}"
+                  palette: "{{ palette }}"
                   show_other_links: {{ show_other_links }}
                   sort_nodes: {{ sort_nodes }}
                   filters:
@@ -1134,6 +1165,7 @@ widgets
                     text_align: "{{ text_align }}"
                     timeseries_background: "{{ timeseries_background }}"
                     color_by_groups: "{{ color_by_groups }}"
+                    palette: "{{ palette }}"
                     xaxis: "{{ xaxis }}"
                     yaxis: "{{ yaxis }}"
                     hide_total: {{ hide_total }}
@@ -1165,6 +1197,12 @@ widgets
                     max: "{{ max }}"
                     min: "{{ min }}"
                     scale: "{{ scale }}"
+                  data:
+                    edges: "{{ edges }}"
+                    nodes: "{{ nodes }}"
+                  layout:
+                    direction: "{{ direction }}"
+                    type: "{{ type }}"
                   color_by: "{{ color_by }}"
                   size_by: "{{ size_by }}"
                   specification:
@@ -1177,6 +1215,24 @@ widgets
                   width: {{ width }}
                   x: {{ x }}
                   y: {{ y }}
+            label_column:
+              text_formats:
+                - match:
+                    type: "{{ type }}"
+                    value: "{{ value }}"
+                  replace:
+                    type: "{{ type }}"
+                    with: "{{ with }}"
+                    substring: "{{ substring }}"
+              width: "{{ width }}"
+            legend:
+              show_caption: {{ show_caption }}
+            sort:
+              nesting_display: "{{ nesting_display }}"
+              sort_by:
+                aggregation: "{{ aggregation }}"
+                order: "{{ order }}"
+                property: "{{ property }}"
             events:
               - q: "{{ q }}"
                 tags_execution: "{{ tags_execution }}"
@@ -1202,9 +1258,6 @@ widgets
             message_display: "{{ message_display }}"
             show_date_column: {{ show_date_column }}
             show_message_column: {{ show_message_column }}
-            sort:
-              column: "{{ column }}"
-              order: "{{ order }}"
             color_preference: "{{ color_preference }}"
             count: {{ count }}
             display_format: "{{ display_format }}"
@@ -1228,8 +1281,6 @@ widgets
                 - name: "{{ name }}"
                   prefix: "{{ prefix }}"
                   values: "{{ values }}"
-            legend:
-              type: "{{ type }}"
             autoscale: {{ autoscale }}
             custom_unit: "{{ custom_unit }}"
             timeseries_background:
@@ -1240,9 +1291,6 @@ widgets
                 max: "{{ max }}"
                 min: "{{ min }}"
                 scale: "{{ scale }}"
-            inputs:
-              - name: "{{ name }}"
-                value: "{{ value }}"
             workflow_id: "{{ workflow_id }}"
             additional_query_filters: "{{ additional_query_filters }}"
             global_time_target: "{{ global_time_target }}"
@@ -1254,6 +1302,7 @@ widgets
             view_type: "{{ view_type }}"
             color_by_groups:
               - "{{ color_by_groups }}"
+            palette: "{{ palette }}"
             show_other_links: {{ show_other_links }}
             sort_nodes: {{ sort_nodes }}
             filters:
@@ -1378,6 +1427,7 @@ widgets
                   scale: "{{ scale }}"
               color_by_groups:
                 - "{{ color_by_groups }}"
+              palette: "{{ palette }}"
               xaxis:
                 include_zero: {{ include_zero }}
                 label: "{{ label }}"
@@ -1440,6 +1490,22 @@ widgets
               max: "{{ max }}"
               min: "{{ min }}"
               scale: "{{ scale }}"
+            data:
+              edges:
+                columns:
+                  - id: "{{ id }}"
+                    kind: "{{ kind }}"
+                    values: "{{ values }}"
+              nodes:
+                columns:
+                  - id: "{{ id }}"
+                    kind: "{{ kind }}"
+                    values: "{{ values }}"
+                    meta:
+                      unit: "{{ unit }}"
+            layout:
+              direction: "{{ direction }}"
+              type: "{{ type }}"
             color_by: "{{ color_by }}"
             size_by: "{{ size_by }}"
             specification:
@@ -1517,10 +1583,12 @@ AND widgets = '{{ widgets }}' --required
 RETURNING
 id,
 author_name,
+archived_at,
 author_handle,
 created_at,
 default_timeframe,
 description,
+experience_type,
 is_read_only,
 layout_type,
 modified_at,

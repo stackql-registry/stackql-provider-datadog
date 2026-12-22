@@ -136,7 +136,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-text"><code>text</code></a>, <a href="#parameter-include_full_config"><code>include_full_config</code></a>, <a href="#parameter-facets_only"><code>facets_only</code></a>, <a href="#parameter-start"><code>start</code></a>, <a href="#parameter-count"><code>count</code></a>, <a href="#parameter-sort"><code>sort</code></a></td>
-    <td>Search for Synthetic tests.</td>
+    <td>Search for Synthetic tests that match the `text` query. The response includes monitor health, facet counts,&lt;br /&gt;and pagination metadata. `total` can report 10,000 even when more tests match.&lt;br /&gt;Do not treat that value as an exact total. Access restrictions can return fewer tests than `count`, or none.&lt;br /&gt;Increase `start` by `count` for each page.&lt;br /&gt;In TypeScript, response-level `total` and `facets`, and test-level `monitor_status`&lt;br /&gt;(known values: `OK`, `Alert`, `No Data`), are available through `additionalProperties`.</td>
 </tr>
 </tbody>
 </table>
@@ -162,32 +162,32 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-count">
     <td><CopyableCode code="count" /></td>
     <td><code>integer (int64)</code></td>
-    <td>The maximum number of results to return.</td>
+    <td>Maximum number of tests per page. Access restrictions can return fewer tests or none, even when more tests match.</td>
 </tr>
 <tr id="parameter-facets_only">
     <td><CopyableCode code="facets_only" /></td>
     <td><code>boolean</code></td>
-    <td>If true, return only facets instead of full test details.</td>
+    <td>If true, return facet counts with an empty `tests` array and `total` set to 0.</td>
 </tr>
 <tr id="parameter-include_full_config">
     <td><CopyableCode code="include_full_config" /></td>
     <td><code>boolean</code></td>
-    <td>If true, include the full configuration for each test in the response.</td>
+    <td>If true, include the full configuration, including assertions and multistep API steps. If false or omitted, `config` contains only a reduced request summary. In TypeScript, multistep steps are in `test.config?.additionalProperties?.steps`.</td>
 </tr>
 <tr id="parameter-sort">
     <td><CopyableCode code="sort" /></td>
     <td><code>string</code></td>
-    <td>The sort order for the results (e.g., `name,asc` or `name,desc`).</td>
+    <td>Sort by `&lt;field&gt;,&lt;direction&gt;`, where direction is `asc` or `desc` (for example, `name,asc`). Supported fields include `name`, `status`, `tags`, `triggered`, `created`, `modified`, `priority`, `muted_elapsed`, `muted_left`, `creator`, `type`, `domain`, and `triage_score`. `test_criticality` is an alias for `triage_score`. `triggered,desc` sorts by the most recent monitor trigger time (`last_triggered_ts`).</td>
 </tr>
 <tr id="parameter-start">
     <td><CopyableCode code="start" /></td>
     <td><code>integer (int64)</code></td>
-    <td>The offset from which to start returning results.</td>
+    <td>Zero-based result offset. Increase by `count` for each page, even if fewer tests are returned.</td>
 </tr>
 <tr id="parameter-text">
     <td><CopyableCode code="text" /></td>
     <td><code>string</code></td>
-    <td>The search query.</td>
+    <td>Search query. Space-separated terms are combined with AND. - `status:Alert` or `status:OK`: monitor health. - `state:live` or `state:paused`: whether a test runs. - `type:api`, `type:browser`, or `type:mobile`: test type. - `team:&lt;name&gt;`, `&lt;key&gt;:&lt;value&gt;`, or `tag:&lt;key&gt;:&lt;value&gt;`: tags, for example `team:dashboards env:prod`. - `test_criticality:(high OR very_high)`: tests with high or very high criticality. - Free text, for example `checkout`: test names.  `status:Alert state:live` matches running tests with alerting monitors. Paused tests can remain alerting. (example: status:Alert state:live)</td>
 </tr>
 </tbody>
 </table>
@@ -202,7 +202,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="search_tests">
 
-Search for Synthetic tests.
+Search for Synthetic tests that match the `text` query. The response includes monitor health, facet counts,&lt;br /&gt;and pagination metadata. `total` can report 10,000 even when more tests match.&lt;br /&gt;Do not treat that value as an exact total. Access restrictions can return fewer tests than `count`, or none.&lt;br /&gt;Increase `start` by `count` for each page.&lt;br /&gt;In TypeScript, response-level `total` and `facets`, and test-level `monitor_status`&lt;br /&gt;(known values: `OK`, `Alert`, `No Data`), are available through `additionalProperties`.
 
 ```sql
 SELECT

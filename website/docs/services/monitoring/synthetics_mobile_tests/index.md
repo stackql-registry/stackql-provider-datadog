@@ -295,6 +295,7 @@ type
         bindings:
           - principals: "{{ principals }}"
             relation: "{{ relation }}"
+        bits_ai_auto_investigate: {{ bits_ai_auto_investigate }}
         ci:
           executionRule: "{{ executionRule }}"
         defaultStepTimeout: {{ defaultStepTimeout }}

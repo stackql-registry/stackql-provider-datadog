@@ -62,7 +62,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>Rum replay session resource type. (rum_replay_session) (default: rum_replay_session, example: rum_replay_session)</td>
+    <td>RUM replay session resource type. (rum_replay_session) (default: rum_replay_session, example: rum_replay_session)</td>
 </tr>
 </tbody>
 </table>
@@ -114,7 +114,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 </tr>
 <tr id="parameter-filter[application_id]">
     <td><CopyableCode code="filter[application_id]" /></td>
-    <td><code>string</code></td>
+    <td><code>string (uuid)</code></td>
     <td>Filter by application ID.</td>
 </tr>
 <tr id="parameter-filter[created_by]">

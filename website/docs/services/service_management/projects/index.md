@@ -256,6 +256,7 @@ data
         Project create.
       value:
         attributes:
+          default_work_type_id: "{{ default_work_type_id }}"
           enabled_custom_case_types:
             - "{{ enabled_custom_case_types }}"
           key: "{{ key }}"

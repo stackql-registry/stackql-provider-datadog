@@ -172,7 +172,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-sort">
     <td><CopyableCode code="sort" /></td>
     <td><code>string</code></td>
-    <td>The field to sort the devices by. Defaults to `name`. (example: status)</td>
+    <td>The field to sort devices by. Defaults to `name`. Prefix the field with `-` to sort in descending order, for example, `-name`. (example: status)</td>
 </tr>
 </tbody>
 </table>

@@ -136,14 +136,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-config"><code>config</code></a>, <a href="#parameter-locations"><code>locations</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-options"><code>options</code></a>, <a href="#parameter-type"><code>type</code></a>, <a href="#parameter-message"><code>message</code></a></td>
     <td></td>
-    <td>Create a Synthetic browser test.</td>
+    <td>Create a Synthetic browser test and return its configuration. Each step's&lt;br /&gt;`type` determines which fields it accepts in `params`.&lt;br /&gt;&lt;br /&gt;Set `status` to `paused` to create the test without enabling scheduled&lt;br /&gt;runs. If you omit `status`, it defaults to `live`. To verify a paused&lt;br /&gt;test, pass the returned `public_id` to the Trigger Synthetic tests&lt;br /&gt;endpoint before enabling scheduled runs.</td>
 </tr>
 <tr>
     <td><a href="#update_browser_test"><CopyableCode code="update_browser_test" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a>, <a href="#parameter-config"><code>config</code></a>, <a href="#parameter-locations"><code>locations</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-options"><code>options</code></a>, <a href="#parameter-type"><code>type</code></a>, <a href="#parameter-message"><code>message</code></a></td>
     <td></td>
-    <td>Edit the configuration of a Synthetic browser test.</td>
+    <td>Save and return the updated configuration of a Synthetic browser test.&lt;br /&gt;Include all required configuration fields, even if they are unchanged.&lt;br /&gt;To change specific fields, use the Patch a Synthetic test endpoint.&lt;br /&gt;&lt;br /&gt;Omit `steps` to keep the current steps. If you include `steps`, send&lt;br /&gt;the full list of steps you want to save. Send `steps: &#91;&#93;` to clear all&lt;br /&gt;steps.</td>
 </tr>
 </tbody>
 </table>
@@ -218,7 +218,7 @@ WHERE public_id = '{{ public_id }}' -- required
 >
 <TabItem value="create_synthetics_browser_test">
 
-Create a Synthetic browser test.
+Create a Synthetic browser test and return its configuration. Each step's&lt;br /&gt;`type` determines which fields it accepts in `params`.&lt;br /&gt;&lt;br /&gt;Set `status` to `paused` to create the test without enabling scheduled&lt;br /&gt;runs. If you omit `status`, it defaults to `live`. To verify a paused&lt;br /&gt;test, pass the returned `public_id` to the Trigger Synthetic tests&lt;br /&gt;endpoint before enabling scheduled runs.
 
 ```sql
 INSERT INTO datadog.monitoring.synthetics_browser_tests (
@@ -390,6 +390,7 @@ type
       value:
         accept_self_signed: {{ accept_self_signed }}
         allow_insecure: {{ allow_insecure }}
+        bits_ai_auto_investigate: {{ bits_ai_auto_investigate }}
         blockedRequestPatterns:
           - "{{ blockedRequestPatterns }}"
         captureNetworkPayloads: {{ captureNetworkPayloads }}
@@ -481,7 +482,7 @@ type
 >
 <TabItem value="update_browser_test">
 
-Edit the configuration of a Synthetic browser test.
+Save and return the updated configuration of a Synthetic browser test.&lt;br /&gt;Include all required configuration fields, even if they are unchanged.&lt;br /&gt;To change specific fields, use the Patch a Synthetic test endpoint.&lt;br /&gt;&lt;br /&gt;Omit `steps` to keep the current steps. If you include `steps`, send&lt;br /&gt;the full list of steps you want to save. Send `steps: &#91;&#93;` to clear all&lt;br /&gt;steps.
 
 ```sql
 REPLACE datadog.monitoring.synthetics_browser_tests

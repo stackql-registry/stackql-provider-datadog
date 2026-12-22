@@ -49,26 +49,6 @@ The following fields are returned by `SELECT` queries:
     </tr>
 </thead>
 <tbody>
-<tr>
-    <td><CopyableCode code="name" /></td>
-    <td><code>string</code></td>
-    <td>The column name. (example: utilization)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="meta" /></td>
-    <td><code>object</code></td>
-    <td>Metadata for a scalar column, including unit information.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="type" /></td>
-    <td><code>string</code></td>
-    <td>The column type. "group" for dimension columns, "number" for metric columns. (group, number) (example: group)</td>
-</tr>
-<tr>
-    <td><CopyableCode code="values" /></td>
-    <td><code>array</code></td>
-    <td>Values for a scalar column. Arrays of strings for group columns, numbers for value columns.</td>
-</tr>
 </tbody>
 </table>
 </TabItem>
@@ -125,7 +105,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-provider">
     <td><CopyableCode code="provider" /></td>
     <td><code>string</code></td>
-    <td>Cloud provider for commitment programs (aws or azure).</td>
+    <td>Cloud provider for commitment programs (aws, azure, or gcp).</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -159,10 +139,7 @@ Get scalar savings metrics for cloud commitment programs, including realized sav
 
 ```sql
 SELECT
-name,
-meta,
-type,
-values
+*
 FROM datadog.cloud_costs.commitment_saving_scalar
 WHERE provider = '{{ provider }}' -- required
 AND product = '{{ product }}' -- required

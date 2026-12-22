@@ -57,7 +57,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>A custom static analysis rule within a ruleset.</td>
+    <td>Attributes of a custom static analysis rule, including its most recent revision and revision history.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -180,6 +180,7 @@ Create a new custom rule within a ruleset
 ```sql
 REPLACE datadog.security.static_analysis_custom_ruleset_rules
 SET 
+_authentication_token = '{{ _authentication_token }}',
 data = '{{ data }}'
 WHERE 
 ruleset_name = '{{ ruleset_name }}' --required

@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a></td>
     <td><a href="#parameter-window[seconds]"><code>window[seconds]</code></a></td>
-    <td>List tags and aggregations that are actively queried on dashboards, notebooks, monitors, the Metrics Explorer, and using the API for a given metric name.</td>
+    <td>List tags and aggregations that are actively queried on dashboards, notebooks, monitors, the Metrics Explorer, and using the API for a given metric name.&lt;br /&gt;&lt;br /&gt;To find which of many metrics are queried or not queried, use `GET /api/v2/metrics` with `filter&#91;queried&#93;`&lt;br /&gt;instead of calling this endpoint for each metric.</td>
 </tr>
 </tbody>
 </table>
@@ -120,7 +120,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-window[seconds]">
     <td><CopyableCode code="window[seconds]" /></td>
     <td><code>integer (int64)</code></td>
-    <td>The number of seconds of look back (from now). Default value is 604,800 (1 week), minimum value is 7200 (2 hours), maximum value is 2,630,000 (1 month). (example: 7200)</td>
+    <td>The number of seconds of look back (from now). Default value is 604,800 (1 week), and the minimum value is 14,400 (4 hours). Values below the minimum return `400 Bad Request`. (example: 14400)</td>
 </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_active_metric_configurations">
 
-List tags and aggregations that are actively queried on dashboards, notebooks, monitors, the Metrics Explorer, and using the API for a given metric name.
+List tags and aggregations that are actively queried on dashboards, notebooks, monitors, the Metrics Explorer, and using the API for a given metric name.&lt;br /&gt;&lt;br /&gt;To find which of many metrics are queried or not queried, use `GET /api/v2/metrics` with `filter&#91;queried&#93;`&lt;br /&gt;instead of calling this endpoint for each metric.
 
 ```sql
 SELECT

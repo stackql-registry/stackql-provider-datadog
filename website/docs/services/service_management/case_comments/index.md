@@ -55,21 +55,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Comment case</td>
+    <td>Add a comment to a work item. To reply to a thread, set `parent_cell_id`. You can also mention users with `mentioned_users_uuids`, link attachments already uploaded to the work item with `attachment_ids`, and store client metadata with `action_metadata`.</td>
 </tr>
 <tr>
     <td><a href="#update_case_comment"><CopyableCode code="update_case_comment" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-cell_id"><code>cell_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Updates the text content of an existing comment on a case timeline. The comment is identified by its cell ID.</td>
+    <td>Updates the text content of an existing comment on a work item timeline. To link attachments already uploaded to the work item, set `attachment_ids`. The comment is identified by its cell ID.</td>
 </tr>
 <tr>
     <td><a href="#delete_case_comment"><CopyableCode code="delete_case_comment" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a>, <a href="#parameter-cell_id"><code>cell_id</code></a></td>
     <td></td>
-    <td>Delete case comment</td>
+    <td>Delete work item comment</td>
 </tr>
 </tbody>
 </table>
@@ -90,12 +90,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-case_id">
     <td><CopyableCode code="case_id" /></td>
     <td><code>string</code></td>
-    <td>Case's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
+    <td>Work item's UUID or key (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
 </tr>
 <tr id="parameter-cell_id">
     <td><CopyableCode code="cell_id" /></td>
     <td><code>string</code></td>
-    <td>The UUID of the timeline cell (comment) to update. (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
+    <td>The UUID of the timeline cell (comment). (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de504)</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -116,7 +116,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="comment_case">
 
-Comment case
+Add a comment to a work item. To reply to a thread, set `parent_cell_id`. You can also mention users with `mentioned_users_uuids`, link attachments already uploaded to the work item with `attachment_ids`, and store client metadata with `action_metadata`.
 
 ```sql
 INSERT INTO datadog.service_management.case_comments (
@@ -141,10 +141,16 @@ data
       description: Required parameter for the case_comments resource.
     - name: data
       description: |
-        Case comment
+        Work item comment
       value:
         attributes:
+          action_metadata: "{{ action_metadata }}"
+          attachment_ids:
+            - "{{ attachment_ids }}"
           comment: "{{ comment }}"
+          mentioned_users_uuids:
+            - "{{ mentioned_users_uuids }}"
+          parent_cell_id: "{{ parent_cell_id }}"
         type: "{{ type }}"
 `}</CodeBlock>
 
@@ -162,7 +168,7 @@ data
 >
 <TabItem value="update_case_comment">
 
-Updates the text content of an existing comment on a case timeline. The comment is identified by its cell ID.
+Updates the text content of an existing comment on a work item timeline. To link attachments already uploaded to the work item, set `attachment_ids`. The comment is identified by its cell ID.
 
 ```sql
 REPLACE datadog.service_management.case_comments
@@ -187,7 +193,7 @@ AND data = '{{ data }}' --required;
 >
 <TabItem value="delete_case_comment">
 
-Delete case comment
+Delete work item comment
 
 ```sql
 DELETE FROM datadog.service_management.case_comments

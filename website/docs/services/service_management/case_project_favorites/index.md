@@ -84,21 +84,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Returns the list of case projects that the current authenticated user has marked as favorites.</td>
+    <td>Returns the list of Work Management projects that the current authenticated user has marked as favorites.</td>
 </tr>
 <tr>
     <td><a href="#favorite_case_project"><CopyableCode code="favorite_case_project" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Marks a case project as a favorite for the current authenticated user.</td>
+    <td>Marks a Work Management project as a favorite for the current authenticated user.</td>
 </tr>
 <tr>
     <td><a href="#unfavorite_case_project"><CopyableCode code="unfavorite_case_project" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-project_id"><code>project_id</code></a></td>
     <td></td>
-    <td>Removes a case project from the current user's favorites list.</td>
+    <td>Removes a Work Management project from the current user's favorites list.</td>
 </tr>
 </tbody>
 </table>
@@ -139,7 +139,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_user_case_project_favorites">
 
-Returns the list of case projects that the current authenticated user has marked as favorites.
+Returns the list of Work Management projects that the current authenticated user has marked as favorites.
 
 ```sql
 SELECT
@@ -163,7 +163,7 @@ FROM datadog.service_management.case_project_favorites
 >
 <TabItem value="favorite_case_project">
 
-Marks a case project as a favorite for the current authenticated user.
+Marks a Work Management project as a favorite for the current authenticated user.
 
 ```sql
 INSERT INTO datadog.service_management.case_project_favorites (
@@ -198,7 +198,7 @@ SELECT
 >
 <TabItem value="unfavorite_case_project">
 
-Removes a case project from the current user's favorites list.
+Removes a Work Management project from the current user's favorites list.
 
 ```sql
 DELETE FROM datadog.service_management.case_project_favorites

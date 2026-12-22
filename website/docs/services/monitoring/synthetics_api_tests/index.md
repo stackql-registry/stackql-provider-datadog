@@ -129,21 +129,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a></td>
     <td></td>
-    <td>Get the detailed configuration associated with&lt;br /&gt;a Synthetic API test.</td>
+    <td>Get the detailed configuration of one Synthetic API test.&lt;br /&gt;For bulk configuration reads, prefer paginated `SearchTests` requests with `include_full_config=true`.</td>
 </tr>
 <tr>
     <td><a href="#create_synthetics_apitest"><CopyableCode code="create_synthetics_apitest" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-config"><code>config</code></a>, <a href="#parameter-locations"><code>locations</code></a>, <a href="#parameter-options"><code>options</code></a>, <a href="#parameter-type"><code>type</code></a>, <a href="#parameter-message"><code>message</code></a></td>
     <td></td>
-    <td>Create a Synthetic API test.</td>
+    <td>Create a Synthetic API test. Set `status` to `paused` to create the test&lt;br /&gt;without enabling scheduled runs. If you omit `status`, it defaults to&lt;br /&gt;`live`. To verify a paused test, use the Trigger Synthetic tests endpoint&lt;br /&gt;before enabling scheduled runs.</td>
 </tr>
 <tr>
     <td><a href="#update_apitest"><CopyableCode code="update_apitest" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-config"><code>config</code></a>, <a href="#parameter-locations"><code>locations</code></a>, <a href="#parameter-options"><code>options</code></a>, <a href="#parameter-type"><code>type</code></a>, <a href="#parameter-message"><code>message</code></a></td>
     <td></td>
-    <td>Edit the configuration of a Synthetic API test.</td>
+    <td>Save and return the updated configuration of a Synthetic API test.&lt;br /&gt;Include all required configuration fields, even if they are unchanged.&lt;br /&gt;To change specific fields, use the Patch a Synthetic test endpoint.&lt;br /&gt;&lt;br /&gt;To accept several HTTP status codes, use a `statusCode` assertion with&lt;br /&gt;`matches` and a string pattern.</td>
 </tr>
 </tbody>
 </table>
@@ -184,7 +184,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_apitest">
 
-Get the detailed configuration associated with&lt;br /&gt;a Synthetic API test.
+Get the detailed configuration of one Synthetic API test.&lt;br /&gt;For bulk configuration reads, prefer paginated `SearchTests` requests with `include_full_config=true`.
 
 ```sql
 SELECT
@@ -218,7 +218,7 @@ WHERE public_id = '{{ public_id }}' -- required
 >
 <TabItem value="create_synthetics_apitest">
 
-Create a Synthetic API test.
+Create a Synthetic API test. Set `status` to `paused` to create the test&lt;br /&gt;without enabling scheduled runs. If you omit `status`, it defaults to&lt;br /&gt;`live`. To verify a paused test, use the Trigger Synthetic tests endpoint&lt;br /&gt;before enabling scheduled runs.
 
 ```sql
 INSERT INTO datadog.monitoring.synthetics_api_tests (
@@ -482,6 +482,7 @@ type
       value:
         accept_self_signed: {{ accept_self_signed }}
         allow_insecure: {{ allow_insecure }}
+        bits_ai_auto_investigate: {{ bits_ai_auto_investigate }}
         blockedRequestPatterns:
           - "{{ blockedRequestPatterns }}"
         captureNetworkPayloads: {{ captureNetworkPayloads }}
@@ -565,7 +566,7 @@ type
 >
 <TabItem value="update_apitest">
 
-Edit the configuration of a Synthetic API test.
+Save and return the updated configuration of a Synthetic API test.&lt;br /&gt;Include all required configuration fields, even if they are unchanged.&lt;br /&gt;To change specific fields, use the Patch a Synthetic test endpoint.&lt;br /&gt;&lt;br /&gt;To accept several HTTP status codes, use a `statusCode` assertion with&lt;br /&gt;`matches` and a string pattern.
 
 ```sql
 REPLACE datadog.monitoring.synthetics_api_tests

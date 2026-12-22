@@ -164,7 +164,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>This endpoint configures synchronization between your existing Datadog teams and GitHub teams by matching their names.&lt;br /&gt;It evaluates all current Datadog teams and compares them against teams in the GitHub organization&lt;br /&gt;connected to your Datadog account, based on Datadog Team handle and GitHub Team slug&lt;br /&gt;(lowercased and kebab-cased).&lt;br /&gt;&lt;br /&gt;This operation is read-only on the GitHub side, no teams will be modified or created.&lt;br /&gt;&lt;br /&gt;Optionally, provide `selection_state` to limit synchronization&lt;br /&gt;to specific teams or organizations and their subtrees, instead&lt;br /&gt;of syncing all teams.&lt;br /&gt;&lt;br /&gt;&#91;A GitHub organization must be connected to your Datadog account&#93;(https:​//docs.datadoghq.com/integrations/github/),&lt;br /&gt;and the GitHub App integrated with Datadog must have the `Members Read` permission. Matching is performed by comparing the Datadog team handle to the GitHub team slug&lt;br /&gt;using a normalized exact match; case is ignored and spaces are removed. No modifications are made&lt;br /&gt;to teams in GitHub. This only creates new teams in Datadog when type is set to `provision`.</td>
+    <td>This endpoint configures synchronization between your existing Datadog teams and teams from&lt;br /&gt;GitHub or ServiceNow by matching team names.&lt;br /&gt;It evaluates all current Datadog teams and compares them against teams in the external source&lt;br /&gt;connected to your Datadog account.&lt;br /&gt;&lt;br /&gt;This operation is read-only on the external source side, no teams will be modified or created there.&lt;br /&gt;This only creates new teams in Datadog when type is set to `provision`.&lt;br /&gt;&lt;br /&gt;Optionally, provide `selection_state` to limit synchronization&lt;br /&gt;to specific teams or organizations and their subtrees, instead&lt;br /&gt;of syncing all teams.&lt;br /&gt;&lt;br /&gt;**GitHub**: &#91;A GitHub organization must be connected to your Datadog account&#93;(https:​//docs.datadoghq.com/integrations/github/),&lt;br /&gt;and the GitHub App integrated with Datadog must have the `Members Read` permission. Matching is performed by comparing the Datadog team handle to the GitHub team slug&lt;br /&gt;(lowercased and kebab-cased) using a normalized exact match; case is ignored and spaces are removed.&lt;br /&gt;&lt;br /&gt;**ServiceNow**: &#91;The ServiceNow integration must be configured for your Datadog account&#93;(https:​//docs.datadoghq.com/integrations/servicenow/).&lt;br /&gt;Active assignment groups from every configured ServiceNow instance are synchronized, and the ServiceNow&lt;br /&gt;group hierarchy is preserved. When `sync_membership` is enabled, group members are matched to Datadog&lt;br /&gt;users by email address.</td>
 </tr>
 </tbody>
 </table>
@@ -298,7 +298,8 @@ data
 SELECT 
 '{{ data }}' /* required */
 RETURNING
-data
+data,
+included
 ;
 ```
 </TabItem>
@@ -353,7 +354,8 @@ WHERE
 team_id = '{{ team_id }}' --required
 AND data = '{{ data }}' --required
 RETURNING
-data;
+data,
+included;
 ```
 </TabItem>
 </Tabs>
@@ -392,7 +394,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="sync_teams">
 
-This endpoint configures synchronization between your existing Datadog teams and GitHub teams by matching their names.&lt;br /&gt;It evaluates all current Datadog teams and compares them against teams in the GitHub organization&lt;br /&gt;connected to your Datadog account, based on Datadog Team handle and GitHub Team slug&lt;br /&gt;(lowercased and kebab-cased).&lt;br /&gt;&lt;br /&gt;This operation is read-only on the GitHub side, no teams will be modified or created.&lt;br /&gt;&lt;br /&gt;Optionally, provide `selection_state` to limit synchronization&lt;br /&gt;to specific teams or organizations and their subtrees, instead&lt;br /&gt;of syncing all teams.&lt;br /&gt;&lt;br /&gt;&#91;A GitHub organization must be connected to your Datadog account&#93;(https:​//docs.datadoghq.com/integrations/github/),&lt;br /&gt;and the GitHub App integrated with Datadog must have the `Members Read` permission. Matching is performed by comparing the Datadog team handle to the GitHub team slug&lt;br /&gt;using a normalized exact match; case is ignored and spaces are removed. No modifications are made&lt;br /&gt;to teams in GitHub. This only creates new teams in Datadog when type is set to `provision`.
+This endpoint configures synchronization between your existing Datadog teams and teams from&lt;br /&gt;GitHub or ServiceNow by matching team names.&lt;br /&gt;It evaluates all current Datadog teams and compares them against teams in the external source&lt;br /&gt;connected to your Datadog account.&lt;br /&gt;&lt;br /&gt;This operation is read-only on the external source side, no teams will be modified or created there.&lt;br /&gt;This only creates new teams in Datadog when type is set to `provision`.&lt;br /&gt;&lt;br /&gt;Optionally, provide `selection_state` to limit synchronization&lt;br /&gt;to specific teams or organizations and their subtrees, instead&lt;br /&gt;of syncing all teams.&lt;br /&gt;&lt;br /&gt;**GitHub**: &#91;A GitHub organization must be connected to your Datadog account&#93;(https:​//docs.datadoghq.com/integrations/github/),&lt;br /&gt;and the GitHub App integrated with Datadog must have the `Members Read` permission. Matching is performed by comparing the Datadog team handle to the GitHub team slug&lt;br /&gt;(lowercased and kebab-cased) using a normalized exact match; case is ignored and spaces are removed.&lt;br /&gt;&lt;br /&gt;**ServiceNow**: &#91;The ServiceNow integration must be configured for your Datadog account&#93;(https:​//docs.datadoghq.com/integrations/servicenow/).&lt;br /&gt;Active assignment groups from every configured ServiceNow instance are synchronized, and the ServiceNow&lt;br /&gt;group hierarchy is preserved. When `sync_membership` is enabled, group members are matched to Datadog&lt;br /&gt;users by email address.
 
 ```sql
 EXEC datadog.organization.teams.sync_teams 

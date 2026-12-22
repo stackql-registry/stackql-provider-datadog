@@ -120,6 +120,7 @@ Run static analysis rules against a source code file and return violations found
 EXEC datadog.security.static_analysis_server.create_static_analysis_server_analysis 
 @@json=
 '{
+"_authentication_token": "{{ _authentication_token }}", 
 "data": "{{ data }}"
 }'
 ;
@@ -133,6 +134,7 @@ Parse source code into an abstract syntax tree (AST) for the specified language.
 EXEC datadog.security.static_analysis_server.create_static_analysis_ast 
 @@json=
 '{
+"_authentication_token": "{{ _authentication_token }}", 
 "data": "{{ data }}"
 }'
 ;

@@ -1,19 +1,19 @@
 {
   "source": "https://raw.githubusercontent.com/DataDog/datadog-api-client-typescript/master/.generator/schemas",
-  "fetched": "2026-08-26",
+  "fetched": "2026-12-22",
   "specs": {
     "v1": {
       "file": "v1-openapi.yaml",
-      "sha256": "e8e3972a2d77b1395e28f7044e830f526258a4bc5e07d9401c2c07b2bcccabb4",
-      "paths": 150,
-      "operations": 235,
+      "sha256": "56b794a399aafa9f09721c0abed59834539ec04295714dce6c4c51aa55ab2c48",
+      "paths": 119,
+      "operations": 204,
       "openapi": "3.0.0"
     },
     "v2": {
       "file": "v2-openapi.yaml",
-      "sha256": "b99670a872842592344c659e05decbd12ef550af24d5910a41d253fc2cfc09e0",
-      "paths": 976,
-      "operations": 1544,
+      "sha256": "202a0364f548335b176ca123b2bb81fb9449f16faf791c6b0aff1a4787a62550",
+      "paths": 1266,
+      "operations": 2029,
       "openapi": "3.0.0"
     }
   }

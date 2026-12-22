@@ -271,7 +271,13 @@ data
             duration: {{ duration }}
             excluded_resources:
               - "{{ excluded_resources }}"
+            fail_on_no_data: {{ fail_on_no_data }}
+            fail_on_no_groups_found: {{ fail_on_no_groups_found }}
             query: "{{ query }}"
+            warmup: {{ warmup }}
+            monitor_ids:
+              - groups: "{{ groups }}"
+                id: "{{ id }}"
           type: "{{ type }}"
         type: "{{ type }}"
 `}</CodeBlock>

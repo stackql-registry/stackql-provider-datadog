@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-query_filter"><code>query_filter</code></a>, <a href="#parameter-group_bys"><code>group_bys</code></a>, <a href="#parameter-limit"><code>limit</code></a></td>
-    <td>Returns case counts, optionally grouped by one or more fields (for example, status, priority). Supports a query filter to narrow the scope.</td>
+    <td>Returns work item counts, optionally grouped by one or more fields (for example, status, priority). Supports a query filter to narrow the scope.</td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-query_filter">
     <td><CopyableCode code="query_filter" /></td>
     <td><code>string</code></td>
-    <td>Filter query for cases.</td>
+    <td>Filter query for work items.</td>
 </tr>
 </tbody>
 </table>
@@ -140,7 +140,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="count_cases">
 
-Returns case counts, optionally grouped by one or more fields (for example, status, priority). Supports a query filter to narrow the scope.
+Returns work item counts, optionally grouped by one or more fields (for example, status, priority). Supports a query filter to narrow the scope.
 
 ```sql
 SELECT

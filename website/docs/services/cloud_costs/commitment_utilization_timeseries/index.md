@@ -50,19 +50,9 @@ The following fields are returned by `SELECT` queries:
 </thead>
 <tbody>
 <tr>
-    <td><CopyableCode code="series" /></td>
+    <td><CopyableCode code="data" /></td>
     <td><code>object</code></td>
-    <td>Timeseries data as a map of series names to their corresponding value arrays.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="times" /></td>
-    <td><code>array</code></td>
-    <td>Unix timestamps in seconds for the timeseries data points.</td>
-</tr>
-<tr>
-    <td><CopyableCode code="unit" /></td>
-    <td><code>object</code></td>
-    <td>Unit metadata for a numeric metric.</td>
+    <td>The timeseries utilization resource.</td>
 </tr>
 </tbody>
 </table>
@@ -120,7 +110,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-provider">
     <td><CopyableCode code="provider" /></td>
     <td><code>string</code></td>
-    <td>Cloud provider for commitment programs (aws or azure).</td>
+    <td>Cloud provider for commitment programs (aws, azure, or gcp).</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -159,9 +149,7 @@ Get timeseries utilization metrics for cloud commitment programs, including used
 
 ```sql
 SELECT
-series,
-times,
-unit
+data
 FROM datadog.cloud_costs.commitment_utilization_timeseries
 WHERE provider = '{{ provider }}' -- required
 AND product = '{{ product }}' -- required

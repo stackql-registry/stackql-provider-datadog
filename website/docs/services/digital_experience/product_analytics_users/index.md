@@ -51,6 +51,13 @@ The following methods are available for this resource:
 </thead>
 <tbody>
 <tr>
+    <td><a href="#delete_user_profile"><CopyableCode code="delete_user_profile" /></a></td>
+    <td><CopyableCode code="delete" /></td>
+    <td><a href="#parameter-user_id"><code>user_id</code></a></td>
+    <td></td>
+    <td>Delete a Product Analytics user profile.&lt;br /&gt;Deletion is asynchronous: Datadog accepts the request and removes the profile shortly after, usually within a&lt;br /&gt;few minutes.&lt;br /&gt;This only deletes the user profile. To delete the RUM events of the user, use the RUM data deletion API.</td>
+</tr>
+<tr>
     <td><a href="#get_user_facet_info"><CopyableCode code="get_user_facet_info" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td></td>
@@ -85,8 +92,34 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The Datadog site (region) for your organization, for example datadoghq.com, us3.datadoghq.com, us5.datadoghq.com, ap1.datadoghq.com, ap2.datadoghq.com, datadoghq.eu, ddog-gov.com. Resolved from the DD_SITE environment variable when set. Optional: defaults to datadoghq.com, or the value of the DD_SITE environment variable when set; a WHERE value overrides both.</td>
 </tr>
+<tr id="parameter-user_id">
+    <td><CopyableCode code="user_id" /></td>
+    <td><code>string</code></td>
+    <td>The ID of the user to delete, as sent in the `usr.id` attribute.</td>
+</tr>
 </tbody>
 </table>
+
+## `DELETE` examples
+
+<Tabs
+    defaultValue="delete_user_profile"
+    values={[
+        { label: 'delete_user_profile', value: 'delete_user_profile' }
+    ]}
+>
+<TabItem value="delete_user_profile">
+
+Delete a Product Analytics user profile.&lt;br /&gt;Deletion is asynchronous: Datadog accepts the request and removes the profile shortly after, usually within a&lt;br /&gt;few minutes.&lt;br /&gt;This only deletes the user profile. To delete the RUM events of the user, use the RUM data deletion API.
+
+```sql
+DELETE FROM datadog.digital_experience.product_analytics_users
+WHERE user_id = '{{ user_id }}' --required
+;
+```
+</TabItem>
+</Tabs>
+
 
 ## Lifecycle Methods
 

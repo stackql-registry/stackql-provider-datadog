@@ -18,7 +18,7 @@ logs service documentation.
 
 :::info[Service Summary]
 
-total resources: __14__  
+total resources: __15__  
 
 :::
 
@@ -27,6 +27,7 @@ total resources: __14__
 <div class="providerDocColumn">
 <a href="/services/logs/archive_order/">archive_order</a><br />
 <a href="/services/logs/archive_read_roles/">archive_read_roles</a><br />
+<a href="/services/logs/archive_searches/">archive_searches</a><br />
 <a href="/services/logs/archives/">archives</a><br />
 <a href="/services/logs/custom_destinations/">custom_destinations</a><br />
 <a href="/services/logs/index_order/">index_order</a><br />

@@ -58,7 +58,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Attributes of a flattened prompt version returned for SDK consumption. Exactly one of `template` and `chat_template` is returned.</td>
+    <td>Attributes of a flattened prompt version returned for SDK consumption. Exactly one of `template` and `chat_template` is returned. Empty `config` is omitted when configuration authoring is disabled for the organization. Non-empty saved configuration is always returned.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -87,7 +87,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Attributes of an Agent Observability prompt registry entry.</td>
+    <td>Attributes of an Agent Observability prompt registry entry. Prompt list and metadata-update responses omit complete template and configuration data.</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
@@ -133,7 +133,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a new prompt (and its first version) in the Agent Observability prompt registry.</td>
+    <td>Create a new prompt (and its first version) in the Agent Observability prompt registry.&lt;br /&gt;&lt;br /&gt;&gt; **Preview**: Prompt composition is available in Preview. To request access, contact &#91;Datadog Support&#93;(https:​//docs.datadoghq.com/help/) or your Customer Success Manager.</td>
 </tr>
 <tr>
     <td><a href="#update_llmobs_prompt"><CopyableCode code="update_llmobs_prompt" /></a></td>
@@ -240,7 +240,7 @@ WHERE filter[prompt_id] = '{{ filter[prompt_id] }}'
 >
 <TabItem value="create_llmobs_prompt">
 
-Create a new prompt (and its first version) in the Agent Observability prompt registry.
+Create a new prompt (and its first version) in the Agent Observability prompt registry.&lt;br /&gt;&lt;br /&gt;&gt; **Preview**: Prompt composition is available in Preview. To request access, contact &#91;Datadog Support&#93;(https:​//docs.datadoghq.com/help/) or your Customer Success Manager.
 
 ```sql
 INSERT INTO datadog.llm_observability.prompts (
@@ -263,6 +263,7 @@ data
         Data object for creating an Agent Observability prompt.
       value:
         attributes:
+          config: "{{ config }}"
           description: "{{ description }}"
           env_ids:
             - "{{ env_ids }}"

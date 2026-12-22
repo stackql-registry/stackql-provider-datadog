@@ -256,10 +256,12 @@ Create a new budget or update an existing one.
 ```sql
 REPLACE datadog.cloud_costs.budgets
 SET 
-data = '{{ data }}'
+data = '{{ data }}',
+meta = '{{ meta }}'
 WHERE 
 RETURNING
-data;
+data,
+meta;
 ```
 </TabItem>
 </Tabs>

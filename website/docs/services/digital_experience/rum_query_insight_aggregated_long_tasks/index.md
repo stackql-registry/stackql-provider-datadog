@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Get aggregated long task data for a RUM view, grouped by invoker type and sampled across multiple view instances.</td>
+    <td>Get aggregated long task data for a RUM view, grouped by invoker type and sampled across&lt;br /&gt;multiple view instances.</td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="query_aggregated_long_tasks">
 
-Get aggregated long task data for a RUM view, grouped by invoker type and sampled across multiple view instances.
+Get aggregated long task data for a RUM view, grouped by invoker type and sampled across&lt;br /&gt;multiple view instances.
 
 ```sql
 INSERT INTO datadog.digital_experience.rum_query_insight_aggregated_long_tasks (

@@ -215,6 +215,7 @@ data
             - "{{ host_filters }}"
           is_cspm_enabled: {{ is_cspm_enabled }}
           is_global_location_enabled: {{ is_global_location_enabled }}
+          is_org_folder_resource_collection_enabled: {{ is_org_folder_resource_collection_enabled }}
           is_per_project_quota_enabled: {{ is_per_project_quota_enabled }}
           is_resource_change_collection_enabled: {{ is_resource_change_collection_enabled }}
           is_security_command_center_enabled: {{ is_security_command_center_enabled }}
@@ -223,6 +224,9 @@ data
               filters: "{{ filters }}"
               id: "{{ id }}"
           monitored_resource_configs:
+            - filters: "{{ filters }}"
+              type: "{{ type }}"
+          project_filter_configs:
             - filters: "{{ filters }}"
               type: "{{ type }}"
           region_filter_configs:

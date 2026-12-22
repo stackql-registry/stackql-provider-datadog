@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a></td>
     <td><a href="#parameter-window[seconds]"><code>window[seconds]</code></a></td>
-    <td>View hourly average cardinality for the given metric name over the look back period.&lt;br /&gt;For Metric Name Pricing customers, view total point volume for the given metric name&lt;br /&gt;over the look back period.</td>
+    <td>View hourly average cardinality for the given metric name over the look back period.&lt;br /&gt;For Metric Name Pricing customers, view total point volume for the given metric name&lt;br /&gt;over the look back period.&lt;br /&gt;&lt;br /&gt;To get the last hour's indexed and ingested volumes for many metrics, use `GET /api/v2/metrics` with&lt;br /&gt;`include=metric_volumes` instead of calling this endpoint for each metric. Use this endpoint when you need&lt;br /&gt;a longer look-back for a single metric.</td>
 </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_volumes_by_metric_name">
 
-View hourly average cardinality for the given metric name over the look back period.&lt;br /&gt;For Metric Name Pricing customers, view total point volume for the given metric name&lt;br /&gt;over the look back period.
+View hourly average cardinality for the given metric name over the look back period.&lt;br /&gt;For Metric Name Pricing customers, view total point volume for the given metric name&lt;br /&gt;over the look back period.&lt;br /&gt;&lt;br /&gt;To get the last hour's indexed and ingested volumes for many metrics, use `GET /api/v2/metrics` with&lt;br /&gt;`include=metric_volumes` instead of calling this endpoint for each metric. Use this endpoint when you need&lt;br /&gt;a longer look-back for a single metric.
 
 ```sql
 SELECT

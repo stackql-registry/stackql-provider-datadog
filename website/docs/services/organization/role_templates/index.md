@@ -60,6 +60,11 @@ The following fields are returned by `SELECT` queries:
     <td>The definition of `RoleTemplateDataAttributes` object.</td>
 </tr>
 <tr>
+    <td><CopyableCode code="relationships" /></td>
+    <td><code>object</code></td>
+    <td>Relationships of the role object returned by the API.</td>
+</tr>
+<tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
     <td>Roles resource type. (roles) (default: roles, example: roles)</td>
@@ -131,6 +136,7 @@ List all role templates
 SELECT
 id,
 attributes,
+relationships,
 type
 FROM datadog.organization.role_templates
 ;

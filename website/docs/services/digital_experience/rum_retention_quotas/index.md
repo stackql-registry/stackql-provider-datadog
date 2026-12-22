@@ -51,7 +51,7 @@ The following fields are returned by `SELECT` queries:
 <tbody>
 <tr>
     <td><CopyableCode code="id" /></td>
-    <td><code>string</code></td>
+    <td><code>string (uuid)</code></td>
     <td>The identifier of the scope the retention quota configuration applies to. (example: cd73a516-a481-4af5-8352-9b577465c77b)</td>
 </tr>
 <tr>
@@ -123,7 +123,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tbody>
 <tr id="parameter-scope_id">
     <td><CopyableCode code="scope_id" /></td>
-    <td><code>string</code></td>
+    <td><code>string (uuid)</code></td>
     <td>The identifier of the scope the retention quota configuration applies to. For the `application` scope, this is the RUM application ID.</td>
 </tr>
 <tr id="parameter-scope_type">

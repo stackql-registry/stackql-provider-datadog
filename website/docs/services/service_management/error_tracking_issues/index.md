@@ -57,6 +57,13 @@ The following methods are available for this resource:
     <td></td>
     <td>Remove the assignee of an issue by `issue_id`.</td>
 </tr>
+<tr>
+    <td><a href="#snooze_issue"><CopyableCode code="snooze_issue" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-issue_id"><code>issue_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
+    <td></td>
+    <td>Snooze an issue by `issue_id`: move it to `IGNORED` until a condition is met, then back to `OPEN`.&lt;br /&gt;The condition can be a number of occurrences, a number of distinct values of an attribute such as `@usr.id`,&lt;br /&gt;an elapsed time, or any or all of several conditions.&lt;br /&gt;Snoozing an issue that is already snoozed replaces its snooze. Updating the state of the issue with&lt;br /&gt;`UpdateIssueState` cancels the snooze.&lt;br /&gt;The response includes the watch that reopens the issue.</td>
+</tr>
 </tbody>
 </table>
 
@@ -101,6 +108,33 @@ Remove the assignee of an issue by `issue_id`.
 ```sql
 DELETE FROM datadog.service_management.error_tracking_issues
 WHERE issue_id = '{{ issue_id }}' --required
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+EXEC variables use wire (API) names.
+
+<Tabs
+    defaultValue="snooze_issue"
+    values={[
+        { label: 'snooze_issue', value: 'snooze_issue' }
+    ]}
+>
+<TabItem value="snooze_issue">
+
+Snooze an issue by `issue_id`: move it to `IGNORED` until a condition is met, then back to `OPEN`.&lt;br /&gt;The condition can be a number of occurrences, a number of distinct values of an attribute such as `@usr.id`,&lt;br /&gt;an elapsed time, or any or all of several conditions.&lt;br /&gt;Snoozing an issue that is already snoozed replaces its snooze. Updating the state of the issue with&lt;br /&gt;`UpdateIssueState` cancels the snooze.&lt;br /&gt;The response includes the watch that reopens the issue.
+
+```sql
+EXEC datadog.service_management.error_tracking_issues.snooze_issue 
+@issue_id='{{ issue_id }}' --required, 
+@@json=
+'{
+"data": "{{ data }}"
+}'
 ;
 ```
 </TabItem>

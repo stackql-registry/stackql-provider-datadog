@@ -52,17 +52,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="id" /></td>
     <td><code>string</code></td>
-    <td>Case type's identifier (example: aeadc05e-98a8-11ec-ac2c-da7ad0900001)</td>
+    <td>Work item type's identifier (example: aeadc05e-98a8-11ec-ac2c-da7ad0900001)</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Attributes of a case type, which define a classification category for cases. Organizations use case types to model different workflows (for example, Security Incident, Bug Report, Change Request).</td>
+    <td>Attributes of a work item type, which define a classification category for work items. Organizations use work item types to model different workflows (for example, Security Incident or Bug Report).</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>JSON:API resource type for case types. (case_type) (default: case_type, example: case_type)</td>
+    <td>JSON:API resource type for work item types. (case_type) (default: case_type, example: case_type)</td>
 </tr>
 </tbody>
 </table>
@@ -89,28 +89,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get all case types</td>
+    <td>Get all work item types</td>
 </tr>
 <tr>
     <td><a href="#create_case_type"><CopyableCode code="create_case_type" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create a Case Type</td>
+    <td>Create a work item type.</td>
 </tr>
 <tr>
     <td><a href="#update_case_type"><CopyableCode code="update_case_type" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-case_type_id"><code>case_type_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Updates the name, emoji, or description of an existing case type.</td>
+    <td>Updates the name, emoji, or description of an existing work item type.</td>
 </tr>
 <tr>
     <td><a href="#delete_case_type"><CopyableCode code="delete_case_type" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-case_type_id"><code>case_type_id</code></a></td>
     <td></td>
-    <td>Delete a case type</td>
+    <td>Delete a work item type</td>
 </tr>
 </tbody>
 </table>
@@ -131,7 +131,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-case_type_id">
     <td><CopyableCode code="case_type_id" /></td>
     <td><code>string</code></td>
-    <td>The UUID of the case type. (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de505)</td>
+    <td>The UUID of the work item type. (example: f98a5a5b-e0ff-45d4-b2f5-afe6e74de505)</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -151,7 +151,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_all_case_types">
 
-Get all case types
+Get all work item types
 
 ```sql
 SELECT
@@ -176,7 +176,7 @@ FROM datadog.service_management.case_types
 >
 <TabItem value="create_case_type">
 
-Create a Case Type
+Create a work item type.
 
 ```sql
 INSERT INTO datadog.service_management.case_types (
@@ -196,7 +196,7 @@ data
   props:
     - name: data
       description: |
-        Data object for creating a case type.
+        Data object for creating a work item type.
       value:
         attributes:
           deleted_at: "{{ deleted_at }}"
@@ -220,7 +220,7 @@ data
 >
 <TabItem value="update_case_type">
 
-Updates the name, emoji, or description of an existing case type.
+Updates the name, emoji, or description of an existing work item type.
 
 ```sql
 REPLACE datadog.service_management.case_types
@@ -246,7 +246,7 @@ data;
 >
 <TabItem value="delete_case_type">
 
-Delete a case type
+Delete a work item type
 
 ```sql
 DELETE FROM datadog.service_management.case_types

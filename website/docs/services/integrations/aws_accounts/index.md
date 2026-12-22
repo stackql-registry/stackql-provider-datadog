@@ -307,6 +307,7 @@ data
             automute_enabled: {{ automute_enabled }}
             collect_cloudwatch_alarms: {{ collect_cloudwatch_alarms }}
             collect_custom_metrics: {{ collect_custom_metrics }}
+            collect_service_quotas: {{ collect_service_quotas }}
             enabled: {{ enabled }}
             metric_name_filters:
               - include_only: "{{ include_only }}"
@@ -317,6 +318,11 @@ data
                 - "{{ exclude_only }}"
               include_only:
                 - "{{ include_only }}"
+            resource_type_tag_filters:
+              - custom: {{ custom }}
+                expression: "{{ expression }}"
+                resource_types: "{{ resource_types }}"
+                service: "{{ service }}"
             tag_filters:
               - namespace: "{{ namespace }}"
                 tags: "{{ tags }}"

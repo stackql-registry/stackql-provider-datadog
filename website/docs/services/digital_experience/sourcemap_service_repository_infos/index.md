@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Returns the repository URL and commit SHA associated with a given service and version.</td>
+    <td>Returns the repository URL and commit SHA associated with a debug ID or a given service and version.&lt;br /&gt;Provide either `debug_id`, or both `service` and `version`. When `debug_id` is set, it takes precedence.</td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get_service_repository_info">
 
-Returns the repository URL and commit SHA associated with a given service and version.
+Returns the repository URL and commit SHA associated with a debug ID or a given service and version.&lt;br /&gt;Provide either `debug_id`, or both `service` and `version`. When `debug_id` is set, it takes precedence.
 
 ```sql
 INSERT INTO datadog.digital_experience.sourcemap_service_repository_infos (
@@ -115,6 +115,7 @@ data
         Data object for the service repository info request.
       value:
         attributes:
+          debug_id: "{{ debug_id }}"
           service: "{{ service }}"
           version: "{{ version }}"
         type: "{{ type }}"

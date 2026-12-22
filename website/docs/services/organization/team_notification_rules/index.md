@@ -265,10 +265,14 @@ data
         attributes:
           email:
             enabled: {{ enabled }}
+            recipient_email: "{{ recipient_email }}"
           ms_teams:
             connector_name: "{{ connector_name }}"
           pagerduty:
             service_name: "{{ service_name }}"
+          servicenow:
+            templates:
+              - "{{ templates }}"
           slack:
             channel: "{{ channel }}"
             workspace: "{{ workspace }}"

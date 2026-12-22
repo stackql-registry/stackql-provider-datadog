@@ -52,17 +52,17 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="id" /></td>
     <td><code>string</code></td>
-    <td>The case link identifier. (example: 804cd682-55f6-4541-ab00-b608b282ea7d)</td>
+    <td>The work item link identifier. (example: 804cd682-55f6-4541-ab00-b608b282ea7d)</td>
 </tr>
 <tr>
     <td><CopyableCode code="attributes" /></td>
     <td><code>object</code></td>
-    <td>Attributes describing a directional relationship between two entities (cases, incidents, or pages).</td>
+    <td>Attributes describing a directional relationship between two entities (work items, incidents, or pages).</td>
 </tr>
 <tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
-    <td>JSON:API resource type for case links. (link) (example: link)</td>
+    <td>JSON:API resource type for work item links. (link) (example: link)</td>
 </tr>
 </tbody>
 </table>
@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-entity_type"><code>entity_type</code></a>, <a href="#parameter-entity_id"><code>entity_id</code></a></td>
     <td><a href="#parameter-relationship"><code>relationship</code></a></td>
-    <td>Returns all links associated with a case. Links define relationships (for example, BLOCKS) between cases. Requires entity_type and entity_id query parameters.</td>
+    <td>Returns all links associated with a work item. Links define relationships (for example, BLOCKS) between work items. Requires entity_type and entity_id query parameters.</td>
 </tr>
 </tbody>
 </table>
@@ -115,7 +115,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-entity_type">
     <td><CopyableCode code="entity_type" /></td>
     <td><code>string</code></td>
-    <td>The entity type to look up links for. Use `CASE` to find links for a specific case.</td>
+    <td>The entity type to look up links for. Use `CASE` to find links for a specific work item.</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -140,7 +140,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_case_links">
 
-Returns all links associated with a case. Links define relationships (for example, BLOCKS) between cases. Requires entity_type and entity_id query parameters.
+Returns all links associated with a work item. Links define relationships (for example, BLOCKS) between work items. Requires entity_type and entity_id query parameters.
 
 ```sql
 SELECT

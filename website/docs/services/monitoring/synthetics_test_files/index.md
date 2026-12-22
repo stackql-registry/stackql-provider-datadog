@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-public_id"><code>public_id</code></a>, <a href="#parameter-bucketKey"><code>bucketKey</code></a></td>
     <td></td>
-    <td>Get a presigned URL to download a file attached to a Synthetic test.&lt;br /&gt;The returned URL is temporary and expires after a short period.</td>
+    <td>Get a temporary presigned URL to download a file uploaded to a Synthetic test,&lt;br /&gt;such as a file sent in an API test request.&lt;br /&gt;&lt;br /&gt;Copy the file's existing `bucketKey` unchanged from the test configuration.&lt;br /&gt;For API request files, use `config.request.files&#91;&#93;.bucketKey` from&lt;br /&gt;&#91;Get an API test&#93;(https:​//docs.datadoghq.com/api/latest/synthetics/get-an-api-test/).&lt;br /&gt;&lt;br /&gt;This endpoint does not retrieve screenshots, DOM snapshots, or other files produced during a run.&lt;br /&gt;Do not pass keys from a run result's `bucket_keys`.&lt;br /&gt;To inspect a run's results, use&lt;br /&gt;&#91;Get a test result&#93;(https:​//docs.datadoghq.com/api/latest/synthetics/get-a-test-result/).</td>
 </tr>
 <tr>
     <td><a href="#get_test_file_multipart_presigned_urls"><CopyableCode code="get_test_file_multipart_presigned_urls" /></a></td>
@@ -122,7 +122,7 @@ EXEC variables use wire (API) names.
 >
 <TabItem value="get_test_file_download_url">
 
-Get a presigned URL to download a file attached to a Synthetic test.&lt;br /&gt;The returned URL is temporary and expires after a short period.
+Get a temporary presigned URL to download a file uploaded to a Synthetic test,&lt;br /&gt;such as a file sent in an API test request.&lt;br /&gt;&lt;br /&gt;Copy the file's existing `bucketKey` unchanged from the test configuration.&lt;br /&gt;For API request files, use `config.request.files&#91;&#93;.bucketKey` from&lt;br /&gt;&#91;Get an API test&#93;(https:​//docs.datadoghq.com/api/latest/synthetics/get-an-api-test/).&lt;br /&gt;&lt;br /&gt;This endpoint does not retrieve screenshots, DOM snapshots, or other files produced during a run.&lt;br /&gt;Do not pass keys from a run result's `bucket_keys`.&lt;br /&gt;To inspect a run's results, use&lt;br /&gt;&#91;Get a test result&#93;(https:​//docs.datadoghq.com/api/latest/synthetics/get-a-test-result/).
 
 ```sql
 EXEC datadog.monitoring.synthetics_test_files.get_test_file_download_url 

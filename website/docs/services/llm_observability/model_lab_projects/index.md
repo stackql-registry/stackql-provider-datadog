@@ -176,7 +176,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-filter[owner_id]">
     <td><CopyableCode code="filter[owner_id]" /></td>
     <td><code>string (uuid)</code></td>
-    <td>Filter by owner UUID.</td>
+    <td>Filter by owner UUID. Matches projects the user created and projects the user was added to as an owner.</td>
 </tr>
 <tr id="parameter-filter[tags]">
     <td><CopyableCode code="filter[tags]" /></td>

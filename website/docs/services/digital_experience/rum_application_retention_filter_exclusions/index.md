@@ -177,7 +177,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tbody>
 <tr id="parameter-app_id">
     <td><CopyableCode code="app_id" /></td>
-    <td><code>string</code></td>
+    <td><code>string (uuid)</code></td>
     <td>RUM application ID.</td>
 </tr>
 <tr id="parameter-ef_id">

@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-search"><code>search</code></a>, <a href="#parameter-tags"><code>tags</code></a>, <a href="#parameter-from"><code>from</code></a>, <a href="#parameter-to"><code>to</code></a>, <a href="#parameter-page[limit]"><code>page[limit]</code></a>, <a href="#parameter-page[cursor]"><code>page[cursor]</code></a></td>
-    <td>Get all processes for your organization.</td>
+    <td>Get processes collected by Live Processes for your organization. One request covers a window of&lt;br /&gt;at most 1 hour that starts within the past 36 hours. To cover a longer period, make one request&lt;br /&gt;per hour. Older data is not available from this endpoint.&lt;br /&gt;&lt;br /&gt;When a process includes `identifying_tags`, pass them as `tag_filters` in a `process` data source&lt;br /&gt;query to `/api/v2/query/scalar` or `/api/v2/query/timeseries` to get CPU or memory metrics for that&lt;br /&gt;one process. If absent, don't substitute an empty filter, which would query all processes.</td>
 </tr>
 </tbody>
 </table>
@@ -115,7 +115,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-from">
     <td><CopyableCode code="from" /></td>
     <td><code>integer (int64)</code></td>
-    <td>Unix timestamp (number of seconds since epoch) of the start of the query window. If not provided, the start of the query window will be 15 minutes before the `to` timestamp. If neither `from` nor `to` are provided, the query window will be `&#91;now - 15m, now&#93;`.</td>
+    <td>Start of the query window, in Unix seconds. Must be within the past 36 hours and at most 1 hour before `to`. If not provided, the start of the query window is 15 minutes before the `to` timestamp. If neither `from` nor `to` is provided, the query window is `&#91;now - 15m, now&#93;`.</td>
 </tr>
 <tr id="parameter-page[cursor]">
     <td><CopyableCode code="page[cursor]" /></td>
@@ -130,17 +130,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-search">
     <td><CopyableCode code="search" /></td>
     <td><code>string</code></td>
-    <td>String to search processes by.</td>
+    <td>Free-text search over process fields such as the executable and user. When it contains several words, a process must match all of them. Use `tags` for exact values such as host.</td>
 </tr>
 <tr id="parameter-tags">
     <td><CopyableCode code="tags" /></td>
     <td><code>string</code></td>
-    <td>Comma-separated list of tags to filter processes by. (example: account:prod,user:admin)</td>
+    <td>Comma-separated `key:value` tags. A process must match every tag. Each tag starts with a letter and contains only letters, digits, `_`, `-`, `.`, `/`, `@`, and `:`. Values match exactly and are case-sensitive (tags are usually lowercase, so `env:PROD` matches nothing if the tag is `env:prod`). In a value, `*` matches any run of characters, including none. It can appear anywhere in the value and more than once, and it can't be escaped. For example, `env:prod*` matches `env:prod` and `env:prod-eu`, `service:*web*` matches `service:checkout-web-1`, and `env:*` matches any process with an `env` tag. These return `400 Bad Request`, with the reason in `errors&#91;0&#93;.detail`: a `*` in a key or in a tag without `:` (`kube_*:prod`, `*:prod`, `prod*`), a `?`, a leading `-` (negation), spaces (so `OR` and `IN (...)` can't be used), an empty value (`env:`), and more than 1024 characters in total. A `*` in the value of `started`, `infra_type`, or `apm_instrumented` also returns 400, but its `detail` is only `Bad Request`. To match unrelated values of one key, make one request per value. (example: env:prod*,user:admin)</td>
 </tr>
 <tr id="parameter-to">
     <td><CopyableCode code="to" /></td>
     <td><code>integer (int64)</code></td>
-    <td>Unix timestamp (number of seconds since epoch) of the end of the query window. If not provided, the end of the query window will be 15 minutes after the `from` timestamp. If neither `from` nor `to` are provided, the query window will be `&#91;now - 15m, now&#93;`.</td>
+    <td>End of the query window, in Unix seconds. Must be at most 1 hour after `from`. If not provided, the end of the query window is 15 minutes after the `from` timestamp. If neither `from` nor `to` is provided, the query window is `&#91;now - 15m, now&#93;`.</td>
 </tr>
 </tbody>
 </table>
@@ -155,7 +155,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_processes">
 
-Get all processes for your organization.
+Get processes collected by Live Processes for your organization. One request covers a window of&lt;br /&gt;at most 1 hour that starts within the past 36 hours. To cover a longer period, make one request&lt;br /&gt;per hour. Older data is not available from this endpoint.&lt;br /&gt;&lt;br /&gt;When a process includes `identifying_tags`, pass them as `tag_filters` in a `process` data source&lt;br /&gt;query to `/api/v2/query/scalar` or `/api/v2/query/timeseries` to get CPU or memory metrics for that&lt;br /&gt;one process. If absent, don't substitute an empty filter, which would query all processes.
 
 ```sql
 SELECT

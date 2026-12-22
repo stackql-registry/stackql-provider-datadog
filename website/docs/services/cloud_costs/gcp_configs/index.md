@@ -103,7 +103,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-cloud_account_id"><code>cloud_account_id</code></a>, <a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Update the status of an Google Cloud Usage Cost config (active/archived).</td>
+    <td>Update the status of a Google Cloud Usage Cost config (active or archived), or its committed use discount (CUD) metadata export. To set CUD metadata, send `cud_metadata_config` with `is_enabled: true`. To turn the CUD metadata export off, send an empty `cud_metadata_config` object with `is_enabled: true`. A CUD metadata update does not change the account status. `cud_metadata_config` is not available on the Government sites (US1-FED and US2-FED).</td>
 </tr>
 <tr>
     <td><a href="#delete_cost_gcpusage_cost_config"><CopyableCode code="delete_cost_gcpusage_cost_config" /></a></td>
@@ -201,6 +201,10 @@ data
         attributes:
           billing_account_id: "{{ billing_account_id }}"
           bucket_name: "{{ bucket_name }}"
+          cud_metadata_config:
+            dataset_id: "{{ dataset_id }}"
+            project_id: "{{ project_id }}"
+            table_id: "{{ table_id }}"
           export_dataset_name: "{{ export_dataset_name }}"
           export_prefix: "{{ export_prefix }}"
           export_project_name: "{{ export_project_name }}"
@@ -222,7 +226,7 @@ data
 >
 <TabItem value="update_cost_gcpusage_cost_config">
 
-Update the status of an Google Cloud Usage Cost config (active/archived).
+Update the status of a Google Cloud Usage Cost config (active or archived), or its committed use discount (CUD) metadata export. To set CUD metadata, send `cud_metadata_config` with `is_enabled: true`. To turn the CUD metadata export off, send an empty `cud_metadata_config` object with `is_enabled: true`. A CUD metadata update does not change the account status. `cud_metadata_config` is not available on the Government sites (US1-FED and US2-FED).
 
 ```sql
 UPDATE datadog.cloud_costs.gcp_configs

@@ -202,6 +202,10 @@ data
         Data related to the connection.
       value:
         attributes:
+          external_secrets_manager:
+            connection_id: "{{ connection_id }}"
+            region: "{{ region }}"
+            type: "{{ type }}"
           integration:
             credentials:
               account_id: "{{ account_id }}"

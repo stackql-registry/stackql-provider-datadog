@@ -55,21 +55,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-data"><code>data</code></a></td>
     <td></td>
-    <td>Create cases for security findings.&lt;br /&gt;You can create up to 50 cases per request and associate up to 50 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the newly created case.</td>
+    <td>Create cases for security findings.&lt;br /&gt;To add security findings to a case that already exists, use `AttachCase` instead.&lt;br /&gt;You can create up to 50 cases per request and associate up to 100 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the newly created case.&lt;br /&gt;An entry that doesn't set `relationships.project` creates its case in the Security Findings project (`SECFIND`), which Datadog creates on first use.</td>
 </tr>
 <tr>
     <td><a href="#attach_case"><CopyableCode code="attach_case" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-case_id"><code>case_id</code></a></td>
     <td></td>
-    <td>Attach security findings to a case.&lt;br /&gt;You can attach up to 50 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the specified case.</td>
+    <td>Attach security findings to a case.&lt;br /&gt;Identify the existing Work Management case with the `case_id` path parameter, using the case `id` or `key` that `SearchCases` or `CreateCases` returns. To open a new case for security findings, use `CreateCases` instead.&lt;br /&gt;You can attach up to 100 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the specified case.</td>
 </tr>
 <tr>
     <td><a href="#detach_case"><CopyableCode code="detach_case" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td></td>
     <td></td>
-    <td>Detach security findings from their case.&lt;br /&gt;This operation dissociates security findings from their associated cases without deleting the cases themselves. You can detach security findings from multiple different cases in a single request, with a limit of 50 security findings per request. Security findings that are not currently attached to any case will be ignored.</td>
+    <td>Detach security findings from their case.&lt;br /&gt;This operation dissociates security findings from their associated cases without deleting the cases themselves. List the security findings to detach in `data.relationships.findings`. The API detaches each one from its current case, so you don't need to pass a case ID. You can detach security findings from multiple different cases in a single request, with a limit of 100 security findings per request. Security findings that are not currently attached to any case will be ignored.</td>
 </tr>
 </tbody>
 </table>
@@ -90,7 +90,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-case_id">
     <td><CopyableCode code="case_id" /></td>
     <td><code>string</code></td>
-    <td>Unique identifier of the case to attach security findings to</td>
+    <td>Unique identifier (UUID) or key (for example, `PROJ-123`) of the case to attach security findings to.</td>
 </tr>
 <tr id="parameter-site">
     <td><CopyableCode code="site" /></td>
@@ -111,7 +111,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create_cases">
 
-Create cases for security findings.&lt;br /&gt;You can create up to 50 cases per request and associate up to 50 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the newly created case.
+Create cases for security findings.&lt;br /&gt;To add security findings to a case that already exists, use `AttachCase` instead.&lt;br /&gt;You can create up to 50 cases per request and associate up to 100 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the newly created case.&lt;br /&gt;An entry that doesn't set `relationships.project` creates its case in the Security Findings project (`SECFIND`), which Datadog creates on first use.
 
 ```sql
 INSERT INTO datadog.security.finding_cases (
@@ -136,8 +136,10 @@ data
         - attributes:
             assignee_id: "{{ assignee_id }}"
             description: "{{ description }}"
+            due_date: "{{ due_date }}"
             priority: "{{ priority }}"
             title: "{{ title }}"
+            type_id: "{{ type_id }}"
           relationships:
             findings:
               data:
@@ -164,7 +166,7 @@ data
 >
 <TabItem value="attach_case">
 
-Attach security findings to a case.&lt;br /&gt;You can attach up to 50 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the specified case.
+Attach security findings to a case.&lt;br /&gt;Identify the existing Work Management case with the `case_id` path parameter, using the case `id` or `key` that `SearchCases` or `CreateCases` returns. To open a new case for security findings, use `CreateCases` instead.&lt;br /&gt;You can attach up to 100 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the specified case.
 
 ```sql
 UPDATE datadog.security.finding_cases
@@ -189,7 +191,7 @@ data;
 >
 <TabItem value="detach_case">
 
-Detach security findings from their case.&lt;br /&gt;This operation dissociates security findings from their associated cases without deleting the cases themselves. You can detach security findings from multiple different cases in a single request, with a limit of 50 security findings per request. Security findings that are not currently attached to any case will be ignored.
+Detach security findings from their case.&lt;br /&gt;This operation dissociates security findings from their associated cases without deleting the cases themselves. List the security findings to detach in `data.relationships.findings`. The API detaches each one from its current case, so you don't need to pass a case ID. You can detach security findings from multiple different cases in a single request, with a limit of 100 security findings per request. Security findings that are not currently attached to any case will be ignored.
 
 ```sql
 DELETE FROM datadog.security.finding_cases

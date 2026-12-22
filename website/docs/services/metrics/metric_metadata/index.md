@@ -35,7 +35,8 @@ The following fields are returned by `SELECT` queries:
 <Tabs
     defaultValue="get_metric_metadata"
     values={[
-        { label: 'get_metric_metadata', value: 'get_metric_metadata' }
+        { label: 'get_metric_metadata', value: 'get_metric_metadata' },
+        { label: 'list_metric_metadata', value: 'list_metric_metadata' }
     ]}
 >
 <TabItem value="get_metric_metadata">
@@ -52,12 +53,12 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="short_name" /></td>
     <td><code>string</code></td>
-    <td>A more human-readable and abbreviated version of the metric name.</td>
+    <td>A more human-readable and abbreviated version of the metric name. (example: requests)</td>
 </tr>
 <tr>
     <td><CopyableCode code="description" /></td>
     <td><code>string</code></td>
-    <td>Metric description.</td>
+    <td>Metric description. (example: Number of requests received.)</td>
 </tr>
 <tr>
     <td><CopyableCode code="integration" /></td>
@@ -87,6 +88,35 @@ The following fields are returned by `SELECT` queries:
 </tbody>
 </table>
 </TabItem>
+<TabItem value="list_metric_metadata">
+
+<table>
+<thead>
+    <tr>
+    <th>Name</th>
+    <th>Datatype</th>
+    <th>Description</th>
+    </tr>
+</thead>
+<tbody>
+<tr>
+    <td><CopyableCode code="id" /></td>
+    <td><code>string</code></td>
+    <td>The metric name. (example: system.cpu.user)</td>
+</tr>
+<tr>
+    <td><CopyableCode code="attributes" /></td>
+    <td><code>object</code></td>
+    <td>Metadata for one metric. Every attribute is always present. A value that is unknown or not set is `null`.</td>
+</tr>
+<tr>
+    <td><CopyableCode code="type" /></td>
+    <td><code>string</code></td>
+    <td>The metric metadata resource type. (metric_metadata) (default: metric_metadata, example: metric_metadata)</td>
+</tr>
+</tbody>
+</table>
+</TabItem>
 </Tabs>
 
 ## Methods
@@ -112,6 +142,13 @@ The following methods are available for this resource:
     <td>Get metadata about a specific metric.</td>
 </tr>
 <tr>
+    <td><a href="#list_metric_metadata"><CopyableCode code="list_metric_metadata" /></a></td>
+    <td><CopyableCode code="select" /></td>
+    <td><a href="#parameter-filter[metric_name]"><code>filter[metric_name]</code></a></td>
+    <td></td>
+    <td>Get metadata for up to 50 metrics in one request: type, description, units, StatsD interval, percentile and&lt;br /&gt;historical metrics settings, how the metric is ingested, and the product that reports it.&lt;br /&gt;Results are returned in the order the metrics were requested. Metrics that don't exist are left out of `data`,&lt;br /&gt;and no not-found entry is returned. To find missing metrics, compare the returned `id` values with the names you&lt;br /&gt;requested. If the service can't check which of the requested metrics belong to your organization, the whole&lt;br /&gt;request fails with a server error instead of leaving metrics out; retry the request.</td>
+</tr>
+<tr>
     <td><a href="#update_metric_metadata"><CopyableCode code="update_metric_metadata" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-metric_name"><code>metric_name</code></a></td>
@@ -134,6 +171,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
+<tr id="parameter-filter[metric_name]">
+    <td><CopyableCode code="filter[metric_name]" /></td>
+    <td><code>string</code></td>
+    <td>Comma-separated list of metric names, at most 50 distinct names of up to 350 characters each, and at most 17,549 characters in total. Duplicate names are removed before counting, and results keep the order of each name's first occurrence. A name that isn't a valid metric name is treated like any other metric that doesn't exist: it's left out of `data` rather than failing the request. (example: system.cpu.user,system.mem.used)</td>
+</tr>
 <tr id="parameter-metric_name">
     <td><CopyableCode code="metric_name" /></td>
     <td><code>string</code></td>
@@ -152,7 +194,8 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <Tabs
     defaultValue="get_metric_metadata"
     values={[
-        { label: 'get_metric_metadata', value: 'get_metric_metadata' }
+        { label: 'get_metric_metadata', value: 'get_metric_metadata' },
+        { label: 'list_metric_metadata', value: 'list_metric_metadata' }
     ]}
 >
 <TabItem value="get_metric_metadata">
@@ -170,6 +213,20 @@ type,
 unit
 FROM datadog.metrics.metric_metadata
 WHERE metric_name = '{{ metric_name }}' -- required
+;
+```
+</TabItem>
+<TabItem value="list_metric_metadata">
+
+Get metadata for up to 50 metrics in one request: type, description, units, StatsD interval, percentile and&lt;br /&gt;historical metrics settings, how the metric is ingested, and the product that reports it.&lt;br /&gt;Results are returned in the order the metrics were requested. Metrics that don't exist are left out of `data`,&lt;br /&gt;and no not-found entry is returned. To find missing metrics, compare the returned `id` values with the names you&lt;br /&gt;requested. If the service can't check which of the requested metrics belong to your organization, the whole&lt;br /&gt;request fails with a server error instead of leaving metrics out; retry the request.
+
+```sql
+SELECT
+id,
+attributes,
+type
+FROM datadog.metrics.metric_metadata
+WHERE filter[metric_name] = '{{ filter[metric_name] }}' -- required
 ;
 ```
 </TabItem>

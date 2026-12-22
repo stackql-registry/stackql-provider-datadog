@@ -290,6 +290,7 @@ data
             cases:
               - actions: "{{ actions }}"
                 condition: "{{ condition }}"
+                customStatus: "{{ customStatus }}"
                 name: "{{ name }}"
                 notifications: "{{ notifications }}"
                 status: "{{ status }}"
@@ -297,6 +298,8 @@ data
             groupSignalsBy:
               - "{{ groupSignalsBy }}"
             index: "{{ index }}"
+            isBackfillJob: {{ isBackfillJob }}
+            isShadowDeployed: {{ isShadowDeployed }}
             message: "{{ message }}"
             name: "{{ name }}"
             options:
@@ -306,16 +309,25 @@ data
                 instantaneousBaseline: {{ instantaneousBaseline }}
                 learningDuration: {{ learningDuration }}
                 learningPeriodBaseline: {{ learningPeriodBaseline }}
+              complianceRuleOptions:
+                complexRule: {{ complexRule }}
+                complianceFrameworks: "{{ complianceFrameworks }}"
+                regoRule: "{{ regoRule }}"
+                resourceType: "{{ resourceType }}"
+              decreaseCriticalityBasedOnEnv: {{ decreaseCriticalityBasedOnEnv }}
               detectionMethod: "{{ detectionMethod }}"
               evaluationWindow: {{ evaluationWindow }}
+              hardcodedEvaluatorType: "{{ hardcodedEvaluatorType }}"
               impossibleTravelOptions:
                 baselineUserLocations: {{ baselineUserLocations }}
                 baselineUserLocationsDuration: {{ baselineUserLocationsDuration }}
+                detectIpTransition: {{ detectIpTransition }}
               keepAlive: {{ keepAlive }}
               maxSignalDuration: {{ maxSignalDuration }}
               newValueOptions:
                 forgetAfter: {{ forgetAfter }}
                 instantaneousBaseline: {{ instantaneousBaseline }}
+                instantaneousBaselineTimeoutMinutes: {{ instantaneousBaselineTimeoutMinutes }}
                 learningDuration: {{ learningDuration }}
                 learningMethod: "{{ learningMethod }}"
                 learningThreshold: {{ learningThreshold }}
@@ -327,6 +339,8 @@ data
                 defaultStatus: "{{ defaultStatus }}"
                 rootQueries: "{{ rootQueries }}"
                 signalTitleTemplate: "{{ signalTitleTemplate }}"
+            projectedPerQuery:
+              - "{{ projectedPerQuery }}"
             queries:
               - additionalFilters: "{{ additionalFilters }}"
                 aggregation: "{{ aggregation }}"
@@ -335,11 +349,13 @@ data
                 customQueryExtension: "{{ customQueryExtension }}"
                 dataSource: "{{ dataSource }}"
                 datasetIds: "{{ datasetIds }}"
+                datasetVersions: "{{ datasetVersions }}"
                 distinctFields: "{{ distinctFields }}"
                 groupByFields: "{{ groupByFields }}"
                 hasOptionalGroupByFields: {{ hasOptionalGroupByFields }}
                 index: "{{ index }}"
                 indexes: "{{ indexes }}"
+                metric: "{{ metric }}"
                 metrics: "{{ metrics }}"
                 name: "{{ name }}"
                 query: "{{ query }}"
@@ -353,7 +369,8 @@ data
             tags:
               - "{{ tags }}"
             thirdPartyCases:
-              - name: "{{ name }}"
+              - customStatus: "{{ customStatus }}"
+                name: "{{ name }}"
                 notifications: "{{ notifications }}"
                 query: "{{ query }}"
                 status: "{{ status }}"
